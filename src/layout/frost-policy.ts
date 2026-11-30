@@ -22,9 +22,11 @@
 // choosing 'baked' wrongly costs nothing measurable. So a non-finite frame or list rect ⇒
 // 'baked'; only a finite, strictly-overlap-free configuration earns 'backdrop'.
 //
-// The focus upgrade (a FOCUSED float over live may swap baked → sampled 2a, or a compositor
-// 2b pane, reading `governor.effects().allowGrade2b`) is an L4 policy of the integration
-// palier — deliberately NOT here (§1: this module is the geometry rule only).
+// The upgrade (a float over live may swap baked → sampled 2a, or a compositor 2b pane,
+// reading `governor.effects().allowGrade2b`) is an L4 policy of the integration palier —
+// deliberately NOT here (§1: this module is the geometry rule only). Owner ruling 2026-07-30
+// WIDENED that L4 policy to every float over live (was: focused only) — the governor stays
+// the cadence guard; this module's geometry verdict is unchanged.
 
 export interface Rect { readonly x: number; readonly y: number; readonly w: number; readonly h: number }
 

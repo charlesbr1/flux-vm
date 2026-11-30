@@ -56,11 +56,12 @@ function harness({ camera = CAM, cell = CELL, calm = false, captureReady = true,
   const lifted = [];
   const dispatched = [];
   const veto = { on: false };                          // seal p2: force-refuse seam (belt test)
+  const cellRect = { v: cell };                        // round-3 LOW-b: overridable host cell rect
   const session = createSpatialSession({ home: 'root',
     dispatch: (cmd) => { if (veto.on) { dispatched.push('VETO:' + cmd.kind); return false; } dispatched.push(cmd.kind); return model.dispatch(cmd); },
     topZ: () => model.topZ(),
     paneRectOf: (p) => (p === 'pane:f' ? { x: 300, y: 200, w: 200, h: 140 } : p === 'pane:b' ? { x: 512, y: 0, w: 512, h: 768 } : null),
-    cellRect: () => cell,
+    cellRect: () => cellRect.v,
     camera: () => camera,
     math: pose,
     capture,
@@ -74,7 +75,7 @@ function harness({ camera = CAM, cell = CELL, calm = false, captureReady = true,
     onError: (e, w) => errors.push([String(e), w]),
   });
   const ws = () => model.state().workspaces.find((w) => w.name === model.state().activeWorkspace).layout;
-  return { session, model, ws, bus, cap, tx, emitted, errors, lifted, dispatched, veto, drainFrames, fireTimers, clockAt: () => clock };
+  return { session, model, ws, bus, cap, tx, emitted, errors, lifted, dispatched, veto, cellRect, drainFrames, fireTimers, clockAt: () => clock };
 }
 
 describe('spatial-session — lift flows (§7 routes; obligations a/c)', () => {
@@ -446,6 +447,125 @@ describe('spatial-session — parked interactions (§7 table)', () => {
     const q = h.emitted.at(-1).find((x) => x.paneId === 'pane:f');
     assert.strictEqual(q.anchorX, pl.anchor.cellFracX * CELL.w + CELL.x, 'runtime ≡ store — no off-cell ghost');
     assert.deepStrictEqual(lintLayout(h.model.state()), []);
+  });
+
+  test('SV1 MED-2: cancelParked drops the preview WITHOUT any dispatch — the parked pose re-emits verbatim, the latch frees', () => {
+    const h = harness();
+    liftF(h);
+    const before = placementOf(h.ws(), 'pane:f').placement;
+    const preX = before.anchor.cellFracX * CELL.w + CELL.x;
+    assert.strictEqual(h.session.grabParked('pane:f', 400, 380), true);
+    h.session.moveParked(620, 500);
+    assert.notStrictEqual(h.emitted.at(-1).find((x) => x.paneId === 'pane:f').anchorX, preX, 'the preview rode the move');
+    const n = h.dispatched.length;
+    h.session.cancelParked();
+    assert.strictEqual(h.dispatched.length, n, 'abort = ZERO store traffic (the cancelLift doctrine)');
+    const q = h.emitted.at(-1).find((x) => x.paneId === 'pane:f');
+    assert.ok(Math.abs(q.anchorX - preX) < 1e-9, 'the emitted quad is BACK at the pre-grab anchor');
+    assert.strictEqual(placementOf(h.ws(), 'pane:f').placement.anchor.cellFracX, before.anchor.cellFracX, 'store untouched');
+    h.session.moveParked(700, 300);
+    assert.strictEqual(h.dispatched.length, n, 'post-cancel motion is inert (no zombie grab)');
+    h.session.dropParked(700, 300);
+    assert.strictEqual(h.dispatched.length, n, 'post-cancel drop is inert too');
+    assert.strictEqual(h.session.grabParked('pane:f', 400, 380), true, 'the single-driver latch was released');
+    h.session.cancelParked();
+    assert.deepStrictEqual(lintLayout(h.model.state()), []);
+  });
+
+  test('round-2 MED-1: a grab taking over a PENDING scrub, then a cancel — the scrubbed zNorm still commits (the seal-p5 law survives the abort)', () => {
+    const h = harness();
+    liftF(h);
+    const z0 = placementOf(h.ws(), 'pane:f').placement.zNorm;
+    h.session.scrubDepth('pane:f', -100);              // scrub IN FLIGHT (idle flush armed, nothing committed)
+    const zScrubbed = h.emitted.at(-1).find((x) => x.paneId === 'pane:f').zR;
+    assert.strictEqual(placementOf(h.ws(), 'pane:f').placement.zNorm, z0, 'precondition: the flush has not fired');
+    assert.strictEqual(h.session.grabParked('pane:f', 400, 380), true);   // takeover voids the timer
+    h.session.moveParked(620, 500);
+    const n = h.dispatched.length;
+    h.session.cancelParked();                          // abort the ANCHOR…
+    h.fireTimers(1000);                                // …but the depth flush re-armed and fires
+    assert.strictEqual(h.dispatched.length, n + 1, 'exactly ONE commit: the re-armed scrub flush');
+    const pl = placementOf(h.ws(), 'pane:f').placement;
+    assert.notStrictEqual(pl.zNorm, z0, 'the scrubbed depth REACHED the store (never lost)');
+    assert.strictEqual(h.emitted.at(-1).find((x) => x.paneId === 'pane:f').zR, zScrubbed, 'runtime ≡ store depth');
+    // control: a cancel WITHOUT a pending scrub re-arms nothing (zero phantom commit)
+    assert.strictEqual(h.session.grabParked('pane:f', 400, 380), true);
+    h.session.cancelParked();
+    h.fireTimers(1000);
+    assert.strictEqual(h.dispatched.length, n + 1, 'no scrub pending ⇒ no flush ⇒ no dispatch');
+    assert.deepStrictEqual(lintLayout(h.model.state()), []);
+  });
+
+  test('r10-LOW-1: a REFUSED drop re-arms the voided scrub flush — the scrubbed depth still reaches the store (never lost, veto race included)', () => {
+    const h = harness();
+    liftF(h);
+    const z0 = placementOf(h.ws(), 'pane:f').placement.zNorm;
+    h.session.scrubDepth('pane:f', -100);              // scrub in flight, flush armed
+    assert.strictEqual(h.session.grabParked('pane:f', 400, 380), true);   // takeover voids the timer
+    h.session.moveParked(620, 500);
+    h.veto.on = true;
+    h.session.dropParked(620, 500);                    // the drop dispatch is REFUSED (foreign race)
+    h.veto.on = false;
+    assert.strictEqual(placementOf(h.ws(), 'pane:f').placement.zNorm, z0, 'precondition: the refused drop committed nothing');
+    h.fireTimers(1000);                                // the re-armed flush retries post-race
+    assert.notStrictEqual(placementOf(h.ws(), 'pane:f').placement.zNorm, z0, 'the scrubbed depth reached the store');
+    // r20-F2a — the ¬applied conjunct: an APPLIED drop that took over a pending scrub must
+    // NOT re-arm (its commit already carried e.zNorm — a re-armed flush would mint a
+    // phantom SECOND update-spatial and duplicate the undo entry, the seal-p5 doctrine).
+    h.session.scrubDepth('pane:f', -100);
+    assert.strictEqual(h.session.grabParked('pane:f', 400, 380), true);
+    const nA = h.dispatched.length;
+    h.session.dropParked(500, 400);                    // APPLIED
+    assert.strictEqual(h.dispatched.length, nA + 1, 'the applied drop committed exactly once');
+    h.fireTimers(1000);
+    assert.strictEqual(h.dispatched.length, nA + 1, 'NO phantom second commit — applied ⇒ no re-arm');
+    // r20-F2b — the rearmScrub conjunct: a REFUSED drop with NO scrub pending arms nothing.
+    assert.strictEqual(h.session.grabParked('pane:f', 400, 380), true);
+    const nB = h.dispatched.length;
+    h.veto.on = true;
+    h.session.dropParked(620, 500);
+    h.veto.on = false;
+    h.fireTimers(1000);
+    assert.strictEqual(h.dispatched.length, nB + 1, 'only the vetoed attempt — no phantom flush without a pending scrub');
+    assert.deepStrictEqual(lintLayout(h.model.state()), []);
+  });
+
+  test('SV1 MED-1/LOW-5: canGrabParked mirrors the grab guards WITHOUT mutating (viewport ok · chart-anchored no · latched no · unknown no)', () => {
+    const h = harness();
+    liftF(h);
+    assert.strictEqual(h.session.canGrabParked('pane:f'), true, 'a parked viewport pane is grabbable');
+    assert.strictEqual(placementOf(h.ws(), 'pane:f').placement.anchor.kind, 'viewport', 'probe did not mutate the store');
+    assert.strictEqual(h.session.canGrabParked('pane:ghost'), false, 'unknown pane');
+    assert.strictEqual(h.session.grabParked('pane:f', 400, 380), true);
+    assert.strictEqual(h.session.canGrabParked('pane:f'), false, 'latched (single-driver) — a probe during a grab refuses');
+    h.session.cancelParked();
+    assert.strictEqual(h.session.canGrabParked('pane:f'), true, 'free again after cancel');
+    // chart-anchored: the foreign-commit recipe from the cancelled-grab test above
+    const zN = placementOf(h.ws(), 'pane:f').placement.zNorm;
+    const foreign = { anchorMode: 'chart', zNorm: zN, billboard: true, anchor: { kind: 'chart', bar: 8, price: 99 }, keepAliveIfCulled: false };
+    assert.strictEqual(h.model.dispatch({ kind: 'update-spatial', paneId: 'pane:f', placement: foreign, scope: h.model.state().activeWorkspace }), true);
+    h.session.onPlacementChanged('pane:f', { anchorMode: 'chart', anchor: foreign.anchor, zNorm: zN, billboard: true });
+    assert.strictEqual(h.session.canGrabParked('pane:f'), false, 'chart-anchored ⇒ not grabbable (grabParked twin)');
+    assert.deepStrictEqual(lintLayout(h.model.state()), []);
+  });
+
+  test('r19-F1: a RIDING pane refuses canGrabParked — the quad stays hittable through the whole SURFACE_RIDE window, and a lying gate would consume-then-abandon the press', () => {
+    const h = harness();
+    liftF(h);
+    assert.strictEqual(h.session.canGrabParked('pane:f'), true, 'precondition: grabbable while parked');
+    assert.strictEqual(h.session.surface('pane:f'), true);   // the « remonter » ride opens
+    assert.strictEqual(h.session.canGrabParked('pane:f'), false, 'RIDING ⇒ the press must fall through (the ride conjunct, mirrored)');
+    assert.strictEqual(h.session.grabParked('pane:f', 400, 380), false, 'the mirrored truth: grabParked refuses too');
+  });
+
+  test('round-3 LOW-b: canGrabParked refuses when the host cell rect cannot map a cellFrac (the COMPLETE grabParked mirror)', () => {
+    const h = harness();
+    liftF(h);
+    assert.strictEqual(h.session.canGrabParked('pane:f'), true, 'precondition: grabbable with a live cell');
+    h.cellRect.v = null;                               // the host cell rect dies (workspace switch / degenerate solve)
+    assert.strictEqual(h.session.canGrabParked('pane:f'), false, 'no cell rect ⇒ the press must fall through, never be consumed-then-abandoned');
+    h.cellRect.v = { x: 0, y: 0, w: 0, h: 0 };
+    assert.strictEqual(h.session.canGrabParked('pane:f'), false, 'degenerate rect ⇒ same refusal (cellFracIn twin)');
   });
 
   test('seal p3 LOW: a 2nd beginLift on an ALREADY-spatial pane refuses (kbdLift symmetry — no orphaned machine/residency)', () => {

@@ -217,14 +217,14 @@ describe('resize — latched sash session (T6 push-chain, preview↔commit equal
 
   test('previewTree(delta) === direct sealed sashDragPx on the latched input (cross-check)', () => {
     const input = INPUT();
-    const session = createSashSession({ input, branchPath: [], seam: 0 });
+    const session = createSashSession({ home: 'root', input, branchPath: [], seam: 0 });
     for (const d of [-120, -30, 0, 45, 200]) {
       assert.deepStrictEqual(session.previewTree(d), sashDragPx(input, [], 0, d), `delta ${d}`);
     }
   });
 
   test('anchor stability (metamorphic): the same cumulative delta through ANY move path', () => {
-    const session = createSashSession({ input: INPUT(), branchPath: [], seam: 0 });
+    const session = createSashSession({ home: 'root', input: INPUT(), branchPath: [], seam: 0 });
     const direct = session.previewTree(70);
     session.previewTree(10); session.previewTree(-40); session.previewTree(180);   // noise moves
     assert.deepStrictEqual(session.previewTree(70), direct, 'pure function of the cumulative delta');
@@ -233,7 +233,7 @@ describe('resize — latched sash session (T6 push-chain, preview↔commit equal
   test('commit = set-branch-weights captured from the preview; store apply solves IDENTICALLY', () => {
     const s0 = boot3();
     const input = { ...INPUT(), tree: wsOf(s0).splitTree };
-    const session = createSashSession({ input, branchPath: [], seam: 0 });
+    const session = createSashSession({ home: 'root', input, branchPath: [], seam: 0 });
     const preview = session.previewTree(85);
     const cmd = session.commitCommand(85);
     assert.strictEqual(cmd.kind, 'set-branch-weights');
@@ -246,7 +246,7 @@ describe('resize — latched sash session (T6 push-chain, preview↔commit equal
 
   test('the latch really is a latch: a caller MUTATING its own input never moves the anchor', () => {
     const input = INPUT();
-    const session = createSashSession({ input, branchPath: [], seam: 0 });
+    const session = createSashSession({ home: 'root', input, branchPath: [], seam: 0 });
     const before = session.previewTree(50);
     // REVIEW LOCK (P1): readonly is TS-only — a real in-place mutation of the caller's input
     // (container resize mid-drag writing into the same object) must NOT reach the latch.
@@ -260,7 +260,7 @@ describe('resize — latched sash session (T6 push-chain, preview↔commit equal
     let s = boot3();                                 // row root: [chart, b, c]
     s = applyCommand(s, { kind: 'split-with-pane', targetCellId: 'cell:b', direction: 'south', newCellId: 'cell:d', paneId: 'pane:d', paneRecord: REC(), scope: STRUCTURAL });
     const input = { tree: wsOf(s).splitTree, containerCss: { w: 900, h: 600 }, dpr: 1, gutterCss: 8, minsOf: () => ({ minW: 40, minH: 40 }) };
-    const session = createSashSession({ input, branchPath: [1], seam: 0 });
+    const session = createSashSession({ home: 'root', input, branchPath: [1], seam: 0 });
     const preview = session.previewTree(60);
     const cmd = session.commitCommand(60);
     assert.deepStrictEqual(cmd.branchPath, [1]);
@@ -277,7 +277,7 @@ describe('resize — latched sash session (T6 push-chain, preview↔commit equal
   test('seeded fuzz: previews keep weights finite and non-negative across wild deltas', () => {
     let s = 13;
     const rnd = () => ((s = (s * 1664525 + 1013904223) >>> 0), s / 2 ** 32);
-    const session = createSashSession({ input: INPUT(), branchPath: [], seam: 1 });
+    const session = createSashSession({ home: 'root', input: INPUT(), branchPath: [], seam: 1 });
     for (let i = 0; i < 300; i++) {
       const tree = session.previewTree((rnd() - 0.5) * 4000);
       const weights = tree.root.children.map((ch) => ch.weight);
@@ -288,9 +288,39 @@ describe('resize — latched sash session (T6 push-chain, preview↔commit equal
   test('fail-loud: a commit against a path that is not a branch throws with the path named', () => {
     const single = migrateFromLegacy(null, (z, i) => `u-${z}-${i}`);
     const session = createSashSession({
+      home: 'root',
       input: { tree: wsOf(single).splitTree, containerCss: { w: 800, h: 600 }, dpr: 1, gutterCss: 8 },
       branchPath: [], seam: 0,
     });
     assert.throws(() => session.commitCommand(10), /branch|seam|range|tree/i, 'fails loud (T6 or local guard — never a silent wrong commit)');
+  });
+});
+
+// ── ★ sceau S4-4b p5 — le producteur nomme sa surface ─────────────────────────────────────────
+describe('★ sceau S4-4b p5 — createSashSession et le rider `home`', () => {
+  const INP = () => ({
+    tree: { root: { kind: 'branch', orientation: 'row', children: [
+      { weight: 1, node: { kind: 'leaf', id: 'cell:a', group: { members: ['pane:a'], active: 'pane:a' } } },
+      { weight: 1, node: { kind: 'leaf', id: 'cell:b', group: { members: ['pane:b'], active: 'pane:b' } } },
+    ] }, rootOrientation: 'row' },
+    containerCss: { w: 1000, h: 600 }, dpr: 1, gutterCss: 8,
+  });
+
+  test('une surface de FENÊTRE fait porter le rider à la commande', () => {
+    const cmd = createSashSession({ home: 'ctx-w1', input: INP(), branchPath: [], seam: 0 }).commitCommand(120);
+    assert.equal(cmd.kind, 'set-branch-weights');
+    assert.equal(cmd.home, 'ctx-w1', 'sinon la commande redimensionne la RACINE, pas la fenêtre tirée');
+  });
+
+  test('à la RACINE, AUCUNE clé `home` — pas même `home: \'root\'`, que `resolveHome` refuse', () => {
+    const cmd = createSashSession({ home: 'root', input: INP(), branchPath: [], seam: 0 }).commitCommand(120);
+    assert.equal(Object.hasOwn(cmd, 'home'), false, 'parité byte du chemin scellé');
+  });
+
+  test('omettre `home` est REFUSÉ BRUYAMMENT — ce fichier de test est en `.mjs`, que tsc ne regarde pas', () => {
+    // Sans ce refus, un harnais non typé construirait une session dont le rider serait
+    // `home: undefined` : une clé de plus sur un chemin qui doit rester byte-identique.
+    assert.throws(() => createSashSession({ input: INP(), branchPath: [], seam: 0 }), /`home` is required/);
+    assert.throws(() => createSashSession({ home: '', input: INP(), branchPath: [], seam: 0 }), /`home` is required/);
   });
 });

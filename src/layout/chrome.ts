@@ -174,12 +174,15 @@ export interface CellChromeProps {
    *  chrome (the `linkChipOf` contract, verbatim). The page owns the flyout: the chrome stays
    *  VDOM-pure and never touches a DOM library. */
   readonly onPaneMenu?: (paneId: string) => HandlerRef;
+  /** SV4 — the ⧉ float affordance on DOCKED single-pane headers (§13bis discoverability:
+   *  the drag-out gesture is invisible; this button names it). Absent = no button. */
+  readonly onFloat?: (paneId: string) => HandlerRef;
 }
 
 /** The cell chrome band height, css px — SSOT for geometry consumers (P6 S5 C6: syncRegion
  *  insets the chart-cell rect by it so the scene canvas covers the ISLAND, i.e. exactly the
  *  legacy in-island canvas box). Keep in step with `.lm-cell-header`/`.lm-tabbar { height }`
- *  in lm-workspace.css — both bands are this tall, single-pane and tabbed cells alike. */
+ *  in chrome.css — both bands are this tall, single-pane and tabbed cells alike. */
 export const CHROME_BAND_CSS = 24;
 
 /** P6 S7 U1 — the link-group CHIP descriptor a header may carry (chart panes only; null =
@@ -217,11 +220,12 @@ const menuButtonOf = (paneId: string, title: string, onMenu: HandlerRef, cls: st
     on: { click: onMenu },
   }, '⋯');
 
-function headerOf(paneId: string, title: string, focused: boolean, onClose: HandlerRef, linkChip?: LinkChip | null, onMenu?: HandlerRef): VElement {
+function headerOf(paneId: string, title: string, focused: boolean, onClose: HandlerRef, linkChip?: LinkChip | null, onMenu?: HandlerRef, onFloat?: HandlerRef): VElement {
   const kids: VChild[] = [];
   if (linkChip != null) kids.push(linkChipOf(linkChip));
   kids.push(h('span', { attrs: { class: 'lm-header-title' } }, title));
   if (onMenu !== undefined) kids.push(menuButtonOf(paneId, title, onMenu, 'lm-header-menu'));
+  if (onFloat != null) kids.push(h('button', { attrs: { class: 'lm-header-float', 'aria-label': `détacher ${title} en flottant`, title: 'Flotter' }, on: { click: onFloat } }, '⧉'));
   kids.push(h('button', { attrs: { class: 'lm-header-close', 'aria-label': `close ${title}` }, on: { click: onClose } }, '×'));
   return h('div', {
     attrs: {
@@ -239,7 +243,7 @@ export function renderCell(props: CellChromeProps): VElement {
   else {
     // T-A rider: single-member cell → header (the exact complement of §10.1's bar rule).
     const only = props.group.active;
-    children.push(headerOf(only, props.titleOf(only), props.focusedPane === only, props.onClose(only), props.linkChipOf?.(only), props.onPaneMenu?.(only)));
+    children.push(headerOf(only, props.titleOf(only), props.focusedPane === only, props.onClose(only), props.linkChipOf?.(only), props.onPaneMenu?.(only), props.onFloat?.(only)));
   }
   children.push(hIsland(`content:${props.cellId}`, props.mountContent, props.unmountContent));
   return h('div', {

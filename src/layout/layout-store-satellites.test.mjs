@@ -650,11 +650,18 @@ describe('S4-2 — existing commands route to the pane\'s surface (zero riders)'
     }
   });
 
-  test('set-focused routes to the window; its inverse restores THAT window\'s prior (null prior → coarse)', () => {
+  test('set-focused routes to the window; its inverse restores THAT window\'s prior (null prior → CLEAR homé)', () => {
+    // ⚠ ATTENTE MISE À JOUR AU SCEAU p7, et c'est un CHANGEMENT DE CONTRAT assumé. Ce témoin
+    // épinglait « null prior has no pane-addressed restore ⇒ replace-layout » — c'est-à-dire qu'il
+    // scellait la DÉGRADATION elle-même. Mesuré depuis : `focused: null` est l'état de NAISSANCE de
+    // toute fenêtre, donc cette branche était le PREMIER CLIC de chaque fenêtre détachée, et son
+    // undo écrasait le workspace ENTIER — un Ctrl+Z local détruisait le travail des autres fenêtres.
+    // Le rider `home` sur `set-focused` rend le prior null EXPRIMABLE, donc l'inverse granulaire.
     let s = detached();
     const s2 = applyCommand(s, detach(s, 'pane:s', CTX_A));
     const first = { kind: 'set-focused', paneId: 'pane:f', scope: paneScope('pane:f') };
-    assert.strictEqual(invertCommand(s2, first).kind, 'replace-layout', 'null prior has no pane-addressed restore');
+    assert.deepStrictEqual(invertCommand(s2, first), { kind: 'set-focused', paneId: null, home: CTX_A, scope: first.scope },
+      'un prior null se dit désormais « efface le focus DE CETTE FENÊTRE », plus « réécris tout »');
     const s3 = applyCommand(s2, first);
     assert.strictEqual(ws(s3).satellites[CTX_A].focused, 'pane:f');
     assert.strictEqual(ws(s3).focused, null, 'root focus untouched');
@@ -2792,7 +2799,14 @@ describe('S4-4b — la PROJECTION de surface (surfaceOf)', () => {
     assert.deepStrictEqual(surf.slots, {}, 'aucun slot MALGRÉ une racine peuplée : sinon le seed de toolbar RÉÉCRIRAIT la barre de la principale');
     assert.deepStrictEqual(surf.stash, [], 'le stash est une lane RACINE — une fenêtre ne rend pas des panes qu\'elle ne tient pas');
     assert.strictEqual(surf.maximized, null, 'maximize est root-only MALGRÉ un maximisé racine (scellé S4-2)');
-    assert.strictEqual(surf.activeTemplateId, w.activeTemplateId, 'le template TRAVERSE (design (H) — vrai par un spread, donc témoigné ici)');
+    // ★ sceau p10 (LOW) — FIXTURE RENDUE DISCRIMINANTE. `activeTemplateId` est null dans le boot,
+    // donc l'assertion `surf.activeTemplateId === w.activeTemplateId` passait À VIDE (null === null)
+    // et un mutant qui projette `null` en dur y survivait. Ses deux voisines de ce même bloc ont
+    // été rendues discriminantes EXPRÈS (slots peuplés, pane maximisé) ; celle-ci — la SEULE que le
+    // design (H) qualifie de « happy but accidental, hence the non-regression witness » — ne
+    // l'était pas. On projette donc depuis un workspace au template NON NUL.
+    assert.strictEqual(surfaceOf({ ...w, activeTemplateId: 'tpl:grid' }, CTX_A).activeTemplateId, 'tpl:grid',
+      'le template TRAVERSE (design (H) — vrai par un spread, donc témoigné ici)');
     assert.strictEqual(Object.hasOwn(surf, 'satellites'), false, 'AUCUNE clé satellites : une projection n\'est pas un lieu où résoudre un home');
     // la racine n'est pas ce que la fenêtre voit — le discriminant de toute la tranche
     assert.notStrictEqual(surf.floats.length, w.floats.length, 'la lane de la fenêtre DIFFÈRE de celle de la racine');
@@ -2900,5 +2914,84 @@ describe('S4-4b (E)/(T6) — le geste de l\'enfant et les deux mondes vides', ()
     s = applyCommand(s, redockFloat('pane:f'));
     assert.strictEqual(ws(s).satellites, undefined, 'l\'entrée a disparu avec son dernier occupant');
     assert.deepStrictEqual(locateWindow(s, CTX_A), { where: 'nowhere' }, 'MORT DE FENÊTRE — et c\'est bien un monde DISTINCT de « ailleurs » : confondre les deux afficherait « cet espace n\'ouvre pas cette fenêtre » à qui vient de fermer son seul pane');
+  });
+});
+
+// ── ★ sceau S4-4b p7 — LE RIDER `home` SUR `set-focused` ──────────────────────────────────────
+// La révision que le reducer v1 avait NOMMÉE dans son propre commentaire (« a satellite clears its
+// own on departure/close; S4-4 revisits if the view needs an explicit clear ») : 4b en a créé le
+// besoin, puisqu'une fenêtre secondaire rend enfin quelque chose à cliquer. Une commande de focus
+// se ROUTE par son pane — sauf le CLEAR, qui n'en nomme aucun. D'où DEUX défauts mesurés, pas un.
+describe('★ sceau S4-4b p7 — set-focused nomme sa surface (le CLEAR, et l\'inverse du premier clic)', () => {
+  const withWin = () => {
+    let s = boot();
+    s = applyCommand(s, detach(s, 'pane:f', CTX_A));
+    s = applyCommand(s, { kind: 'set-focused', paneId: 'pane:b', scope: paneScope('pane:b') });   // la PRINCIPALE a son focus
+    assert.deepStrictEqual(lintLayout(s), []);
+    assert.strictEqual(ws(s).focused, 'pane:b');
+    assert.strictEqual(ws(s).satellites[CTX_A].focused, null, 'l\'état de NAISSANCE de toute fenêtre');
+    return s;
+  };
+  // ★ PAS de `??` ici : `null ?? x` rendrait x, donc « focus vide » et « pas d'entrée » seraient
+  // confondus — la bombe `?? null` scellée en P7-S4-2 p8, retournée. On teste la PRÉSENCE.
+  const satFocus = (s) => { const sat = ws(s).satellites?.[CTX_A]; return sat === undefined ? 'PAS-D-ENTRÉE' : sat.focused; };
+
+  test('LE CLEAR : sans rider il efface le focus de la RACINE ; avec, il efface le MIEN', () => {
+    const s0 = applyCommand(withWin(), { kind: 'set-focused', paneId: 'pane:f', scope: paneScope('pane:f') });
+    assert.strictEqual(satFocus(s0), 'pane:f', 'le focus routé par le pane atterrit chez moi');
+    // le chemin RACINE, inchangé (parité byte : absent ≡ racine)
+    const bare = applyCommand(s0, { kind: 'set-focused', paneId: null, scope: paneScope() });
+    assert.strictEqual(ws(bare).focused, null, 'un clear NU efface la racine — contrat v1 préservé');
+    assert.strictEqual(satFocus(bare), 'pane:f', '… et ne touche pas ma fenêtre');
+    // le clear HOMÉ — ce que la vue d'un satellite émet désormais
+    const mine = applyCommand(s0, { kind: 'set-focused', paneId: null, home: CTX_A, scope: paneScope() });
+    assert.strictEqual(ws(mine).focused, 'pane:b', 'la RACINE est intacte — c\'était le défaut');
+    assert.strictEqual(satFocus(mine), null, 'et MON focus est effacé');
+    assert.ok(Object.hasOwn(ws(mine).satellites, CTX_A), 'effacer un focus ne tue pas la fenêtre (isEmptySatellite ne lit que les lanes)');
+    assert.deepStrictEqual(lintLayout(mine), []);
+  });
+
+  test('L\'INVERSE DU PREMIER CLIC est granulaire — il dégradait en replace-layout du workspace ENTIER', () => {
+    const s0 = withWin();
+    const first = { kind: 'set-focused', paneId: 'pane:f', scope: paneScope('pane:f') };
+    const inv = invertCommand(s0, first);
+    assert.strictEqual(inv.kind, 'set-focused', 'PLUS de replace-layout : un Ctrl+Z dans une fenêtre détruisait le travail des AUTRES');
+    assert.strictEqual(inv.paneId, null);
+    assert.strictEqual(inv.home, CTX_A, 'et il nomme MA surface, sinon il effacerait le focus de la racine');
+    // round-trip exact
+    const applied = applyCommand(s0, first);
+    const back = applyCommand(applied, inv);
+    assert.deepStrictEqual(ws(back), ws(s0), 'aller-retour byte-exact');
+  });
+
+  test('L\'INVERSE DU CLEAR HOMÉ restaure MON focus antérieur, jamais celui de la racine', () => {
+    const s0 = applyCommand(withWin(), { kind: 'set-focused', paneId: 'pane:f', scope: paneScope('pane:f') });
+    const clear = { kind: 'set-focused', paneId: null, home: CTX_A, scope: paneScope() };
+    const inv = invertCommand(s0, clear);
+    assert.deepStrictEqual(inv, { kind: 'set-focused', paneId: 'pane:f', scope: paneScope() });
+    assert.deepStrictEqual(ws(applyCommand(applyCommand(s0, clear), inv)), ws(s0), 'aller-retour byte-exact');
+  });
+
+  test('quand un PANE est nommé, le rider est un GARDE STRUCTUREL — jamais un déplaceur', () => {
+    const s0 = withWin();
+    assert.throws(() => applyCommand(s0, { kind: 'set-focused', paneId: 'pane:b', home: CTX_A, scope: paneScope('pane:b') }),
+      /lives on 'root', not 'ctx-0a1b2c3d-a'/, 'refus BRUYANT plutôt qu\'écrire le focus d\'une AUTRE fenêtre');
+    assert.throws(() => applyCommand(s0, { kind: 'set-focused', paneId: null, home: 'root', scope: paneScope() }),
+      /'root' is not a window id/, '\'root\' explicite refusé, comme sur toute la famille');
+    assert.throws(() => applyCommand(s0, { kind: 'set-focused', paneId: null, home: 'ctx-0a1b2c3d-z', scope: paneScope() }),
+      /unknown/, 'une fenêtre inconnue aussi');
+  });
+
+  test('LA PORTE : `home` optionnel et jamais null (une seule encodage de « la racine »)', () => {
+    const base = { kind: 'set-focused', paneId: null, scope: STRUCTURAL };
+    assert.strictEqual(isCommandShaped({ ...base }), true, 'absent ⇒ légal (parité byte des trames pré-4b)');
+    assert.strictEqual(isCommandShaped({ ...base, home: CTX_A }), true);
+    assert.strictEqual(isCommandShaped({ ...base, home: null }), false, '`home: null` serait une SECONDE encodage de la racine');
+    assert.strictEqual(isCommandShaped({ ...base, home: '' }), false);
+    // ★ SYMÉTRIE VÉRIFIÉE, pas supposée : `isWindowCtxId` n'impose AUCUN préfixe — mesuré, et
+    // `float-pane` répond exactement pareil. La porte juge la FORME ; c'est `resolveHome` qui
+    // refuse une fenêtre inconnue, et il est témoigné plus haut. Ne pas « durcir » ici sans
+    // durcir les frères, sinon deux kinds de la même famille divergeraient.
+    assert.strictEqual(isCommandShaped({ ...base, home: 'ctx-libre' }), true, 'la porte juge la FORME, pas l’existence');
   });
 });

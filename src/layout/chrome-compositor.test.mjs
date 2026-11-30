@@ -193,9 +193,13 @@ describe('device lifecycle', () => {
     w.comp.handle(cap);
     await w.openDevice();
     assert.equal(w.comp.debug().state, 'failed');
+    // SV3: the terminal failure is no longer silent — ONE comp/warn names the death.
+    const dw = w.posts.filter((p) => p.type === 'comp/warn' && p.code === 'device-unavailable');
+    assert.equal(dw.length, 1, 'device-unavailable warned exactly once (the channel death has a trace)');
     assert.equal(cap.capture.bitmap.closed, 1, 'a queued transferred bitmap is closed on terminal failure (review L3-P1)');
-    // AND every capture arriving AFTER the terminal failure is closed too — the client is a pure
-    // transport with no comp-channel failure signal, so it keeps relaying (review L3-seal-P1 MED).
+    // AND every capture arriving AFTER the terminal failure is closed too — the client stays a
+    // pure transport: it now SEES 'device-unavailable' (the SV3 trace above) but deliberately
+    // does not react to it (trace, not behaviour), so it keeps relaying (review L3-seal-P1 MED).
     const afterCap = captureIn(2);
     w.comp.handle(afterCap);
     assert.equal(afterCap.capture.bitmap.closed, 1, 'a post-failure transferred bitmap is closed (no unbounded leak)');

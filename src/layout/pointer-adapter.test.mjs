@@ -83,6 +83,14 @@ describe('hitTargetOf — DOM-walk over the T-A anchors', () => {
       'no phantom rider on a plain header press');
   });
 
+  test('SV4 floatHit rider #2: the ⧉ resolves to its header ANCHOR with floatHit (a grab from it still drags the pane)', () => {
+    const floatBtn = el({ classes: ['lm-header-float'], parent: headerEl });
+    assert.deepStrictEqual(hitTargetOf(floatBtn), { kind: 'pane-header', paneId: 'p:a', floatHit: true },
+      'the anchor stays the header — the rider only informs the tap policy (float the pane)');
+    assert.deepStrictEqual(hitTargetOf(headerEl), { kind: 'pane-header', paneId: 'p:a' },
+      'no phantom rider on a plain header press');
+  });
+
   test('I3 closeHit rider: the tab × resolves to ITS TAB anchor with closeHit; the plain tab stays rider-free', () => {
     const closeInTab = el({ classes: ['lm-tab-close'], parent: tabEl });
     assert.deepStrictEqual(hitTargetOf(closeInTab), { kind: 'tab', paneId: 'p:b', cellId: 'c:1', closeHit: true },

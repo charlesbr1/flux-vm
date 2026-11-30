@@ -450,7 +450,11 @@ const CMD_DOOR: Readonly<Record<string, (c: Record<string, unknown>, depth: numb
   'set-pane-meta': (c) => isSafeId(c['paneId']) && isNullOr(c['linkGroup'], isStr) && isBool(c['alwaysSolid'])
     && (c['contentRef'] === undefined || isStr(c['contentRef'])),
   'set-maximized': (c) => isNullOr(c['paneId'], isSafeId),
-  'set-focused': (c) => isNullOr(c['paneId'], isSafeId),
+  // §13 S4-4b — le rider `home` sur le focus : il ne PORTE que pour le CLEAR (`paneId: null`),
+  // qui ne nomme aucun pane à router. `isOptional` et non `isNullOr`, comme ses frères (B)/(D) :
+  // un `home: null` serait une seconde encodage de « la racine », donc deux chaînes d'octets pour
+  // un même geste au journal.
+  'set-focused': (c) => isNullOr(c['paneId'], isSafeId) && isOptional(c['home'], isWindowCtxId),
   'set-slot-entries': (c) => isSafeId(c['slotId']) && isArrOf(c['entries'], isSlotContribution),
   'set-slot-flow': (c) => isSafeId(c['slotId']) && (c['mode'] === null || c['mode'] === 'grow' || c['mode'] === 'scroll'),
   // workspace NAMES are array-values compared by === (never Record keys) — §14 allows any

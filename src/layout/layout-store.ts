@@ -428,7 +428,15 @@ export type LayoutCommand =
   | { readonly kind: 'set-branch-weights'; readonly branchPath: BranchPath; readonly weights: readonly number[]; readonly home?: string; readonly scope: CommandScope }
   | { readonly kind: 'set-pane-meta'; readonly paneId: string; readonly linkGroup: string | null; readonly alwaysSolid: boolean; readonly contentRef?: string; readonly scope: CommandScope }
   | { readonly kind: 'set-maximized'; readonly paneId: string | null; readonly scope: CommandScope }
-  | { readonly kind: 'set-focused'; readonly paneId: string | null; readonly scope: CommandScope }
+  /** `home` (§13 S4-4b, la révision que le reducer v1 avait NOMMÉE : « a satellite clears its own
+   *  on departure/close; S4-4 revisits if the view needs an explicit clear » — 4b en a créé le
+   *  besoin, puisqu'une fenêtre secondaire rend enfin quelque chose à cliquer). Une commande de
+   *  focus se ROUTE par son pane… sauf le CLEAR, qui n'en nomme aucun : sans rider, `paneId: null`
+   *  effaçait le focus de la RACINE depuis un satellite (mesuré), et l'inverse d'un PREMIER clic
+   *  dans une fenêtre neuve — focus antérieur `null`, l'état de naissance de toute fenêtre —
+   *  dégradait en `replace-layout` du workspace ENTIER. Absent ≡ racine (parité byte) ; 'root'
+   *  explicite REFUSÉ comme partout ; porté par le forward ET par l'inverse. */
+  | { readonly kind: 'set-focused'; readonly paneId: string | null; readonly home?: string; readonly scope: CommandScope }
   | { readonly kind: 'set-slot-entries'; readonly slotId: string; readonly entries: readonly SlotContribution[]; readonly scope: CommandScope }
   | { readonly kind: 'set-slot-flow'; readonly slotId: string; readonly mode: 'grow' | 'scroll' | null; readonly scope: CommandScope }
   /** §13 S4-2 — detach a pane to window `toWindow` (v1 arrival = FLOAT there; the satellite
@@ -988,13 +996,32 @@ const applyToWs = (state: LayoutState, cmd: LayoutCommand): LayoutState => {
       // clears its own on departure/close; S4-4 revisits if the view needs an explicit clear).
       if (cmd.paneId !== null) {
         const loc = locatePane(ws0, cmd.paneId);
-        if (loc !== null && loc.home !== 'root') {
-          const sat = satelliteOf(ws0, loc.home);
-          if (sat === null) return refuse(`satellite '${loc.home}' vanished`);   // unreachable: locatePane just found it
-          return withActiveWs(state, withSatellite(ws0, loc.home, { ...sat, focused: cmd.paneId }));
+        const at = loc === null ? 'root' : loc.home;
+        // ★ S4-4b — quand un pane EST nommé, le rider n'est PAS un déplaceur : c'est un GARDE
+        // STRUCTUREL (« je crois que ce pane est chez moi »). S'il se trompe, refus BRUYANT plutôt
+        // qu'écrire le focus d'une AUTRE fenêtre — le précédent `arrivalHome` de (B), à la lettre.
+        if (cmd.home !== undefined) {
+          const named = resolveHome(ws0, cmd.home, 'omit `home` when a pane names the surface');
+          if (named !== at) return refuse(`pane '${cmd.paneId}' lives on '${at}', not '${named}'`);
         }
+        if (loc !== null && at !== 'root') {
+          const sat = satelliteOf(ws0, at);
+          if (sat === null) return refuse(`satellite '${at}' vanished`);   // unreachable: locatePane just found it
+          return withActiveWs(state, withSatellite(ws0, at, { ...sat, focused: cmd.paneId }));
+        }
+        return withActiveWs(state, { ...ws0, focused: cmd.paneId });
       }
-      return withActiveWs(state, { ...ws0, focused: cmd.paneId });
+      // ★ LE CLEAR — le SEUL cas qui ne nomme aucun pane, donc le seul qui ait besoin du rider pour
+      // se router. C'est la révision que la v1 avait nommée ici même (« S4-4 revisits if the view
+      // needs an explicit clear ») : 4b en a créé le besoin, puisqu'une fenêtre secondaire rend
+      // enfin quelque chose à cliquer, et son clic dans le vide effaçait le focus DE LA RACINE.
+      const clearAt = resolveHome(ws0, cmd.home);
+      if (clearAt !== 'root') {
+        const sat = satelliteOf(ws0, clearAt);
+        if (sat === null) return refuse(`satellite '${clearAt}' vanished`);   // unreachable: resolveHome checked
+        return withActiveWs(state, withSatellite(ws0, clearAt, { ...sat, focused: null }));
+      }
+      return withActiveWs(state, { ...ws0, focused: null });
     }
     case 'set-slot-entries': {
       const ws0 = activeWs(state);
@@ -1471,14 +1498,25 @@ export function invertCommand(state: LayoutState, cmd: LayoutCommand): LayoutCom
       // A satellite-pane target focuses ITS window: the exact inverse restores THAT window's
       // prior focus. A prior of null has no pane-addressed restore (set-focused null is the
       // ROOT clear) — replace-layout carries it.
+      // ★ S4-4b — un prior `null` est désormais EXPRIMABLE : c'est le CLEAR homé. Avant, il
+      // dégradait en `replace-layout` du workspace ENTIER, si bien qu'un Ctrl+Z dans une fenêtre
+      // secondaire DÉTRUISAIT le travail commis par les autres (mesuré sur deux vrais clients hub :
+      // un seul undo dans le satellite a effacé un flottant et un record de la principale, les
+      // trois vues convergeant et le lint restant vide). Et ce n'était pas un cas de bord :
+      // `focused: null` est l'état de NAISSANCE de toute fenêtre (`EMPTY_SATELLITE`, et
+      // `detach-pane` ne pose aucun focus), donc c'était le PREMIER CLIC de chaque fenêtre détachée.
+      const priorOf = (home: string): LayoutCommand => {
+        const prior = satelliteOf(ws(), home)?.focused ?? null;
+        return prior !== null
+          ? { kind: 'set-focused', paneId: prior, scope: cmd.scope }
+          : { kind: 'set-focused', paneId: null, home, scope: cmd.scope };
+      };
       if (cmd.paneId !== null) {
         const loc = locatePane(ws(), cmd.paneId);
-        if (loc !== null && loc.home !== 'root') {
-          const prior = satelliteOf(ws(), loc.home)?.focused ?? null;
-          return prior !== null
-            ? { kind: 'set-focused', paneId: prior, scope: cmd.scope }
-            : replaceInverse(state);
-        }
+        if (loc !== null && loc.home !== 'root') return priorOf(loc.home);
+      } else if (cmd.home !== undefined) {
+        // l'inverse d'un CLEAR homé restaure le focus de CETTE fenêtre, jamais celui de la racine.
+        return priorOf(cmd.home);
       }
       return { kind: 'set-focused', paneId: ws().focused, scope: cmd.scope };
     }

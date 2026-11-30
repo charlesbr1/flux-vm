@@ -65,6 +65,14 @@ export interface DragControllerOptions {
   readonly home?: string;
   /** current top float z (model.topZ) — an undock is born at topZ()+1 (§6). */
   readonly topZ: () => number;
+  /** §6 bring-to-front at grab — invoked BEFORE a move/resize session opens on a FLOAT, so
+   *  the grabbed pane paints above its siblings for the whole gesture (the layout-model
+   *  header's « the grab path dispatches it before the drag starts »). The callback carries
+   *  the WHOLE policy (mint + record decision) at the model side — the controller never
+   *  learns z rules (anti-drift, layout-model §12bis), and §12's « one undo entry per
+   *  gesture » stays intact because a raise is PRESENTATION, not structure (dispatched
+   *  record:false by the wiring — no undo entry, matching §13bis's undoable list). */
+  readonly bringToFront?: (paneId: string) => void;
   /** current placement lookups (from the model). */
   readonly floatRectOf: (paneId: string) => Rect | null;
   readonly solveInput: () => SolveInput;
@@ -75,6 +83,10 @@ export interface DragControllerOptions {
   readonly onFloatPreview: (paneId: string, rect: Rect | null) => void;
   readonly onSashPreview: (tree: SplitTree | null) => void;
   readonly undockSize?: { readonly w: number; readonly h: number };
+  /** SV4 §13bis — a REFUSED drop dispatch (last-pane rule, stale geometry) answers the hand:
+   *  the model contract is zero-mutation/zero-notification on refusal, so without this seam
+   *  the gesture ends in silence (the exact « aucun retour visuel » symptom). */
+  readonly onRefused?: (paneId: string) => void;
 }
 
 type Session =
@@ -122,6 +134,7 @@ export function createDragController(opts: DragControllerOptions): DragControlle
 
   const startDock = (paneId: string, pointerType: GesturePointerType, x0: number, y0: number): void => {
     const fromFloat = opts.floatRectOf(paneId);
+    if (fromFloat !== null) opts.bringToFront?.(paneId);   // §6 — raise before the session opens
     session = {
       kind: 'dock', paneId, pointerType,
       compass: createDropCompass({ pointerType }),
@@ -167,19 +180,35 @@ export function createDragController(opts: DragControllerOptions): DragControlle
         y: Math.min(Math.max(0, r.y), Math.max(0, fit.containerCss.h - CHROME_BAND_CSS)),
         w: r.w, h: r.h,
       });
+      // R-C AMENDED (owner ruling 2026-07-30): a MOVED float keeps its offset verbatim
+      // EXCEPT where the header band would leave the root — then ONLY the offending axis
+      // clamps, to the MINIMAL reachable pose (a CHROME_BAND_CSS-square grabbable corner —
+      // the one constant already naming the band; no new magic number). The original
+      // boundary (« ONLY the birth clamps ») left one escape open: a drop past the
+      // TOP/LEFT edge under the root's overflow:hidden buried the header — the float was
+      // unrecoverable (keyboard undo is not wired). Interior drops stay byte-identical.
+      const clampMoveReach = (r: Rect): Rect => ({
+        x: Math.min(Math.max(r.x, CHROME_BAND_CSS - r.w), Math.max(CHROME_BAND_CSS - r.w, fit.containerCss.w - CHROME_BAND_CSS)),
+        y: Math.min(Math.max(0, r.y), Math.max(0, fit.containerCss.h - CHROME_BAND_CSS)),
+        w: r.w, h: r.h,
+      });
       const rect: Rect = fromFloat !== null
-        ? { x: landX - session.grabDx, y: landY - session.grabDy, w: size.w, h: size.h }
+        ? clampMoveReach({ x: landX - session.grabDx, y: landY - session.grabDy, w: size.w, h: size.h })
         : clampBirth({ x: landX - size.w / 2, y: landY - size.h / 2, w: size.w, h: size.h });
       if (fromFloat !== null && sameRect(rect, fromFloat)) { end(); return; }   // zero-move drop
       const cmd: LayoutCommand = fromFloat !== null
         ? { kind: 'move-float', paneId, rect, scope: { paneIds: [paneId], structural: false } }
         : { kind: 'float-pane', paneId, rect, z: opts.topZ() + 1, pinned: false, paneRecord: null, index: null, ...(opts.home !== undefined && opts.home !== 'root' ? { home: opts.home } : {}), scope: { paneIds: [paneId], structural: true } };
-      opts.dispatch(cmd);                            // refused = clean no-op (model contract)
+      if (!opts.dispatch(cmd)) opts.onRefused?.(paneId);   // refused = clean no-op (model contract) + the §13bis answer
       end();
       return;
     }
     if (!wouldFit(zone, fit)) { end(); return; }     // §10.1: a greyed zone never commits
     const cmd = commandForDrop(zone, { paneId, paneRecord: null, newCellId: opts.mintCellId(), tree: fit.tree });
+    // dock refusals stay SILENT (sealed law: self-drop §8 is a benign no-op — the T5
+    // blur-commit routes through here too, and a shake on a window blur would be noise);
+    // the §13bis answer speaks only for the zone-none branch above, where the refusal
+    // contradicts an intentional gesture (the last-pane rule).
     if (cmd !== null) opts.dispatch(cmd);
     end();
   };
@@ -202,13 +231,18 @@ export function createDragController(opts: DragControllerOptions): DragControlle
             if (gutter === null) return false;
             session = {
               kind: 'sash', axis: gutter.axis, x0: i.x0, y0: i.y0,
-              session: createSashSession({ input: opts.solveInput(), branchPath: gutter.branchPath, seam: gutter.seam }),
+              // ★ sceau p5 — LA SURFACE, comme à l'undock (:176). Ce contrôleur POSSÉDAIT déjà
+              // `opts.home` depuis 4a et le threadait au `float-pane` de l'undock, mais pas ici :
+              // l'asymétrie tenait dans un SEUL fichier, entre deux sites du même geste. Sans lui,
+              // tirer un sash dans une fenêtre secondaire redimensionnait la PRINCIPALE.
+              session: createSashSession({ input: opts.solveInput(), branchPath: gutter.branchPath, seam: gutter.seam, home: opts.home ?? 'root' }),
             };
             return true;
           }
           if (i.session === 'resize' && i.target.kind === 'handle') {
             const startRect = opts.floatRectOf(i.target.paneId);
             if (startRect === null) return false;
+            opts.bringToFront?.(i.target.paneId);    // §6 — a handle grab raises like a header grab
             session = { kind: 'resize', paneId: i.target.paneId, handle: i.target.handle, startRect, last: startRect };
             return true;
           }

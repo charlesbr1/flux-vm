@@ -50,8 +50,8 @@ function boot({ mono = false } = {}) {
   return s;
 }
 
-function harness({ withRenderer = true, mono = false, minsOfCell, onUiPreview, frostUpgrade, onTabSwitch, spatialRoute, container, home, onPaneMenu, paneMenuMinWidth } = {}) {
-  const model = createLayoutModel(boot({ mono }), home);
+function harness({ withRenderer = true, mono = false, minsOfCell, onUiPreview, frostUpgrade, onTabSwitch, spatialRoute, container, home, onPaneMenu, paneMenuMinWidth, initial = boot({ mono }) } = {}) {
+  const model = createLayoutModel(initial, home);
   const fSched = makeFrames();
   const scheduler = createResizeScheduler({ frames: fSched.frames, solve: solveLayout });
   const fDom = makeFrames();
@@ -444,25 +444,28 @@ describe('layout-dom — §5.5 frost classes (I1)', () => {
     switchAndProbe(harness(), true);
   });
 
-  test('§1 focus upgrade (I2b): FOCUSED float over live + governor yes → backdrop; unfocused or governor no → baked; read at the SETTLED cadence', () => {
+  test('§1 upgrade WIDENED (owner ruling 2026-07-30): ANY float over live + governor yes → backdrop, focus irrelevant; governor no → baked; read at the SETTLED cadence', () => {
     let allow = false;
     const h = harness({ frostUpgrade: () => allow });
-    // move the float over the chart cell and FOCUS it
+    // move the float over the chart cell — deliberately UNFOCUSED (the widened law's new case)
     h.model.dispatch({ kind: 'move-float', paneId: 'pane:f', rect: { x: 100, y: 100, w: 200, h: 120 }, scope: { paneIds: ['pane:f'], structural: false } });
-    h.model.dispatch({ kind: 'set-focused', paneId: 'pane:f', scope: { paneIds: ['pane:f'], structural: false } });
     h.tick();
-    assert.strictEqual(floatCls(h), 'lm-float focused lm-frost-baked', 'governor says no → conservative baked even focused');
+    assert.strictEqual(floatCls(h), 'lm-float lm-frost-baked', 'governor says no → conservative baked (the governor is the ONLY gate left)');
     allow = true;                                             // rung 0 again — but NO layout change yet
     h.tick();
-    assert.strictEqual(floatCls(h), 'lm-float focused lm-frost-baked', 'the upgrade is read at the settled cadence, never per frame');
-    h.model.dispatch({ kind: 'set-focused', paneId: null, scope: { paneIds: [], structural: false } });
+    assert.strictEqual(floatCls(h), 'lm-float lm-frost-baked', 'the upgrade is read at the settled cadence, never per frame');
+    h.model.dispatch({ kind: 'set-focused', paneId: 'pane:b', scope: { paneIds: ['pane:b'], structural: false } });   // a REAL commit (null→null is a no-op) — and it focuses a DOCK pane, not the float
+    h.tick();
+    assert.strictEqual(floatCls(h), 'lm-float lm-frost-backdrop', 'UNFOCUSED + over live + governor yes → sampled 2a (the widened law)');
+    // focus changes NOTHING either way (the old focus gate is dead):
     h.model.dispatch({ kind: 'set-focused', paneId: 'pane:f', scope: { paneIds: ['pane:f'], structural: false } });
     h.tick();
-    assert.strictEqual(floatCls(h), 'lm-float focused lm-frost-backdrop', 'focused + over live + governor yes → sampled 2a');
-    // an UNFOCUSED float over live NEVER upgrades (§5.5 « sampled only at focus »)
+    assert.strictEqual(floatCls(h), 'lm-float focused lm-frost-backdrop', 'focused stays sampled');
+    // and the governor re-bakes them ALL at the next settled recompute (rung ≥ 1 guard):
+    allow = false;
     h.model.dispatch({ kind: 'set-focused', paneId: null, scope: { paneIds: [], structural: false } });
     h.tick();
-    assert.strictEqual(floatCls(h), 'lm-float lm-frost-baked');
+    assert.strictEqual(floatCls(h), 'lm-float lm-frost-baked', 'rung ≥ 1 strips the sample — the cadence guard holds');
   });
 
   test('R-C clamp reads the LIVE container (S6 seal p1): a shrink then an undock clamps against the CURRENT width', () => {
@@ -479,7 +482,7 @@ describe('layout-dom — §5.5 frost classes (I1)', () => {
     assert.strictEqual(f.x, Math.max(0, 400 - f.w), 'clamped against the LIVE width, not the boot-frozen 800');
   });
 
-  test('§3.9 N-cell UNION law (seal p4): a focused CHART-FLOAT over live upgrades — the mint flow\'s exact shape', () => {
+  test('§3.9 N-cell UNION law (seal p4): a CHART-FLOAT over live upgrades — the mint flow\'s exact shape (its set-focused is decorative since the 2026-07-30 widening; the UNION overlap is the law under test)', () => {
     // The p4 regression case: « + graphique » births a FOCUSED chartView float over the docked
     // chart. A focused-chart-CELL gate (tried in T6) can never match a float (no docked cell)
     // and silently regressed this to baked — the frozen design's UNION overlap stands: baked
@@ -917,6 +920,28 @@ describe('layout-dom — S4-4b : couture du menu de pane (§16.2) et du rider `h
     const mint = cmds.find((c) => c.kind === 'float-pane');
     assert.notStrictEqual(mint, undefined, `un undock a été minté (obtenu ${cmds.map((c) => c.kind).join()})`);
     assert.strictEqual(mint.home, 'ctx-w9', 'et il porte le home DU MODÈLE — sinon l\'undock d\'un satellite rapatrie le pane chez la principale (chemin scellé S4-2)');
+  });
+
+  test('the float affordance preserves the pane’s satellite surface', () => {
+    const home = 'ctx-w9';
+    let initial = applyCommand(boot({ mono: true }), {
+      kind: 'detach-pane', paneId: 'pane:b', toWindow: home,
+      rect: { x: 20, y: 30, w: 300, h: 200 }, z: 1, index: null,
+      from: { kind: 'cell', cellId: 'cell:b', index: 0, wasActive: true }, scope: STRUCTURAL,
+    });
+    initial = applyCommand(initial, { kind: 'seed-window-cell', toWindow: home, cellId: 'cell:window', paneId: 'pane:b', scope: STRUCTURAL });
+    const h = harness({ initial, home });
+    assert.strictEqual(h.model.activeWorkspace().splitTree.root.id, 'cell:window');
+    const activeLayout = () => h.model.state().workspaces.find((w) => w.name === h.model.state().activeWorkspace).layout;
+    const beforeRoot = activeLayout().splitTree;
+    h.dom.controller.intent({
+      kind: 'tap', target: { kind: 'pane-header', paneId: 'pane:b', floatHit: true },
+      x: 10, y: 10, tMs: 1, modifiers: MODS,
+    });
+    assert.strictEqual(h.model.activeWorkspace().splitTree, null, 'the satellite tree lost its last docked pane');
+    assert.deepStrictEqual(h.model.activeWorkspace().floats.map((pane) => pane.id), ['pane:b']);
+    assert.strictEqual(activeLayout().splitTree, beforeRoot, 'the same command must leave the root tree untouched');
+    assert.ok(!activeLayout().floats.some((pane) => pane.id === 'pane:b'), 'the root must not acquire the pane');
   });
 
   test('la route de TAP (VRAIE ENTRÉE) ouvre le menu, et NE sélectionne PAS l\'onglet au passage', () => {

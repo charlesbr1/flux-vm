@@ -224,6 +224,11 @@ export interface SkinSession {
   liveCount(): number;
   /** introspection (tests/telemetry): live matter machines. */
   machineCount(): number;
+  /** introspection (e2e reachability probe, the machineCount doctrine): frames POSTED with at
+   *  least one pane whose backdrop SURVIVED the governor mask — post-mask is the governor's
+   *  truth, so a rung ≥ 1 page honestly reports 0 (never producer intent). The live page's
+   *  only proof that the overLive route reached a real 2b frame (§5.3). */
+  backdropFrames(): number;
   isArmed(): boolean;
   dispose(): void;
 }
@@ -287,6 +292,7 @@ export function createSkinSession(deps: SkinSessionDeps): SkinSession {
 
   let disposed = false;
   let armed = false;
+  let backdropFramesPosted = 0;                      // §5.3 reachability probe (post-mask truth)
   let looping = false;
   let cancelLoop: (() => void) | null = null;
   let restTimer: unknown | null = null;
@@ -605,6 +611,9 @@ export function createSkinSession(deps: SkinSessionDeps): SkinSession {
     // governed without knowing it. The gel sheets above are the first real producer (I2b:
     // overLive ⇒ backdrop:'chart'); backdrop-free frames keep the zero-alloc fast path.
     const masked = maskGrade2b(panes, fx === undefined || fx.allowGrade2b);
+    for (let i = 0; i < masked.length; i++) {
+      if (masked[i]!.backdrop !== undefined) { backdropFramesPosted++; break; }
+    }
     client.postFrame({ cw: vp.cw, ch: vp.ch, dpr: vp.dpr, lookup: fx?.lookup ?? 'catmull', panes: masked, merges: [] });
 
     if (live.size > 0 || gelViews.length > 0) ensureLoop();
@@ -783,6 +792,7 @@ export function createSkinSession(deps: SkinSessionDeps): SkinSession {
     },
     liveCount: () => live.size,
     machineCount: () => machines.size,
+    backdropFrames: () => backdropFramesPosted,
     isArmed: () => armed,
     dispose() {
       if (disposed) return;

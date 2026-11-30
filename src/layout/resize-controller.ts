@@ -160,7 +160,22 @@ export function createSashSession(opts: {
   readonly input: SolveInput;
   readonly branchPath: BranchPath;
   readonly seam: number;
+  /** ★ §13 S4-4b (D) — LA SURFACE QUI TIRE CE SASH ('root' ou un ctxId de fenêtre). REQUIS, et non
+   *  optionnel-avec-défaut : c'est le seul producteur FORWARD de `set-branch-weights` en
+   *  production, et il n'a JAMAIS porté le rider — si bien que le rider (D), scellé en S4-4a avec
+   *  son reducer, son inverse et son fuzz, n'avait AUCUN producteur. Mesuré sur la ligne de
+   *  production, satellite à deux cellules : la commande émise vaut
+   *  `{weights:[616,376]}` sans `home`, et son application fait bouger la RACINE ([1,1]→[616,376])
+   *  pendant que la fenêtre que l'utilisateur TIRE reste à [1,1]. Contrôle positif avec le rider :
+   *  l'inverse exact.
+   *  Requis parce que la faute est précisément une OMISSION : un défaut la rendrait de nouveau
+   *  exprimable au site d'appel (loi scellée en S4-4a), et le refus bruyant ci-dessous la ferme
+   *  aussi pour les harnais `.mjs`, que tsc ne regarde pas. */
+  readonly home: string;
 }): SashSession {
+  if (typeof opts.home !== 'string' || opts.home === '') {
+    throw new Error("resize-controller: `home` is required ('root' or a window ctxId)");
+  }
   // DEFENSIVE SNAPSHOT of the grab state (the bindSplitter anti-stale rule, made unbreakable):
   // readonly is TS-only — a caller that mutates its own SolveInput mid-drag would silently
   // drift the anchor. The tree is immutable store data (shared by reference); the outer
@@ -173,6 +188,9 @@ export function createSashSession(opts: {
     gutterCss: opts.input.gutterCss,
     ...(opts.input.minsOf ? { minsOf: opts.input.minsOf } : {}),
   };
+  // le rider, calculé UNE fois : OMIS à la racine — obligation et pas seulement parité byte, car
+  // `resolveHome` REFUSE `home: 'root'` avec son motif (« 'root' is not a window id »).
+  const homeRider: { readonly home?: string } = opts.home === 'root' ? {} : { home: opts.home };
   const previewTree = (deltaCss: number): SplitTree => sashDragPx(input, branchPath, seam, deltaCss);
   return {
     previewTree,
@@ -181,6 +199,7 @@ export function createSashSession(opts: {
         kind: 'set-branch-weights',
         branchPath,
         weights: branchWeightsAt(previewTree(deltaCss), branchPath),
+        ...homeRider,
         scope: { paneIds: [], structural: true },
       };
     },

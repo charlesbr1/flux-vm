@@ -73,7 +73,7 @@ export type CompToWorker =
 
 export type CompFromWorker =
   | { type: 'comp/lost' }
-  | { type: 'comp/warn'; code: StationWarn | 'bad-frame'; detail: string };
+  | { type: 'comp/warn'; code: StationWarn | 'bad-frame' | 'device-unavailable'; detail: string };
 
 export interface CompositorShaders {
   readonly skin: string;
@@ -213,7 +213,7 @@ export function createCompositor(deps: CompositorDeps): Compositor {
   const boxGroupCache = new Map<string, { group: GPUBindGroup; bufGen: number; tex: GPUTexture }>();   // per-pane, identity-keyed
 
   const post = deps.post;
-  const warn = (code: StationWarn | 'bad-frame', detail: string) => post({ type: 'comp/warn', code, detail });
+  const warn = (code: StationWarn | 'bad-frame' | 'device-unavailable', detail: string) => post({ type: 'comp/warn', code, detail });
 
   // ── device lifecycle (the chart core's queue-until-ready pattern) ──
   async function ensureDevice(): Promise<void> {
@@ -228,7 +228,14 @@ export function createCompositor(deps: CompositorDeps): Compositor {
         if (q.type === 'comp/spatial-in') q.bitmap.close();           // P5: the spatial lane carries transferred bitmaps too
       }
       queue.length = 0;
-      return;                                          // the chart core already posted 'unavailable'
+      // SV3 — the ONE comp-channel failure signal (the sealed L3 note « no comp-channel
+      // failure signal » described the gap, not a law): without it, arm/frame are ingested
+      // and dropped while session.isArmed() stays true — the liquid skin dies with zero
+      // trace. The chart core's 'unavailable' concerns ITS canvas, not this channel.
+      // AFTER the closes (r5 NIT): a throwing post must never skip EVERY-PAYLOAD-CLOSED
+      // (the spatial-session « tear down LOCALLY before the dispatch » precedent).
+      warn('device-unavailable', 'WebGPU device acquisition failed — chrome compositor OFF, every comp/* dropped');
+      return;
     }
     device = res.device;
     format = res.format;

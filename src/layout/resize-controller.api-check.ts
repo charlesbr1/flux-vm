@@ -25,7 +25,7 @@ const c: DragConstraints = { minW: 80, minH: 60, bounds: rect };
 const dragged: Rect = applyHandleDrag(rect, 'se', 5, 5, c);
 void dragged;
 
-const session: SashSession = createSashSession({ input, branchPath: [0], seam: 1 });
+const session: SashSession = createSashSession({ home: 'root', input, branchPath: [0], seam: 1 });
 const preview: SplitTree = session.previewTree(42);
 const cmd: LayoutCommand = session.commitCommand(42);
 void preview; void cmd;

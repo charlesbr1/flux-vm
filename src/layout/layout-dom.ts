@@ -99,12 +99,17 @@ export interface LayoutDomOptions {
   /** I3 tab-gel tee — see TabSwitchEvent (fires BEFORE the dispatch; the dispatch itself is
    *  never withheld). Optional: pure-chrome pages omit it. */
   readonly onTabSwitch?: (e: TabSwitchEvent) => void;
-  /** §5.5/§1 FOCUS UPGRADE (P4-integration I2b, design §1 first option — grade 2a): may the
-   *  FOCUSED float sample live content right now? Read at frost-recompute time (the settled
-   *  cadence — a governor rung change applies at the NEXT layout change, by design): true
-   *  swaps the focused float's 'baked' verdict to 'backdrop' (CSS sampled glass over the
-   *  live chart — H4 measured it holds cadence; §5.5 keeps baked for every UNFOCUSED frame).
-   *  The boot wires it to the skin governor's allowGrade2b; absent ⇒ no upgrade ever. */
+  /** SV4 §13bis « animate-the-rejection » — a REFUSED drop/float answers the hand here (the
+   *  model contract stays zero-mutation/zero-notification; the composer is DOM-agnostic, so
+   *  the page layer owns the flash). paneId = the pane whose gesture was refused. */
+  readonly onRefusal?: (paneId: string) => void;
+  /** §5.5/§1 UPGRADE (P4-integration I2b — grade 2a), WIDENED by owner ruling 2026-07-30
+   *  (supersedes « sampled only at focus »): may floats sample live content right now? Read
+   *  at frost-recompute time (the settled cadence — a governor rung change applies at the
+   *  NEXT layout change, by design): true swaps EVERY over-live float's 'baked' verdict to
+   *  'backdrop' (CSS sampled glass over the live chart — H4 measured it holds cadence; the
+   *  governor is the only gate left, rung ≥ 1 re-bakes them all). The boot wires it to the
+   *  skin governor's allowGrade2b; absent ⇒ no upgrade ever. */
   readonly frostUpgrade?: () => boolean;
   /** P5 S2 — the SPATIAL route consult (DESIGN-p5-spatial §7): asked FIRST on every intent
    *  (after the tap policy, whose kinds are disjoint); true CONSUMES it — the sealed
@@ -233,15 +238,18 @@ export function createLayoutDom(opts: LayoutDomOptions): LayoutDom {
     for (const f of w.floats) {
       const others = chartFloats.filter((c) => c.id !== f.id).map((c) => ({ x: c.x, y: c.y, w: c.w, h: c.h }));
       let mode = frostModeFor({ x: f.x, y: f.y, w: f.w, h: f.h }, chartCells, others);
-      // §1 focus upgrade (I2b): the FOCUSED float over live may sample (2a) — governor-read
-      // at this settled cadence; every unfocused frame keeps the conservative 'baked'.
+      // §1 upgrade, WIDENED (owner ruling 2026-07-30, supersedes §5.5's « sampled only at
+      // focus »): EVERY float over live samples (2a) while the governor allows — the owner
+      // wants the glass everywhere, H4 measured backdrop-filter holding cadence over live
+      // canvas (single-glass harness; N simultaneous glasses unmeasured — the governor is
+      // the guard: rung ≥ 1 re-bakes them all at the next settled recompute). Governor-read
+      // at this settled cadence, never per frame.
       // §3.9 N-cell law (S6 seal p4): the overlap test is the UNION of chart cells —
       // frostModeFor's chartCells[] already IS that union, so `baked` here means « over live ».
       // A narrower focused-chart-cell gate was tried in T6 and REGRESSED the minted
-      // chart-float (focused float, no docked cell ⇒ never upgraded) — the frozen design's
-      // union stands; sampling cost is one backdrop-filter regardless of which chart is
-      // beneath, and the governor gates globally.
-      if (mode === 'baked' && w.focused === f.id && opts.frostUpgrade?.() === true) mode = 'backdrop';
+      // chart-float — the frozen design's union stands; sampling cost is one backdrop-filter
+      // per float regardless of which chart is beneath, and the governor gates globally.
+      if (mode === 'baked' && opts.frostUpgrade?.() === true) mode = 'backdrop';
       floatMap.set(f.id, frostClassFor(mode));
     }
     const allChartFloats = chartFloats.map((c) => ({ x: c.x, y: c.y, w: c.w, h: c.h }));
@@ -333,6 +341,37 @@ export function createLayoutDom(opts: LayoutDomOptions): LayoutDom {
   const onClose = (paneId: string): HandlerRef =>
     stopThen(() => closeCmd(paneId));
 
+  // SV4 — the ONE float-mint policy, shared by BOTH routes (delegated click + real-input tap,
+  // the I3 close precedent): the ⧉ affordance floats a DOCKED single pane, CENTERED on its
+  // SETTLED cell at the undock size policy, clamped into the container (the R-C birth law —
+  // a small cell must not birth an off-root header), born on top (§6). A REFUSED dispatch
+  // (the last-pane rule) answers through onRefusal — §13bis « animate-the-rejection »: the
+  // model contract stays zero-mutation/zero-notification, the presentation layer speaks.
+  const floatCmd = (paneId: string): LayoutCommand | null => {
+    const w = ws();
+    const leaf = leavesOf(w.splitTree).find((l) => l.group.active === paneId);
+    const cell = leaf === undefined ? undefined : lastSolved?.cells.find((c) => c.id === leaf.id);
+    if (cell === undefined) return null;
+    const size = opts.undockSize ?? { w: 320, h: 240 };
+    const r = cell.rectCss;
+    const rect = {
+      x: Math.min(Math.max(0, r.x + (r.w - size.w) / 2), Math.max(0, opts.containerCss.w - size.w)),
+      y: Math.min(Math.max(0, r.y + (r.h - size.h) / 2), Math.max(0, opts.containerCss.h - CHROME_BAND_CSS)),
+      w: size.w, h: size.h,
+    };
+    return {
+      kind: 'float-pane', paneId, rect, z: opts.model.topZ() + 1, pinned: false, paneRecord: null, index: null,
+      ...(opts.model.home === 'root' ? {} : { home: opts.model.home }),
+      scope: { paneIds: [paneId], structural: true },
+    };
+  };
+  const floatPane = (paneId: string): void => {
+    const c = floatCmd(paneId);
+    if (c === null || !opts.model.dispatch(c)) opts.onRefusal?.(paneId);
+  };
+  const onFloat = (paneId: string): HandlerRef =>
+    stopThen(() => { floatPane(paneId); return null; });
+
   // I3 (reachability seal): on REAL input the pointer-adapter CAPTURES chrome pointerdowns on
   // the root, so the browser's synthesized click retargets to #chart-root and the delegated
   // click routes above are DEAD for gesture anchors — the TAP intent is the pointer truth
@@ -360,6 +399,10 @@ export function createLayoutDom(opts: LayoutDomOptions): LayoutDom {
       if (onPaneMenu !== undefined && paneMenuAllowed()) opts.onPaneMenu?.(t.paneId);
       return;
     }
+    if (t.kind === 'pane-header' && t.floatHit === true) {   // SV4 rider #2 — ⧉ floats the pane
+      floatPane(t.paneId);
+      return;
+    }
     if (t.kind === 'tab') selectPane(t.cellId, t.paneId);
   };
 
@@ -377,7 +420,7 @@ export function createLayoutDom(opts: LayoutDomOptions): LayoutDom {
         // remounts on the same commit, so the class and the content flip together).
         chart: opts.isChartPane(recordOf(leaf.group.active)),
         focusedPane: w.focused,
-        onSelect: onSelect(cell.id), onClose, linkChipOf,
+        onSelect: onSelect(cell.id), onClose, linkChipOf, onFloat,
         ...(onPaneMenu !== undefined && paneMenuAllowed() ? { onPaneMenu } : {}),
         mountContent: (slot) => { cellIslands.set(cell.id, { slot: slot as Element, mounted: null, api: null }); },
         unmountContent: () => {
@@ -499,6 +542,13 @@ export function createLayoutDom(opts: LayoutDomOptions): LayoutDom {
     mintCellId: opts.mintCellId,
     topZ: () => opts.model.topZ(),
     home: opts.model.home,      // S4-4b : l'undock reste dans la surface qui le porte
+    // §6 raise-at-grab: model-minted, record:false — a raise is presentation, not structure
+    // (§12 one-undo-per-gesture stays intact; §13bis's undoable list never had z-raises).
+    bringToFront: (paneId) => {
+      const c = opts.model.bringToFrontCommand(paneId);
+      if (c !== null) opts.model.dispatch(c, { record: false });
+    },
+
     floatRectOf: (paneId) => {
       const f = ws().floats.find((x) => x.id === paneId);
       return f !== undefined ? { x: f.x, y: f.y, w: f.w, h: f.h } : null;
@@ -513,6 +563,7 @@ export function createLayoutDom(opts: LayoutDomOptions): LayoutDom {
     onFloatPreview: (paneId, rect) => { ui.floatPreview = rect === null ? null : { paneId, rect }; invalidate(); opts.onUiPreview?.({ kind: 'float', paneId, rect }); },
     onSashPreview: (tree) => opts.scheduler.setSashPreview(tree),
     ...(opts.undockSize !== undefined ? { undockSize: opts.undockSize } : {}),
+    onRefused: (paneId) => opts.onRefusal?.(paneId),   // SV4 — same §13bis channel as the ⧉ refusal
   });
 
   const mustSolved = (): SolvedLayout => {

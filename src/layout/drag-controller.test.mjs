@@ -24,11 +24,13 @@ const CONTAINER = { w: 800, h: 600 };
 const REC = () => ({ type: 'panel', contentRef: 'x', linkGroup: null, alwaysSolid: false });
 const MODS = { shift: false, ctrl: false, alt: false, meta: false };
 
-function harness({ direction = 'east', undockSize, home } = {}) {
+function harness({ direction = 'east', undockSize, home, bare = false } = {}) {
   let s = migrateFromLegacy(null, (z, i) => `uid-${z}-${i}`);
-  s = applyCommand(s, { kind: 'split-with-pane', targetCellId: DEFAULT_CHART_CELL_ID, direction, newCellId: 'cell:b', paneId: 'pane:b', paneRecord: REC(), scope: STRUCTURAL });
-  // z:3 on purpose — discriminates the undock z policy (topZ+1 = 4, a hardcoded 1 buries it).
-  s = applyCommand(s, { kind: 'float-pane', paneId: 'pane:f', rect: { x: 500, y: 400, w: 200, h: 120 }, z: 3, pinned: false, paneRecord: REC(), index: null, scope: STRUCTURAL });
+  if (!bare) {
+    s = applyCommand(s, { kind: 'split-with-pane', targetCellId: DEFAULT_CHART_CELL_ID, direction, newCellId: 'cell:b', paneId: 'pane:b', paneRecord: REC(), scope: STRUCTURAL });
+    // z:3 on purpose — discriminates the undock z policy (topZ+1 = 4, a hardcoded 1 buries it).
+    s = applyCommand(s, { kind: 'float-pane', paneId: 'pane:f', rect: { x: 500, y: 400, w: 200, h: 120 }, z: 3, pinned: false, paneRecord: REC(), index: null, scope: STRUCTURAL });
+  }
   const model = createLayoutModel(s);
   const ws = () => model.activeWorkspace();
   const solveInput = () => ({ tree: ws().splitTree, containerCss: CONTAINER, dpr: 1, gutterCss: 8, minsOf: () => ({ minW: 40, minH: 40 }) });
@@ -37,8 +39,17 @@ function harness({ direction = 'east', undockSize, home } = {}) {
   const previews = { dock: [], float: [], sash: [] };
   let dispatches = 0;
   const cmds = [];
+  const raises = [];                                 // §6 spy — every bringToFront invocation
+  const refused = [];                                // SV4 spy — every §13bis rejection answer
   const ctl = createDragController({
     dispatch: (cmd) => { dispatches += 1; cmds.push(cmd); return model.dispatch(cmd); },
+    onRefused: (paneId) => refused.push(paneId),
+    // mirrors the production layout-dom wiring VERBATIM: model mint + record:false dispatch
+    bringToFront: (paneId) => {
+      raises.push(paneId);
+      const c = model.bringToFrontCommand(paneId);
+      if (c !== null) model.dispatch(c, { record: false });
+    },
     layout,
     fitInput: () => ({ tree: ws().splitTree, containerCss: CONTAINER, gutterCss: 8, minsOf: () => ({ minW: 40, minH: 40 }), paneMins: { minW: 40, minH: 40 } }),
     mintCellId: () => `cell:mint${mintN++}`,
@@ -55,7 +66,7 @@ function harness({ direction = 'east', undockSize, home } = {}) {
     ...(undockSize ? { undockSize } : {}),
     ...(home !== undefined ? { home } : {}),
   });
-  return { model, ctl, previews, ws, dispatches: () => dispatches, layout, cmds };
+  return { model, ctl, previews, ws, dispatches: () => dispatches, layout, cmds, raises, refused };
 }
 
 const START = (session, target, x0 = 0, y0 = 0, pointerType = 'mouse') =>
@@ -102,6 +113,32 @@ describe('drag-controller — dock sessions (§12)', () => {
     assert.strictEqual(Object.hasOwn(rootMint, 'home'), false, 'aucune clé `home` sur le chemin racine');
   });
 
+  test('★ sceau p5 : le SASH d\'une fenêtre bouge SES poids — le jumeau du rider d\'undock, dix lignes plus haut', () => {
+    // Le SEUL producteur FORWARD de `set-branch-weights` en production ne portait pas le rider, si
+    // bien que le vocabulaire (D) scellé en S4-4a — son bras de reducer, son inverse et son fuzz —
+    // n'avait AUCUN producteur. Mesuré sur la ligne de production, satellite à deux cellules : la
+    // commande émise vaut `{weights:[616,376]}` sans `home`, et son application déplace la RACINE
+    // ([1,1]→[616,376]) pendant que la fenêtre TIRÉE reste à [1,1]. L'asymétrie tenait dans un SEUL
+    // fichier : ce contrôleur threade déjà `home` à l'undock ci-dessus, et pas à la sash.
+    const h = harness({ home: 'ctx-w1' });
+    const g = h.layout().gutters[0];
+    h.ctl.intent(START('sash', { kind: 'sash', gutterKey: `${g.branchPath.join('/')}@${g.seam}` }, 400, 300));
+    h.ctl.intent(MOVE(460, 300, 60, 0));
+    h.ctl.intent(DROP(460, 300));
+    const w = h.cmds.find((c) => c.kind === 'set-branch-weights');
+    assert.notStrictEqual(w, undefined, 'un set-branch-weights a bien été commis');
+    assert.strictEqual(w.home, 'ctx-w1', 'et il PORTE la surface — sinon il redimensionne la PRINCIPALE');
+    // et le chemin RACINE ne porte AUCUNE clé (parité byte du dispatch scellé)
+    const hr = harness();
+    const gr = hr.layout().gutters[0];
+    hr.ctl.intent(START('sash', { kind: 'sash', gutterKey: `${gr.branchPath.join('/')}@${gr.seam}` }, 400, 300));
+    hr.ctl.intent(MOVE(460, 300, 60, 0));
+    hr.ctl.intent(DROP(460, 300));
+    const rw = hr.cmds.find((c) => c.kind === 'set-branch-weights');
+    assert.notStrictEqual(rw, undefined, 'contrôle : le chemin racine commet aussi');
+    assert.strictEqual(Object.hasOwn(rw, 'home'), false, 'aucune clé `home` sur le chemin racine');
+  });
+
   test('docked → drop on none: undocks to a float at the landing, BIRTH-CLAMPED into the root (R-C)', () => {
     const { model, ctl, ws } = harness();
     // drop in the container margin band-free spot: below cells? cells fill the container —
@@ -121,7 +158,7 @@ describe('drag-controller — dock sessions (§12)', () => {
     assert.deepStrictEqual(lintLayout(model.state()), []);
   });
 
-  test('R-C birth-clamp matrix: negative corner → (0,0); bottom spill → header-visible Y; move-floats NEVER clamp', () => {
+  test('R-C matrix (AMENDED, owner 2026-07-30): births clamp fully; moves keep their offset verbatim UNTIL the header band leaves the root — then only the offending axis clamps to the reachable minimum', () => {
     {
       const { ctl, ws } = harness();
       ctl.intent(START('move', HEADER_B, 600, 300));
@@ -138,13 +175,31 @@ describe('drag-controller — dock sessions (§12)', () => {
       assert.strictEqual(f.y, 600 - 24, 'Y clamps to ch − CHROME_BAND: the header band stays fully inside');
     }
     {
-      // the ruling's exact boundary: a MOVED float keeps its offset verbatim even off-edge
-      // (the sibling test above pins the same at x=800; here the hard-negative side).
+      // a MOVED float keeps its offset verbatim while the header stays reachable: at
+      // x = −110 the band still shows 200−110 = 90 px ≥ CHROME_BAND — no clamp bites.
       const { ctl, ws } = harness();
       ctl.intent(START('move', HEADER_F, 550, 420)); // grip +50,+20 on the 500,400 float
       ctl.intent(DROP(550, 420, -60, 500));
       const f = ws().floats.find((x) => x.id === 'pane:f');
-      assert.deepStrictEqual({ x: f.x, y: f.y }, { x: -110, y: 480 }, 'offset-preserving, unclamped (R-C touches ONLY births)');
+      assert.deepStrictEqual({ x: f.x, y: f.y }, { x: -110, y: 480 }, 'offset verbatim — ≥ one band of header remains reachable');
+    }
+    {
+      // AMENDED: the TOP escape the birth-only boundary left open — under overflow:hidden
+      // a negative-Y header is buried and the float unrecoverable. Only Y clamps.
+      const { ctl, ws } = harness();
+      ctl.intent(START('move', HEADER_F, 550, 420));
+      ctl.intent(DROP(550, 420, 300, -50));          // rect.y = −70 → header above the root
+      const f = ws().floats.find((x) => x.id === 'pane:f');
+      assert.deepStrictEqual({ x: f.x, y: f.y }, { x: 250, y: 0 }, 'Y clamps to 0 (band visible); X offset verbatim');
+    }
+    {
+      // AMENDED: the far-LEFT escape — less than one band of header would remain. X clamps
+      // to CHROME_BAND − w (a 24-px grabbable corner); Y offset verbatim.
+      const { ctl, ws } = harness();
+      ctl.intent(START('move', HEADER_F, 550, 420));
+      ctl.intent(DROP(550, 420, -250, 500));         // rect.x = −300 → right edge at −100
+      const f = ws().floats.find((x) => x.id === 'pane:f');
+      assert.deepStrictEqual({ x: f.x, y: f.y }, { x: 24 - 200, y: 480 }, 'X clamps to the reachable minimum; Y untouched');
     }
   });
 
@@ -193,8 +248,11 @@ describe('drag-controller — dock sessions (§12)', () => {
     assert.strictEqual(dispatches(), 1);
     const f = ws().floats.find((x) => x.id === 'pane:f');
     assert.strictEqual(ws().floats.length, 1, 'still exactly one float');
-    assert.deepStrictEqual({ x: f.x, y: f.y }, { x: 850 - 50, y: 500 - 20 },
-      'OFFSET-PRESERVING commit: land − grip (a centered commit would teleport the pane under the hand)');
+    // R-C AMENDED: land − grip = (800, 480) puts the float ENTIRELY outside the 800-wide
+    // root (0 px visible — the exact unrecoverable-header escape the amendment closes), so
+    // X clamps to the reachable minimum (w − CHROME_BAND); Y keeps its verbatim offset.
+    assert.deepStrictEqual({ x: f.x, y: f.y }, { x: 800 - 24, y: 500 - 20 },
+      'offset-preserving UNTIL the header leaves the root — then the offending axis clamps');
   });
 
   test('float-move preview is OFFSET-PRESERVING too (the L4 skin pins its ring at the grip)', () => {
@@ -477,5 +535,100 @@ describe('drag-controller — seeded fuzz', () => {
       ctl.dispose();
       assert.strictEqual(ctl.active(), false);
     }
+  });
+});
+
+// ── SV4 §13bis — the rejection answers the hand ───────────────────────────────────────────────
+
+describe('drag-controller — §13bis onRefused (the last-pane rule speaks)', () => {
+  const HEADER_MAIN = { kind: 'pane-header', paneId: 'pane:chart-main' };
+
+  test('LAST-PANE undock refused → onRefused fires with the paneId; the tree is untouched', () => {
+    const h = harness({ bare: true });                 // ONE cell, ONE pane — the live default
+    h.ctl.intent(START('move', HEADER_MAIN, 400, 300));
+    h.ctl.intent(DROP(400, 300, 900, 300));            // outside → none → float-pane → REFUSED (last pane)
+    assert.deepStrictEqual(h.refused, ['pane:chart-main'], 'the §13bis answer fired');
+    assert.strictEqual(h.ws().floats.length, 0, 'zero mutation (model contract intact)');
+    assert.deepStrictEqual(lintLayout(h.model.state()), []);
+  });
+
+  test('an APPLIED undock never fires onRefused; a DOCK refusal (self-drop class) stays silent (sealed no-op)', () => {
+    const h = harness();
+    h.ctl.intent(START('move', HEADER_B, 600, 300));
+    h.ctl.intent(DROP(600, 300, 900, 300));            // 2 cells → the undock applies
+    assert.deepStrictEqual(h.refused, [], 'applied ⇒ silent');
+    assert.ok(h.ws().floats.some((f) => f.id === 'pane:b'), 'the float was born');
+  });
+});
+
+// ── §6 bring-to-front at grab (layout-model header: « the grab path dispatches it ») ──────────
+
+describe('drag-controller — §6 bring-to-front at grab', () => {
+  const HEADER_G = { kind: 'pane-header', paneId: 'pane:g' };
+  /** a SECOND float born BURIED (z:1 < pane:f's 3); record:false keeps the undo stack pristine
+   *  so the raise's own record policy is observable through canUndo(). */
+  const seedBuried = (h) => {
+    h.model.dispatch(
+      { kind: 'float-pane', paneId: 'pane:g', rect: { x: 100, y: 100, w: 200, h: 120 }, z: 1, pinned: false, paneRecord: REC(), index: null, scope: STRUCTURAL },
+      { record: false },
+    );
+  };
+  const zOf = (h, id) => h.ws().floats.find((f) => f.id === id)?.z;
+
+  test('header grab on a BURIED float raises it to topZ+1 — record:false, survives a cancel', () => {
+    const h = harness();
+    seedBuried(h);
+    assert.strictEqual(zOf(h, 'pane:g'), 1, 'born buried under pane:f (z 3)');
+    assert.strictEqual(h.ctl.intent(START('move', HEADER_G, 150, 110)), true);
+    assert.deepStrictEqual(h.raises, ['pane:g'], 'raise invoked at grab');
+    assert.strictEqual(zOf(h, 'pane:g'), 4, 'raised to topZ(3)+1 BEFORE the drag starts');
+    assert.strictEqual(h.model.canUndo(), false, 'a raise is presentation — NO undo entry');
+    h.ctl.intent(CANCEL);
+    assert.strictEqual(zOf(h, 'pane:g'), 4, 'the raise survives a canceled gesture (OS behavior)');
+    assert.deepStrictEqual(lintLayout(h.model.state()), []);
+  });
+
+  test('header grab on the TOP float: callback invoked, mint null ⇒ zero mutation', () => {
+    const h = harness();
+    seedBuried(h);
+    assert.strictEqual(h.ctl.intent(START('move', HEADER_F, 550, 420)), true);
+    assert.deepStrictEqual(h.raises, ['pane:f']);
+    assert.strictEqual(zOf(h, 'pane:f'), 3, 'already top — untouched (stable-order aware mint)');
+    assert.strictEqual(h.model.canUndo(), false);
+    h.ctl.intent(CANCEL);
+  });
+
+  test('a DOCKED header grab never raises (not a float)', () => {
+    const h = harness();
+    seedBuried(h);
+    h.ctl.intent(START('move', HEADER_B, 600, 300));
+    assert.deepStrictEqual(h.raises, [], 'bringToFront not invoked for a docked pane');
+    h.ctl.intent(CANCEL);
+  });
+
+  test('a HANDLE grab raises like a header grab (§6 — any grab of the float)', () => {
+    const h = harness();
+    seedBuried(h);
+    assert.strictEqual(h.ctl.intent(START('resize', { kind: 'handle', paneId: 'pane:g', handle: 'se' }, 300, 220)), true);
+    assert.deepStrictEqual(h.raises, ['pane:g']);
+    assert.strictEqual(zOf(h, 'pane:g'), 4, 'raised at resize grab');
+    h.ctl.intent(CANCEL);
+  });
+
+  test('§12 one-undo-per-gesture INTACT on a buried float move: undo restores the rect, never the z', () => {
+    const h = harness();
+    seedBuried(h);
+    h.ctl.intent(START('move', HEADER_G, 150, 110));
+    h.ctl.intent(MOVE(250, 210, 100, 100));
+    h.ctl.intent(DROP(250, 210, 900, 210));          // landing OUTSIDE → none → move-float commit
+    const g = h.ws().floats.find((f) => f.id === 'pane:g');
+    assert.notStrictEqual(g.x, 100, 'the move committed');
+    assert.strictEqual(g.z, 4, 'still raised');
+    assert.strictEqual(h.model.undo(), true, 'exactly one undo entry for the whole gesture');
+    const g2 = h.ws().floats.find((f) => f.id === 'pane:g');
+    assert.deepStrictEqual({ x: g2.x, y: g2.y }, { x: 100, y: 100 }, 'undo restores the rect');
+    assert.strictEqual(g2.z, 4, 'the raise stays — presentation is not in the undo lane');
+    assert.strictEqual(h.model.canUndo(), false, 'no second (phantom) entry');
+    assert.deepStrictEqual(lintLayout(h.model.state()), []);
   });
 });

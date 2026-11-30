@@ -197,8 +197,14 @@ interface PaneEntry {
   /** a riding « remonter » (frames loop alive only while ≥1 ride runs). */
   ride: { zR0: number; t0: number; durMs: number } | null;
   /** a riding in-plane re-grab (preview — commit at drop; prev = the pre-grab anchor,
-   *  restored when the drop's dispatch refuses — seal p2: the runtime never diverges). */
-  grab: { anchor: SpatialAnchor; prev: SpatialAnchor } | null;
+   *  restored when the drop's dispatch refuses — seal p2: the runtime never diverges).
+   *  rearmScrub: a scrub flush was PENDING when the grab took over (voidScrub killed its
+   *  timer) — the exits with NO carrier left re-arm it, else the scrubbed zNorm is silently
+   *  lost. The seal-p5 law is « the scrubbed zNorm is NEVER lost »: an APPLIED drop and
+   *  toggle COMMIT it, surface/eviction RIDE from it, onPlacementChanged adopts the store —
+   *  cancel AND a REFUSED drop (the seal-p2 veto race) are the carrier-less exits, both
+   *  re-arming (r5/r7/r10 refinements). */
+  grab: { anchor: SpatialAnchor; prev: SpatialAnchor; rearmScrub: boolean } | null;
   scrubTimer: unknown | null;
   /** deferred-adopt settle (seal p4): off(onReady) + release the CONFIRMED (LRU-exempt)
    *  capture. Non-null only while an adopt waits for the raster; forget/dispose call it —
@@ -227,13 +233,26 @@ export interface SpatialSession {
   kbdLift(paneId: string): void;
   // ── parked-pane interactions (§7 table; wired by the S7 chrome/hit-test) ──
   grabParked(paneId: string, x: number, y: number): boolean;
+  /** the NON-MUTATING twin of grabParked's guards — the boot press-consumption gate reads it
+   *  BEFORE eating a pointerdown (a press over a chart-anchored/riding quad must fall through
+   *  to the chart's own gestures, never be swallowed then abandoned). */
+  canGrabParked(paneId: string): boolean;
   moveParked(x: number, y: number): void;
   dropParked(x: number, y: number): void;
-  scrubDepth(paneId: string, deltaY: number): void;
+  /** §7 « Escape mid-re-grab → abort » — drops the preview WITHOUT any store dispatch (the
+   *  cancelLift doctrine: zero store traffic on abort; the anchor was never mutated, only
+   *  e.grab rode the preview, so clearing it and re-emitting restores the parked pose). */
+  cancelParked(): void;
+  /** false = refused (in-flight grab/ride, non-finite delta) — the routes must NOT consume
+   *  the wheel then (r7-LOW-2: consume-then-abandon starves the legitimate ctrl+wheel owner). */
+  scrubDepth(paneId: string, deltaY: number): boolean;
   /** §6 anchor toggle (viewport ⇄ chart) — event-time conversion at the CURRENT camera,
    *  ONE update-spatial. Refuses (false) without the data affine or a provable conversion. */
   toggleAnchor(paneId: string): boolean;
-  surface(paneId: string): void;
+  /** false = refused (« remonter » during a grab/ride, seal p3) — the dblclick route must
+   *  neither consume nor ANNOUNCE then (a spoken « remonte à la surface » on a refusal is
+   *  an AT lie — r7-LOW-2). */
+  surface(paneId: string): boolean;
   // ── lifecycle ──
   /** hydrate a persisted spatial pane (§12 restore — machine + quad, material-mode). */
   restore(paneId: string, placement: { anchorMode: 'viewport' | 'chart'; anchor: SpatialAnchor; zNorm: number; billboard: boolean; keepAliveIfCulled?: boolean }, restSize: { w: number; h: number }): void;
@@ -791,11 +810,22 @@ export function createSpatialSession(deps: SpatialSessionDeps): SpatialSession {
       if (e.anchorMode !== 'viewport') return false;
       const anchor = cellFracIn(portFor(paneId).cellRect(), x, y);   // U5: re-grab maps in the HOST cell
       if (anchor === null) return false;
+      const rearmScrub = e.scrubTimer !== null;        // read BEFORE voidScrub — a cancel owes this flush
       voidScrub(e);                                    // seal p5: the drop will commit e.zNorm
-      e.grab = { anchor, prev: e.anchor };
+      e.grab = { anchor, prev: e.anchor, rearmScrub };
       grabbedPane = paneId;
       emit();
       return true;
+    },
+
+    canGrabParked(paneId) {
+      const e = panes.get(paneId);
+      if (e === undefined || disposed || e.ride !== null || grabbedPane !== null || e.anchorMode !== 'viewport') return false;
+      // the COMPLETE mirror (round-3 LOW-b): grabParked also refuses when the host cell rect
+      // cannot map a cellFrac — hitAt may still hit through the global/other camera, and a
+      // consumed-then-abandoned press would swallow the chart's gesture for nothing.
+      const cell = portFor(paneId).cellRect();
+      return cell !== null && cell.w > 0 && cell.h > 0;
     },
 
     moveParked(x, y) {
@@ -814,6 +844,7 @@ export function createSpatialSession(deps: SpatialSessionDeps): SpatialSession {
       if (e === undefined || e.grab === null) return;
       const anchor = cellFracIn(portFor(paneId).cellRect(), x, y) ?? e.grab.anchor;
       const prev = e.grab.prev;
+      const rearmScrub = e.grab.rearmScrub;
       e.grab = null;
       const applied = deps.dispatch({
         kind: 'update-spatial', paneId,
@@ -821,8 +852,27 @@ export function createSpatialSession(deps: SpatialSessionDeps): SpatialSession {
         scope: paneScope(paneId),
       });
       // seal p2 MED: a refused drop (foreign commit raced the gesture) restores the
-      // PRE-GRAB anchor — the runtime never renders a pose the store refused.
+      // PRE-GRAB anchor — the runtime never renders a pose the store refused. r10-LOW-1:
+      // that refusal also dropped this commit's zNorm carrier — a scrub voided by the grab
+      // re-arms its flush (the cancelParked law: the depth is NEVER lost), retrying against
+      // the post-race store in SCRUB_IDLE_MS.
       e.anchor = applied ? anchor : prev;
+      if (!applied && rearmScrub && e.scrubTimer === null) e.scrubTimer = deps.timers.setTimeout(() => flushScrub(paneId), SCRUB_IDLE_MS);
+      emit();
+    },
+
+    cancelParked() {
+      if (disposed || grabbedPane === null) return;
+      const paneId = grabbedPane;
+      const e = panes.get(paneId);
+      grabbedPane = null;
+      if (e === undefined || e.grab === null) return;
+      const rearm = e.grab.rearmScrub;
+      e.grab = null;                                   // e.anchor was never touched — the preview dies, the parked pose re-emits
+      // the abort cancels the ANCHOR, never the depth: a scrub flush voided by this grab is
+      // re-armed (round-2 MED-1 — cancel was the ONE voidScrub exit that committed nothing,
+      // leaving the store at the pre-scrub depth while the runtime rendered the scrubbed one).
+      if (rearm && e.scrubTimer === null) e.scrubTimer = deps.timers.setTimeout(() => flushScrub(paneId), SCRUB_IDLE_MS);
       emit();
     },
 
@@ -832,13 +882,14 @@ export function createSpatialSession(deps: SpatialSessionDeps): SpatialSession {
       // one driver per pane; under a ride emit() shows surfaceZR, so a scrub would mutate
       // zNorm INVISIBLY and its idle flush (200 ms < ride 250 ms) would commit a phantom
       // depth — undo would then resurrect the pane at a never-displayed pose).
-      if (e === undefined || disposed || e.grab !== null || e.ride !== null || !Number.isFinite(deltaY)) return;
+      if (e === undefined || disposed || e.grab !== null || e.ride !== null || !Number.isFinite(deltaY)) return false;
       const next = e.zNorm - deltaY * SCRUB_ZNORM_PER_PX;   // wheel up (deltaY<0) pulls TOWARD the viewer (zR grows — front of glass); wheel down pushes INTO the scene
       e.zNorm = next < -1 ? -1 : next > 1 ? 1 : next;
       if (e.scrubTimer !== null) deps.timers.clearTimeout(e.scrubTimer as never);
       e.scrubTimer = deps.timers.setTimeout(() => flushScrub(paneId), SCRUB_IDLE_MS);
       refreshLod(paneId);                              // §8: a depth change moves the projected ratio (event, not frame)
       emit();
+      return true;
     },
 
     toggleAnchor(paneId) {
@@ -890,10 +941,11 @@ export function createSpatialSession(deps: SpatialSessionDeps): SpatialSession {
       const e = panes.get(paneId);
       // e.grab: « remonter » during an in-flight re-grab refuses (seal p3 — the ride and the
       // grab would race the same anchor; grabParked already refuses a riding pane).
-      if (e === undefined || disposed || e.ride !== null || e.grab !== null) return;
+      if (e === undefined || disposed || e.ride !== null || e.grab !== null) return false;
       voidScrub(e);                                    // seal p5: the pane leaves the lane — the ride departs FROM the scrubbed pose
       e.ride = { zR0: currentZR(paneId, e), t0: deps.now(), durMs: calm() ? 0 : SURFACE_RIDE_MS };
       ensureRideLoop();
+      return true;
     },
 
     restore(paneId, placement, restSize) {

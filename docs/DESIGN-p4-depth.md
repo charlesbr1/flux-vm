@@ -17,15 +17,19 @@ frostModeFor(frameRect: Rect, chartCellRects: readonly Rect[], liveCanvasRects: 
 
 - `'backdrop'` — the frame rect does NOT intersect any live canvas: CSS
   `backdrop-filter: blur(16px) saturate(1.1)` is free here (damage-driven compositing over a
-  static page — H4 measured it holds cadence even over live canvas, but §5.5 keeps the
-  conservative rule: live below ⇒ baked by default, sampled only at focus).
+  static page — H4 measured it holds cadence even over live canvas [single-glass harness;
+  N-glass unmeasured — the governor guards]. §5.5's conservative rule « live below ⇒ baked
+  by default, sampled only at focus » was WIDENED by owner ruling 2026-07-30: sampled for
+  every float while the governor allows).
 - `'baked'` — overlaps a live canvas: a self-contained CSS glass (no backdrop sampling):
   `background: color-mix(in srgb, var(--panel-bg) 78%, transparent)` + 1px inner hairline +
   a 64×64 base64 blue-noise PNG at 3% alpha (kills banding on dark themes). Visually
   indistinguishable from sampled frost on 6-16 px frames over dark themes (§5.5 claim — a
   one-off side-by-side screenshot in the review harness pins it).
-- Focus upgrade: a FOCUSED float over live content may swap baked → `backdrop` (2a) or a
-  compositor 2b pane; that swap is an L4 policy reading `governor.effects().allowGrade2b`.
+- Upgrade [AMENDED, owner ruling 2026-07-30 — was « a FOCUSED float only »]: ANY float over
+  live content may swap baked → `backdrop` (2a) or a compositor 2b pane; the swap is an L4
+  policy reading `governor.effects().allowGrade2b` — the governor is the only gate left
+  (rung ≥ 1 re-bakes every float at the next settled recompute).
 
 Intersection uses the SETTLED store rects (§5.6 rule 1). Recomputed on `onLayoutChange`,
 never per frame. Tests: intersection matrix (touching edges, containment, multi-cell), the

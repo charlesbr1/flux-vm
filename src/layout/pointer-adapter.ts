@@ -103,6 +103,9 @@ export function hitTargetOf(el: HitEl | null): GestureTarget | null {
       // input (root pointer-capture retargets the synthesized click).
       if (el.closest('.lm-link-chip') !== null) return { kind: 'pane-header', paneId, linkHit: true };
       if (el.closest('[data-pane-menu]') !== null) return { kind: 'pane-header', paneId, menuHit: true };
+      // rider #2 (SV4, the closeHit precedent): the ⧉ float affordance stays INSIDE its
+      // header anchor — a grab from it still drags the pane; the TAP policy floats it.
+      if (el.closest('.lm-header-float') !== null) return { kind: 'pane-header', paneId, floatHit: true };
       return el.closest('.lm-header-close') !== null
         ? { kind: 'pane-header', paneId, closeHit: true }
         : { kind: 'pane-header', paneId };

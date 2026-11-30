@@ -91,7 +91,7 @@ export type ResizeHandleId = 'n' | 's' | 'e' | 'w' | 'nw' | 'ne' | 'se' | 'sw';
 /** What the press landed on. Hit-testing belongs to the layers that OWN the geometry (W2/W3) —
  *  gesture only TYPES the session from the descriptor handed in at down(). */
 export type GestureTarget =
-  | { readonly kind: 'pane-header'; readonly paneId: string; readonly closeHit?: true; readonly linkHit?: true; readonly menuHit?: true }
+  | { readonly kind: 'pane-header'; readonly paneId: string; readonly closeHit?: true; readonly linkHit?: true; readonly menuHit?: true; readonly floatHit?: true }
   | { readonly kind: 'tab'; readonly paneId: string; readonly cellId: string; readonly closeHit?: true; readonly linkHit?: true; readonly menuHit?: true }
   | { readonly kind: 'sash'; readonly gutterKey: string }
   | { readonly kind: 'handle'; readonly paneId: string; readonly handle: ResizeHandleId }

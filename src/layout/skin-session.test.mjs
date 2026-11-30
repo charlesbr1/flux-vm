@@ -889,6 +889,7 @@ describe('skin-session — tab depth-swap gel rider (S2)', () => {
     const p = h.client.frames.at(-1).panes[0];
     assert.equal(p.backdrop, 'chart', 'the sinking sheet frosts the redirected chart (§5.3)');
     assertPlanFrameAccepts(h.client.frames.at(-1), 'a chart-backdrop sheet frame');
+    assert.equal(h.session.backdropFrames(), 1, 'the reachability probe counts the 2b frame (post-mask truth)');
   });
 
   test('I2b: rung 1 (allowGrade2b=false) STRIPS the sheet backdrop at frame-build — the governor owns 2b, the producer never checks it', () => {
@@ -898,6 +899,7 @@ describe('skin-session — tab depth-swap gel rider (S2)', () => {
     h.step();
     const p = h.client.frames.at(-1).panes[0];
     assert.equal(p.backdrop, undefined, 'maskGrade2b swept the produced backdrop');
+    assert.equal(h.session.backdropFrames(), 0, 'the probe reports the MASKED truth, never producer intent');
   });
 
   test('I2b: overLive false (or absent) ⇒ a plain sheet, no backdrop even with the governor open', () => {

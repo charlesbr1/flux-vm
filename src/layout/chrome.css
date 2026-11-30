@@ -177,6 +177,28 @@
   background: rgba(160, 80, 80, 0.14);
 }
 
+/* ── SV4 §13bis « animate-the-rejection » + the ⧉ float affordance ─────────────────────────── */
+.lm-header-float {
+  flex: 0 0 auto; width: 16px; height: 16px; border: 0; border-radius: 3px;
+  background: transparent; color: #6f8494; font: 11px/1 sans-serif; cursor: pointer;
+}
+.lm-header-float:hover { color: #d6e4f0; background: rgba(85, 112, 127, 0.35); }
+.lm-header-float:focus-visible { outline: 2px solid var(--mint, #22d3a3); outline-offset: 1px; }
+.lm-root [data-refused] { animation: lm-refuse-shake 240ms cubic-bezier(0.36, 0.07, 0.19, 0.97); }
+@keyframes lm-refuse-shake {
+  10%, 90% { transform: translateX(-1px); }
+  20%, 80% { transform: translateX(2px); }
+  30%, 50%, 70% { transform: translateX(-3px); }
+  40%, 60% { transform: translateX(3px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lm-root [data-refused] { animation: lm-refuse-pulse 240ms ease-out; }
+  @keyframes lm-refuse-pulse {
+    0% { box-shadow: inset 0 0 0 2px rgba(160, 80, 80, 0.75); }
+    100% { box-shadow: inset 0 0 0 2px rgba(160, 80, 80, 0); }
+  }
+}
+
 /* ── P5 S7 — spatial chrome entries (§9: one element = badge AND a11y) ─────────────────── */
 .lm-spatial-entry {
   position: absolute;

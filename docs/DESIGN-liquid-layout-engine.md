@@ -8,6 +8,19 @@
 
 ---
 
+## Implémentation récupérée
+
+Le moteur hôte TypeScript se trouve dans [`src/layout/`](../src/layout/). Ses modules exposent les descripteurs applicatifs, les slots et les ports, le modèle et le solveur de placement, le montage DOM, le hub multi-fenêtre et le rendu des interactions. Les composants DOM utilisent [`chrome.css`](../src/layout/chrome.css). L’hôte fournit le contenu des panneaux et les surfaces de rendu. Le pont entre les programmes Flux du plan APP et ces interfaces reste à réaliser.
+
+La base récupérée est le tronc intégré `cf910e808`. Elle inclut les derniers changements du moteur générique retrouvés sur les branches suivantes.
+
+- `p7-xwindow` (`09695576e`) apporte le redimensionnement local à la fenêtre et l’annulation par commandes inverses ciblées.
+- `liquid-analysis` (`e1f8c3814`) apporte le placement spatial, le premier plan et le maintien des flottants dans la zone accessible, le retour visuel des refus et la politique de verre pilotée par le gouverneur.
+
+Le code de montage de la page d’origine reste dans le dépôt source. Les tests du moteur et de la géométrie spatiale se lancent avec `npm run test:layout`.
+
+---
+
 ## 0. Principe directeur
 
 Un pane n'est pas « un rectangle avec des effets ». C'est un objet qui traverse **quatre états de la matière** — SOLIDE, LIQUIDE, FLOTTANT, SPATIAL — chacun choisissant un **substrat de rendu** et un **budget physique** différents ; le détachement multi-fenêtre n'est **pas** un cinquième état mais un **placement** (§13bis : « la fenêtre n'est qu'un attribut de placement ») — le pane détaché vit dans la fenêtre enfant avec son propre FSM à quatre états. Le FSM des états est simultanément le modèle d'UX (sensation de matière/profondeur), le modèle de performance (coût nul au repos), et le modèle d'accessibilité (réduire les animations = forcer l'état solide). Tout le reste du document découle de ce choix.
@@ -260,7 +273,7 @@ pointerup   ─► settle forme close (§5.1) finit bit-exact sur rest[] ─► 
 
 Le **look retenu** = verre dépoli translucide + léger blur sur **cadres + coutures (gutter)**, dockés + flottants + spatiaux. Deux mécaniques, et une **règle conditionnelle** (l'ancien « peint une fois » était auto-contredit par §16 : `backdrop-filter` re-filtre à chaque frame où son backdrop est endommagé — une chart live dessous = re-blur à la cadence chart) :
 - **Fond STATIQUE prouvé par le LM** (gutters/cadres dockés sur fond de page) → `backdrop-filter` CSS : là, « peint une fois » est vrai (compositing piloté par le damage).
-- **Chevauche un canvas LIVE** (flottant épinglé sur la chart) → **frost cuit non-échantillonnant** par défaut (matériau une-fois, rafraîchi aux moments-matière : settle, resize — visuellement identique sur thème sombre à 6-16 px de cadre) ; le vrai backdrop-échantillonné (2a/2b) **au focus/geste seulement**, compté au budget (harnais H4).
+- **Chevauche un canvas LIVE** (flottant épinglé sur la chart) → **frost cuit non-échantillonnant** par défaut (matériau une-fois, rafraîchi aux moments-matière : settle, resize — visuellement identique sur thème sombre à 6-16 px de cadre) ; le vrai backdrop-échantillonné (2a/2b) **au focus/geste seulement** [AMENDÉ, ruling owner 2026-07-30 : échantillonné pour TOUT flottant sur live tant que le gouverneur l'autorise — le rung ≥ 1 re-cuit tout au recompute settled], compté au budget (harnais H4, mesure mono-vitre).
 
 Le frost va sur les **cadres de conteneurs**, pas chaque micro-bouton. **Jamais sur le contenu** (translucide sur les bougies = flou au dézoom, banni). « Calme » aplatit en opaque.
 
