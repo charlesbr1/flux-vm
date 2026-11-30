@@ -1,0 +1,137 @@
+Program
+  LineComment "// Q4b — le ctor QUALIFIÉ en motif, verrouillé en forme d'arbre et de valeurs."
+  LineComment "// `T.A` (QualPat) rétablit la symétrie avec l'expression (C20) : résolution EXACTE par la"
+  LineComment "// clé `T.A` (jamais de repli sur le nom nu), lecture-membre F2 sur le nu-à-charge, et la"
+  LineComment "// forme vaut à CHAQUE profondeur (`W(In.A)`) comme en alternance (`T.A | B`)."
+  DeclStmt
+    VariantDecl
+      variant "variant"
+      Ident "T"
+      VariantBody
+        CtorDecl
+          Ident "A"
+        CtorDecl
+          Ident "B"
+  DeclStmt
+    VariantDecl
+      variant "variant"
+      Ident "In"
+      VariantBody
+        CtorDecl
+          Ident "A2"
+        CtorDecl
+          Ident "B2"
+  DeclStmt
+    VariantDecl
+      variant "variant"
+      Ident "Out"
+      VariantBody
+        CtorDecl
+          Ident "W"
+          CtorField
+            Ident "i"
+            KindExpr
+              Ident "In"
+        CtorDecl
+          Ident "Z"
+  DeclStmt
+    BindStmt
+      Ident "x"
+      IfExpr
+        if "if"
+        CmpExpr
+          Ident "close"
+          Number "0"
+        then "then"
+        MemberExpr
+          Ident "T"
+          Ident "A"
+        else "else"
+        MemberExpr
+          Ident "T"
+          Ident "B"
+  DeclStmt
+    BindStmt
+      Ident "plein"
+      MatchExpr
+        match "match"
+        Ident "x"
+        MatchArm
+          QualPat
+            Ident "T"
+            Ident "A"
+          ARROW "->"
+          Number "1"
+        MatchArm
+          QualPat
+            Ident "T"
+            Ident "B"
+          ARROW "->"
+          Number "2"
+  DeclStmt
+    BindStmt
+      Ident "mixte"
+      MatchExpr
+        match "match"
+        Ident "x"
+        MatchArm
+          QualPat
+            Ident "T"
+            Ident "A"
+          Ident "B"
+          ARROW "->"
+          Number "10"
+  DeclStmt
+    BindStmt
+      Ident "y"
+      IfExpr
+        if "if"
+        CmpExpr
+          Ident "close"
+          Number "0"
+        then "then"
+        CallExpr
+          MemberExpr
+            Ident "Out"
+            Ident "W"
+          MemberExpr
+            Ident "In"
+            Ident "A2"
+        else "else"
+        MemberExpr
+          Ident "Out"
+          Ident "Z"
+  DeclStmt
+    BindStmt
+      Ident "profond"
+      MatchExpr
+        match "match"
+        Ident "y"
+        MatchArm
+          CtorPat
+            Ident "W"
+            QualPat
+              Ident "In"
+              Ident "A2"
+          ARROW "->"
+          Number "100"
+        MatchArm
+          CtorPat
+            Ident "W"
+            QualPat
+              Ident "In"
+              Ident "B2"
+          ARROW "->"
+          Number "200"
+        MatchArm
+          QualPat
+            Ident "Out"
+            Ident "Z"
+          ARROW "->"
+          Number "300"
+  PlotStmt
+    plot "plot"
+    AddExpr
+      Ident "plein"
+      Ident "mixte"
+      Ident "profond"

@@ -1,0 +1,29 @@
+<svg viewBox="0 0 960 280" xmlns="http://www.w3.org/2000/svg" role="img">
+  <title>A property slot cannot tell a constant from a data value from a tween</title>
+  <desc>Three sources — a constant, a data-driven value, and a tween — flow into one property slot. The slot cannot tell them apart, so they are all just signals, and there is no separate animation API.</desc>
+  <defs>
+    <marker id="awa-property-is-a-signal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#22d3a3" fill-opacity=".9"/></marker>
+  </defs>
+  <style>
+    .t2{fill:#7f8b96;opacity:.85;font:400 12px ui-sans-serif,system-ui,sans-serif}
+    .tt{fill:#7f8b96;font:700 15px ui-sans-serif,system-ui,sans-serif}
+    .ta{fill:#17a583;font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace}
+    .box{fill:rgba(127,139,150,.07);stroke:#7f8b96;stroke-opacity:.55;stroke-width:1.5}
+    .boxa{fill:rgba(34,211,163,.08);stroke:#22d3a3;stroke-opacity:.85;stroke-width:1.6}
+    .edgea{fill:none;stroke:#22d3a3;stroke-opacity:.85;stroke-width:1.8}
+  </style>
+  <text class="tt" x="40" y="34">A property is a signal — so there is no animation API</text>
+  <rect class="box" x="50" y="60" width="230" height="44" rx="10"/>
+  <text class="ta" x="66" y="87">a constant · 4</text>
+  <rect class="box" x="50" y="118" width="230" height="44" rx="10"/>
+  <text class="ta" x="66" y="145">a data value · atr(14)</text>
+  <rect class="box" x="50" y="176" width="230" height="44" rx="10"/>
+  <text class="ta" x="66" y="203">a tween · spring(target)</text>
+  <path class="edgea" d="M280,82 C 400,82 420,132 512,138" marker-end="url(#awa-property-is-a-signal)"/>
+  <path class="edgea" d="M280,140 H512" marker-end="url(#awa-property-is-a-signal)"/>
+  <path class="edgea" d="M280,198 C 400,198 420,148 512,142" marker-end="url(#awa-property-is-a-signal)"/>
+  <rect class="boxa" x="520" y="108" width="330" height="64" rx="12"/>
+  <text class="ta" x="685" y="136" text-anchor="middle">one property slot</text>
+  <text class="t2" x="685" y="157" text-anchor="middle">radius: …</text>
+  <text class="t2" x="40" y="262">The slot cannot tell them apart — every property is just a signal over time.</text>
+</svg>

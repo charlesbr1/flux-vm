@@ -1,0 +1,121 @@
+<svg viewBox="0 0 960 576" xmlns="http://www.w3.org/2000/svg" role="img">
+  <title>The v1 boundary — a wall with named doors</title>
+  <desc>The Flux v1 boundary drawn as a solid vertical wall with four named doors. On the left, four refused patterns: free-running unbounded loops, direct I/O from scripts, sub-bar tick and order-flow grain, and external non-price data in ANALYSIS. Each refusal's direct path is stopped at the wall with a red cross and its status label: by design with ErrTotal, by design, Post-v1, Reserved. Beside each blocked path a named door carries the capability through the wall instead: windows, folds and loops under a compile-time cap; host-mediated commands under capabilities; a named Post-v1 extension while the ANALYSIS clock stays the closed bar; and the reserved metric seam through which external data enters APP via typed subscriptions. Every non-goal has a designated seam, not a missing wall.</desc>
+  <defs>
+    <marker id="awa-non-goals-boundary" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#22d3a3" fill-opacity=".9"/>
+    </marker>
+    <marker id="aww-non-goals-boundary" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#d96b76" fill-opacity=".9"/>
+    </marker>
+  </defs>
+  <style>
+    .t  { fill:#7f8b96; font:600 13px ui-sans-serif,system-ui,sans-serif; }
+    .t2 { fill:#7f8b96; opacity:.8; font:400 11.5px ui-sans-serif,system-ui,sans-serif; }
+    .tt { fill:#7f8b96; font:700 15px ui-sans-serif,system-ui,sans-serif; }
+    .ta { fill:#17a583; font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .tam{ fill:#17a583; font:600 12px ui-sans-serif,system-ui,sans-serif; }
+    .tw { fill:#c25b66; font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .box  { fill:rgba(127,139,150,.07); stroke:#7f8b96; stroke-opacity:.55; stroke-width:1.5; }
+    .boxa { fill:rgba(34,211,163,.08); stroke:#22d3a3; stroke-opacity:.8; stroke-width:1.5; }
+    .edgea { stroke:#22d3a3; stroke-opacity:.85; stroke-width:1.8; fill:none; }
+    .edgew { stroke:#d96b76; stroke-opacity:.8; stroke-width:1.6; fill:none; stroke-dasharray:6 4; }
+    .wall  { stroke:#7f8b96; stroke-opacity:.7; stroke-width:3; stroke-linecap:round; fill:none; }
+    .door  { fill:rgba(34,211,163,.10); stroke:#22d3a3; stroke-opacity:.9; stroke-width:1.8; }
+    .xm    { stroke:#d96b76; stroke-opacity:.9; stroke-width:2.5; stroke-linecap:round; }
+    /* A capability passing through its door: a short bright bead rides each legal
+       conduit left to right. pathLength=100 keeps the four beads in step. */
+    .pulse { fill:none; stroke:#22d3a3; stroke-width:3.5; stroke-linecap:round;
+             stroke-dasharray:12 88; stroke-dashoffset:100;
+             animation:flow 3s linear infinite; }
+    @keyframes flow { to { stroke-dashoffset:0; } }
+    @media (prefers-reduced-motion: reduce) { .pulse { display:none; } }
+  </style>
+
+  <text class="tt" x="40" y="34">The v1 boundary — a wall with named doors</text>
+  <text class="t2" x="40" y="56">a non-goal is never an oversight — each refusal points to the seam where the capability lives instead</text>
+
+  <!-- column headers — the table's own words -->
+  <text class="t" x="40" y="88">Non-goal (v1)</text>
+  <text class="tam" x="480" y="88" text-anchor="middle">the v1 boundary</text>
+  <text class="t" x="616" y="88">Where it lives instead</text>
+
+  <!-- the wall: solid everywhere except the four doorways (each opening holds
+       the door's name plate and, below it, the door itself) -->
+  <path class="wall" d="M480,92 V138 M480,182 V250 M480,294 V362 M480,406 V474 M480,518 V540"/>
+
+  <!-- ══ row 1 — unbounded loops → the compile-time cap ══ -->
+  <rect class="box" x="40" y="104" width="304" height="84" rx="10"/>
+  <text class="t"  x="56" y="130">Free-running / unbounded loops</text>
+  <text class="t2" x="56" y="150">no stated bound inside a single step</text>
+  <text class="tw" x="56" y="172">✗ by design — [ErrTotal]</text>
+  <rect class="boxa" x="616" y="104" width="304" height="84" rx="10"/>
+  <text class="tam" x="632" y="130">windows, folds and loops</text>
+  <text class="t2" x="632" y="150">every bound a compile-time constant</text>
+  <text class="t2" x="632" y="168">unbounded over time, bounded per step</text>
+  <path class="edgew" d="M344,128 H470" marker-end="url(#aww-non-goals-boundary)"/>
+  <line class="xm" x1="475" y1="123" x2="485" y2="133"/>
+  <line class="xm" x1="485" y1="123" x2="475" y2="133"/>
+  <text class="ta" x="480" y="148" text-anchor="middle">compile-time cap</text>
+  <path class="edgea" d="M344,166 H612" marker-end="url(#awa-non-goals-boundary)"/>
+  <rect class="door" x="469" y="152" width="22" height="28" rx="5"/>
+
+  <!-- ══ row 2 — direct I/O → the capabilities door ══ -->
+  <rect class="box" x="40" y="216" width="304" height="84" rx="10"/>
+  <text class="t"  x="56" y="242">Direct I/O from scripts</text>
+  <text class="t2" x="56" y="262">no fetch, no DOM, no eval, no file handles</text>
+  <text class="tw" x="56" y="284">✗ by design</text>
+  <rect class="boxa" x="616" y="216" width="304" height="84" rx="10"/>
+  <text class="tam" x="632" y="242">host-mediated commands</text>
+  <text class="t2" x="632" y="262">a script emits inert command data</text>
+  <text class="t2" x="632" y="280">under a declared capability</text>
+  <path class="edgew" d="M344,240 H470" marker-end="url(#aww-non-goals-boundary)"/>
+  <line class="xm" x1="475" y1="235" x2="485" y2="245"/>
+  <line class="xm" x1="485" y1="235" x2="475" y2="245"/>
+  <text class="ta" x="480" y="260" text-anchor="middle">capabilities</text>
+  <path class="edgea" d="M344,278 H612" marker-end="url(#awa-non-goals-boundary)"/>
+  <rect class="door" x="469" y="264" width="22" height="28" rx="5"/>
+
+  <!-- ══ row 3 — sub-bar grain → the named extension door ══ -->
+  <rect class="box" x="40" y="328" width="304" height="84" rx="10"/>
+  <text class="t"  x="56" y="354">Sub-bar / tick / order-flow grain</text>
+  <text class="t2" x="56" y="374">finer grain than the closed data unit</text>
+  <text class="tw" x="56" y="396">✗ Post-v1.</text>
+  <rect class="boxa" x="616" y="328" width="304" height="84" rx="10"/>
+  <text class="tam" x="632" y="354">the ANALYSIS clock is the closed bar</text>
+  <text class="t2" x="632" y="374">sub-bar grain arrives as a named extension</text>
+  <text class="t2" x="632" y="392">a unit is closed before the graph sees it</text>
+  <path class="edgew" d="M344,352 H470" marker-end="url(#aww-non-goals-boundary)"/>
+  <line class="xm" x1="475" y1="347" x2="485" y2="357"/>
+  <line class="xm" x1="485" y1="347" x2="475" y2="357"/>
+  <text class="ta" x="480" y="372" text-anchor="middle">named extension</text>
+  <path class="edgea" d="M344,390 H612" marker-end="url(#awa-non-goals-boundary)"/>
+  <rect class="door" x="469" y="376" width="22" height="28" rx="5"/>
+
+  <!-- ══ row 4 — external data in ANALYSIS → the metric seam ══ -->
+  <rect class="box" x="40" y="440" width="304" height="84" rx="10"/>
+  <text class="t"  x="56" y="466">External non-price data in ANALYSIS</text>
+  <text class="t2" x="56" y="486">can never silently become an indicator</text>
+  <text class="tw" x="56" y="508">✗ Reserved.</text>
+  <rect class="boxa" x="616" y="440" width="304" height="84" rx="10"/>
+  <text class="tam" x="632" y="466">the metric seam</text>
+  <text class="t2" x="632" y="486">enters APP via typed subscriptions</text>
+  <text class="t2" x="632" y="504">held open and inert in v1</text>
+  <path class="edgew" d="M344,464 H470" marker-end="url(#aww-non-goals-boundary)"/>
+  <line class="xm" x1="475" y1="459" x2="485" y2="469"/>
+  <line class="xm" x1="485" y1="459" x2="475" y2="469"/>
+  <text class="ta" x="480" y="484" text-anchor="middle">metric seam</text>
+  <path class="edgea" d="M344,502 H612" marker-end="url(#awa-non-goals-boundary)"/>
+  <rect class="door" x="469" y="488" width="22" height="28" rx="5"/>
+
+  <!-- capabilities travelling through their doors (hidden under prefers-reduced-motion;
+       the static mint conduits remain) -->
+  <g aria-hidden="true">
+    <path class="pulse" pathLength="100" d="M344,166 H612"/>
+    <path class="pulse" pathLength="100" d="M344,278 H612" style="animation-delay:-.75s"/>
+    <path class="pulse" pathLength="100" d="M344,390 H612" style="animation-delay:-1.5s"/>
+    <path class="pulse" pathLength="100" d="M344,502 H612" style="animation-delay:-2.25s"/>
+  </g>
+
+  <text class="t2" x="40" y="560">Each refusal buys a guarantee, and each capability has its door: a designated seam, never a missing wall.</text>
+</svg>

@@ -1,0 +1,113 @@
+Program
+  EffectStmt
+    shake "shake"
+    Ident "target"
+    Block
+      PropEntry
+        Ident "dur"
+        Dur "100ms"
+  OnStmt
+    on "on"
+    Ident "drag"
+    ARROW "->"
+    SetStmt
+      set "set"
+      PropPath
+        Ident "p"
+        Ident "x"
+      Number "5"
+  OnStmt
+    on "on"
+    Ident "wheel"
+    ARROW "->"
+    EffectStmt
+      pulse "pulse"
+  OnStmt
+    on "on"
+    Ident "enter"
+    ARROW "->"
+    EffectStmt
+      flash "flash"
+  OnStmt
+    on "on"
+    Ident "exit"
+    ARROW "->"
+    EffectStmt
+      bounce "bounce"
+  OnStmt
+    on "on"
+    Ident "move"
+    ARROW "->"
+    SetStmt
+      set "set"
+      PropPath
+        Ident "p"
+        Ident "y"
+      Number "2"
+  PrimStmt
+    ShapePrim
+      circle "circle"
+    Block
+      PropEntry
+        Ident "r"
+        Number "4"
+  PrimStmt
+    ShapePrim
+      square "square"
+    Block
+      PropEntry
+        Ident "s"
+        Number "2"
+  PrimStmt
+    ShapePrim
+      poly "poly"
+    Block
+      PropEntry
+        Ident "n"
+        Number "6"
+  PrimStmt
+    ShapePrim
+      path "path"
+    Block
+      PropEntry
+        Ident "d"
+        Ident "shape"
+  PrimStmt
+    ContentPrim
+      svg "svg"
+    CallExpr
+      Ident "asset"
+      String "\"logo\""
+    Block
+      PropEntry
+        Ident "w"
+        Number "24"
+  PrimStmt
+    ContentPrim
+      image "image"
+    CallExpr
+      Ident "url"
+      String "\"x.png\""
+  DeclStmt
+    RecordDecl
+      record "record"
+      Ident "Neg"
+      RecordBody
+        FieldDecl
+          Ident "bands"
+          KindExpr
+            Ident "vec"
+            KindArgs
+              KindExpr
+                Ident "osc"
+                KindArgs
+                  Number "100"
+                  Number "100"
+              Number "4"
+        FieldDecl
+          Ident "off"
+          KindExpr
+            Ident "decimal"
+            KindArgs
+              Number "18"
+              Number "2"

@@ -1,0 +1,180 @@
+{
+ "kind": "Program",
+ "from": 0,
+ "to": 116,
+ "stmts": [
+  {
+   "kind": "Def",
+   "from": 36,
+   "to": 87,
+   "vis": null,
+   "doc": "z-score of a series over n bars",
+   "name": "zscore",
+   "params": [
+    {
+     "from": 47,
+     "to": 48,
+     "name": "x",
+     "default_": null
+    },
+    {
+     "from": 50,
+     "to": 54,
+     "name": "n",
+     "default_": {
+      "kind": "Number",
+      "from": 52,
+      "to": 54,
+      "value": 20,
+      "raw": "20"
+     }
+    }
+   ],
+   "body": {
+    "kind": "Binary",
+    "from": 58,
+    "to": 87,
+    "op": "/",
+    "lhs": {
+     "kind": "Paren",
+     "from": 58,
+     "to": 73,
+     "items": [
+      {
+       "from": 59,
+       "to": 72,
+       "value": {
+        "kind": "Binary",
+        "from": 59,
+        "to": 72,
+        "op": "-",
+        "lhs": {
+         "kind": "Ident",
+         "from": 59,
+         "to": 60,
+         "name": "x"
+        },
+        "rhs": {
+         "kind": "Call",
+         "from": 63,
+         "to": 72,
+         "callee": {
+          "kind": "Ident",
+          "from": 63,
+          "to": 66,
+          "name": "sma"
+         },
+         "args": [
+          {
+           "from": 67,
+           "to": 68,
+           "label": null,
+           "value": {
+            "kind": "Ident",
+            "from": 67,
+            "to": 68,
+            "name": "x"
+           }
+          },
+          {
+           "from": 70,
+           "to": 71,
+           "label": null,
+           "value": {
+            "kind": "Ident",
+            "from": 70,
+            "to": 71,
+            "name": "n"
+           }
+          }
+         ]
+        }
+       },
+       "rangeTo": null
+      }
+     ]
+    },
+    "rhs": {
+     "kind": "Call",
+     "from": 76,
+     "to": 87,
+     "callee": {
+      "kind": "Ident",
+      "from": 76,
+      "to": 81,
+      "name": "stdev"
+     },
+     "args": [
+      {
+       "from": 82,
+       "to": 83,
+       "label": null,
+       "value": {
+        "kind": "Ident",
+        "from": 82,
+        "to": 83,
+        "name": "x"
+       }
+      },
+      {
+       "from": 85,
+       "to": 86,
+       "label": null,
+       "value": {
+        "kind": "Ident",
+        "from": 85,
+        "to": 86,
+        "name": "n"
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "kind": "Plot",
+   "from": 88,
+   "to": 115,
+   "exprs": [
+    {
+     "kind": "Call",
+     "from": 93,
+     "to": 110,
+     "callee": {
+      "kind": "Ident",
+      "from": 93,
+      "to": 99,
+      "name": "zscore"
+     },
+     "args": [
+      {
+       "from": 100,
+       "to": 105,
+       "label": null,
+       "value": {
+        "kind": "Ident",
+        "from": 100,
+        "to": 105,
+        "name": "close"
+       }
+      },
+      {
+       "from": 107,
+       "to": 109,
+       "label": null,
+       "value": {
+        "kind": "Number",
+        "from": 107,
+        "to": 109,
+        "value": 20,
+        "raw": "20"
+       }
+      }
+     ]
+    }
+   ],
+   "alias": "z",
+   "style": null
+  }
+ ]
+}

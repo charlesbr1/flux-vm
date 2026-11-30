@@ -1,0 +1,10 @@
+a = 1.50d
+b = 300s + 20ms
+c = 50%
+d = 4px
+r = 40/s
+sp = life(200 bars)
+half = .5
+sci = 1.5e3d
+range = (2..200)
+neg = -0.5

@@ -1,0 +1,86 @@
+<svg viewBox="0 0 960 480" xmlns="http://www.w3.org/2000/svg" role="img">
+  <title>The resource-handle doctrine: the script holds an opaque key, the host holds the resource</title>
+  <desc>A script running in a sandboxed realm holds only an opaque, session-scoped handle key plus metadata and verdicts. The host is the only holder of the actual resource: file bytes, a socket and its TLS session, a session token, a pixel buffer, a font with its pinned metrics. Across the capability membrane the script sends an inert command naming a handle and a named operation, and receives a journaled message carrying a new handle or metadata. The reverse flow — resolving a handle back into bytes inside the script — is refused: no verb in the catalogue has that name. Every host-service family is an instance of this one picture.</desc>
+  <defs>
+    <marker id="aw-resource-handles" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7f8b96" fill-opacity=".7"/>
+    </marker>
+    <marker id="awa-resource-handles" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#22d3a3" fill-opacity=".9"/>
+    </marker>
+    <marker id="aww-resource-handles" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#d96b76" fill-opacity=".9"/>
+    </marker>
+  </defs>
+  <style>
+    .t  { fill:#7f8b96; font:600 13px ui-sans-serif,system-ui,sans-serif; }
+    .t2 { fill:#7f8b96; opacity:.8; font:400 11.5px ui-sans-serif,system-ui,sans-serif; }
+    .tc { fill:#7f8b96; font:500 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .tt { fill:#7f8b96; font:700 15px ui-sans-serif,system-ui,sans-serif; }
+    .ta { fill:#17a583; font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .tw { fill:#c25b66; font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .box  { fill:rgba(127,139,150,.07); stroke:#7f8b96; stroke-opacity:.55; stroke-width:1.5; }
+    .boxa { fill:rgba(34,211,163,.08); stroke:#22d3a3; stroke-opacity:.8; stroke-width:1.5; }
+    .boxw { fill:rgba(217,107,118,.07); stroke:#d96b76; stroke-opacity:.7; stroke-width:1.5; }
+    .edge  { stroke:#7f8b96; stroke-opacity:.6; stroke-width:1.5; fill:none; }
+    .edgea { stroke:#22d3a3; stroke-opacity:.85; stroke-width:1.8; fill:none; }
+    .edgew { stroke:#d96b76; stroke-opacity:.8; stroke-width:1.6; fill:none; stroke-dasharray:6 4; }
+    .wall  { stroke:#22d3a3; stroke-opacity:.5; stroke-width:2; stroke-dasharray:2 6; fill:none; }
+    .pulse { fill:none; stroke:#22d3a3; stroke-width:3.5; stroke-linecap:round;
+             stroke-dasharray:13 87; stroke-dashoffset:100;
+             animation:flow 2.6s linear infinite; }
+    @keyframes flow { to { stroke-dashoffset:0; } }
+    @media (prefers-reduced-motion: reduce) { .pulse { display:none; } }
+  </style>
+
+  <text class="tt" x="40" y="36">The resource-handle doctrine — the script holds the key, the host holds the resource</text>
+
+  <!-- the membrane -->
+  <text class="ta" x="480" y="66" text-anchor="middle">capability membrane</text>
+  <line class="wall" x1="480" y1="76" x2="480" y2="336"/>
+
+  <!-- SCRIPT -->
+  <rect class="box" x="40" y="88" width="320" height="232" rx="10"/>
+  <text class="tt" x="64" y="120">SCRIPT</text>
+  <text class="t2" x="64" y="142">sandboxed realm, no ambient authority</text>
+  <text class="t"  x="64" y="174">holds only:</text>
+  <text class="ta" x="64" y="198">k : string  // opaque key</text>
+  <text class="ta" x="64" y="220">cmds: [ ImageOp(k, Meta, Info) ]</text>
+  <text class="t2" x="64" y="246">+ metadata and verdicts, as messages</text>
+  <text class="tw" x="64" y="276">never: bytes · socket · token · pixels</text>
+
+  <!-- HOST -->
+  <rect class="box" x="600" y="88" width="320" height="232" rx="10"/>
+  <text class="tt" x="624" y="120">HOST</text>
+  <text class="t2" x="624" y="142">the only holder of the resource</text>
+  <text class="tc" x="624" y="176">f7a2 → 2.1 MB  image/png</text>
+  <text class="tc" x="624" y="198">c19b → socket + TLS session</text>
+  <text class="tc" x="624" y="220">k3d8 → session token</text>
+  <text class="tc" x="624" y="242">p045 → pixel buffer</text>
+  <text class="tc" x="624" y="264">g11c → font + pinned metrics</text>
+  <text class="t2" x="624" y="292">resolves · attenuates · revokes</text>
+
+  <!-- legal flow: command out -->
+  <text class="ta" x="480" y="150" text-anchor="middle">Cmd ImageOp(k, Meta, Info)</text>
+  <path class="edgea" d="M368,164 L592,164" marker-end="url(#awa-resource-handles)"/>
+
+  <!-- legal flow: message back -->
+  <text class="ta" x="480" y="204" text-anchor="middle">msg Info(w, h, mime)</text>
+  <path class="edgea" d="M592,218 L368,218" marker-end="url(#awa-resource-handles)"/>
+
+  <!-- refused flow -->
+  <text class="tw" x="480" y="258" text-anchor="middle">✗ bytes(k) → buf(N)</text>
+  <path class="edgew" d="M592,272 L368,272" marker-end="url(#aww-resource-handles)"/>
+  <text class="t2" x="480" y="296" text-anchor="middle">no verb resolves a handle to bytes</text>
+
+  <!-- the payoff -->
+  <rect class="boxa" x="40" y="356" width="880" height="88" rx="10"/>
+  <text class="t"  x="64" y="384">One doctrine, one argument — every family is an instance of this picture:</text>
+  <text class="tc" x="64" y="410">file:pick → bytes   ·   net:stream → socket   ·   auth:session → token</text>
+  <text class="tc" x="64" y="432">image:ops → pixels   ·   asset:font → metrics   ·   ui:embed → child realm</text>
+  <!-- the round trip: a bead OUT on the command edge, one BACK on the message edge; the red bytes(k) edge stays permanently dead -->
+  <g class="pulses" aria-hidden="true">
+    <path class="pulse" pathLength="100" d="M368,164 L592,164" style="animation-delay:0s"/>
+    <path class="pulse" pathLength="100" d="M592,218 L368,218" style="animation-delay:-1.3s"/>
+  </g>
+</svg>

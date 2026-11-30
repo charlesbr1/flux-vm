@@ -1,0 +1,139 @@
+<svg viewBox="0 0 960 460" xmlns="http://www.w3.org/2000/svg" role="img">
+  <title>Delay, window and scan — running state as a fold over the time axis</title>
+  <desc>A stream carries one value per tick along a time axis. Past and present samples are addressable and drawn solid; the future is greyed with a hatch and marked "not addressable", because a synchronous dataflow program cannot read what has not happened — there is no x[t+1] and no negative index reaching before the stream began. Below, the same stream flows through three stages: delay(1), a unit delay (z⁻¹) that holds the previous value and is the only look-back; window(k), a bounded ring of the last k values; and scan(step, seed), which folds the axis forward one tick at a time so that state[t] = step(state[t−1], x[t]). The scan's own previous state returns through the delay as a feedback edge — this is a fold over time, not a loop and not an await. Causality is expressed in the shape of the pipeline, not by convention. A travelling pulse advances through the past and halts at "now", never entering the greyed future, then drives the delay-window-scan pipeline and the feedback edge.</desc>
+  <defs>
+    <marker id="aw-sdw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7f8b96" fill-opacity=".7"/>
+    </marker>
+    <marker id="awa-sdw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#22d3a3" fill-opacity=".9"/>
+    </marker>
+    <pattern id="fut-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#7f8b96" stroke-opacity=".22" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <style>
+    .t   { fill:#7f8b96; font:600 13px ui-sans-serif,system-ui,sans-serif; }
+    .t2  { fill:#7f8b96; opacity:.82; font:400 11.5px ui-sans-serif,system-ui,sans-serif; }
+    .tc  { fill:#7f8b96; font:500 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .tt  { fill:#7f8b96; font:700 15px ui-sans-serif,system-ui,sans-serif; }
+    .ta  { fill:#17a583; font:700 13px ui-sans-serif,system-ui,sans-serif; }
+    .tac { fill:#17a583; font:500 11px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .tn  { fill:#22d3a3; font:700 11px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .cav { fill:#c25b66; font:600 11.5px ui-sans-serif,system-ui,sans-serif; }
+    .box  { fill:rgba(127,139,150,.07); stroke:#7f8b96; stroke-opacity:.55; stroke-width:1.5; }
+    .boxa { fill:rgba(34,211,163,.08); stroke:#22d3a3; stroke-opacity:.8; stroke-width:1.5; }
+    .cellf { fill:rgba(127,139,150,.05); stroke:#7f8b96; stroke-opacity:.3; stroke-width:1; }
+    .edge  { stroke:#7f8b96; stroke-opacity:.6; stroke-width:1.5; fill:none; }
+    .edgea { stroke:#22d3a3; stroke-opacity:.85; stroke-width:1.8; fill:none; }
+    .axis  { stroke:#7f8b96; stroke-opacity:.5; stroke-width:1.5; }
+    .nowl  { stroke:#22d3a3; stroke-opacity:.65; stroke-width:1.5; stroke-dasharray:4 4; }
+    .dot   { fill:#22d3a3; }
+    .doth  { fill:none; stroke:#7f8b96; stroke-opacity:.6; stroke-width:1.5; }
+    /* One value rides the axis, halts at 'now', then drives the fold. pathLength=100
+       normalises every edge so a single bead sweeps each in sequence. */
+    .pulse { fill:none; stroke:#22d3a3; stroke-width:3.5; stroke-linecap:round;
+             stroke-dasharray:13 87; stroke-dashoffset:100;
+             animation:flow 3s linear infinite; }
+    @keyframes flow { to { stroke-dashoffset:0; } }
+    @media (prefers-reduced-motion: reduce) { .pulse { display:none; } }
+  </style>
+
+  <text class="tt" x="40" y="30">Delay, window and scan — running state as a fold over time</text>
+  <text class="t2" x="40" y="52">state[t] = step(state[t−1], x[t]) · the future is unreachable by construction — no loop, no await, no x[t+1]</text>
+
+  <!-- ===== time axis / stream ===== -->
+  <text class="tc" x="40" y="116">stream x →</text>
+
+  <!-- index labels -->
+  <text class="t2" x="189" y="82" text-anchor="middle">t−4</text>
+  <text class="t2" x="267" y="82" text-anchor="middle">t−3</text>
+  <text class="t2" x="345" y="82" text-anchor="middle">t−2</text>
+  <text class="t2" x="423" y="82" text-anchor="middle">t−1</text>
+  <text class="tn"  x="501" y="82" text-anchor="middle">t = now</text>
+  <text class="cav" x="579" y="82" text-anchor="middle">t+1</text>
+  <text class="cav" x="657" y="82" text-anchor="middle">t+2</text>
+  <text class="cav" x="735" y="82" text-anchor="middle">t+3</text>
+  <text class="cav" x="813" y="82" text-anchor="middle">t+4</text>
+
+  <!-- past + present cells -->
+  <rect class="box"  x="150" y="90" width="78" height="44" rx="6"/>
+  <rect class="box"  x="228" y="90" width="78" height="44" rx="6"/>
+  <rect class="box"  x="306" y="90" width="78" height="44" rx="6"/>
+  <rect class="box"  x="384" y="90" width="78" height="44" rx="6"/>
+  <rect class="boxa" x="462" y="90" width="78" height="44" rx="6"/>
+  <!-- future cells: greyed + hatched, not addressable -->
+  <rect class="cellf" x="540" y="90" width="78" height="44" rx="6"/>
+  <rect class="cellf" x="618" y="90" width="78" height="44" rx="6"/>
+  <rect class="cellf" x="696" y="90" width="78" height="44" rx="6"/>
+  <rect class="cellf" x="774" y="90" width="78" height="44" rx="6"/>
+  <rect x="540" y="90" width="312" height="44" rx="6" fill="url(#fut-hatch)"/>
+
+  <!-- axis line through sample points -->
+  <line class="axis" x1="150" y1="112" x2="852" y2="112"/>
+
+  <!-- sample dots -->
+  <circle class="dot"  cx="189" cy="112" r="3.5"/>
+  <circle class="dot"  cx="267" cy="112" r="3.5"/>
+  <circle class="dot"  cx="345" cy="112" r="3.5"/>
+  <circle class="dot"  cx="423" cy="112" r="3.5"/>
+  <circle class="dot"  cx="501" cy="112" r="4.5"/>
+  <circle class="doth" cx="579" cy="112" r="3.5"/>
+  <circle class="doth" cx="657" cy="112" r="3.5"/>
+  <circle class="doth" cx="735" cy="112" r="3.5"/>
+  <circle class="doth" cx="813" cy="112" r="3.5"/>
+
+  <!-- now boundary -->
+  <line class="nowl" x1="540" y1="70" x2="540" y2="152"/>
+
+  <text class="t2"  x="345" y="150" text-anchor="middle">addressable — the past and now, foldable</text>
+  <text class="cav" x="696" y="150" text-anchor="middle">not addressable — the future</text>
+
+  <!-- ===== pipeline ===== -->
+  <!-- x[t] drops from 'now' into the fold -->
+  <path class="edgea" d="M501,134 V178 H250 V200" marker-end="url(#awa-sdw)"/>
+  <text class="t2" x="358" y="172" text-anchor="middle">the newest sample x[t] enters the fold</text>
+
+  <!-- delay -->
+  <rect class="boxa" x="170" y="200" width="160" height="66" rx="10"/>
+  <text class="ta"  x="250" y="228" text-anchor="middle">delay(1) · z⁻¹</text>
+  <text class="tac" x="250" y="250" text-anchor="middle">holds x[t−1]</text>
+
+  <!-- window -->
+  <rect class="boxa" x="390" y="200" width="170" height="66" rx="10"/>
+  <text class="ta"  x="475" y="228" text-anchor="middle">window(k)</text>
+  <text class="tac" x="475" y="250" text-anchor="middle">bounded ring · last k</text>
+
+  <!-- scan -->
+  <rect class="boxa" x="590" y="200" width="240" height="66" rx="10"/>
+  <text class="ta"  x="710" y="226" text-anchor="middle">scan(step, seed)</text>
+  <text class="tac" x="710" y="248" text-anchor="middle">state[t] = step(state[t−1], x[t])</text>
+
+  <!-- out -->
+  <rect class="box" x="855" y="200" width="85" height="66" rx="10"/>
+  <text class="tc" x="898" y="228" text-anchor="middle">state[t]</text>
+  <text class="t2" x="898" y="250" text-anchor="middle">running</text>
+
+  <!-- pipeline edges -->
+  <path class="edgea" d="M330,233 H390" marker-end="url(#awa-sdw)"/>
+  <path class="edgea" d="M560,233 H590" marker-end="url(#awa-sdw)"/>
+  <path class="edgea" d="M830,233 H855" marker-end="url(#awa-sdw)"/>
+
+  <!-- feedback: scan's own state[t−1] returns through the delay -->
+  <path class="edge" d="M710,266 V336 H250 V266" marker-end="url(#aw-sdw)"/>
+  <text class="t2" x="480" y="356" text-anchor="middle">feedback — scan's own state[t−1] returns through delay(1): a fold over time, never a loop or await</text>
+
+  <!-- ===== travelling pulse ===== -->
+  <g class="pulses" aria-hidden="true">
+    <path class="pulse" pathLength="100" d="M189,112 H501"            style="animation-delay:0s"/>
+    <path class="pulse" pathLength="100" d="M501,134 V178 H250 V200"  style="animation-delay:-1s"/>
+    <path class="pulse" pathLength="100" d="M330,233 H390"            style="animation-delay:-1.5s"/>
+    <path class="pulse" pathLength="100" d="M560,233 H610"            style="animation-delay:-1.9s"/>
+    <path class="pulse" pathLength="100" d="M810,233 H850"            style="animation-delay:-2.3s"/>
+    <path class="pulse" pathLength="100" d="M710,266 V336 H250 V266"  style="animation-delay:-2.6s"/>
+  </g>
+
+  <!-- ===== captions ===== -->
+  <text class="t2" x="40" y="404">delay(1) supplies the only look-back; window(k) keeps it bounded; scan drives it forward one tick at a time. No stage can peek ahead.</text>
+  <text class="t2" x="40" y="426">The future is greyed because a synchronous-dataflow program cannot read it — no x[t+1], no negative index. Causality is the type, not a convention.</text>
+</svg>

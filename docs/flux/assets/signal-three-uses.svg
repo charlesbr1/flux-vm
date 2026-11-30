@@ -1,0 +1,29 @@
+<svg viewBox="0 0 960 280" xmlns="http://www.w3.org/2000/svg" role="img">
+  <title>One signal, three sinks — mark draws it, alert sends it, assert checks it</title>
+  <desc>A single signal value flows into three sinks without changing. The mark sink draws it on the chart, the alert sink sends it out of the chart, and the assert sink checks it as a guard. It is the same object each time.</desc>
+  <defs>
+    <marker id="awa-signal-three-uses" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#22d3a3" fill-opacity=".85"/></marker>
+  </defs>
+  <style>
+    .t2{fill:#7f8b96;opacity:.85;font:400 12px ui-sans-serif,system-ui,sans-serif}
+    .tt{fill:#7f8b96;font:700 15px ui-sans-serif,system-ui,sans-serif}
+    .ta{fill:#17a583;font:600 13px ui-monospace,SFMono-Regular,Menlo,monospace}
+    .box{fill:rgba(127,139,150,.07);stroke:#7f8b96;stroke-opacity:.55;stroke-width:1.5}
+    .boxa{fill:rgba(34,211,163,.08);stroke:#22d3a3;stroke-opacity:.8;stroke-width:1.5}
+    .edge{fill:none;stroke:#22d3a3;stroke-opacity:.7;stroke-width:1.8}
+  </style>
+  <text class="tt" x="40" y="34">One signal, three sinks — the same object each time</text>
+  <rect class="boxa" x="60" y="110" width="190" height="60" rx="12"/>
+  <text class="ta" x="155" y="138" text-anchor="middle">a signal</text>
+  <text class="t2" x="155" y="158" text-anchor="middle">cross_up(ema, close)</text>
+  <path class="edge" d="M250,128 C 340,128 360,80 452,80" marker-end="url(#awa-signal-three-uses)"/>
+  <path class="edge" d="M250,140 H452" marker-end="url(#awa-signal-three-uses)"/>
+  <path class="edge" d="M250,152 C 340,152 360,200 452,200" marker-end="url(#awa-signal-three-uses)"/>
+  <rect class="box" x="460" y="54" width="420" height="52" rx="10"/>
+  <text class="ta" x="478" y="78">mark</text><text class="t2" x="540" y="78">— draws it on the chart</text>
+  <rect class="box" x="460" y="118" width="420" height="52" rx="10"/>
+  <text class="ta" x="478" y="142">alert</text><text class="t2" x="540" y="142">— sends it out of the chart</text>
+  <rect class="box" x="460" y="182" width="420" height="52" rx="10"/>
+  <text class="ta" x="478" y="206">assert</text><text class="t2" x="548" y="206">— checks it as a guard</text>
+  <text class="t2" x="40" y="266">The signal never changes shape — the sink decides what the same value becomes.</text>
+</svg>

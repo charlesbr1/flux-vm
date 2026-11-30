@@ -1,0 +1,6 @@
+len = input(14, 2..200)
+on2 = input(true)
+src = input(close)
+name = input("fast", title: "Label", group: "Style")
+mode = input(["ema", "sma"], tooltip: "kind")
+dec = input(1.50d)

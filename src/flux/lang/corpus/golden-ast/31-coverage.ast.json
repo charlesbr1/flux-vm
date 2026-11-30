@@ -1,0 +1,416 @@
+{
+ "kind": "Program",
+ "from": 0,
+ "to": 306,
+ "stmts": [
+  {
+   "kind": "Effect",
+   "from": 0,
+   "to": 27,
+   "effect": "shake",
+   "target": {
+    "kind": "Ident",
+    "from": 6,
+    "to": 12,
+    "name": "target"
+   },
+   "style": [
+    {
+     "tag": "prop",
+     "prop": {
+      "from": 15,
+      "to": 25,
+      "name": "dur",
+      "value": {
+       "tag": "expr",
+       "expr": {
+        "kind": "Dur",
+        "from": 20,
+        "to": 25,
+        "raw": "100ms"
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "kind": "On",
+   "from": 28,
+   "to": 50,
+   "event": {
+    "tag": "named",
+    "name": "drag"
+   },
+   "action": {
+    "tag": "stmt",
+    "stmt": {
+     "kind": "Set",
+     "from": 39,
+     "to": 50,
+     "path": [
+      "p",
+      "x"
+     ],
+     "value": {
+      "kind": "Number",
+      "from": 49,
+      "to": 50,
+      "value": 5,
+      "raw": "5"
+     }
+    }
+   }
+  },
+  {
+   "kind": "On",
+   "from": 51,
+   "to": 68,
+   "event": {
+    "tag": "named",
+    "name": "wheel"
+   },
+   "action": {
+    "tag": "stmt",
+    "stmt": {
+     "kind": "Effect",
+     "from": 63,
+     "to": 68,
+     "effect": "pulse",
+     "target": null,
+     "style": null
+    }
+   }
+  },
+  {
+   "kind": "On",
+   "from": 69,
+   "to": 86,
+   "event": {
+    "tag": "named",
+    "name": "enter"
+   },
+   "action": {
+    "tag": "stmt",
+    "stmt": {
+     "kind": "Effect",
+     "from": 81,
+     "to": 86,
+     "effect": "flash",
+     "target": null,
+     "style": null
+    }
+   }
+  },
+  {
+   "kind": "On",
+   "from": 87,
+   "to": 104,
+   "event": {
+    "tag": "named",
+    "name": "exit"
+   },
+   "action": {
+    "tag": "stmt",
+    "stmt": {
+     "kind": "Effect",
+     "from": 98,
+     "to": 104,
+     "effect": "bounce",
+     "target": null,
+     "style": null
+    }
+   }
+  },
+  {
+   "kind": "On",
+   "from": 105,
+   "to": 127,
+   "event": {
+    "tag": "named",
+    "name": "move"
+   },
+   "action": {
+    "tag": "stmt",
+    "stmt": {
+     "kind": "Set",
+     "from": 116,
+     "to": 127,
+     "path": [
+      "p",
+      "y"
+     ],
+     "value": {
+      "kind": "Number",
+      "from": 126,
+      "to": 127,
+      "value": 2,
+      "raw": "2"
+     }
+    }
+   }
+  },
+  {
+   "kind": "Prim",
+   "from": 128,
+   "to": 143,
+   "prim": "circle",
+   "content": null,
+   "style": [
+    {
+     "tag": "prop",
+     "prop": {
+      "from": 137,
+      "to": 141,
+      "name": "r",
+      "value": {
+       "tag": "expr",
+       "expr": {
+        "kind": "Number",
+        "from": 140,
+        "to": 141,
+        "value": 4,
+        "raw": "4"
+       }
+      }
+     }
+    }
+   ],
+   "when": null
+  },
+  {
+   "kind": "Prim",
+   "from": 144,
+   "to": 159,
+   "prim": "square",
+   "content": null,
+   "style": [
+    {
+     "tag": "prop",
+     "prop": {
+      "from": 153,
+      "to": 157,
+      "name": "s",
+      "value": {
+       "tag": "expr",
+       "expr": {
+        "kind": "Number",
+        "from": 156,
+        "to": 157,
+        "value": 2,
+        "raw": "2"
+       }
+      }
+     }
+    }
+   ],
+   "when": null
+  },
+  {
+   "kind": "Prim",
+   "from": 160,
+   "to": 173,
+   "prim": "poly",
+   "content": null,
+   "style": [
+    {
+     "tag": "prop",
+     "prop": {
+      "from": 167,
+      "to": 171,
+      "name": "n",
+      "value": {
+       "tag": "expr",
+       "expr": {
+        "kind": "Number",
+        "from": 170,
+        "to": 171,
+        "value": 6,
+        "raw": "6"
+       }
+      }
+     }
+    }
+   ],
+   "when": null
+  },
+  {
+   "kind": "Prim",
+   "from": 174,
+   "to": 191,
+   "prim": "path",
+   "content": null,
+   "style": [
+    {
+     "tag": "prop",
+     "prop": {
+      "from": 181,
+      "to": 189,
+      "name": "d",
+      "value": {
+       "tag": "expr",
+       "expr": {
+        "kind": "Ident",
+        "from": 184,
+        "to": 189,
+        "name": "shape"
+       }
+      }
+     }
+    }
+   ],
+   "when": null
+  },
+  {
+   "kind": "Prim",
+   "from": 192,
+   "to": 219,
+   "prim": "svg",
+   "content": {
+    "kind": "Call",
+    "from": 196,
+    "to": 209,
+    "callee": {
+     "kind": "Ident",
+     "from": 196,
+     "to": 201,
+     "name": "asset"
+    },
+    "args": [
+     {
+      "from": 202,
+      "to": 208,
+      "label": null,
+      "value": {
+       "kind": "String",
+       "from": 202,
+       "to": 208,
+       "value": "logo"
+      }
+     }
+    ]
+   },
+   "style": [
+    {
+     "tag": "prop",
+     "prop": {
+      "from": 212,
+      "to": 217,
+      "name": "w",
+      "value": {
+       "tag": "expr",
+       "expr": {
+        "kind": "Number",
+        "from": 215,
+        "to": 217,
+        "value": 24,
+        "raw": "24"
+       }
+      }
+     }
+    }
+   ],
+   "when": null
+  },
+  {
+   "kind": "Prim",
+   "from": 220,
+   "to": 238,
+   "prim": "image",
+   "content": {
+    "kind": "Call",
+    "from": 226,
+    "to": 238,
+    "callee": {
+     "kind": "Ident",
+     "from": 226,
+     "to": 229,
+     "name": "url"
+    },
+    "args": [
+     {
+      "from": 230,
+      "to": 237,
+      "label": null,
+      "value": {
+       "kind": "String",
+       "from": 230,
+       "to": 237,
+       "value": "x.png"
+      }
+     }
+    ]
+   },
+   "style": null,
+   "when": null
+  },
+  {
+   "kind": "RecordDecl",
+   "from": 239,
+   "to": 305,
+   "vis": null,
+   "name": "Neg",
+   "fields": [
+    {
+     "from": 252,
+     "to": 281,
+     "name": "bands",
+     "kind": {
+      "tag": "name",
+      "name": "vec",
+      "args": [
+       {
+        "tag": "kind",
+        "kind": {
+         "tag": "name",
+         "name": "osc",
+         "args": [
+          {
+           "tag": "num",
+           "value": -100
+          },
+          {
+           "tag": "num",
+           "value": 100
+          }
+         ],
+         "from": 263,
+         "to": 277
+        }
+       },
+       {
+        "tag": "num",
+        "value": 4
+       }
+      ],
+      "from": 259,
+      "to": 281
+     },
+     "default_": null
+    },
+    {
+     "from": 283,
+     "to": 303,
+     "name": "off",
+     "kind": {
+      "tag": "name",
+      "name": "decimal",
+      "args": [
+       {
+        "tag": "num",
+        "value": 18
+       },
+       {
+        "tag": "num",
+        "value": -2
+       }
+      ],
+      "from": 288,
+      "to": 303
+     },
+     "default_": null
+    }
+   ]
+  }
+ ]
+}

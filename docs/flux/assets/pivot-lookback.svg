@@ -1,0 +1,30 @@
+<svg viewBox="0 0 960 300" xmlns="http://www.w3.org/2000/svg" role="img">
+  <title>valuewhen latches a pivot's price at the confirming bar, so px[1] reaches the previous pivot</title>
+  <desc>At each confirming bar, valuewhen latches the new pivot's price into the stream px. Delaying that stream by one, px[1], reaches back to the pivot before it — turning event-sampled values into a running comparison.</desc>
+  <defs>
+    <marker id="awa-pivot-lookback" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#22d3a3" fill-opacity=".85"/></marker>
+  </defs>
+  <style>
+    .t2{fill:#7f8b96;opacity:.85;font:400 12px ui-sans-serif,system-ui,sans-serif}
+    .tt{fill:#7f8b96;font:700 15px ui-sans-serif,system-ui,sans-serif}
+    .ta{fill:#17a583;font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace}
+    .axis{stroke:#7f8b96;stroke-opacity:.5;stroke-width:1}
+    .piv{fill:#22d3a3}
+    .hold{fill:none;stroke:#22d3a3;stroke-width:2.4}
+    .back{fill:none;stroke:#22d3a3;stroke-opacity:.55;stroke-width:1.6;stroke-dasharray:4 4}
+  </style>
+  <text class="tt" x="40" y="34">valuewhen latches a pivot; px[1] reaches the one before</text>
+  <line class="axis" x1="90" y1="220" x2="900" y2="220"/>
+  <text class="ta" x="90" y="244">bars →</text>
+  <!-- pivots latched into px (step-held) -->
+  <path class="hold" d="M180,170 H430 V110 H700 V150 H880"/>
+  <circle class="piv" cx="180" cy="170" r="6"/><circle class="piv" cx="430" cy="110" r="6"/><circle class="piv" cx="700" cy="150" r="6"/>
+  <text class="ta" x="150" y="160">px</text>
+  <text class="t2" x="240" y="192">confirming bar → latch new pivot</text>
+  <line class="axis" x1="430" y1="100" x2="430" y2="228" stroke-dasharray="2 3" stroke-opacity=".4"/>
+  <line class="axis" x1="700" y1="140" x2="700" y2="228" stroke-dasharray="2 3" stroke-opacity=".4"/>
+  <!-- px[1] reaching back one pivot -->
+  <path class="back" d="M700,150 C 600,60 520,60 430,110" marker-end="url(#awa-pivot-lookback)"/>
+  <text class="ta" x="520" y="66">px[1] — the previous pivot</text>
+  <text class="t2" x="40" y="280">Event-sampled values become a running comparison: the new pivot against the one before it.</text>
+</svg>

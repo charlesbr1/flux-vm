@@ -1,0 +1,86 @@
+<svg viewBox="0 0 960 434" xmlns="http://www.w3.org/2000/svg" role="img">
+  <title>The message journal, undo bounds and checkpoints</title>
+  <desc>The journal is an ordered row of message ticks, with a memoized model checkpoint at intervals. Some messages set an undo bound; undo truncates the journal to the PREVIOUS bound — not the previous message, so a drag does not come apart into micro-steps — and everything after that bound is discarded (the greyed, warn-outlined region on the right). The model at the bound is then rebuilt by re-folding forward from the NEAREST checkpoint, shown as a return arrow from the bound back to that checkpoint. Time travel truncates and re-folds; it never fabricates a model outside the trace.</desc>
+  <defs>
+    <marker id="aw-msg-journal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7f8b96" fill-opacity=".7"/>
+    </marker>
+    <marker id="awa-msg-journal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#22d3a3" fill-opacity=".9"/>
+    </marker>
+    <marker id="aww-msg-journal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#d96b76" fill-opacity=".9"/>
+    </marker>
+  </defs>
+  <style>
+    .t  { fill:#7f8b96; font:600 13px ui-sans-serif,system-ui,sans-serif; }
+    .t2 { fill:#7f8b96; opacity:.8; font:400 11.5px ui-sans-serif,system-ui,sans-serif; }
+    .tc { fill:#7f8b96; font:500 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .tt { fill:#7f8b96; font:700 15px ui-sans-serif,system-ui,sans-serif; }
+    .ta { fill:#17a583; font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .tw { fill:#c25b66; font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .box  { fill:rgba(127,139,150,.07); stroke:#7f8b96; stroke-opacity:.55; stroke-width:1.5; }
+    .boxa { fill:rgba(34,211,163,.08); stroke:#22d3a3; stroke-opacity:.8; stroke-width:1.5; }
+    .edge  { stroke:#7f8b96; stroke-opacity:.6; stroke-width:1.5; fill:none; }
+    .edgea { stroke:#22d3a3; stroke-opacity:.85; stroke-width:1.8; fill:none; }
+    .edgew { stroke:#d96b76; stroke-opacity:.85; stroke-width:1.8; fill:none; }
+    .bound { stroke:#22d3a3; stroke-opacity:.6; stroke-width:2; stroke-dasharray:3 4; }
+    .rail  { stroke:#7f8b96; stroke-opacity:.4; stroke-width:1.5; }
+    .tick  { fill:rgba(127,139,150,.14); stroke:#7f8b96; stroke-opacity:.55; stroke-width:1.3; }
+    .tickc { fill:rgba(34,211,163,.16); stroke:#22d3a3; stroke-opacity:.85; stroke-width:1.6; }
+    .tickx { fill:rgba(127,139,150,.05); stroke:#7f8b96; stroke-opacity:.28; stroke-width:1.1; stroke-dasharray:3 3; }
+    .trunc { fill:rgba(217,107,118,.06); stroke:#d96b76; stroke-opacity:.5; stroke-width:1.3; stroke-dasharray:5 4; }
+  </style>
+
+  <text class="tt" x="40" y="30">The journal — undo truncates to a bound, then re-folds from the nearest checkpoint</text>
+  <text class="t2" x="40" y="54">an ordered row of messages; a gesture sets ONE undo bound at its release, and a model is memoized at checkpoints</text>
+
+  <!-- checkpoints: a memoized model at intervals, above the spine -->
+  <rect class="boxa" x="194" y="76" width="68" height="26" rx="8"/>
+  <text class="ta" x="228" y="94" text-anchor="middle">ckpt</text>
+  <line class="edgea" x1="228" y1="102" x2="228" y2="190"/>
+  <rect class="boxa" x="428" y="76" width="68" height="26" rx="8"/>
+  <text class="ta" x="462" y="94" text-anchor="middle">ckpt</text>
+  <line class="edgea" x1="462" y1="102" x2="462" y2="190"/>
+
+  <!-- undo bounds (dashed), and the head at the right -->
+  <line class="bound" x1="345" y1="150" x2="345" y2="250"/>
+  <text class="ta" x="345" y="142" text-anchor="middle">bound</text>
+  <line class="bound" x1="579" y1="150" x2="579" y2="250"/>
+  <text class="ta" x="579" y="142" text-anchor="middle">bound</text>
+  <line class="bound" x1="813" y1="150" x2="813" y2="250"/>
+  <text class="ta" x="813" y="142" text-anchor="middle">head</text>
+
+  <!-- the truncated region: everything after the previous bound is discarded on undo -->
+  <text class="tw" x="695" y="172" text-anchor="middle">truncated on undo — discarded</text>
+  <rect class="trunc" x="584" y="186" width="222" height="48" rx="8"/>
+
+  <!-- the spine and its message ticks -->
+  <rect class="box" x="40" y="190" width="76" height="40" rx="9"/>
+  <text class="ta" x="78" y="215" text-anchor="middle">init</text>
+  <line class="rail" x1="116" y1="210" x2="806" y2="210"/>
+
+  <rect class="tick"  x="142" y="192" width="16" height="36" rx="4"/>
+  <rect class="tickc" x="220" y="192" width="16" height="36" rx="4"/>
+  <rect class="tick"  x="298" y="192" width="16" height="36" rx="4"/>
+  <rect class="tick"  x="376" y="192" width="16" height="36" rx="4"/>
+  <rect class="tickc" x="454" y="192" width="16" height="36" rx="4"/>
+  <rect class="tick"  x="532" y="192" width="16" height="36" rx="4"/>
+  <rect class="tickx" x="610" y="192" width="16" height="36" rx="4"/>
+  <rect class="tickx" x="688" y="192" width="16" height="36" rx="4"/>
+  <rect class="tickx" x="766" y="192" width="16" height="36" rx="4"/>
+
+  <!-- step 1: truncate the journal back to the previous bound -->
+  <path class="edgew" d="M809,250 H584" marker-end="url(#aww-msg-journal)"/>
+  <text class="tw" x="696" y="272" text-anchor="middle">truncate to the previous bound</text>
+
+  <!-- step 2: re-fold forward from the nearest checkpoint -->
+  <path class="edgea" d="M575,246 C540,270 500,270 466,232" marker-end="url(#awa-msg-journal)"/>
+  <text class="ta" x="516" y="290" text-anchor="middle">re-fold from here</text>
+
+  <!-- the mechanic, in words -->
+  <text class="t" x="40" y="344">undo = truncate to the previous bound, then re-fold from the nearest checkpoint</text>
+  <text class="t2" x="40" y="370">Truncating to the previous message would take a drag apart into a hundred micro-steps — a bound coalesces the gesture at its release.</text>
+  <text class="t2" x="40" y="394">Time travel rewinds and re-derives the journal; it never fabricates a model, and update stays the only producer of one.</text>
+  <text class="t2" x="40" y="418">The nearest checkpoint bounds the cost: an undo re-folds forward from it, never all the way back from init.</text>
+</svg>

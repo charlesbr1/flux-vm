@@ -1,0 +1,132 @@
+{
+ "kind": "Program",
+ "from": 0,
+ "to": 148,
+ "stmts": [
+  {
+   "kind": "Import",
+   "from": 0,
+   "to": 25,
+   "author": "acme",
+   "pkg": "wyckoff",
+   "alias": "wk"
+  },
+  {
+   "kind": "Def",
+   "from": 30,
+   "to": 51,
+   "vis": "pub",
+   "doc": null,
+   "name": "helper",
+   "params": [
+    {
+     "from": 41,
+     "to": 42,
+     "name": "x",
+     "default_": null
+    }
+   ],
+   "body": {
+    "kind": "Binary",
+    "from": 46,
+    "to": 51,
+    "op": "*",
+    "lhs": {
+     "kind": "Ident",
+     "from": 46,
+     "to": 47,
+     "name": "x"
+    },
+    "rhs": {
+     "kind": "Number",
+     "from": 50,
+     "to": 51,
+     "value": 2,
+     "raw": "2"
+    }
+   }
+  },
+  {
+   "kind": "RecordDecl",
+   "from": 60,
+   "to": 86,
+   "vis": "private",
+   "name": "Internal",
+   "fields": [
+    {
+     "from": 78,
+     "to": 84,
+     "name": "a",
+     "kind": {
+      "tag": "name",
+      "name": "num",
+      "args": null,
+      "from": 81,
+      "to": 84
+     },
+     "default_": null
+    }
+   ]
+  },
+  {
+   "kind": "Bind",
+   "from": 95,
+   "to": 106,
+   "vis": "package",
+   "pat": {
+    "tag": "ident",
+    "name": "hidden"
+   },
+   "value": {
+    "kind": "Number",
+    "from": 104,
+    "to": 106,
+    "value": 21,
+    "raw": "21"
+   }
+  },
+  {
+   "kind": "Bind",
+   "from": 111,
+   "to": 147,
+   "vis": "pub",
+   "pat": {
+    "tag": "record",
+    "fields": [
+     "exported",
+     "other"
+    ]
+   },
+   "value": {
+    "kind": "Call",
+    "from": 131,
+    "to": 147,
+    "callee": {
+     "kind": "Ident",
+     "from": 131,
+     "to": 137,
+     "name": "pairOf"
+    },
+    "args": [
+     {
+      "from": 138,
+      "to": 146,
+      "label": null,
+      "value": {
+       "kind": "Member",
+       "from": 138,
+       "to": 146,
+       "receiver": {
+        "kind": "Ident",
+        "from": 138,
+        "to": 140,
+        "name": "wk"
+       },
+       "field": "thing"
+      }
+     }
+    ]
+   }
+  }
+ ]
+}

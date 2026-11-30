@@ -1,0 +1,94 @@
+<svg viewBox="0 0 960 650" xmlns="http://www.w3.org/2000/svg" role="img">
+  <title>The seven guarantees, each wired to the blocking machine check that enforces it</title>
+  <desc>Seven rows. Each row pairs one guarantee on the left with the blocking machine check that enforces it on the right. Totality is enforced by const-folded bounds and a graph-size budget, ErrTotal at compile time. Causality, no-repaint, is enforced by past-only delays and closed-unit resampling, ErrCausal, with every feedback cycle crossing a unit delay. Byte-determinism is enforced by pinned routines, a fixed reduction order and canonical na, checked by the I7 gate at every compilation. Dimensional soundness is enforced by the kind lattice and the operator algebra, enumerated and machine-checked per family. The firewall is enforced by a static dependency check, ErrFirewall. Capability security is enforced by compile-time rejection of an ungranted request, ErrCapDenied, plus a model-checked capability monitor. Verified optimization is enforced by translation validation against the unoptimized graph, bit for bit, at every compilation. Every check is blocking; only the cost-model bench is advisory.</desc>
+  <defs>
+    <marker id="awa-guarantees-seven-checks" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#22d3a3" fill-opacity=".9"/>
+    </marker>
+  </defs>
+  <style>
+    .t  { fill:#7f8b96; font:600 13px ui-sans-serif,system-ui,sans-serif; }
+    .t2 { fill:#7f8b96; opacity:.8; font:400 11.5px ui-sans-serif,system-ui,sans-serif; }
+    .tc { fill:#7f8b96; font:500 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .tt { fill:#7f8b96; font:700 15px ui-sans-serif,system-ui,sans-serif; }
+    .ta { fill:#17a583; font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .tw { fill:#c25b66; font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .box  { fill:rgba(127,139,150,.07); stroke:#7f8b96; stroke-opacity:.55; stroke-width:1.5; }
+    .boxa { fill:rgba(34,211,163,.08); stroke:#22d3a3; stroke-opacity:.8; stroke-width:1.5; }
+    .boxw { fill:rgba(217,107,118,.07); stroke:#d96b76; stroke-opacity:.7; stroke-width:1.5; }
+    .edge  { stroke:#7f8b96; stroke-opacity:.6; stroke-width:1.5; fill:none; }
+    .edgea { stroke:#22d3a3; stroke-opacity:.85; stroke-width:1.8; fill:none; }
+    .edgew { stroke:#d96b76; stroke-opacity:.8; stroke-width:1.6; fill:none; stroke-dasharray:6 4; }
+  </style>
+
+  <text class="tt" x="40" y="34">Seven guarantees, seven blocking machine checks</text>
+  <text class="t2" x="40" y="56">A guarantee whose only enforcement is a promise in a document is not a guarantee.</text>
+
+  <text class="t" x="40" y="88">the guarantee</text>
+  <text class="t" x="504" y="88">the blocking machine check</text>
+
+  <!-- row 1 · Totality -->
+  <rect class="box" x="40" y="104" width="330" height="60" rx="10"/>
+  <text class="t"  x="56" y="129">Totality</text>
+  <text class="t2" x="56" y="149">every program terminates; cost per step known</text>
+  <path class="edgea" d="M374,134 H496" marker-end="url(#awa-guarantees-seven-checks)"/>
+  <rect class="boxa" x="504" y="104" width="416" height="60" rx="10"/>
+  <text class="tc" x="520" y="129">const-folded bounds; a graph-size budget</text>
+  <text class="ta" x="520" y="149">[ErrTotal] at compile time</text>
+
+  <!-- row 2 · Causality (no-repaint) -->
+  <rect class="box" x="40" y="176" width="330" height="60" rx="10"/>
+  <text class="t"  x="56" y="201">Causality (no-repaint)</text>
+  <text class="t2" x="56" y="221">a value, once produced for a step, never changes</text>
+  <path class="edgea" d="M374,206 H496" marker-end="url(#awa-guarantees-seven-checks)"/>
+  <rect class="boxa" x="504" y="176" width="416" height="60" rx="10"/>
+  <text class="tc" x="520" y="201">past-only delays; closed-unit resampling</text>
+  <text class="ta" x="520" y="221">[ErrCausal] — every cycle crosses a unit delay</text>
+
+  <!-- row 3 · Byte-determinism -->
+  <rect class="box" x="40" y="248" width="330" height="60" rx="10"/>
+  <text class="t"  x="56" y="273">Byte-determinism</text>
+  <text class="t2" x="56" y="293">same program, same data: same bytes everywhere</text>
+  <path class="edgea" d="M374,278 H496" marker-end="url(#awa-guarantees-seven-checks)"/>
+  <rect class="boxa" x="504" y="248" width="416" height="60" rx="10"/>
+  <text class="tc" x="520" y="273">pinned routines; fixed reduction order; canonical na</text>
+  <text class="ta" x="520" y="293">the I7 gate, at every compilation</text>
+
+  <!-- row 4 · Dimensional soundness -->
+  <rect class="box" x="40" y="320" width="330" height="60" rx="10"/>
+  <text class="t"  x="56" y="345">Dimensional soundness</text>
+  <text class="t2" x="56" y="365">meaningless arithmetic does not compile</text>
+  <path class="edgea" d="M374,350 H496" marker-end="url(#awa-guarantees-seven-checks)"/>
+  <rect class="boxa" x="504" y="320" width="416" height="60" rx="10"/>
+  <text class="tc" x="520" y="345">the kind lattice and the operator algebra</text>
+  <text class="ta" x="520" y="365">enumerated and machine-checked per family</text>
+
+  <!-- row 5 · The firewall -->
+  <rect class="box" x="40" y="392" width="330" height="60" rx="10"/>
+  <text class="t"  x="56" y="417">The firewall</text>
+  <text class="t2" x="56" y="437">presentation reads analysis — never the reverse</text>
+  <path class="edgea" d="M374,422 H496" marker-end="url(#awa-guarantees-seven-checks)"/>
+  <rect class="boxa" x="504" y="392" width="416" height="60" rx="10"/>
+  <text class="tc" x="520" y="417">a static dependency check</text>
+  <text class="ta" x="520" y="437">[ErrFirewall] at compile time</text>
+
+  <!-- row 6 · Capability security -->
+  <rect class="box" x="40" y="464" width="330" height="60" rx="10"/>
+  <text class="t"  x="56" y="489">Capability security</text>
+  <text class="t2" x="56" y="509">no ambient authority; effects are inert data</text>
+  <path class="edgea" d="M374,494 H496" marker-end="url(#awa-guarantees-seven-checks)"/>
+  <rect class="boxa" x="504" y="464" width="416" height="60" rx="10"/>
+  <text class="tc" x="520" y="489">compile-time rejection of an ungranted request</text>
+  <text class="ta" x="520" y="509">[ErrCapDenied] · a model-checked capability monitor</text>
+
+  <!-- row 7 · Verified optimization -->
+  <rect class="box" x="40" y="536" width="330" height="60" rx="10"/>
+  <text class="t"  x="56" y="561">Verified optimization</text>
+  <text class="t2" x="56" y="581">the optimizer cannot ship a wrong value</text>
+  <path class="edgea" d="M374,566 H496" marker-end="url(#awa-guarantees-seven-checks)"/>
+  <rect class="boxa" x="504" y="536" width="416" height="60" rx="10"/>
+  <text class="tc" x="520" y="561">translation validation against the unoptimized graph</text>
+  <text class="ta" x="520" y="581">bit for bit, at every compilation</text>
+
+  <text class="t2" x="40" y="628">Every check is blocking — a failing check stops the compile; only the cost-model bench is advisory.</text>
+</svg>

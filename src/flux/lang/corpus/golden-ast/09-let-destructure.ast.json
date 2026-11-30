@@ -1,0 +1,175 @@
+{
+ "kind": "Program",
+ "from": 0,
+ "to": 106,
+ "stmts": [
+  {
+   "kind": "Bind",
+   "from": 0,
+   "to": 33,
+   "vis": null,
+   "pat": {
+    "tag": "ident",
+    "name": "r"
+   },
+   "value": {
+    "kind": "Let",
+    "from": 4,
+    "to": 33,
+    "pat": {
+     "tag": "ident",
+     "name": "x"
+    },
+    "value": {
+     "kind": "Binary",
+     "from": 12,
+     "to": 24,
+     "op": "-",
+     "lhs": {
+      "kind": "Ident",
+      "from": 12,
+      "to": 17,
+      "name": "close"
+     },
+     "rhs": {
+      "kind": "Ident",
+      "from": 20,
+      "to": 24,
+      "name": "open"
+     }
+    },
+    "body": {
+     "kind": "Binary",
+     "from": 28,
+     "to": 33,
+     "op": "*",
+     "lhs": {
+      "kind": "Ident",
+      "from": 28,
+      "to": 29,
+      "name": "x"
+     },
+     "rhs": {
+      "kind": "Ident",
+      "from": 32,
+      "to": 33,
+      "name": "x"
+     }
+    }
+   }
+  },
+  {
+   "kind": "Bind",
+   "from": 34,
+   "to": 71,
+   "vis": null,
+   "pat": {
+    "tag": "record",
+    "fields": [
+     "upper",
+     "lower"
+    ]
+   },
+   "value": {
+    "kind": "Call",
+    "from": 51,
+    "to": 71,
+    "callee": {
+     "kind": "Ident",
+     "from": 51,
+     "to": 60,
+     "name": "bollinger"
+    },
+    "args": [
+     {
+      "from": 61,
+      "to": 66,
+      "label": null,
+      "value": {
+       "kind": "Ident",
+       "from": 61,
+       "to": 66,
+       "name": "close"
+      }
+     },
+     {
+      "from": 68,
+      "to": 70,
+      "label": null,
+      "value": {
+       "kind": "Number",
+       "from": 68,
+       "to": 70,
+       "value": 20,
+       "raw": "20"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "kind": "Bind",
+   "from": 72,
+   "to": 105,
+   "vis": null,
+   "pat": {
+    "tag": "ident",
+    "name": "d"
+   },
+   "value": {
+    "kind": "Let",
+    "from": 76,
+    "to": 105,
+    "pat": {
+     "tag": "record",
+     "fields": [
+      "a",
+      "b"
+     ]
+    },
+    "value": {
+     "kind": "Call",
+     "from": 89,
+     "to": 96,
+     "callee": {
+      "kind": "Ident",
+      "from": 89,
+      "to": 93,
+      "name": "pair"
+     },
+     "args": [
+      {
+       "from": 94,
+       "to": 95,
+       "label": null,
+       "value": {
+        "kind": "Ident",
+        "from": 94,
+        "to": 95,
+        "name": "x"
+       }
+      }
+     ]
+    },
+    "body": {
+     "kind": "Binary",
+     "from": 100,
+     "to": 105,
+     "op": "-",
+     "lhs": {
+      "kind": "Ident",
+      "from": 100,
+      "to": 101,
+      "name": "a"
+     },
+     "rhs": {
+      "kind": "Ident",
+      "from": 104,
+      "to": 105,
+      "name": "b"
+     }
+    }
+   }
+  }
+ ]
+}

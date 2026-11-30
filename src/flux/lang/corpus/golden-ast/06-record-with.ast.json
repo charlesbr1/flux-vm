@@ -1,0 +1,123 @@
+{
+ "kind": "Program",
+ "from": 0,
+ "to": 49,
+ "stmts": [
+  {
+   "kind": "Bind",
+   "from": 0,
+   "to": 16,
+   "vis": null,
+   "pat": {
+    "tag": "ident",
+    "name": "m"
+   },
+   "value": {
+    "kind": "Record",
+    "from": 4,
+    "to": 16,
+    "fields": [
+     {
+      "from": 5,
+      "to": 9,
+      "name": "a",
+      "value": {
+       "kind": "Number",
+       "from": 8,
+       "to": 9,
+       "value": 1,
+       "raw": "1"
+      }
+     },
+     {
+      "from": 11,
+      "to": 15,
+      "name": "b",
+      "value": {
+       "kind": "Number",
+       "from": 14,
+       "to": 15,
+       "value": 2,
+       "raw": "2"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "kind": "Bind",
+   "from": 17,
+   "to": 34,
+   "vis": null,
+   "pat": {
+    "tag": "ident",
+    "name": "y"
+   },
+   "value": {
+    "kind": "With",
+    "from": 21,
+    "to": 34,
+    "receiver": {
+     "kind": "Ident",
+     "from": 21,
+     "to": 22,
+     "name": "m"
+    },
+    "fields": [
+     {
+      "from": 29,
+      "to": 33,
+      "name": "a",
+      "value": {
+       "kind": "Number",
+       "from": 32,
+       "to": 33,
+       "value": 3,
+       "raw": "3"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "kind": "Bind",
+   "from": 35,
+   "to": 48,
+   "vis": null,
+   "pat": {
+    "tag": "ident",
+    "name": "z"
+   },
+   "value": {
+    "kind": "Binary",
+    "from": 39,
+    "to": 48,
+    "op": "+",
+    "lhs": {
+     "kind": "Member",
+     "from": 39,
+     "to": 42,
+     "receiver": {
+      "kind": "Ident",
+      "from": 39,
+      "to": 40,
+      "name": "y"
+     },
+     "field": "a"
+    },
+    "rhs": {
+     "kind": "Member",
+     "from": 45,
+     "to": 48,
+     "receiver": {
+      "kind": "Ident",
+      "from": 45,
+      "to": 46,
+      "name": "m"
+     },
+     "field": "b"
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,75 @@
+<svg viewBox="0 0 960 430" xmlns="http://www.w3.org/2000/svg" role="img">
+  <title>The draw-list chain and the three signal classes</title>
+  <desc>A scene compiles once into a bounded deterministic draw-list serialized in linear memory. The host decodes it, sanitizes it and paints it — as vector output for crisp two-dimensional rendering, or on the GPU for three-dimensional scenes. Signals are classified and routed: static signals are cached and cost nothing; per-bar signals go to pre-allocated buffers and are instanced; per-frame time-only signals are handed to the host compositor and cost zero JavaScript per frame. Three budgets — operations, instances and worst-case GPU work — are const-folded and checked at compile time.</desc>
+  <defs>
+    <marker id="awa-drawlist-chain" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#22d3a3" fill-opacity=".9"/>
+    </marker>
+    <marker id="aw-drawlist-chain" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7f8b96" fill-opacity=".7"/>
+    </marker>
+  </defs>
+  <style>
+    .t  { fill:#7f8b96; font:600 13px ui-sans-serif,system-ui,sans-serif; }
+    .t2 { fill:#7f8b96; opacity:.8; font:400 11.5px ui-sans-serif,system-ui,sans-serif; }
+    .tc { fill:#7f8b96; font:500 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .tt { fill:#7f8b96; font:700 15px ui-sans-serif,system-ui,sans-serif; }
+    .ta { fill:#17a583; font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .box  { fill:rgba(127,139,150,.07); stroke:#7f8b96; stroke-opacity:.55; stroke-width:1.5; }
+    .boxa { fill:rgba(34,211,163,.08); stroke:#22d3a3; stroke-opacity:.8; stroke-width:1.5; }
+    .edgea { stroke:#22d3a3; stroke-opacity:.85; stroke-width:1.8; fill:none; }
+    .edge  { stroke:#7f8b96; stroke-opacity:.6; stroke-width:1.5; fill:none; }
+  </style>
+
+  <text class="tt" x="40" y="30">The draw-list chain — the module computes, the host paints</text>
+
+  <!-- chain -->
+  <rect class="boxa" x="40" y="60" width="180" height="52" rx="10"/>
+  <text class="ta" x="130" y="84" text-anchor="middle">scene{…} : ui</text>
+  <text class="t2" x="130" y="102" text-anchor="middle">a pure function of the Model</text>
+
+  <rect class="boxa" x="234" y="60" width="252" height="52" rx="10"/>
+  <text class="ta" x="360" y="84" text-anchor="middle">draw-list</text>
+  <text class="t2" x="360" y="102" text-anchor="middle">bounded · deterministic · linear memory</text>
+
+  <rect class="box" x="500" y="60" width="180" height="52" rx="10"/>
+  <text class="tc" x="590" y="84" text-anchor="middle">host: decode</text>
+  <text class="t2" x="590" y="102" text-anchor="middle">+ sanitize</text>
+
+  <rect class="box" x="720" y="60" width="200" height="52" rx="10"/>
+  <text class="tc" x="820" y="84" text-anchor="middle">paint</text>
+  <text class="t2" x="820" y="102" text-anchor="middle">vector for 2-D · GPU for 3-D</text>
+
+  <path class="edgea" d="M220,86 H230" marker-end="url(#awa-drawlist-chain)"/>
+  <path class="edgea" d="M486,86 H496" marker-end="url(#awa-drawlist-chain)"/>
+  <path class="edge" d="M680,86 H716" marker-end="url(#aw-drawlist-chain)"/>
+
+  <text class="t2" x="40" y="140">the module never touches a Web API — it produces geometry, never pixels</text>
+
+  <!-- three classes -->
+  <rect class="box" x="40" y="170" width="280" height="110" rx="10"/>
+  <text class="t" x="58" y="196">static</text>
+  <text class="tc" x="58" y="220">stroke: token.grid</text>
+  <text class="t2" x="58" y="244">cached — never recomputed</text>
+  <text class="ta" x="58" y="268">cost per frame: 0</text>
+
+  <rect class="boxa" x="340" y="170" width="280" height="110" rx="10"/>
+  <text class="t" x="358" y="196">per-bar</text>
+  <text class="tc" x="358" y="220">at: (bar.i, ema(close,20))</text>
+  <text class="t2" x="358" y="244">pre-allocated buffers; identical</text>
+  <text class="t2" x="358" y="262">shapes are INSTANCED</text>
+  <text class="ta" x="358" y="280">cost: O(Δ bars)</text>
+
+  <rect class="box" x="640" y="170" width="280" height="110" rx="10"/>
+  <text class="t" x="658" y="196">per-frame, time-only</text>
+  <text class="tc" x="658" y="220">glow: throb(0.4)</text>
+  <text class="t2" x="658" y="244">handed to the host compositor</text>
+  <text class="ta" x="658" y="268">cost per frame: 0 JavaScript</text>
+
+  <!-- budgets -->
+  <rect class="boxa" x="40" y="310" width="880" height="60" rx="10"/>
+  <text class="t" x="60" y="334">three budgets — const-folded, checked AT COMPILE TIME</text>
+  <text class="t2" x="60" y="356">draw-list OPS  ·  INSTANCES (a `repeat n` = one op, n instances)  ·  worst-case GPU WORK — exceeding any of them is `[ErrSceneBudget]`</text>
+
+  <text class="t2" x="40" y="404">Never an out-of-memory, never a device reset: a scene that would not fit does not compile.</text>
+</svg>

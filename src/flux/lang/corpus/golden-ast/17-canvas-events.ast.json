@@ -1,0 +1,426 @@
+{
+ "kind": "Program",
+ "from": 0,
+ "to": 276,
+ "stmts": [
+  {
+   "kind": "On",
+   "from": 0,
+   "to": 53,
+   "event": {
+    "tag": "named",
+    "name": "click"
+   },
+   "action": {
+    "tag": "stmt",
+    "stmt": {
+     "kind": "Group",
+     "from": 12,
+     "to": 53,
+     "body": [
+      {
+       "tag": "stmt",
+       "stmt": {
+        "kind": "Prim",
+        "from": 20,
+        "to": 51,
+        "prim": "dot",
+        "content": null,
+        "style": [
+         {
+          "tag": "prop",
+          "prop": {
+           "from": 26,
+           "to": 43,
+           "name": "at",
+           "value": {
+            "tag": "expr",
+            "expr": {
+             "kind": "Paren",
+             "from": 29,
+             "to": 43,
+             "items": [
+              {
+               "from": 30,
+               "to": 35,
+               "value": {
+                "kind": "Member",
+                "from": 30,
+                "to": 35,
+                "receiver": {
+                 "kind": "Ident",
+                 "from": 30,
+                 "to": 33,
+                 "name": "bar"
+                },
+                "field": "i"
+               },
+               "rangeTo": null
+              },
+              {
+               "from": 37,
+               "to": 42,
+               "value": {
+                "kind": "Ident",
+                "from": 37,
+                "to": 42,
+                "name": "close"
+               },
+               "rangeTo": null
+              }
+             ]
+            }
+           }
+          }
+         },
+         {
+          "tag": "prop",
+          "prop": {
+           "from": 45,
+           "to": 49,
+           "name": "r",
+           "value": {
+            "tag": "expr",
+            "expr": {
+             "kind": "Number",
+             "from": 48,
+             "to": 49,
+             "value": 4,
+             "raw": "4"
+            }
+           }
+          }
+         }
+        ],
+        "when": null
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "kind": "On",
+   "from": 54,
+   "to": 113,
+   "event": {
+    "tag": "every",
+    "approx": false,
+    "operand": {
+     "kind": "Span",
+     "from": 63,
+     "to": 69,
+     "raw": "1 bars"
+    }
+   },
+   "action": {
+    "tag": "stmt",
+    "stmt": {
+     "kind": "Spawn",
+     "from": 74,
+     "to": 113,
+     "mode": {
+      "tag": "spawn"
+     },
+     "prim": {
+      "kind": "Prim",
+      "from": 74,
+      "to": 113,
+      "prim": "ring",
+      "content": null,
+      "style": [
+       {
+        "tag": "prop",
+        "prop": {
+         "from": 87,
+         "to": 95,
+         "name": "r",
+         "value": {
+          "tag": "pair",
+          "pair": {
+           "from": 90,
+           "to": 95,
+           "from_": {
+            "kind": "Number",
+            "from": 90,
+            "to": 91,
+            "value": 6,
+            "raw": "6"
+           },
+           "to_": {
+            "kind": "Number",
+            "from": 93,
+            "to": 95,
+            "value": 24,
+            "raw": "24"
+           }
+          }
+         }
+        }
+       },
+       {
+        "tag": "prop",
+        "prop": {
+         "from": 97,
+         "to": 111,
+         "name": "life",
+         "value": {
+          "tag": "expr",
+          "expr": {
+           "kind": "Span",
+           "from": 103,
+           "to": 111,
+           "raw": "200 bars"
+          }
+         }
+        }
+       }
+      ],
+      "when": null
+     }
+    }
+   }
+  },
+  {
+   "kind": "On",
+   "from": 114,
+   "to": 140,
+   "event": {
+    "tag": "every",
+    "approx": true,
+    "operand": {
+     "kind": "Dur",
+     "from": 125,
+     "to": 130,
+     "raw": "500ms"
+    }
+   },
+   "action": {
+    "tag": "stmt",
+    "stmt": {
+     "kind": "Effect",
+     "from": 135,
+     "to": 140,
+     "effect": "pulse",
+     "target": null,
+     "style": null
+    }
+   }
+  },
+  {
+   "kind": "On",
+   "from": 141,
+   "to": 168,
+   "event": {
+    "tag": "named",
+    "name": "hover"
+   },
+   "action": {
+    "tag": "stmt",
+    "stmt": {
+     "kind": "Set",
+     "from": 153,
+     "to": 168,
+     "path": [
+      "p",
+      "glow"
+     ],
+     "value": {
+      "kind": "Number",
+      "from": 166,
+      "to": 168,
+      "value": 16,
+      "raw": "16"
+     }
+    }
+   }
+  },
+  {
+   "kind": "On",
+   "from": 169,
+   "to": 230,
+   "event": {
+    "tag": "cond",
+    "cond": {
+     "kind": "Binary",
+     "from": 172,
+     "to": 202,
+     "op": ">",
+     "lhs": {
+      "kind": "Ident",
+      "from": 172,
+      "to": 177,
+      "name": "close"
+     },
+     "rhs": {
+      "kind": "Index",
+      "from": 180,
+      "to": 202,
+      "receiver": {
+       "kind": "Call",
+       "from": 180,
+       "to": 199,
+       "callee": {
+        "kind": "Ident",
+        "from": 180,
+        "to": 187,
+        "name": "highest"
+       },
+       "args": [
+        {
+         "from": 188,
+         "to": 193,
+         "label": null,
+         "value": {
+          "kind": "Ident",
+          "from": 188,
+          "to": 193,
+          "name": "close"
+         }
+        },
+        {
+         "from": 195,
+         "to": 198,
+         "label": null,
+         "value": {
+          "kind": "Number",
+          "from": 195,
+          "to": 198,
+          "value": 250,
+          "raw": "250"
+         }
+        }
+       ]
+      },
+      "index": {
+       "kind": "Number",
+       "from": 200,
+       "to": 201,
+       "value": 1,
+       "raw": "1"
+      }
+     }
+    }
+   },
+   "action": {
+    "tag": "stmt",
+    "stmt": {
+     "kind": "Spawn",
+     "from": 206,
+     "to": 230,
+     "mode": {
+      "tag": "burst",
+      "count": {
+       "kind": "Number",
+       "from": 212,
+       "to": 214,
+       "value": 40,
+       "raw": "40"
+      }
+     },
+     "prim": {
+      "kind": "Prim",
+      "from": 206,
+      "to": 230,
+      "prim": "dot",
+      "content": null,
+      "style": [
+       {
+        "tag": "prop",
+        "prop": {
+         "from": 222,
+         "to": 228,
+         "name": "vel",
+         "value": {
+          "tag": "expr",
+          "expr": {
+           "kind": "Number",
+           "from": 227,
+           "to": 228,
+           "value": 3,
+           "raw": "3"
+          }
+         }
+        }
+       }
+      ],
+      "when": null
+     }
+    }
+   }
+  },
+  {
+   "kind": "Spawn",
+   "from": 231,
+   "to": 275,
+   "mode": {
+    "tag": "rate",
+    "rate": {
+     "kind": "Binary",
+     "from": 241,
+     "to": 258,
+     "op": "*",
+     "lhs": {
+      "kind": "Call",
+      "from": 241,
+      "to": 253,
+      "callee": {
+       "kind": "Ident",
+       "from": 241,
+       "to": 245,
+       "name": "norm"
+      },
+      "args": [
+       {
+        "from": 246,
+        "to": 252,
+        "label": null,
+        "value": {
+         "kind": "Ident",
+         "from": 246,
+         "to": 252,
+         "name": "volume"
+        }
+       }
+      ]
+     },
+     "rhs": {
+      "kind": "Number",
+      "from": 256,
+      "to": 258,
+      "value": 40,
+      "raw": "40"
+     }
+    }
+   },
+   "prim": {
+    "kind": "Prim",
+    "from": 231,
+    "to": 275,
+    "prim": "dot",
+    "content": null,
+    "style": [
+     {
+      "tag": "prop",
+      "prop": {
+       "from": 266,
+       "to": 273,
+       "name": "size",
+       "value": {
+        "tag": "expr",
+        "expr": {
+         "kind": "Number",
+         "from": 272,
+         "to": 273,
+         "value": 2,
+         "raw": "2"
+        }
+       }
+      }
+     }
+    ],
+    "when": null
+   }
+  }
+ ]
+}

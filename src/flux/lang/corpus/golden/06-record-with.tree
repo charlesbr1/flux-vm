@@ -1,0 +1,31 @@
+Program
+  DeclStmt
+    BindStmt
+      Ident "m"
+      RecordLit
+        FieldAssign
+          Ident "a"
+          Number "1"
+        FieldAssign
+          Ident "b"
+          Number "2"
+  DeclStmt
+    BindStmt
+      Ident "y"
+      WithExpr
+        Ident "m"
+        with "with"
+        RecordUpdateBody
+          FieldAssign
+            Ident "a"
+            Number "3"
+  DeclStmt
+    BindStmt
+      Ident "z"
+      AddExpr
+        MemberExpr
+          Ident "y"
+          Ident "a"
+        MemberExpr
+          Ident "m"
+          Ident "b"

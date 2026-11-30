@@ -1,0 +1,28 @@
+Program
+  PlotStmt
+    plot "plot"
+    IfExpr
+      if "if"
+      CmpExpr
+        Ident "close"
+        Ident "open"
+      then "then"
+      Number "1"
+      else "else"
+      Number "0"
+  DeclStmt
+    BindStmt
+      Ident "r"
+      IfExpr
+        if "if"
+        Ident "a"
+        then "then"
+        IfExpr
+          if "if"
+          Ident "b"
+          then "then"
+          Number "1"
+          else "else"
+          Number "2"
+        else "else"
+        Number "3"

@@ -1,0 +1,47 @@
+Program
+  DeclStmt
+    BindStmt
+      Ident "prev"
+      IndexExpr
+        Ident "close"
+        Number "1"
+  DeclStmt
+    BindStmt
+      Ident "htf"
+      ClockExpr
+        CallExpr
+          Ident "ema"
+          Ident "close"
+          Number "50"
+        String "\"1d\""
+  DeclStmt
+    BindStmt
+      Ident "lower"
+      ClockExpr
+        CallExpr
+          Ident "sma"
+          Ident "close"
+          Number "9"
+        Ident "tf"
+        String "\"4h\""
+  DeclStmt
+    BindStmt
+      Ident "paren"
+      ClockExpr
+        Ident "close"
+        CallExpr
+          Ident "clockOf"
+          Ident "x"
+  DeclStmt
+    BindStmt
+      Ident "chain"
+      MemberExpr
+        ClockExpr
+          IndexExpr
+            CallExpr
+              Ident "bollinger"
+              Ident "close"
+              Number "20"
+            Number "1"
+          String "\"1d\""
+        Ident "upper"

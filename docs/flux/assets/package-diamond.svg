@@ -1,0 +1,69 @@
+<svg viewBox="0 0 960 400" xmlns="http://www.w3.org/2000/svg" role="img">
+  <title>The dependency diamond, dissolved by content addressing</title>
+  <desc>In a version-based system, an application that depends on two libraries which in turn depend on two different versions of a third must resolve the conflict, and something must give. In Flux a dependency reference is an exact content hash, so the two versions are two distinct linked units that coexist. There is no version to select and therefore no conflict to resolve. The monomorphic type discipline makes this safe: a record exported by one version and one exported by the other are two distinct types, so a value of one can never be passed where the other is expected.</desc>
+  <defs>
+    <marker id="awa-package-diamond" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#22d3a3" fill-opacity=".9"/>
+    </marker>
+    <marker id="aww-package-diamond" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#d96b76" fill-opacity=".9"/>
+    </marker>
+  </defs>
+  <style>
+    .t  { fill:#7f8b96; font:600 13px ui-sans-serif,system-ui,sans-serif; }
+    .t2 { fill:#7f8b96; opacity:.8; font:400 11.5px ui-sans-serif,system-ui,sans-serif; }
+    .tc { fill:#7f8b96; font:500 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .tt { fill:#7f8b96; font:700 15px ui-sans-serif,system-ui,sans-serif; }
+    .ta { fill:#17a583; font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .tw { fill:#c25b66; font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .box  { fill:rgba(127,139,150,.07); stroke:#7f8b96; stroke-opacity:.55; stroke-width:1.5; }
+    .boxa { fill:rgba(34,211,163,.08); stroke:#22d3a3; stroke-opacity:.8; stroke-width:1.5; }
+    .boxw { fill:rgba(217,107,118,.07); stroke:#d96b76; stroke-opacity:.7; stroke-width:1.5; }
+    .edgea { stroke:#22d3a3; stroke-opacity:.85; stroke-width:1.6; fill:none; }
+    .edgew { stroke:#d96b76; stroke-opacity:.8; stroke-width:1.6; fill:none; stroke-dasharray:6 4; }
+  </style>
+
+  <text class="tt" x="40" y="30">The diamond is not solved — it does not arise</text>
+
+  <!-- version world -->
+  <rect class="boxw" x="40" y="60" width="400" height="230" rx="10"/>
+  <text class="tw" x="60" y="86">with VERSION RANGES</text>
+  <rect class="box" x="180" y="100" width="90" height="32" rx="8"/>
+  <text class="tc" x="225" y="121" text-anchor="middle">app</text>
+  <rect class="box" x="90" y="164" width="90" height="32" rx="8"/>
+  <text class="tc" x="135" y="185" text-anchor="middle">A</text>
+  <rect class="box" x="270" y="164" width="90" height="32" rx="8"/>
+  <text class="tc" x="315" y="185" text-anchor="middle">B</text>
+  <rect class="boxw" x="180" y="228" width="90" height="32" rx="8"/>
+  <text class="tw" x="225" y="249" text-anchor="middle">C@ ?</text>
+  <path class="edgew" d="M200,132 L150,160" marker-end="url(#aww-package-diamond)"/>
+  <path class="edgew" d="M250,132 L300,160" marker-end="url(#aww-package-diamond)"/>
+  <path class="edgew" d="M150,196 L205,224" marker-end="url(#aww-package-diamond)"/>
+  <path class="edgew" d="M300,196 L245,224" marker-end="url(#aww-package-diamond)"/>
+  <text class="t2" x="60" y="280">A wants C 1.2, B wants C 2.0 — something must give</text>
+
+  <!-- hash world -->
+  <rect class="boxa" x="520" y="60" width="400" height="230" rx="10"/>
+  <text class="ta" x="540" y="86">with CONTENT HASHES</text>
+  <rect class="box" x="660" y="100" width="90" height="32" rx="8"/>
+  <text class="tc" x="705" y="121" text-anchor="middle">app</text>
+  <rect class="box" x="570" y="164" width="90" height="32" rx="8"/>
+  <text class="tc" x="615" y="185" text-anchor="middle">A</text>
+  <rect class="box" x="750" y="164" width="90" height="32" rx="8"/>
+  <text class="tc" x="795" y="185" text-anchor="middle">B</text>
+  <rect class="boxa" x="546" y="228" width="120" height="32" rx="8"/>
+  <text class="ta" x="606" y="249" text-anchor="middle">C @ hash-x</text>
+  <rect class="boxa" x="740" y="228" width="120" height="32" rx="8"/>
+  <text class="ta" x="800" y="249" text-anchor="middle">C @ hash-y</text>
+  <path class="edgea" d="M680,132 L630,160" marker-end="url(#awa-package-diamond)"/>
+  <path class="edgea" d="M730,132 L780,160" marker-end="url(#awa-package-diamond)"/>
+  <path class="edgea" d="M612,196 L608,224" marker-end="url(#awa-package-diamond)"/>
+  <path class="edgea" d="M798,196 L800,224" marker-end="url(#awa-package-diamond)"/>
+  <text class="t2" x="540" y="280">two distinct linked units — no version to select, no conflict</text>
+
+  <!-- why safe -->
+  <rect class="box" x="40" y="312" width="880" height="70" rx="10"/>
+  <text class="t" x="60" y="336">why coexistence is SAFE, not merely possible</text>
+  <text class="t2" x="60" y="358">Exports are monomorphic: a record from `C@hash-x` and one from `C@hash-y` are two DISTINCT types. Passing one where the other</text>
+  <text class="t2" x="60" y="374">is expected is `[ErrField]` at compile time — by inference, not by convention. And the shared sub-graphs are still shared, by CSE.</text>
+</svg>

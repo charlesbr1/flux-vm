@@ -1,0 +1,267 @@
+Program
+  LineComment "// F/β — motifs PROFONDS, verrouillés en forme d'arbre et de valeurs."
+  LineComment "// La charge d'un ctorPat est un MOTIF récursif (lecture sémantique §4.1.2 à chaque"
+  LineComment "// profondeur) ; l'alternance à charge s'unifie par liaisons (mêmes noms, kinds identiques,"
+  LineComment "// la garde les voit) ; le na DE CHARGE n'est pas crédité par la totalité (doctrine"
+  LineComment "// résiduelle R9) mais son bras est EFFECTIF au runtime. Tout match ici est TOTAL — le"
+  LineComment "// témoin (« motif non couvert : « W(B) » ») ne parle que dans les lois match-deep."
+  DeclStmt
+    VariantDecl
+      variant "variant"
+      Ident "In"
+      VariantBody
+        CtorDecl
+          Ident "A"
+        CtorDecl
+          Ident "B"
+  DeclStmt
+    VariantDecl
+      variant "variant"
+      Ident "Out"
+      VariantBody
+        CtorDecl
+          Ident "W"
+          CtorField
+            Ident "i"
+            KindExpr
+              Ident "In"
+        CtorDecl
+          Ident "Z"
+  DeclStmt
+    VariantDecl
+      variant "variant"
+      Ident "Pay"
+      VariantBody
+        CtorDecl
+          Ident "S"
+          CtorField
+            Ident "x"
+            KindExpr
+              Ident "num"
+        CtorDecl
+          Ident "N"
+  DeclStmt
+    VariantDecl
+      variant "variant"
+      Ident "Duo"
+      VariantBody
+        CtorDecl
+          Ident "L"
+          CtorField
+            Ident "a"
+            KindExpr
+              Ident "num"
+        CtorDecl
+          Ident "R"
+          CtorField
+            Ident "a"
+            KindExpr
+              Ident "num"
+        CtorDecl
+          Ident "Rien"
+  DeclStmt
+    BindStmt
+      Ident "x"
+      IfExpr
+        if "if"
+        CmpExpr
+          Ident "close"
+          Number "0"
+        then "then"
+        CallExpr
+          MemberExpr
+            Ident "Out"
+            Ident "W"
+          MemberExpr
+            Ident "In"
+            Ident "A"
+        else "else"
+        CallExpr
+          MemberExpr
+            Ident "Out"
+            Ident "W"
+          MemberExpr
+            Ident "In"
+            Ident "B"
+  DeclStmt
+    BindStmt
+      Ident "deep"
+      MatchExpr
+        match "match"
+        Ident "x"
+        MatchArm
+          CtorPat
+            Ident "W"
+            Ident "A"
+          ARROW "->"
+          Number "1"
+        MatchArm
+          CtorPat
+            Ident "W"
+            Ident "B"
+          ARROW "->"
+          Number "2"
+        MatchArm
+          Ident "Z"
+          ARROW "->"
+          Number "3"
+  DeclStmt
+    BindStmt
+      Ident "lie"
+      MatchExpr
+        match "match"
+        Ident "x"
+        MatchArm
+          CtorPat
+            Ident "W"
+            Ident "i"
+          ARROW "->"
+          MatchExpr
+            match "match"
+            Ident "i"
+            MatchArm
+              Ident "A"
+              ARROW "->"
+              Number "10"
+            MatchArm
+              Ident "B"
+              ARROW "->"
+              Number "20"
+        MatchArm
+          Ident "Z"
+          ARROW "->"
+          Number "0"
+  DeclStmt
+    BindStmt
+      Ident "y"
+      IfExpr
+        if "if"
+        CmpExpr
+          Ident "close"
+          Number "0"
+        then "then"
+        Number "7"
+        else "else"
+        Na
+          na "na"
+  DeclStmt
+    BindStmt
+      Ident "p"
+      CallExpr
+        MemberExpr
+          Ident "Pay"
+          Ident "S"
+        Ident "y"
+  DeclStmt
+    BindStmt
+      Ident "naDeCharge"
+      MatchExpr
+        match "match"
+        Ident "p"
+        MatchArm
+          CtorPat
+            Ident "S"
+            Na
+              na "na"
+          ARROW "->"
+          UnaryExpr
+            Number "1"
+        MatchArm
+          CtorPat
+            Ident "S"
+            Ident "v"
+          ARROW "->"
+          Ident "v"
+        MatchArm
+          Ident "N"
+          ARROW "->"
+          Number "0"
+  DeclStmt
+    BindStmt
+      Ident "d"
+      IfExpr
+        if "if"
+        CmpExpr
+          Ident "close"
+          Number "0"
+        then "then"
+        CallExpr
+          MemberExpr
+            Ident "Duo"
+            Ident "L"
+          Number "5"
+        else "else"
+        CallExpr
+          MemberExpr
+            Ident "Duo"
+            Ident "R"
+          Number "9"
+  DeclStmt
+    BindStmt
+      Ident "unifie"
+      MatchExpr
+        match "match"
+        Ident "d"
+        MatchArm
+          CtorPat
+            Ident "L"
+            Ident "v"
+          CtorPat
+            Ident "R"
+            Ident "v"
+          if "if"
+          CmpExpr
+            Ident "v"
+            Number "6"
+          ARROW "->"
+          Ident "v"
+        MatchArm
+          CtorPat
+            Ident "L"
+            Ident "v"
+          CtorPat
+            Ident "R"
+            Ident "v"
+          ARROW "->"
+          UnaryExpr
+            Ident "v"
+        MatchArm
+          Ident "Rien"
+          ARROW "->"
+          Number "0"
+  DeclStmt
+    BindStmt
+      Ident "constTag"
+      MatchExpr
+        match "match"
+        CallExpr
+          MemberExpr
+            Ident "Out"
+            Ident "W"
+          MemberExpr
+            Ident "In"
+            Ident "B"
+        MatchArm
+          CtorPat
+            Ident "W"
+            Ident "A"
+          ARROW "->"
+          Number "4"
+        MatchArm
+          CtorPat
+            Ident "W"
+            Ident "B"
+          ARROW "->"
+          Number "5"
+        MatchArm
+          Ident "Z"
+          ARROW "->"
+          Number "6"
+  PlotStmt
+    plot "plot"
+    AddExpr
+      Ident "deep"
+      Ident "lie"
+      Ident "naDeCharge"
+      Ident "unifie"
+      Ident "constTag"

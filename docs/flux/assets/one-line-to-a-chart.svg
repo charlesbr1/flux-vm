@@ -1,0 +1,130 @@
+<svg viewBox="0 0 960 460" xmlns="http://www.w3.org/2000/svg" role="img">
+  <title>One typed line — inference does all the configuring</title>
+  <desc>A single source line, plot rsi of close with an input of fourteen, is typed. Because its kind is inferred — close is a price, rsi returns a bounded oscillator from zero to one hundred, and input(14) is a literal knob — the presentation is derived, not written. One by one the artefacts appear: a dedicated pane, because an oscillator cannot share the price axis; a fixed zero-to-one-hundred scale; the conventional thirty and seventy guides with a fifty midline; the curve itself, coloured mint because the kind is an oscillator; and a typed, ranged parameter control for the length. Nothing was configured — the kind said everything. The guarantees follow from the same fact: no-repaint, bounded, deterministic, replayable. The animation reveals each derived artefact in the order inference produces it, then loops; under reduced-motion it is shown fully assembled.</desc>
+  <defs>
+    <marker id="awa-one-line" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#22d3a3" fill-opacity=".9"/>
+    </marker>
+  </defs>
+  <style>
+    .t  { fill:#7f8b96; font:600 13px ui-sans-serif,system-ui,sans-serif; }
+    .t2 { fill:#7f8b96; opacity:.8; font:400 11.5px ui-sans-serif,system-ui,sans-serif; }
+    .tc { fill:#7f8b96; font:500 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .tt { fill:#7f8b96; font:700 15px ui-sans-serif,system-ui,sans-serif; }
+    .ta { fill:#17a583; font:600 13px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .tas{ fill:#17a583; font:600 12px ui-sans-serif,system-ui,sans-serif; }
+    .box  { fill:rgba(127,139,150,.07); stroke:#7f8b96; stroke-opacity:.55; stroke-width:1.5; }
+    .boxa { fill:rgba(34,211,163,.08); stroke:#22d3a3; stroke-opacity:.8; stroke-width:1.5; }
+    .edgea { stroke:#22d3a3; stroke-opacity:.85; stroke-width:1.8; fill:none; }
+    .guide { stroke:#7f8b96; stroke-opacity:.45; stroke-width:1; stroke-dasharray:4 4; }
+    .mid   { stroke:#7f8b96; stroke-opacity:.28; stroke-width:1; }
+    .curve { stroke:#22d3a3; stroke-opacity:.9; stroke-width:2; fill:none;
+             stroke-dasharray:100 100; stroke-dashoffset:0; }
+    .step  { fill:#22d3a3; font:700 11px ui-monospace,monospace; opacity:.9; }
+
+    /* Meaningful motion: each derived artefact appears in the order inference produces it —
+       pane, then scale, then guides, then the curve draws in, then the parameter control —
+       all hold together at the peak ('it inferred all of this'), then the cycle repeats.
+       Default (no animation) state is the fully-assembled figure = static fallback. */
+    .r1{ animation:rev1 7.2s ease-in-out infinite; }
+    .r2{ animation:rev2 7.2s ease-in-out infinite; }
+    .r3{ animation:rev3 7.2s ease-in-out infinite; }
+    .r5{ animation:rev5 7.2s ease-in-out infinite; }
+    .rc{ animation:revc 7.2s ease-in-out infinite; }
+    @keyframes rev1{ 0%,4%{opacity:0} 9%,88%{opacity:1} 96%,100%{opacity:0} }
+    @keyframes rev2{ 0%,14%{opacity:0} 20%,88%{opacity:1} 96%,100%{opacity:0} }
+    @keyframes rev3{ 0%,24%{opacity:0} 30%,88%{opacity:1} 96%,100%{opacity:0} }
+    @keyframes rev5{ 0%,52%{opacity:0} 60%,88%{opacity:1} 96%,100%{opacity:0} }
+    @keyframes revc{ 0%,34%{opacity:0;stroke-dashoffset:100} 40%{opacity:1}
+                     50%,88%{opacity:1;stroke-dashoffset:0} 96%,100%{opacity:0} }
+    /* the kind flowing into inference — the house travelling bead */
+    .pulse { fill:none; stroke:#22d3a3; stroke-width:3.5; stroke-linecap:round;
+             stroke-dasharray:12 88; stroke-dashoffset:100;
+             animation:flow 2.8s linear infinite; }
+    @keyframes flow { to { stroke-dashoffset:0; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      .r1,.r2,.r3,.r5,.rc { animation:none; opacity:1; }
+      .rc { stroke-dashoffset:0; }
+      .pulse { display:none; }
+    }
+  </style>
+
+  <text class="tt" x="40" y="30">One typed line — and inference does all the configuring</text>
+  <text class="t2" x="40" y="52">the kind says everything; nothing below is written — it is derived, one artefact at a time</text>
+
+  <!-- source -->
+  <rect class="boxa" x="40" y="70" width="310" height="44" rx="10"/>
+  <text class="ta" x="58" y="98">plot rsi(close, input(14))</text>
+
+  <!-- kinds -->
+  <rect class="box" x="40" y="150" width="310" height="150" rx="10"/>
+  <text class="t" x="58" y="176">the kind — that is all you write</text>
+  <text class="tc" x="58" y="204">close        : price</text>
+  <text class="tc" x="58" y="230">input(14)    : lit → a knob</text>
+  <text class="tc" x="58" y="256">rsi(price,·) : osc(0,100)</text>
+  <text class="t2" x="58" y="284">bounded, dimensionless — 0 to 100</text>
+  <path class="edgea" d="M195,114 V146" marker-end="url(#awa-one-line)"/>
+
+  <!-- source → inference -->
+  <path class="edgea" d="M350,92 H396" marker-end="url(#awa-one-line)"/>
+
+  <!-- what materializes -->
+  <rect class="box" x="410" y="70" width="510" height="322" rx="10"/>
+  <text class="t" x="428" y="94">what inference derives — none of it written</text>
+
+  <!-- stage 1: the pane frame -->
+  <g class="r1">
+    <rect class="box" x="428" y="108" width="384" height="150" rx="8"/>
+    <text class="step" x="428" y="122">1 · pane</text>
+    <text class="t2" x="486" y="122">an oscillator cannot share the price axis</text>
+  </g>
+
+  <!-- stage 2: the fixed 0–100 scale -->
+  <g class="r2">
+    <text class="step" x="820" y="122">2 · scale</text>
+    <text class="t2" x="818" y="140">100</text>
+    <text class="t2" x="822" y="176">70</text>
+    <text class="t2" x="822" y="202">50</text>
+    <text class="t2" x="822" y="228">30</text>
+    <text class="t2" x="825" y="252">0</text>
+  </g>
+
+  <!-- stage 3: the 30/70 guides + midline -->
+  <g class="r3">
+    <text class="step" x="428" y="272">3 · guides</text>
+    <line class="guide" x1="440" y1="172" x2="800" y2="172"/>
+    <line class="mid"   x1="440" y1="198" x2="800" y2="198"/>
+    <line class="guide" x1="440" y1="224" x2="800" y2="224"/>
+    <text class="t2" x="500" y="272">30 · 70 · the 50 midline — from the operation</text>
+  </g>
+
+  <!-- stage 4: the curve, coloured by kind, drawing in -->
+  <g class="rc">
+    <path class="curve" pathLength="100"
+          d="M440,210 C476,168 500,226 528,200 C562,170 586,150 620,166 C654,182 680,224 714,204 C744,186 772,160 800,178"/>
+  </g>
+
+  <!-- stage 5: the typed parameter control + guarantees -->
+  <g class="r5">
+    <rect class="box" x="428" y="288" width="240" height="52" rx="8"/>
+    <text class="step" x="440" y="306">5 · parameter — typed, ranged</text>
+    <text class="tc" x="440" y="328">length  [ 14 ]</text>
+
+    <rect class="boxa" x="684" y="288" width="218" height="52" rx="8"/>
+    <text class="tas" x="698" y="308">✓ no-repaint  ✓ bounded</text>
+    <text class="tas" x="698" y="328">✓ deterministic  ✓ replayable</text>
+
+    <text class="ta" x="428" y="366" font-size="12">4 · colour: mint</text>
+    <text class="t2" x="566" y="366">— from the kind (oscillator), never chosen</text>
+  </g>
+
+  <!-- the kind flowing into inference (frozen under prefers-reduced-motion) -->
+  <g aria-hidden="true">
+    <path class="pulse" pathLength="100" d="M195,114 V146" style="animation-delay:0s"/>
+    <path class="pulse" pathLength="100" d="M350,92 H396"  style="animation-delay:-1.1s"/>
+  </g>
+
+  <text class="t2" x="40" y="424">The kind `osc(0,100)` is the reason for the pane, the scale, the guides, the curve's colour, the accessibility label — and the control.</text>
+  <text class="t2" x="40" y="446">Write `plot ema(close, 20)` instead and the same inference yields an overlay on the shared price axis, because its kind is `price`.</text>
+</svg>

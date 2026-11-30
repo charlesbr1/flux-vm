@@ -1,0 +1,189 @@
+{
+ "kind": "Program",
+ "from": 0,
+ "to": 110,
+ "stmts": [
+  {
+   "kind": "Def",
+   "from": 0,
+   "to": 109,
+   "vis": null,
+   "doc": null,
+   "name": "overlayOf",
+   "params": [
+    {
+     "from": 14,
+     "to": 15,
+     "name": "d",
+     "default_": null
+    }
+   ],
+   "body": {
+    "kind": "Scene",
+    "from": 19,
+    "to": 109,
+    "children": [
+     {
+      "tag": "prim",
+      "prim": {
+       "kind": "Prim",
+       "from": 29,
+       "to": 52,
+       "prim": "line",
+       "content": null,
+       "style": [
+        {
+         "tag": "prop",
+         "prop": {
+          "from": 36,
+          "to": 42,
+          "name": "a",
+          "value": {
+           "tag": "expr",
+           "expr": {
+            "kind": "Member",
+            "from": 39,
+            "to": 42,
+            "receiver": {
+             "kind": "Ident",
+             "from": 39,
+             "to": 40,
+             "name": "d"
+            },
+            "field": "a"
+           }
+          }
+         }
+        },
+        {
+         "tag": "prop",
+         "prop": {
+          "from": 44,
+          "to": 50,
+          "name": "b",
+          "value": {
+           "tag": "expr",
+           "expr": {
+            "kind": "Member",
+            "from": 47,
+            "to": 50,
+            "receiver": {
+             "kind": "Ident",
+             "from": 47,
+             "to": 48,
+             "name": "d"
+            },
+            "field": "b"
+           }
+          }
+         }
+        }
+       ],
+       "when": null
+      }
+     },
+     {
+      "tag": "for",
+      "stmt": {
+       "kind": "For",
+       "from": 55,
+       "to": 107,
+       "binder": "it",
+       "coll": {
+        "kind": "Call",
+        "from": 65,
+        "to": 73,
+        "callee": {
+         "kind": "Ident",
+         "from": 65,
+         "to": 70,
+         "name": "items"
+        },
+        "args": [
+         {
+          "from": 71,
+          "to": 72,
+          "label": null,
+          "value": {
+           "kind": "Ident",
+           "from": 71,
+           "to": 72,
+           "name": "d"
+          }
+         }
+        ]
+       },
+       "children": [
+        {
+         "tag": "prim",
+         "prim": {
+          "kind": "Prim",
+          "from": 76,
+          "to": 105,
+          "prim": "dot",
+          "content": null,
+          "style": [
+           {
+            "tag": "prop",
+            "prop": {
+             "from": 82,
+             "to": 103,
+             "name": "at",
+             "value": {
+              "tag": "expr",
+              "expr": {
+               "kind": "Paren",
+               "from": 85,
+               "to": 103,
+               "items": [
+                {
+                 "from": 86,
+                 "to": 92,
+                 "value": {
+                  "kind": "Member",
+                  "from": 86,
+                  "to": 92,
+                  "receiver": {
+                   "kind": "Ident",
+                   "from": 86,
+                   "to": 88,
+                   "name": "it"
+                  },
+                  "field": "bar"
+                 },
+                 "rangeTo": null
+                },
+                {
+                 "from": 94,
+                 "to": 102,
+                 "value": {
+                  "kind": "Member",
+                  "from": 94,
+                  "to": 102,
+                  "receiver": {
+                   "kind": "Ident",
+                   "from": 94,
+                   "to": 96,
+                   "name": "it"
+                  },
+                  "field": "price"
+                 },
+                 "rangeTo": null
+                }
+               ]
+              }
+             }
+            }
+           }
+          ],
+          "when": null
+         }
+        }
+       ]
+      }
+     }
+    ]
+   }
+  }
+ ]
+}

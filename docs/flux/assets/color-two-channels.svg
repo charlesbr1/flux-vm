@@ -1,0 +1,93 @@
+<svg viewBox="0 0 960 504" xmlns="http://www.w3.org/2000/svg" role="img">
+  <title>The two colour channels leaving analysis, and the theme tokens that stay behind the firewall</title>
+  <desc>Two channels leave the analysis plane and cross the four-planes firewall. The dir channel carries the semantic decision, the kind minus one, zero, plus one — is this bar up, flat or down — and the host maps that decision to the theme's up, neutral and down colours, theme-aware and colour-vision-deficiency-safe. The explicit color channel carries exact RGBA computed from pinned constants (up, down, neutral) or pinned maths (mix), drawn as computed, theme-blind by the author's choice. Theme tokens such as token.bull and token.bear live only on the presentation side, where they resolve against the visitor's current theme; a token entering analysis is forbidden and raises ErrFirewall, because a token resolves per visitor.</desc>
+  <defs>
+    <marker id="awa-color-two-channels" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#22d3a3" fill-opacity=".9"/>
+    </marker>
+    <marker id="aww-color-two-channels" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#d96b76" fill-opacity=".9"/>
+    </marker>
+  </defs>
+  <style>
+    .t  { fill:#7f8b96; font:600 13px ui-sans-serif,system-ui,sans-serif; }
+    .t2 { fill:#7f8b96; opacity:.8; font:400 11.5px ui-sans-serif,system-ui,sans-serif; }
+    .tc { fill:#7f8b96; font:500 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .tt { fill:#7f8b96; font:700 15px ui-sans-serif,system-ui,sans-serif; }
+    .ta { fill:#17a583; font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .tw { fill:#c25b66; font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .box  { fill:rgba(127,139,150,.07); stroke:#7f8b96; stroke-opacity:.55; stroke-width:1.5; }
+    .boxa { fill:rgba(34,211,163,.08); stroke:#22d3a3; stroke-opacity:.8; stroke-width:1.5; }
+    .edgea { stroke:#22d3a3; stroke-opacity:.85; stroke-width:1.8; fill:none; }
+    .edgew { stroke:#d96b76; stroke-opacity:.8; stroke-width:1.6; fill:none; stroke-dasharray:6 4; }
+    .wall  { stroke:#22d3a3; stroke-opacity:.5; stroke-width:2; stroke-dasharray:2 6; fill:none; }
+    /* The two legal channels each carry one bead across the firewall, half a phase apart.
+       The forbidden token edge carries no bead — a rejected crossing is inert. */
+    .pulse { fill:none; stroke:#22d3a3; stroke-width:3.5; stroke-linecap:round;
+             stroke-dasharray:13 87; stroke-dashoffset:100;
+             animation:flow 2.8s linear infinite; }
+    @keyframes flow { to { stroke-dashoffset:0; } }
+    @media (prefers-reduced-motion: reduce) { .pulse { display:none; } }
+  </style>
+
+  <text class="tt" x="40" y="32">Two channels leave analysis — theme stays where the eyes are</text>
+  <text class="t2" x="40" y="54">Determinism lives where the data lives; theme lives where the eyes are.</text>
+
+  <!-- the firewall -->
+  <line class="wall" x1="480" y1="72" x2="480" y2="452"/>
+  <text class="ta" x="488" y="76">the four-planes firewall</text>
+
+  <!-- ANALYSIS -->
+  <rect class="boxa" x="40" y="96" width="380" height="316" rx="10"/>
+  <text class="tt" x="64" y="126">ANALYSIS</text>
+  <text class="t2" x="64" y="148">the per-bar colour decision, inside the oracle</text>
+
+  <rect class="box" x="64" y="168" width="332" height="92" rx="10"/>
+  <text class="ta" x="80" y="194">dir — the semantic channel</text>
+  <text class="tc" x="80" y="216">color bars: st.dir</text>
+  <text class="t2" x="80" y="238">{-1, 0, +1} — is this bar up, flat or down?</text>
+
+  <rect class="box" x="64" y="276" width="332" height="104" rx="10"/>
+  <text class="ta" x="80" y="302">color — the explicit channel</text>
+  <text class="tc" x="80" y="324">pinned constants: up · down · neutral</text>
+  <text class="tc" x="80" y="344">pinned maths: mix(down, up, t)</text>
+  <text class="t2" x="80" y="366">custom colours and gradients — covered by I7</text>
+
+  <!-- host theme map for dir -->
+  <rect class="boxa" x="540" y="96" width="380" height="96" rx="10"/>
+  <text class="t" x="564" y="122">HOST — maps the decision to the theme</text>
+  <text class="tc" x="564" y="144">{-1, 0, +1} → up / neutral / down</text>
+  <text class="t2" x="564" y="166">theme-aware · colour-vision-deficiency-safe</text>
+
+  <!-- explicit colour column -->
+  <rect class="box" x="540" y="216" width="380" height="88" rx="10"/>
+  <text class="t" x="564" y="242">the explicit colour column — u32</text>
+  <text class="t2" x="564" y="264">per-bar RGBA — theme-blind by the author's choice</text>
+  <text class="t2" x="564" y="284">a brand colour · a scientific palette · a gradient</text>
+
+  <!-- theme tokens, presentation only -->
+  <rect class="box" x="540" y="328" width="380" height="104" rx="10"/>
+  <text class="t" x="564" y="354">THEME TOKENS — the plane where the eyes are</text>
+  <text class="tc" x="564" y="376">token.bull · token.bear · token.grid</text>
+  <text class="tc" x="564" y="396">triangle { at: (bar.i, low), fill: token.bull }</text>
+  <text class="t2" x="564" y="416">CANVAS — theme-aware, and correctly so</text>
+
+  <!-- the two legal crossings -->
+  <text class="t2" x="426" y="204">the decision crosses</text>
+  <path class="edgea" d="M420,214 C456,214 476,144 536,144" marker-end="url(#awa-color-two-channels)"/>
+  <text class="t2" x="426" y="318">the exact RGBA crosses</text>
+  <path class="edgea" d="M420,328 C456,328 476,260 536,260" marker-end="url(#awa-color-two-channels)"/>
+
+  <!-- the forbidden direction: a token entering analysis -->
+  <path class="edgew" d="M540,412 C500,424 468,420 428,408" marker-end="url(#aww-color-two-channels)"/>
+  <text class="tw" x="490" y="448">✗ token.* into analysis — [ErrFirewall]</text>
+  <text class="t2" x="490" y="466">a token resolves against the visitor's theme — an ambient input</text>
+
+  <!-- beads on the legal channels only (hidden under prefers-reduced-motion) -->
+  <g class="pulses" aria-hidden="true">
+    <path class="pulse" pathLength="100" d="M420,214 C456,214 476,144 536,144" style="animation-delay:0s"/>
+    <path class="pulse" pathLength="100" d="M420,328 C456,328 476,260 536,260" style="animation-delay:-1.4s"/>
+  </g>
+
+  <text class="t2" x="40" y="490">Theme is a host remap of pinned or semantic values at render time — never an ambient input into analysis.</text>
+</svg>

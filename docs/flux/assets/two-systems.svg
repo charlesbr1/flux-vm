@@ -1,0 +1,53 @@
+<svg viewBox="0 0 960 420" xmlns="http://www.w3.org/2000/svg" role="img">
+  <title>The two systems of the kind checker and their single error channel</title>
+  <desc>System A is the coercion lattice: it answers whether two kinds share one honest common kind, using join and meet. System B is the dimensional operator algebra: a rule table that computes the result kind of an operation, and can move across the lattice, for example price minus price yields level. Both systems funnel every failure into one shared top element, which is a hard error only in a demanding position and a warning otherwise.</desc>
+  <defs>
+    <marker id="aww-two-systems" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#d96b76" fill-opacity=".9"/>
+    </marker>
+  </defs>
+  <style>
+    .t  { fill:#7f8b96; font:600 13px ui-sans-serif,system-ui,sans-serif; }
+    .t2 { fill:#7f8b96; opacity:.8; font:400 11.5px ui-sans-serif,system-ui,sans-serif; }
+    .tc { fill:#7f8b96; font:500 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .tt { fill:#7f8b96; font:700 15px ui-sans-serif,system-ui,sans-serif; }
+    .ta { fill:#17a583; font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .tw { fill:#c25b66; font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .box  { fill:rgba(127,139,150,.07); stroke:#7f8b96; stroke-opacity:.55; stroke-width:1.5; }
+    .boxa { fill:rgba(34,211,163,.08); stroke:#22d3a3; stroke-opacity:.8; stroke-width:1.5; }
+    .boxw { fill:rgba(217,107,118,.07); stroke:#d96b76; stroke-opacity:.7; stroke-width:1.5; }
+    .edge  { stroke:#7f8b96; stroke-opacity:.6; stroke-width:1.5; fill:none; }
+    .edgew { stroke:#d96b76; stroke-opacity:.8; stroke-width:1.6; fill:none; stroke-dasharray:6 4; }
+  </style>
+
+  <text class="tt" x="40" y="32">Two systems, one error channel</text>
+
+  <!-- system A -->
+  <rect class="box" x="40" y="60" width="400" height="180" rx="10"/>
+  <text class="t" x="60" y="88">(A) coercion lattice</text>
+  <text class="t2" x="60" y="110">“is there ONE kind that honestly covers both?”</text>
+  <text class="tc" x="60" y="140">join ⊔   unify:  if · nz · match arms · co-plot</text>
+  <text class="tc" x="60" y="162">meet ⊓   constrain:  a parameter’s demand</text>
+  <text class="ta" x="60" y="196">price ⊔ price = price</text>
+  <text class="ta" x="60" y="218">osc(0,100) ⊔ osc(-100,100) = osc(-100,100)</text>
+
+  <!-- system B -->
+  <rect class="box" x="520" y="60" width="400" height="180" rx="10"/>
+  <text class="t" x="540" y="88">(B) dimensional algebra</text>
+  <text class="t2" x="540" y="110">“what kind DOES this operation produce?”</text>
+  <text class="tc" x="540" y="140">a rule table for  + − × ÷ &lt; &gt; ==</text>
+  <text class="tc" x="540" y="162">moves across the lattice — it is not a join</text>
+  <text class="ta" x="540" y="196">price − price = level</text>
+  <text class="ta" x="540" y="218">price × volume = pv     price ÷ price = ratio</text>
+
+  <!-- the channel -->
+  <rect class="boxw" x="380" y="290" width="200" height="44" rx="10"/>
+  <text class="tw" x="480" y="318" text-anchor="middle">⊤  — the one channel</text>
+  <path class="edgew" d="M240,240 L440,286" marker-end="url(#aww-two-systems)"/>
+  <path class="edgew" d="M720,240 L520,286" marker-end="url(#aww-two-systems)"/>
+  <text class="t2" x="150" y="272">no honest common kind</text>
+  <text class="t2" x="660" y="272">no rule defined</text>
+
+  <text class="t2" x="40" y="368">A ⊤ is a HARD error only in a demanding position — an operand, a plot target, an argument.</text>
+  <text class="t2" x="40" y="390">An unconsumed ⊤ is a warning. One root fault produces one message: a poisoned node never re-diagnoses.</text>
+</svg>

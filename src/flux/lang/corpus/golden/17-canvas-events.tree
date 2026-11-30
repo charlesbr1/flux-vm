@@ -1,0 +1,94 @@
+Program
+  OnStmt
+    on "on"
+    Ident "click"
+    ARROW "->"
+    GroupStmt
+      group "group"
+      Block
+        PrimStmt
+          ShapePrim
+            dot "dot"
+          Block
+            PropEntry
+              Ident "at"
+              ParenForm
+                MemberExpr
+                  Ident "bar"
+                  Ident "i"
+                Ident "close"
+            PropEntry
+              Ident "r"
+              Number "4"
+  OnStmt
+    on "on"
+    EveryExpr
+      every "every"
+      Span "1 bars"
+    ARROW "->"
+    SpawnStmt
+      spawn "spawn"
+      ShapePrim
+        ring "ring"
+      Block
+        PropEntry
+          Ident "r"
+          ArrowPair
+            Number "6"
+            ARROW "->"
+            Number "24"
+        PropEntry
+          Ident "life"
+          Span "200 bars"
+  OnStmt
+    on "on"
+    EveryExpr
+      every "every"
+      Dur "500ms"
+    ARROW "->"
+    EffectStmt
+      pulse "pulse"
+  OnStmt
+    on "on"
+    Ident "hover"
+    ARROW "->"
+    SetStmt
+      set "set"
+      PropPath
+        Ident "p"
+        Ident "glow"
+      Number "16"
+  OnStmt
+    on "on"
+    CmpExpr
+      Ident "close"
+      IndexExpr
+        CallExpr
+          Ident "highest"
+          Ident "close"
+          Number "250"
+        Number "1"
+    ARROW "->"
+    SpawnStmt
+      burst "burst"
+      Number "40"
+      ShapePrim
+        dot "dot"
+      Block
+        PropEntry
+          Ident "vel"
+          Number "3"
+  SpawnStmt
+    emit "emit"
+    rate "rate"
+    MulExpr
+      CallExpr
+        Ident "norm"
+        Ident "volume"
+      Number "40"
+    ShapePrim
+      dot "dot"
+    Block
+      PropEntry
+        Ident "size"
+        Number "2"

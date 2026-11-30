@@ -1,0 +1,495 @@
+{
+ "kind": "Program",
+ "from": 0,
+ "to": 672,
+ "stmts": [
+  {
+   "kind": "VariantDecl",
+   "from": 339,
+   "to": 358,
+   "vis": null,
+   "name": "T",
+   "ctors": [
+    {
+     "from": 351,
+     "to": 352,
+     "name": "A",
+     "payload": null
+    },
+    {
+     "from": 355,
+     "to": 356,
+     "name": "B",
+     "payload": null
+    }
+   ]
+  },
+  {
+   "kind": "VariantDecl",
+   "from": 359,
+   "to": 381,
+   "vis": null,
+   "name": "In",
+   "ctors": [
+    {
+     "from": 372,
+     "to": 374,
+     "name": "A2",
+     "payload": null
+    },
+    {
+     "from": 377,
+     "to": 379,
+     "name": "B2",
+     "payload": null
+    }
+   ]
+  },
+  {
+   "kind": "VariantDecl",
+   "from": 382,
+   "to": 410,
+   "vis": null,
+   "name": "Out",
+   "ctors": [
+    {
+     "from": 396,
+     "to": 404,
+     "name": "W",
+     "payload": [
+      {
+       "from": 398,
+       "to": 403,
+       "name": "i",
+       "kind": {
+        "tag": "name",
+        "name": "In",
+        "args": null,
+        "from": 401,
+        "to": 403
+       }
+      }
+     ]
+    },
+    {
+     "from": 407,
+     "to": 408,
+     "name": "Z",
+     "payload": null
+    }
+   ]
+  },
+  {
+   "kind": "Bind",
+   "from": 411,
+   "to": 445,
+   "vis": null,
+   "pat": {
+    "tag": "ident",
+    "name": "x"
+   },
+   "value": {
+    "kind": "If",
+    "from": 415,
+    "to": 445,
+    "cond": {
+     "kind": "Binary",
+     "from": 418,
+     "to": 427,
+     "op": ">",
+     "lhs": {
+      "kind": "Ident",
+      "from": 418,
+      "to": 423,
+      "name": "close"
+     },
+     "rhs": {
+      "kind": "Number",
+      "from": 426,
+      "to": 427,
+      "value": 0,
+      "raw": "0"
+     }
+    },
+    "then": {
+     "kind": "Member",
+     "from": 433,
+     "to": 436,
+     "receiver": {
+      "kind": "Ident",
+      "from": 433,
+      "to": 434,
+      "name": "T"
+     },
+     "field": "A"
+    },
+    "else": {
+     "kind": "Member",
+     "from": 442,
+     "to": 445,
+     "receiver": {
+      "kind": "Ident",
+      "from": 442,
+      "to": 443,
+      "name": "T"
+     },
+     "field": "B"
+    }
+   }
+  },
+  {
+   "kind": "Bind",
+   "from": 446,
+   "to": 487,
+   "vis": null,
+   "pat": {
+    "tag": "ident",
+    "name": "plein"
+   },
+   "value": {
+    "kind": "Match",
+    "from": 454,
+    "to": 487,
+    "scrutinee": {
+     "kind": "Ident",
+     "from": 460,
+     "to": 461,
+     "name": "x"
+    },
+    "arms": [
+     {
+      "from": 466,
+      "to": 474,
+      "patterns": [
+       {
+        "tag": "ctor",
+        "name": "A",
+        "qual": "T",
+        "bare": true,
+        "args": [],
+        "from": 466,
+        "to": 469
+       }
+      ],
+      "guard": null,
+      "body": {
+       "kind": "Number",
+       "from": 473,
+       "to": 474,
+       "value": 1,
+       "raw": "1"
+      }
+     },
+     {
+      "from": 477,
+      "to": 485,
+      "patterns": [
+       {
+        "tag": "ctor",
+        "name": "B",
+        "qual": "T",
+        "bare": true,
+        "args": [],
+        "from": 477,
+        "to": 480
+       }
+      ],
+      "guard": null,
+      "body": {
+       "kind": "Number",
+       "from": 484,
+       "to": 485,
+       "value": 2,
+       "raw": "2"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "kind": "Bind",
+   "from": 488,
+   "to": 523,
+   "vis": null,
+   "pat": {
+    "tag": "ident",
+    "name": "mixte"
+   },
+   "value": {
+    "kind": "Match",
+    "from": 496,
+    "to": 523,
+    "scrutinee": {
+     "kind": "Ident",
+     "from": 502,
+     "to": 503,
+     "name": "x"
+    },
+    "arms": [
+     {
+      "from": 508,
+      "to": 521,
+      "patterns": [
+       {
+        "tag": "ctor",
+        "name": "A",
+        "qual": "T",
+        "bare": true,
+        "args": [],
+        "from": 508,
+        "to": 511
+       },
+       {
+        "tag": "bind",
+        "name": "B",
+        "from": 514,
+        "to": 515
+       }
+      ],
+      "guard": null,
+      "body": {
+       "kind": "Number",
+       "from": 519,
+       "to": 521,
+       "value": 10,
+       "raw": "10"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "kind": "Bind",
+   "from": 524,
+   "to": 569,
+   "vis": null,
+   "pat": {
+    "tag": "ident",
+    "name": "y"
+   },
+   "value": {
+    "kind": "If",
+    "from": 528,
+    "to": 569,
+    "cond": {
+     "kind": "Binary",
+     "from": 531,
+     "to": 540,
+     "op": ">",
+     "lhs": {
+      "kind": "Ident",
+      "from": 531,
+      "to": 536,
+      "name": "close"
+     },
+     "rhs": {
+      "kind": "Number",
+      "from": 539,
+      "to": 540,
+      "value": 0,
+      "raw": "0"
+     }
+    },
+    "then": {
+     "kind": "Call",
+     "from": 546,
+     "to": 558,
+     "callee": {
+      "kind": "Member",
+      "from": 546,
+      "to": 551,
+      "receiver": {
+       "kind": "Ident",
+       "from": 546,
+       "to": 549,
+       "name": "Out"
+      },
+      "field": "W"
+     },
+     "args": [
+      {
+       "from": 552,
+       "to": 557,
+       "label": null,
+       "value": {
+        "kind": "Member",
+        "from": 552,
+        "to": 557,
+        "receiver": {
+         "kind": "Ident",
+         "from": 552,
+         "to": 554,
+         "name": "In"
+        },
+        "field": "A2"
+       }
+      }
+     ]
+    },
+    "else": {
+     "kind": "Member",
+     "from": 564,
+     "to": 569,
+     "receiver": {
+      "kind": "Ident",
+      "from": 564,
+      "to": 567,
+      "name": "Out"
+     },
+     "field": "Z"
+    }
+   }
+  },
+  {
+   "kind": "Bind",
+   "from": 570,
+   "to": 642,
+   "vis": null,
+   "pat": {
+    "tag": "ident",
+    "name": "profond"
+   },
+   "value": {
+    "kind": "Match",
+    "from": 580,
+    "to": 642,
+    "scrutinee": {
+     "kind": "Ident",
+     "from": 586,
+     "to": 587,
+     "name": "y"
+    },
+    "arms": [
+     {
+      "from": 592,
+      "to": 607,
+      "patterns": [
+       {
+        "tag": "ctor",
+        "name": "W",
+        "qual": null,
+        "bare": false,
+        "args": [
+         {
+          "tag": "ctor",
+          "name": "A2",
+          "qual": "In",
+          "bare": true,
+          "args": [],
+          "from": 594,
+          "to": 599
+         }
+        ],
+        "from": 592,
+        "to": 600
+       }
+      ],
+      "guard": null,
+      "body": {
+       "kind": "Number",
+       "from": 604,
+       "to": 607,
+       "value": 100,
+       "raw": "100"
+      }
+     },
+     {
+      "from": 610,
+      "to": 625,
+      "patterns": [
+       {
+        "tag": "ctor",
+        "name": "W",
+        "qual": null,
+        "bare": false,
+        "args": [
+         {
+          "tag": "ctor",
+          "name": "B2",
+          "qual": "In",
+          "bare": true,
+          "args": [],
+          "from": 612,
+          "to": 617
+         }
+        ],
+        "from": 610,
+        "to": 618
+       }
+      ],
+      "guard": null,
+      "body": {
+       "kind": "Number",
+       "from": 622,
+       "to": 625,
+       "value": 200,
+       "raw": "200"
+      }
+     },
+     {
+      "from": 628,
+      "to": 640,
+      "patterns": [
+       {
+        "tag": "ctor",
+        "name": "Z",
+        "qual": "Out",
+        "bare": true,
+        "args": [],
+        "from": 628,
+        "to": 633
+       }
+      ],
+      "guard": null,
+      "body": {
+       "kind": "Number",
+       "from": 637,
+       "to": 640,
+       "value": 300,
+       "raw": "300"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "kind": "Plot",
+   "from": 643,
+   "to": 671,
+   "exprs": [
+    {
+     "kind": "Binary",
+     "from": 648,
+     "to": 671,
+     "op": "+",
+     "lhs": {
+      "kind": "Binary",
+      "from": 648,
+      "to": 661,
+      "op": "+",
+      "lhs": {
+       "kind": "Ident",
+       "from": 648,
+       "to": 653,
+       "name": "plein"
+      },
+      "rhs": {
+       "kind": "Ident",
+       "from": 656,
+       "to": 661,
+       "name": "mixte"
+      }
+     },
+     "rhs": {
+      "kind": "Ident",
+      "from": 664,
+      "to": 671,
+      "name": "profond"
+     }
+    }
+   ],
+   "alias": null,
+   "style": null
+  }
+ ]
+}

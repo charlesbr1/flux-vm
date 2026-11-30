@@ -1,0 +1,64 @@
+<svg viewBox="0 0 960 460" xmlns="http://www.w3.org/2000/svg" role="img">
+  <title>What a distributed package contains</title>
+  <desc>A distributed package carries the compiled module, the sealed capability manifest derived by the compiler from the source, the provenance (a content hash, the compiler version and the transitive dependency closure that forms the lockfile), and where required a licence expression. Whether the source travels is a declared property of the pack: an open pack — the default — ships its source, so a consumer can recompile it and check the module against it byte for byte. A closed or licensed pack ships no source, and consent then rests on the sealed manifest plus capability isolation at run time. The compiled intermediate representation is never shipped, in any class of pack. The consumer can always inspect the manifest before installing and verify the provenance hash.</desc>
+  <style>
+    .t2 { fill:#7f8b96; opacity:.8; font:400 11.5px ui-sans-serif,system-ui,sans-serif; }
+    .tc { fill:#7f8b96; font:500 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .tt { fill:#7f8b96; font:700 15px ui-sans-serif,system-ui,sans-serif; }
+    .ta { fill:#17a583; font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .tw { fill:#c25b66; font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .box  { fill:rgba(127,139,150,.07); stroke:#7f8b96; stroke-opacity:.55; stroke-width:1.5; }
+    .boxa { fill:rgba(34,211,163,.08); stroke:#22d3a3; stroke-opacity:.8; stroke-width:1.5; }
+    .boxw { fill:rgba(217,107,118,.07); stroke:#d96b76; stroke-opacity:.7; stroke-width:1.5; }
+  </style>
+
+  <text class="tt" x="40" y="30">A package carries what a consumer needs to DECIDE — and nothing they must trust</text>
+
+  <rect class="boxa" x="40" y="60" width="560" height="320" rx="12"/>
+  <text class="ta" x="60" y="86">the artifact</text>
+
+  <rect class="box" x="60" y="104" width="250" height="76" rx="9"/>
+  <text class="tc" x="76" y="128">the compiled module</text>
+  <text class="t2" x="76" y="150">sandboxed · opaque · what the</text>
+  <text class="t2" x="76" y="168">consumer actually runs</text>
+
+  <rect class="box" x="330" y="104" width="250" height="76" rx="9"/>
+  <text class="tc" x="346" y="128">the sealed manifest</text>
+  <text class="t2" x="346" y="150">derived by the compiler from the</text>
+  <text class="t2" x="346" y="168">`emit Cap` sites — never declared</text>
+
+  <rect class="box" x="60" y="194" width="250" height="76" rx="9"/>
+  <text class="tc" x="76" y="218">provenance</text>
+  <text class="t2" x="76" y="240">content hash · compiler version ·</text>
+  <text class="t2" x="76" y="258">the transitive closure = the lock</text>
+
+  <rect class="box" x="330" y="194" width="250" height="76" rx="9"/>
+  <text class="tc" x="346" y="218">licence</text>
+  <text class="t2" x="346" y="240">checked on the CLOSURE when published</text>
+  <text class="t2" x="346" y="258">— a refusal, never a warning</text>
+
+  <rect class="box" x="60" y="284" width="520" height="76" rx="9"/>
+  <text class="ta" x="76" y="308">the source — OPTIONAL, and the only transparent entry</text>
+  <text class="t2" x="76" y="332">shipped when distribution = open (the DEFAULT) ⇒ the pack is VERIFIABLE:</text>
+  <text class="t2" x="76" y="350">verify RE-DERIVES the module from the source. closed / licensed ship none.</text>
+
+  <rect class="boxw" x="640" y="60" width="280" height="144" rx="10"/>
+  <text class="tw" x="660" y="86">what is NOT in it</text>
+  <text class="t2" x="660" y="110">the compiled IR — ever, in any pack.</text>
+  <text class="t2" x="660" y="128">And in a closed / licensed pack, the</text>
+  <text class="t2" x="660" y="146">source: consent then rests on the</text>
+  <text class="t2" x="660" y="164">SEALED MANIFEST + capability</text>
+  <text class="t2" x="660" y="182">ISOLATION at run time.</text>
+
+  <rect class="boxa" x="640" y="220" width="280" height="160" rx="10"/>
+  <text class="ta" x="660" y="246">what the consumer CAN do</text>
+  <text class="t2" x="660" y="270">inspect the manifest BEFORE install</text>
+  <text class="t2" x="660" y="292">verify the provenance hash</text>
+  <text class="t2" x="660" y="314">on an OPEN pack: re-run the rebuild</text>
+  <text class="t2" x="660" y="332">gate — same source + same lock ⇒</text>
+  <text class="t2" x="660" y="350">byte-identical module</text>
+  <text class="t2" x="660" y="372">— identity is CHECKABLE, not promised</text>
+
+  <text class="t2" x="40" y="412">A pack is untrusted input, and is verified before it runs: structure, manifest, provenance, declared limits.</text>
+  <text class="t2" x="40" y="434">The capability manifest AGGREGATES over the dependency closure — a transitive appetite for the network is visible, capped by your grant.</text>
+</svg>

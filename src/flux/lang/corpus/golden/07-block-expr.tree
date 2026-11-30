@@ -1,0 +1,21 @@
+Program
+  DeclStmt
+    BindStmt
+      Ident "v"
+      BlockExpr
+        BlockBind
+          Ident "x"
+          Number "1"
+        BlockBind
+          Ident "y"
+          MulExpr
+            Ident "x"
+            Number "2"
+        AddExpr
+          Ident "y"
+          Ident "x"
+  DeclStmt
+    BindStmt
+      Ident "w"
+      BlockExpr
+        Ident "close"

@@ -1,0 +1,262 @@
+Program
+  LineComment "// ⑦ THE CHART BINDING — the acceptance program: analysis computed in flux, presented by the"
+  LineComment "// chart, through the sanctioned window and nothing else."
+  LineComment "//"
+  LineComment "//   chart:read carries the bars IN   →  update recomputes  →  chart:ctl carries the drawing OUT"
+  LineComment "//"
+  LineComment "// What this file is a gate FOR: that the `Chart(…)` vocabulary is EXPRESSIBLE in the sealed"
+  LineComment "// grammar with no grammar change at all (the ⑦ §14 ledger clause: 0 new Cmd, 0 new ui"
+  LineComment "// constructor, 0 grammar). Every payload shape appears exactly once — none, anonymous for one"
+  LineComment "// declared parameter, a named record for two or more — plus a rate-shaped subscription and an"
+  LineComment "// unshaped one, because `barsAppended` is an @edge and `.throttle()` on it is refused."
+  LineComment "//"
+  LineComment "// What it is NOT a gate for, stated so a green golden cannot be read as more than it is: the"
+  LineComment "// checker has no app-plane capability table yet, so `Chart`, `OnSeries` and `OnDrawingChange`"
+  LineComment "// come out UNBOUND — exactly as `panel`, `button` and `OnTick` already do in 23-app.flux, whose"
+  LineComment "// own diag golden carries the same class of finding. The diag golden RECORDS that gap rather than"
+  LineComment "// hiding it; the day the checker learns the capability table, its diff is the proof it did."
+  LineComment "//"
+  LineComment "// TWO ARMS HAVE NO SOURCE TODAY, and that is the point rather than an oversight (review pass 1):"
+  LineComment "// `subs` can deliver `Closes` and `Toggle`, but nothing delivers `Appended` — because the sealed"
+  LineComment "// subscription catalogue has NO chart-append constructor at all. That is the ⑦ gap measured in"
+  LineComment "// `chart-read.ts`: six sealed chart subscriptions against twenty-four engine events. `Framed` has"
+  LineComment "// no source either, and stands only to show the two-parameter record form beside the bare one."
+  LineComment "// When the catalogue gains the missing constructors, both arms get a `subs` line and this note goes."
+  DeclStmt
+    RecordDecl
+      record "record"
+      Ident "Model"
+      RecordBody
+        FieldDecl
+          Ident "bars"
+          KindExpr
+            Ident "num"
+        FieldDecl
+          Ident "mean"
+          KindExpr
+            Ident "price"
+        FieldDecl
+          Ident "live"
+          KindExpr
+            Ident "signal"
+        FieldDecl
+          Ident "marks"
+          KindExpr
+            Ident "vec"
+            KindArgs
+              KindExpr
+                Ident "price"
+              Number "64"
+        FieldDecl
+          Ident "fresh"
+          KindExpr
+            Ident "vec"
+            KindArgs
+              KindExpr
+                Ident "price"
+              Number "64"
+  DeclStmt
+    VariantDecl
+      variant "variant"
+      Ident "Msg"
+      VariantBody
+        CtorDecl
+          Ident "Appended"
+          CtorField
+            Ident "start"
+            KindExpr
+              Ident "num"
+          CtorField
+            Ident "end"
+            KindExpr
+              Ident "num"
+        CtorDecl
+          Ident "Closes"
+          CtorField
+            Ident "v"
+            KindExpr
+              Ident "price"
+        CtorDecl
+          Ident "Framed"
+        CtorDecl
+          Ident "Toggle"
+  AppStmt
+    app "app"
+    Ident "liveMean"
+    AppBody
+      CapEntry
+        capabilities "capabilities"
+        CapList
+          CapRef "chart:read"
+          CapRef "chart:ctl"
+      MemberDef
+        init "init"
+        Param
+          Ident "p"
+        RecordLit
+          FieldAssign
+            Ident "bars"
+            Number "0"
+          FieldAssign
+            Ident "mean"
+            Number "0"
+          FieldAssign
+            Ident "live"
+            Number "1"
+          FieldAssign
+            Ident "marks"
+            ListLit "[]"
+          FieldAssign
+            Ident "fresh"
+            ListLit "[]"
+      MemberDef
+        update "update"
+        Param
+          Ident "m"
+        Param
+          Ident "msg"
+        MatchExpr
+          match "match"
+          Ident "msg"
+          LineComment "// an @edge event: each carries an index RANGE, so it is never rate-shaped and never coalesced"
+          MatchArm
+            CtorPat
+              Ident "Appended"
+              Ident "start"
+              Ident "end"
+            ARROW "->"
+            RecordLit
+              FieldAssign
+                Ident "model"
+                WithExpr
+                  Ident "m"
+                  with "with"
+                  RecordUpdateBody
+                    FieldAssign
+                      Ident "bars"
+                      Ident "end"
+              FieldAssign
+                Ident "cmds"
+                ListLit
+                  CallExpr
+                    Ident "Chart"
+                    CallExpr
+                      Ident "AppendBars"
+                      MemberExpr
+                        Ident "m"
+                        Ident "fresh"
+          LineComment "// the computed value goes back as a drawing — the door's OWN parameter names, not invented ones"
+          MatchArm
+            CtorPat
+              Ident "Closes"
+              Ident "v"
+            ARROW "->"
+            RecordLit
+              FieldAssign
+                Ident "model"
+                WithExpr
+                  Ident "m"
+                  with "with"
+                  RecordUpdateBody
+                    FieldAssign
+                      Ident "mean"
+                      Ident "v"
+              FieldAssign
+                Ident "cmds"
+                ListLit
+                  CallExpr
+                    Ident "Chart"
+                    CallExpr
+                      Ident "SetDataLabels"
+                      Ident "points"
+                      MemberExpr
+                        Ident "m"
+                        Ident "marks"
+                      Ident "opts"
+                      RecordLit
+                        FieldAssign
+                          Ident "sizePx"
+                          Number "11"
+          LineComment "// two declared parameters ⇒ a record; no parameter ⇒ the bare constructor"
+          MatchArm
+            Ident "Framed"
+            ARROW "->"
+            RecordLit
+              FieldAssign
+                Ident "model"
+                Ident "m"
+              FieldAssign
+                Ident "cmds"
+                ListLit
+                  CallExpr
+                    Ident "Chart"
+                    CallExpr
+                      Ident "SetVisibleRange"
+                      Ident "start"
+                      Number "0"
+                      Ident "end"
+                      Number "240"
+                  CallExpr
+                    Ident "Chart"
+                    Ident "FitContent"
+          MatchArm
+            Ident "Toggle"
+            ARROW "->"
+            RecordLit
+              FieldAssign
+                Ident "model"
+                WithExpr
+                  Ident "m"
+                  with "with"
+                  RecordUpdateBody
+                    FieldAssign
+                      Ident "live"
+                      Number "0"
+              FieldAssign
+                Ident "cmds"
+                ListLit
+                  CallExpr
+                    Ident "Chart"
+                    Ident "Undo"
+      MemberDef
+        view "view"
+        Param
+          Ident "m"
+        UiElement
+          CallExpr
+            Ident "panel"
+            Ident "slot"
+            Ident "side"
+          UiBlock
+            UiElement
+              Ident "row"
+              UiBlock
+                PrimStmt
+                  ContentPrim
+                    text "text"
+                  InterpStr
+                    StrHead "\"bars {"
+                    MemberExpr
+                      Ident "m"
+                      Ident "bars"
+                    StrMid "} · mean {"
+                    MemberExpr
+                      Ident "m"
+                      Ident "mean"
+                    StrTail "}\""
+      MemberDef
+        subs "subs"
+        Param
+          Ident "m"
+        ListLit
+          CallExpr
+            MemberExpr
+              CallExpr
+                Ident "OnSeries"
+                String "\"close\""
+                Ident "Closes"
+              Ident "throttle"
+            Number "100"
+          CallExpr
+            Ident "OnDrawingChange"
+            Ident "Toggle"

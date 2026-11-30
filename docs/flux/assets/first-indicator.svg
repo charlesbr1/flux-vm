@@ -1,0 +1,69 @@
+<svg viewBox="0 0 960 400" xmlns="http://www.w3.org/2000/svg" role="img">
+  <title>What one line of Flux produces</title>
+  <desc>A single source line, plot rsi of close with an input of fourteen, is typed: close is a price, and rsi returns a bounded oscillator from zero to one hundred. From that kind alone the compiler derives the presentation — a dedicated pane, a fixed zero to one hundred scale, a midline with the conventional thirty and seventy guides — and from the input wrapper it derives a typed parameter control. Nothing was configured.</desc>
+  <defs>
+    <marker id="awa-first-indicator" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#22d3a3" fill-opacity=".9"/>
+    </marker>
+  </defs>
+  <style>
+    .t  { fill:#7f8b96; font:600 13px ui-sans-serif,system-ui,sans-serif; }
+    .t2 { fill:#7f8b96; opacity:.8; font:400 11.5px ui-sans-serif,system-ui,sans-serif; }
+    .tc { fill:#7f8b96; font:500 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .tt { fill:#7f8b96; font:700 15px ui-sans-serif,system-ui,sans-serif; }
+    .ta { fill:#17a583; font:600 13px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .box  { fill:rgba(127,139,150,.07); stroke:#7f8b96; stroke-opacity:.55; stroke-width:1.5; }
+    .boxa { fill:rgba(34,211,163,.08); stroke:#22d3a3; stroke-opacity:.8; stroke-width:1.5; }
+    .edgea { stroke:#22d3a3; stroke-opacity:.85; stroke-width:1.8; fill:none; }
+    .guide { stroke:#7f8b96; stroke-opacity:.45; stroke-width:1; stroke-dasharray:4 4; }
+    .curve { stroke:#22d3a3; stroke-opacity:.9; stroke-width:1.8; fill:none; }
+  </style>
+
+  <text class="tt" x="40" y="30">One line — and everything else is inferred</text>
+
+  <!-- source -->
+  <rect class="boxa" x="40" y="56" width="290" height="44" rx="10"/>
+  <text class="ta" x="58" y="84">plot rsi(close, input(14))</text>
+
+  <!-- kinds -->
+  <rect class="box" x="40" y="140" width="290" height="150" rx="10"/>
+  <text class="t" x="58" y="166">the kinds</text>
+  <text class="tc" x="58" y="194">close        : price</text>
+  <text class="tc" x="58" y="218">input(14)    : lit  → a knob</text>
+  <text class="tc" x="58" y="242">rsi(price,·) : osc(0,100)</text>
+  <text class="t2" x="58" y="270">a bounded, dimensionless value</text>
+  <path class="edgea" d="M185,100 V136" marker-end="url(#awa-first-indicator)"/>
+
+  <!-- arrow to the right -->
+  <path class="edgea" d="M330,215 H386" marker-end="url(#awa-first-indicator)"/>
+
+  <!-- what materializes -->
+  <rect class="box" x="400" y="56" width="520" height="234" rx="10"/>
+  <text class="t" x="418" y="80">what materializes — none of it configured</text>
+
+  <!-- pane -->
+  <rect class="box" x="418" y="96" width="360" height="120" rx="8"/>
+  <text class="t2" x="428" y="114">its own pane — an oscillator cannot share the price axis</text>
+  <line class="guide" x1="428" y1="132" x2="768" y2="132"/>
+  <text class="t2" x="776" y="136">70</text>
+  <line class="guide" x1="428" y1="156" x2="768" y2="156"/>
+  <text class="t2" x="776" y="160">50</text>
+  <line class="guide" x1="428" y1="184" x2="768" y2="184"/>
+  <text class="t2" x="776" y="188">30</text>
+  <path class="curve" d="M428,176 C466,132 490,190 520,168 C556,142 580,126 616,140 C650,154 676,186 710,172 C740,160 756,146 768,150"/>
+  <text class="t2" x="428" y="208">fixed 0–100 scale · midline · 30/70 from the operation</text>
+
+  <!-- param -->
+  <rect class="box" x="418" y="228" width="220" height="46" rx="8"/>
+  <text class="t2" x="430" y="248">parameter — typed, ranged</text>
+  <text class="tc" x="430" y="266">length  [ 14 ]</text>
+
+  <!-- guarantees -->
+  <rect class="boxa" x="654" y="228" width="248" height="46" rx="8"/>
+  <text class="ta" x="666" y="248">✓ no-repaint  ✓ bounded</text>
+  <text class="ta" x="666" y="266">✓ deterministic  ✓ replayable</text>
+
+  <text class="t2" x="40" y="330">The kind `osc(0,100)` is not a hint — it is the reason for the pane, the scale, the midline, and the accessibility label.</text>
+  <text class="t2" x="40" y="352">Write `plot ema(close, 20)` instead and the same machinery yields an overlay on the shared price axis, because its kind is `price`.</text>
+  <text class="t2" x="40" y="380">Intent still wins: a `{ pane }` or `{ overlay }` block overrides the default — and, knowing the kind, the override stays sensible.</text>
+</svg>

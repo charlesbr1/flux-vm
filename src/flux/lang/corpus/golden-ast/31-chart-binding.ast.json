@@ -1,0 +1,1013 @@
+{
+ "kind": "Program",
+ "from": 0,
+ "to": 2971,
+ "stmts": [
+  {
+   "kind": "RecordDecl",
+   "from": 1786,
+   "to": 1885,
+   "vis": null,
+   "name": "Model",
+   "fields": [
+    {
+     "from": 1801,
+     "to": 1810,
+     "name": "bars",
+     "kind": {
+      "tag": "name",
+      "name": "num",
+      "args": null,
+      "from": 1807,
+      "to": 1810
+     },
+     "default_": null
+    },
+    {
+     "from": 1812,
+     "to": 1823,
+     "name": "mean",
+     "kind": {
+      "tag": "name",
+      "name": "price",
+      "args": null,
+      "from": 1818,
+      "to": 1823
+     },
+     "default_": null
+    },
+    {
+     "from": 1825,
+     "to": 1837,
+     "name": "live",
+     "kind": {
+      "tag": "name",
+      "name": "signal",
+      "args": null,
+      "from": 1831,
+      "to": 1837
+     },
+     "default_": null
+    },
+    {
+     "from": 1839,
+     "to": 1860,
+     "name": "marks",
+     "kind": {
+      "tag": "name",
+      "name": "vec",
+      "args": [
+       {
+        "tag": "kind",
+        "kind": {
+         "tag": "name",
+         "name": "price",
+         "args": null,
+         "from": 1850,
+         "to": 1855
+        }
+       },
+       {
+        "tag": "num",
+        "value": 64
+       }
+      ],
+      "from": 1846,
+      "to": 1860
+     },
+     "default_": null
+    },
+    {
+     "from": 1862,
+     "to": 1883,
+     "name": "fresh",
+     "kind": {
+      "tag": "name",
+      "name": "vec",
+      "args": [
+       {
+        "tag": "kind",
+        "kind": {
+         "tag": "name",
+         "name": "price",
+         "args": null,
+         "from": 1873,
+         "to": 1878
+        }
+       },
+       {
+        "tag": "num",
+        "value": 64
+       }
+      ],
+      "from": 1869,
+      "to": 1883
+     },
+     "default_": null
+    }
+   ]
+  },
+  {
+   "kind": "VariantDecl",
+   "from": 1886,
+   "to": 1969,
+   "vis": null,
+   "name": "Msg",
+   "ctors": [
+    {
+     "from": 1900,
+     "to": 1930,
+     "name": "Appended",
+     "payload": [
+      {
+       "from": 1909,
+       "to": 1919,
+       "name": "start",
+       "kind": {
+        "tag": "name",
+        "name": "num",
+        "args": null,
+        "from": 1916,
+        "to": 1919
+       }
+      },
+      {
+       "from": 1921,
+       "to": 1929,
+       "name": "end",
+       "kind": {
+        "tag": "name",
+        "name": "num",
+        "args": null,
+        "from": 1926,
+        "to": 1929
+       }
+      }
+     ]
+    },
+    {
+     "from": 1933,
+     "to": 1949,
+     "name": "Closes",
+     "payload": [
+      {
+       "from": 1940,
+       "to": 1948,
+       "name": "v",
+       "kind": {
+        "tag": "name",
+        "name": "price",
+        "args": null,
+        "from": 1943,
+        "to": 1948
+       }
+      }
+     ]
+    },
+    {
+     "from": 1952,
+     "to": 1958,
+     "name": "Framed",
+     "payload": null
+    },
+    {
+     "from": 1961,
+     "to": 1967,
+     "name": "Toggle",
+     "payload": null
+    }
+   ]
+  },
+  {
+   "kind": "App",
+   "from": 1971,
+   "to": 2970,
+   "name": "liveMean",
+   "capabilities": [
+    {
+     "from": 2003,
+     "to": 2013,
+     "ns": "chart",
+     "verb": "read"
+    },
+    {
+     "from": 2015,
+     "to": 2024,
+     "ns": "chart",
+     "verb": "ctl"
+    }
+   ],
+   "members": [
+    {
+     "from": 2029,
+     "to": 2088,
+     "head": "init",
+     "params": [
+      {
+       "from": 2034,
+       "to": 2035,
+       "name": "p",
+       "default_": null
+      }
+     ],
+     "body": {
+      "tag": "expr",
+      "expr": {
+       "kind": "Record",
+       "from": 2039,
+       "to": 2088,
+       "fields": [
+        {
+         "from": 2040,
+         "to": 2047,
+         "name": "bars",
+         "value": {
+          "kind": "Number",
+          "from": 2046,
+          "to": 2047,
+          "value": 0,
+          "raw": "0"
+         }
+        },
+        {
+         "from": 2049,
+         "to": 2056,
+         "name": "mean",
+         "value": {
+          "kind": "Number",
+          "from": 2055,
+          "to": 2056,
+          "value": 0,
+          "raw": "0"
+         }
+        },
+        {
+         "from": 2058,
+         "to": 2065,
+         "name": "live",
+         "value": {
+          "kind": "Number",
+          "from": 2064,
+          "to": 2065,
+          "value": 1,
+          "raw": "1"
+         }
+        },
+        {
+         "from": 2067,
+         "to": 2076,
+         "name": "marks",
+         "value": {
+          "kind": "List",
+          "from": 2074,
+          "to": 2076,
+          "items": []
+         }
+        },
+        {
+         "from": 2078,
+         "to": 2087,
+         "name": "fresh",
+         "value": {
+          "kind": "List",
+          "from": 2085,
+          "to": 2087,
+          "items": []
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "from": 2092,
+     "to": 2789,
+     "head": "update",
+     "params": [
+      {
+       "from": 2099,
+       "to": 2100,
+       "name": "m",
+       "default_": null
+      },
+      {
+       "from": 2102,
+       "to": 2105,
+       "name": "msg",
+       "default_": null
+      }
+     ],
+     "body": {
+      "tag": "expr",
+      "expr": {
+       "kind": "Match",
+       "from": 2109,
+       "to": 2789,
+       "scrutinee": {
+        "kind": "Ident",
+        "from": 2115,
+        "to": 2118,
+        "name": "msg"
+       },
+       "arms": [
+        {
+         "from": 2224,
+         "to": 2313,
+         "patterns": [
+          {
+           "tag": "ctor",
+           "name": "Appended",
+           "qual": null,
+           "bare": false,
+           "args": [
+            {
+             "tag": "bind",
+             "name": "start",
+             "from": 2233,
+             "to": 2238
+            },
+            {
+             "tag": "bind",
+             "name": "end",
+             "from": 2240,
+             "to": 2243
+            }
+           ],
+           "from": 2224,
+           "to": 2244
+          }
+         ],
+         "guard": null,
+         "body": {
+          "kind": "Record",
+          "from": 2248,
+          "to": 2313,
+          "fields": [
+           {
+            "from": 2250,
+            "to": 2275,
+            "name": "model",
+            "value": {
+             "kind": "With",
+             "from": 2257,
+             "to": 2275,
+             "receiver": {
+              "kind": "Ident",
+              "from": 2257,
+              "to": 2258,
+              "name": "m"
+             },
+             "fields": [
+              {
+               "from": 2265,
+               "to": 2274,
+               "name": "bars",
+               "value": {
+                "kind": "Ident",
+                "from": 2271,
+                "to": 2274,
+                "name": "end"
+               }
+              }
+             ]
+            }
+           },
+           {
+            "from": 2277,
+            "to": 2311,
+            "name": "cmds",
+            "value": {
+             "kind": "List",
+             "from": 2283,
+             "to": 2311,
+             "items": [
+              {
+               "kind": "Call",
+               "from": 2284,
+               "to": 2310,
+               "callee": {
+                "kind": "Ident",
+                "from": 2284,
+                "to": 2289,
+                "name": "Chart"
+               },
+               "args": [
+                {
+                 "from": 2290,
+                 "to": 2309,
+                 "label": null,
+                 "value": {
+                  "kind": "Call",
+                  "from": 2290,
+                  "to": 2309,
+                  "callee": {
+                   "kind": "Ident",
+                   "from": 2290,
+                   "to": 2300,
+                   "name": "AppendBars"
+                  },
+                  "args": [
+                   {
+                    "from": 2301,
+                    "to": 2308,
+                    "label": null,
+                    "value": {
+                     "kind": "Member",
+                     "from": 2301,
+                     "to": 2308,
+                     "receiver": {
+                      "kind": "Ident",
+                      "from": 2301,
+                      "to": 2302,
+                      "name": "m"
+                     },
+                     "field": "fresh"
+                    }
+                   }
+                  ]
+                 }
+                }
+               ]
+              }
+             ]
+            }
+           }
+          ]
+         }
+        },
+        {
+         "from": 2419,
+         "to": 2545,
+         "patterns": [
+          {
+           "tag": "ctor",
+           "name": "Closes",
+           "qual": null,
+           "bare": false,
+           "args": [
+            {
+             "tag": "bind",
+             "name": "v",
+             "from": 2426,
+             "to": 2427
+            }
+           ],
+           "from": 2419,
+           "to": 2428
+          }
+         ],
+         "guard": null,
+         "body": {
+          "kind": "Record",
+          "from": 2432,
+          "to": 2545,
+          "fields": [
+           {
+            "from": 2434,
+            "to": 2457,
+            "name": "model",
+            "value": {
+             "kind": "With",
+             "from": 2441,
+             "to": 2457,
+             "receiver": {
+              "kind": "Ident",
+              "from": 2441,
+              "to": 2442,
+              "name": "m"
+             },
+             "fields": [
+              {
+               "from": 2449,
+               "to": 2456,
+               "name": "mean",
+               "value": {
+                "kind": "Ident",
+                "from": 2455,
+                "to": 2456,
+                "name": "v"
+               }
+              }
+             ]
+            }
+           },
+           {
+            "from": 2478,
+            "to": 2543,
+            "name": "cmds",
+            "value": {
+             "kind": "List",
+             "from": 2484,
+             "to": 2543,
+             "items": [
+              {
+               "kind": "Call",
+               "from": 2485,
+               "to": 2542,
+               "callee": {
+                "kind": "Ident",
+                "from": 2485,
+                "to": 2490,
+                "name": "Chart"
+               },
+               "args": [
+                {
+                 "from": 2491,
+                 "to": 2541,
+                 "label": null,
+                 "value": {
+                  "kind": "Call",
+                  "from": 2491,
+                  "to": 2541,
+                  "callee": {
+                   "kind": "Ident",
+                   "from": 2491,
+                   "to": 2504,
+                   "name": "SetDataLabels"
+                  },
+                  "args": [
+                   {
+                    "from": 2505,
+                    "to": 2520,
+                    "label": "points",
+                    "value": {
+                     "kind": "Member",
+                     "from": 2513,
+                     "to": 2520,
+                     "receiver": {
+                      "kind": "Ident",
+                      "from": 2513,
+                      "to": 2514,
+                      "name": "m"
+                     },
+                     "field": "marks"
+                    }
+                   },
+                   {
+                    "from": 2522,
+                    "to": 2540,
+                    "label": "opts",
+                    "value": {
+                     "kind": "Record",
+                     "from": 2528,
+                     "to": 2540,
+                     "fields": [
+                      {
+                       "from": 2529,
+                       "to": 2539,
+                       "name": "sizePx",
+                       "value": {
+                        "kind": "Number",
+                        "from": 2537,
+                        "to": 2539,
+                        "value": 11,
+                        "raw": "11"
+                       }
+                      }
+                     ]
+                    }
+                   }
+                  ]
+                 }
+                }
+               ]
+              }
+             ]
+            }
+           }
+          ]
+         }
+        },
+        {
+         "from": 2629,
+         "to": 2722,
+         "patterns": [
+          {
+           "tag": "bind",
+           "name": "Framed",
+           "from": 2629,
+           "to": 2635
+          }
+         ],
+         "guard": null,
+         "body": {
+          "kind": "Record",
+          "from": 2639,
+          "to": 2722,
+          "fields": [
+           {
+            "from": 2641,
+            "to": 2649,
+            "name": "model",
+            "value": {
+             "kind": "Ident",
+             "from": 2648,
+             "to": 2649,
+             "name": "m"
+            }
+           },
+           {
+            "from": 2651,
+            "to": 2720,
+            "name": "cmds",
+            "value": {
+             "kind": "List",
+             "from": 2657,
+             "to": 2720,
+             "items": [
+              {
+               "kind": "Call",
+               "from": 2658,
+               "to": 2700,
+               "callee": {
+                "kind": "Ident",
+                "from": 2658,
+                "to": 2663,
+                "name": "Chart"
+               },
+               "args": [
+                {
+                 "from": 2664,
+                 "to": 2699,
+                 "label": null,
+                 "value": {
+                  "kind": "Call",
+                  "from": 2664,
+                  "to": 2699,
+                  "callee": {
+                   "kind": "Ident",
+                   "from": 2664,
+                   "to": 2679,
+                   "name": "SetVisibleRange"
+                  },
+                  "args": [
+                   {
+                    "from": 2680,
+                    "to": 2688,
+                    "label": "start",
+                    "value": {
+                     "kind": "Number",
+                     "from": 2687,
+                     "to": 2688,
+                     "value": 0,
+                     "raw": "0"
+                    }
+                   },
+                   {
+                    "from": 2690,
+                    "to": 2698,
+                    "label": "end",
+                    "value": {
+                     "kind": "Number",
+                     "from": 2695,
+                     "to": 2698,
+                     "value": 240,
+                     "raw": "240"
+                    }
+                   }
+                  ]
+                 }
+                }
+               ]
+              },
+              {
+               "kind": "Call",
+               "from": 2702,
+               "to": 2719,
+               "callee": {
+                "kind": "Ident",
+                "from": 2702,
+                "to": 2707,
+                "name": "Chart"
+               },
+               "args": [
+                {
+                 "from": 2708,
+                 "to": 2718,
+                 "label": null,
+                 "value": {
+                  "kind": "Ident",
+                  "from": 2708,
+                  "to": 2718,
+                  "name": "FitContent"
+                 }
+                }
+               ]
+              }
+             ]
+            }
+           }
+          ]
+         }
+        },
+        {
+         "from": 2727,
+         "to": 2785,
+         "patterns": [
+          {
+           "tag": "bind",
+           "name": "Toggle",
+           "from": 2727,
+           "to": 2733
+          }
+         ],
+         "guard": null,
+         "body": {
+          "kind": "Record",
+          "from": 2737,
+          "to": 2785,
+          "fields": [
+           {
+            "from": 2739,
+            "to": 2762,
+            "name": "model",
+            "value": {
+             "kind": "With",
+             "from": 2746,
+             "to": 2762,
+             "receiver": {
+              "kind": "Ident",
+              "from": 2746,
+              "to": 2747,
+              "name": "m"
+             },
+             "fields": [
+              {
+               "from": 2754,
+               "to": 2761,
+               "name": "live",
+               "value": {
+                "kind": "Number",
+                "from": 2760,
+                "to": 2761,
+                "value": 0,
+                "raw": "0"
+               }
+              }
+             ]
+            }
+           },
+           {
+            "from": 2764,
+            "to": 2783,
+            "name": "cmds",
+            "value": {
+             "kind": "List",
+             "from": 2770,
+             "to": 2783,
+             "items": [
+              {
+               "kind": "Call",
+               "from": 2771,
+               "to": 2782,
+               "callee": {
+                "kind": "Ident",
+                "from": 2771,
+                "to": 2776,
+                "name": "Chart"
+               },
+               "args": [
+                {
+                 "from": 2777,
+                 "to": 2781,
+                 "label": null,
+                 "value": {
+                  "kind": "Ident",
+                  "from": 2777,
+                  "to": 2781,
+                  "name": "Undo"
+                 }
+                }
+               ]
+              }
+             ]
+            }
+           }
+          ]
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "from": 2793,
+     "to": 2875,
+     "head": "view",
+     "params": [
+      {
+       "from": 2798,
+       "to": 2799,
+       "name": "m",
+       "default_": null
+      }
+     ],
+     "body": {
+      "tag": "ui",
+      "ui": {
+       "kind": "UiElement",
+       "from": 2803,
+       "to": 2875,
+       "head": {
+        "kind": "Call",
+        "from": 2803,
+        "to": 2820,
+        "callee": {
+         "kind": "Ident",
+         "from": 2803,
+         "to": 2808,
+         "name": "panel"
+        },
+        "args": [
+         {
+          "from": 2809,
+          "to": 2819,
+          "label": "slot",
+          "value": {
+           "kind": "Ident",
+           "from": 2815,
+           "to": 2819,
+           "name": "side"
+          }
+         }
+        ]
+       },
+       "children": [
+        {
+         "tag": "element",
+         "el": {
+          "kind": "UiElement",
+          "from": 2827,
+          "to": 2871,
+          "head": {
+           "kind": "Ident",
+           "from": 2827,
+           "to": 2830,
+           "name": "row"
+          },
+          "children": [
+           {
+            "tag": "prim",
+            "prim": {
+             "kind": "Prim",
+             "from": 2833,
+             "to": 2869,
+             "prim": "text",
+             "content": {
+              "kind": "Interp",
+              "from": 2838,
+              "to": 2869,
+              "frags": [
+               "bars ",
+               " · mean ",
+               ""
+              ],
+              "exprs": [
+               {
+                "kind": "Member",
+                "from": 2845,
+                "to": 2851,
+                "receiver": {
+                 "kind": "Ident",
+                 "from": 2845,
+                 "to": 2846,
+                 "name": "m"
+                },
+                "field": "bars"
+               },
+               {
+                "kind": "Member",
+                "from": 2861,
+                "to": 2867,
+                "receiver": {
+                 "kind": "Ident",
+                 "from": 2861,
+                 "to": 2862,
+                 "name": "m"
+                },
+                "field": "mean"
+               }
+              ]
+             },
+             "style": null,
+             "when": null
+            }
+           }
+          ]
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "from": 2879,
+     "to": 2968,
+     "head": "subs",
+     "params": [
+      {
+       "from": 2884,
+       "to": 2885,
+       "name": "m",
+       "default_": null
+      }
+     ],
+     "body": {
+      "tag": "expr",
+      "expr": {
+       "kind": "List",
+       "from": 2889,
+       "to": 2968,
+       "items": [
+        {
+         "kind": "Call",
+         "from": 2890,
+         "to": 2929,
+         "callee": {
+          "kind": "Member",
+          "from": 2890,
+          "to": 2924,
+          "receiver": {
+           "kind": "Call",
+           "from": 2890,
+           "to": 2915,
+           "callee": {
+            "kind": "Ident",
+            "from": 2890,
+            "to": 2898,
+            "name": "OnSeries"
+           },
+           "args": [
+            {
+             "from": 2899,
+             "to": 2906,
+             "label": null,
+             "value": {
+              "kind": "String",
+              "from": 2899,
+              "to": 2906,
+              "value": "close"
+             }
+            },
+            {
+             "from": 2908,
+             "to": 2914,
+             "label": null,
+             "value": {
+              "kind": "Ident",
+              "from": 2908,
+              "to": 2914,
+              "name": "Closes"
+             }
+            }
+           ]
+          },
+          "field": "throttle"
+         },
+         "args": [
+          {
+           "from": 2925,
+           "to": 2928,
+           "label": null,
+           "value": {
+            "kind": "Number",
+            "from": 2925,
+            "to": 2928,
+            "value": 100,
+            "raw": "100"
+           }
+          }
+         ]
+        },
+        {
+         "kind": "Call",
+         "from": 2944,
+         "to": 2967,
+         "callee": {
+          "kind": "Ident",
+          "from": 2944,
+          "to": 2959,
+          "name": "OnDrawingChange"
+         },
+         "args": [
+          {
+           "from": 2960,
+           "to": 2966,
+           "label": null,
+           "value": {
+            "kind": "Ident",
+            "from": 2960,
+            "to": 2966,
+            "name": "Toggle"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

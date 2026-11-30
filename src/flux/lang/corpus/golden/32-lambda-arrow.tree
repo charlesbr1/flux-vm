@@ -1,0 +1,86 @@
+Program
+  LineComment "// §4.4 — lambdas Arrow en argument (bénit le nœud Arrow dans les goldens CST/AST/diag)"
+  DeclStmt
+    DefStmt
+      def "def"
+      Ident "ema0"
+      Param
+        Ident "s"
+      Param
+        Ident "n"
+      LetExpr
+        let "let"
+        Ident "a"
+        MulExpr
+          Number "2"
+          ParenForm
+            AddExpr
+              Ident "n"
+              Number "1"
+        in "in"
+        CallExpr
+          Ident "scan"
+          Ident "s"
+          Arrow
+            ParenForm
+              Ident "p"
+            ARROW "->"
+            AddExpr
+              MulExpr
+                Ident "a"
+                Ident "s"
+              MulExpr
+                ParenForm
+                  AddExpr
+                    Number "1"
+                    Ident "a"
+                Ident "p"
+  DeclStmt
+    DefStmt
+      def "def"
+      Ident "macd0"
+      Param
+        Ident "s"
+      LetExpr
+        let "let"
+        Ident "l"
+        AddExpr
+          CallExpr
+            Ident "ema0"
+            Ident "s"
+            Number "12"
+          CallExpr
+            Ident "ema0"
+            Ident "s"
+            Number "26"
+        in "in"
+        RecordLit
+          FieldAssign
+            Ident "macd"
+            Ident "l"
+          FieldAssign
+            Ident "signal"
+            CallExpr
+              Ident "ema0"
+              Ident "l"
+              Number "9"
+          FieldAssign
+            Ident "hist"
+            AddExpr
+              Ident "l"
+              CallExpr
+                Ident "ema0"
+                Ident "l"
+                Number "9"
+  PlotStmt
+    plot "plot"
+    MemberExpr
+      CallExpr
+        Ident "macd0"
+        Ident "close"
+      Ident "macd"
+    MemberExpr
+      CallExpr
+        Ident "macd0"
+        Ident "close"
+      Ident "signal"

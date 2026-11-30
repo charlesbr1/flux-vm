@@ -1,0 +1,101 @@
+<svg viewBox="0 0 960 680" xmlns="http://www.w3.org/2000/svg" role="img">
+  <title>The two-level sharing doctrine of the worker substrate</title>
+  <desc>The host writes the six input columns — time, open, high, low, close, volume — once, into a single shared array buffer; every worker reads them from there, read-only, with nothing serialized through a message. Below, each task runs its own compiled module instance with its own linear memory, owned by the worker executing it. The sink columns a task produces come back to the host by buffer transfer — zero-copy, the sender losing the buffer as it hands it over — never by sharing. To the right, a small dedicated buffer holds the scheduler's task-claim cursor, done counters and epoch: atomics live only there, and no atomic ever touches data. Nothing writable is shared.</desc>
+  <defs>
+    <marker id="aw-worker-substrate-ownership" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7f8b96" fill-opacity=".75"/>
+    </marker>
+    <marker id="awa-worker-substrate-ownership" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#22d3a3" fill-opacity=".9"/>
+    </marker>
+  </defs>
+  <style>
+    .t  { fill:#7f8b96; font:600 13px ui-sans-serif,system-ui,sans-serif; }
+    .t2 { fill:#7f8b96; opacity:.8; font:400 11.5px ui-sans-serif,system-ui,sans-serif; }
+    .tc { fill:#7f8b96; font:500 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .tt { fill:#7f8b96; font:700 15px ui-sans-serif,system-ui,sans-serif; }
+    .ta { fill:#17a583; font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .tw { fill:#c25b66; font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .box  { fill:rgba(127,139,150,.07); stroke:#7f8b96; stroke-opacity:.55; stroke-width:1.5; }
+    .boxa { fill:rgba(34,211,163,.08); stroke:#22d3a3; stroke-opacity:.8; stroke-width:1.5; }
+    .edge  { stroke:#7f8b96; stroke-opacity:.6; stroke-width:1.5; fill:none; }
+    .edgea { stroke:#22d3a3; stroke-opacity:.85; stroke-width:1.8; fill:none; }
+  </style>
+
+  <text class="tt" x="40" y="30">The two-level doctrine — what is shared is read-only, what is written is owned</text>
+
+  <!-- the host, writer of the input -->
+  <rect class="box" x="40" y="56" width="880" height="50" rx="10"/>
+  <text class="tt" x="64" y="88">HOST</text>
+  <text class="t" x="170" y="88">writes the input columns — once, up front</text>
+
+  <path class="edgea" d="M480,106 L480,146" marker-end="url(#awa-worker-substrate-ownership)"/>
+  <text class="t2" x="492" y="132">writes once</text>
+
+  <!-- level 1: shared, read-only -->
+  <rect class="boxa" x="40" y="150" width="880" height="120" rx="10"/>
+  <text class="ta" x="64" y="180">shared, read-only — the input columns, in one shared array buffer</text>
+  <text class="t2" x="64" y="200">every worker reads them from here — nothing is serialized through a message</text>
+  <rect class="box" x="64"  y="216" width="132" height="36" rx="8"/>
+  <rect class="box" x="208" y="216" width="132" height="36" rx="8"/>
+  <rect class="box" x="352" y="216" width="132" height="36" rx="8"/>
+  <rect class="box" x="496" y="216" width="132" height="36" rx="8"/>
+  <rect class="box" x="640" y="216" width="132" height="36" rx="8"/>
+  <rect class="box" x="784" y="216" width="132" height="36" rx="8"/>
+  <text class="tc" x="130" y="239" text-anchor="middle">time</text>
+  <text class="tc" x="274" y="239" text-anchor="middle">open</text>
+  <text class="tc" x="418" y="239" text-anchor="middle">high</text>
+  <text class="tc" x="562" y="239" text-anchor="middle">low</text>
+  <text class="tc" x="706" y="239" text-anchor="middle">close</text>
+  <text class="tc" x="850" y="239" text-anchor="middle">volume</text>
+
+  <!-- reads down into the tasks -->
+  <path class="edge" d="M195,270 L195,322" marker-end="url(#aw-worker-substrate-ownership)"/>
+  <path class="edge" d="M535,270 L535,322" marker-end="url(#aw-worker-substrate-ownership)"/>
+  <text class="t2" x="207" y="302">reads (read-only)</text>
+  <text class="t2" x="547" y="302">reads (read-only)</text>
+
+  <!-- level 2: owned, write -->
+  <rect class="box" x="40" y="326" width="310" height="190" rx="10"/>
+  <text class="t"  x="64" y="356">task A — on worker 0</text>
+  <text class="ta" x="64" y="380">owned, write</text>
+  <text class="tc" x="64" y="406">its own compiled module instance</text>
+  <text class="tc" x="64" y="424">its own linear memory</text>
+  <text class="t2" x="64" y="442">owned by the worker executing it</text>
+  <rect class="boxa" x="64" y="464" width="170" height="52" rx="8"/>
+  <text class="tc" x="149" y="486" text-anchor="middle">sink columns</text>
+  <text class="t2" x="149" y="504" text-anchor="middle">everything it produces</text>
+
+  <rect class="box" x="380" y="326" width="310" height="190" rx="10"/>
+  <text class="t"  x="404" y="356">task B — on worker 1</text>
+  <text class="ta" x="404" y="380">owned, write</text>
+  <text class="tc" x="404" y="406">its own compiled module instance</text>
+  <text class="tc" x="404" y="424">its own linear memory</text>
+  <text class="t2" x="404" y="442">owned by the worker executing it</text>
+  <rect class="boxa" x="404" y="464" width="170" height="52" rx="8"/>
+  <text class="tc" x="489" y="486" text-anchor="middle">sink columns</text>
+  <text class="t2" x="489" y="504" text-anchor="middle">everything it produces</text>
+
+  <!-- the one place atomics run -->
+  <rect class="box" x="720" y="326" width="200" height="190" rx="10"/>
+  <text class="tt" x="736" y="356">the scheduler</text>
+  <text class="t2" x="736" y="378">a small dedicated buffer</text>
+  <text class="t2" x="736" y="394">of its own, holding:</text>
+  <text class="tc" x="736" y="420">task-claim cursor</text>
+  <text class="tc" x="736" y="438">done counters</text>
+  <text class="tc" x="736" y="456">epoch</text>
+  <text class="ta" x="736" y="482">atomics live ONLY here</text>
+  <text class="tw" x="736" y="500">and never touch data</text>
+
+  <!-- results leave by transfer -->
+  <path class="edgea" d="M149,516 L149,556" marker-end="url(#awa-worker-substrate-ownership)"/>
+  <path class="edgea" d="M489,516 L489,556" marker-end="url(#awa-worker-substrate-ownership)"/>
+  <text class="t2" x="161" y="540">buffer transfer</text>
+  <text class="t2" x="501" y="540">buffer transfer</text>
+
+  <rect class="box" x="40" y="560" width="650" height="64" rx="10"/>
+  <text class="t"  x="64" y="584">the result columns come back to the HOST by buffer transfer</text>
+  <text class="t2" x="64" y="604">zero-copy — the sender loses the buffer as it hands it over; never by sharing</text>
+
+  <text class="ta" x="40" y="652">nothing writable is shared — not “shared with a discipline”: not shared at all</text>
+</svg>

@@ -1,0 +1,100 @@
+{
+ "kind": "Program",
+ "from": 0,
+ "to": 46,
+ "stmts": [
+  {
+   "kind": "Bind",
+   "from": 0,
+   "to": 31,
+   "vis": null,
+   "pat": {
+    "tag": "ident",
+    "name": "v"
+   },
+   "value": {
+    "kind": "BlockExpr",
+    "from": 4,
+    "to": 31,
+    "binds": [
+     {
+      "from": 6,
+      "to": 11,
+      "name": "x",
+      "value": {
+       "kind": "Number",
+       "from": 10,
+       "to": 11,
+       "value": 1,
+       "raw": "1"
+      }
+     },
+     {
+      "from": 13,
+      "to": 22,
+      "name": "y",
+      "value": {
+       "kind": "Binary",
+       "from": 17,
+       "to": 22,
+       "op": "*",
+       "lhs": {
+        "kind": "Ident",
+        "from": 17,
+        "to": 18,
+        "name": "x"
+       },
+       "rhs": {
+        "kind": "Number",
+        "from": 21,
+        "to": 22,
+        "value": 2,
+        "raw": "2"
+       }
+      }
+     }
+    ],
+    "result": {
+     "kind": "Binary",
+     "from": 24,
+     "to": 29,
+     "op": "+",
+     "lhs": {
+      "kind": "Ident",
+      "from": 24,
+      "to": 25,
+      "name": "y"
+     },
+     "rhs": {
+      "kind": "Ident",
+      "from": 28,
+      "to": 29,
+      "name": "x"
+     }
+    }
+   }
+  },
+  {
+   "kind": "Bind",
+   "from": 32,
+   "to": 45,
+   "vis": null,
+   "pat": {
+    "tag": "ident",
+    "name": "w"
+   },
+   "value": {
+    "kind": "BlockExpr",
+    "from": 36,
+    "to": 45,
+    "binds": [],
+    "result": {
+     "kind": "Ident",
+     "from": 38,
+     "to": 43,
+     "name": "close"
+    }
+   }
+  }
+ ]
+}

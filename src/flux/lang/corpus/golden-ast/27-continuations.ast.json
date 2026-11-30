@@ -1,0 +1,297 @@
+{
+ "kind": "Program",
+ "from": 0,
+ "to": 221,
+ "stmts": [
+  {
+   "kind": "Bind",
+   "from": 0,
+   "to": 33,
+   "vis": null,
+   "pat": {
+    "tag": "ident",
+    "name": "u"
+   },
+   "value": {
+    "kind": "Member",
+    "from": 4,
+    "to": 33,
+    "receiver": {
+     "kind": "Call",
+     "from": 4,
+     "to": 24,
+     "callee": {
+      "kind": "Ident",
+      "from": 4,
+      "to": 13,
+      "name": "bollinger"
+     },
+     "args": [
+      {
+       "from": 14,
+       "to": 19,
+       "label": null,
+       "value": {
+        "kind": "Ident",
+        "from": 14,
+        "to": 19,
+        "name": "close"
+       }
+      },
+      {
+       "from": 21,
+       "to": 23,
+       "label": null,
+       "value": {
+        "kind": "Number",
+        "from": 21,
+        "to": 23,
+        "value": 20,
+        "raw": "20"
+       }
+      }
+     ]
+    },
+    "field": "upper"
+   }
+  },
+  {
+   "kind": "Bind",
+   "from": 34,
+   "to": 64,
+   "vis": null,
+   "pat": {
+    "tag": "ident",
+    "name": "total"
+   },
+   "value": {
+    "kind": "Binary",
+    "from": 42,
+    "to": 64,
+    "op": "-",
+    "lhs": {
+     "kind": "Binary",
+     "from": 42,
+     "to": 56,
+     "op": "+",
+     "lhs": {
+      "kind": "Ident",
+      "from": 42,
+      "to": 47,
+      "name": "close"
+     },
+     "rhs": {
+      "kind": "Ident",
+      "from": 52,
+      "to": 56,
+      "name": "open"
+     }
+    },
+    "rhs": {
+     "kind": "Ident",
+     "from": 61,
+     "to": 64,
+     "name": "low"
+    }
+   }
+  },
+  {
+   "kind": "VariantDecl",
+   "from": 65,
+   "to": 93,
+   "vis": null,
+   "name": "Wide",
+   "ctors": [
+    {
+     "from": 80,
+     "to": 81,
+     "name": "A",
+     "payload": null
+    },
+    {
+     "from": 84,
+     "to": 85,
+     "name": "B",
+     "payload": null
+    },
+    {
+     "from": 90,
+     "to": 91,
+     "name": "C",
+     "payload": null
+    }
+   ]
+  },
+  {
+   "kind": "Bind",
+   "from": 94,
+   "to": 134,
+   "vis": null,
+   "pat": {
+    "tag": "ident",
+    "name": "cond"
+   },
+   "value": {
+    "kind": "If",
+    "from": 101,
+    "to": 134,
+    "cond": {
+     "kind": "Binary",
+     "from": 104,
+     "to": 116,
+     "op": ">",
+     "lhs": {
+      "kind": "Ident",
+      "from": 104,
+      "to": 109,
+      "name": "close"
+     },
+     "rhs": {
+      "kind": "Ident",
+      "from": 112,
+      "to": 116,
+      "name": "open"
+     }
+    },
+    "then": {
+     "kind": "Number",
+     "from": 124,
+     "to": 125,
+     "value": 1,
+     "raw": "1"
+    },
+    "else": {
+     "kind": "Number",
+     "from": 133,
+     "to": 134,
+     "value": 0,
+     "raw": "0"
+    }
+   }
+  },
+  {
+   "kind": "Bind",
+   "from": 135,
+   "to": 164,
+   "vis": null,
+   "pat": {
+    "tag": "ident",
+    "name": "scoped"
+   },
+   "value": {
+    "kind": "Let",
+    "from": 144,
+    "to": 164,
+    "pat": {
+     "tag": "ident",
+     "name": "x"
+    },
+    "value": {
+     "kind": "Number",
+     "from": 152,
+     "to": 153,
+     "value": 9,
+     "raw": "9"
+    },
+    "body": {
+     "kind": "Binary",
+     "from": 159,
+     "to": 164,
+     "op": "*",
+     "lhs": {
+      "kind": "Ident",
+      "from": 159,
+      "to": 160,
+      "name": "x"
+     },
+     "rhs": {
+      "kind": "Ident",
+      "from": 163,
+      "to": 164,
+      "name": "x"
+     }
+    }
+   }
+  },
+  {
+   "kind": "Bind",
+   "from": 165,
+   "to": 192,
+   "vis": null,
+   "pat": {
+    "tag": "ident",
+    "name": "updated"
+   },
+   "value": {
+    "kind": "With",
+    "from": 175,
+    "to": 192,
+    "receiver": {
+     "kind": "Ident",
+     "from": 175,
+     "to": 176,
+     "name": "m"
+    },
+    "fields": [
+     {
+      "from": 186,
+      "to": 190,
+      "name": "a",
+      "value": {
+       "kind": "Number",
+       "from": 189,
+       "to": 190,
+       "value": 2,
+       "raw": "2"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "kind": "Bind",
+   "from": 193,
+   "to": 220,
+   "vis": null,
+   "pat": {
+    "tag": "ident",
+    "name": "multi"
+   },
+   "value": {
+    "kind": "Call",
+    "from": 201,
+    "to": 220,
+    "callee": {
+     "kind": "Ident",
+     "from": 201,
+     "to": 202,
+     "name": "f"
+    },
+    "args": [
+     {
+      "from": 206,
+      "to": 211,
+      "label": null,
+      "value": {
+       "kind": "Ident",
+       "from": 206,
+       "to": 211,
+       "name": "close"
+      }
+     },
+     {
+      "from": 215,
+      "to": 219,
+      "label": null,
+      "value": {
+       "kind": "Ident",
+       "from": 215,
+       "to": 219,
+       "name": "open"
+      }
+     }
+    ]
+   }
+  }
+ ]
+}

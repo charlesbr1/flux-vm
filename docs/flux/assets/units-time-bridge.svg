@@ -1,0 +1,91 @@
+<svg viewBox="0 0 960 544" xmlns="http://www.w3.org/2000/svg" role="img">
+  <title>The time bridge — a closed loop between duration and the unit algebra</title>
+  <desc>A duration, the kind that owns the second, enters the unit algebra only through two doors. The division door: meas of u divided by a duration gives meas of u times s to the minus one — distance over time is a speed, and the second enters the tag as s to the minus one. The multiplication door: meas of u times s to the minus one multiplied by a duration gives meas of u back — the s to the minus one cancels. And when an expression's tag nets to pure time, as in meas of m divided by meas of m per second, an ETA, the algebra returns a duration again rather than minting a time-tagged measure. There is no unit.s constructor. Because every crossing is one of these doors and the pure-time exit hands back a duration, a stranded meas of s is unreachable.</desc>
+  <defs>
+    <marker id="awa-units-time-bridge" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#22d3a3" fill-opacity=".9"/>
+    </marker>
+    <marker id="aww-units-time-bridge" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#d96b76" fill-opacity=".9"/>
+    </marker>
+  </defs>
+  <style>
+    .t  { fill:#7f8b96; font:600 13px ui-sans-serif,system-ui,sans-serif; }
+    .t2 { fill:#7f8b96; opacity:.8; font:400 11.5px ui-sans-serif,system-ui,sans-serif; }
+    .tc { fill:#7f8b96; font:500 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .tt { fill:#7f8b96; font:700 15px ui-sans-serif,system-ui,sans-serif; }
+    .ta { fill:#17a583; font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .tw { fill:#c25b66; font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .td { fill:#17a583; font:700 15px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .box  { fill:rgba(127,139,150,.07); stroke:#7f8b96; stroke-opacity:.55; stroke-width:1.5; }
+    .boxa { fill:rgba(34,211,163,.08); stroke:#22d3a3; stroke-opacity:.8; stroke-width:1.5; }
+    .boxw { fill:rgba(217,107,118,.07); stroke:#d96b76; stroke-opacity:.7; stroke-width:1.5; }
+    .edgea { stroke:#22d3a3; stroke-opacity:.85; stroke-width:1.8; fill:none; }
+    .edgew { stroke:#d96b76; stroke-opacity:.8; stroke-width:1.6; fill:none; stroke-dasharray:6 4; }
+    .door  { fill:rgba(34,211,163,.12); stroke:#22d3a3; stroke-opacity:.8; stroke-width:1.5; }
+    /* One duration rides the loop: in through a door, home as a duration. The phantom
+       edge to meas[s] carries no bead — a door that does not exist has no traffic. */
+    .pulse { fill:none; stroke:#22d3a3; stroke-width:3.5; stroke-linecap:round;
+             stroke-dasharray:13 87; stroke-dashoffset:100;
+             animation:flow 2.8s linear infinite; }
+    @keyframes flow { to { stroke-dashoffset:0; } }
+    @media (prefers-reduced-motion: reduce) { .pulse { display:none; } }
+  </style>
+
+  <text class="tt" x="40" y="32">The time bridge — a closed loop between duration and the unit algebra</text>
+  <text class="t2" x="40" y="56">a duration enters only through × and ÷ — and a tag that nets to pure time exits as a duration</text>
+
+  <!-- left shore: the duration kind -->
+  <rect class="boxa" x="40" y="96" width="248" height="248" rx="10"/>
+  <text class="tt" x="64" y="128">duration</text>
+  <text class="t2" x="64" y="150">the kind that owns the second</text>
+  <text class="tc" x="64" y="184">7200s · 500ms — literals</text>
+  <text class="tc" x="64" y="204">time - time[n] — a difference</text>
+  <text class="t2" x="64" y="240">no unit.s(…) — the second has</text>
+  <text class="t2" x="64" y="260">exactly one home: this kind</text>
+
+  <!-- right shore: the unit algebra -->
+  <rect class="box" x="640" y="96" width="280" height="248" rx="10"/>
+  <text class="t" x="664" y="122">the unit algebra</text>
+  <rect class="box" x="664" y="136" width="232" height="64" rx="10"/>
+  <text class="ta" x="680" y="162">meas[u·s⁻¹]</text>
+  <text class="tc" x="680" y="184">a speed — meas[m·s⁻¹]</text>
+  <rect class="box" x="664" y="256" width="232" height="64" rx="10"/>
+  <text class="ta" x="680" y="282">meas[u]</text>
+  <text class="tc" x="680" y="304">a distance — meas[m]</text>
+
+  <!-- the ÷ door: a duration enters, and s lands in the tag as s⁻¹ -->
+  <text class="tc" x="472" y="142" text-anchor="middle">meas[u] ÷ duration  →  meas[u·s⁻¹]</text>
+  <path class="edgea" d="M292,168 H656" marker-end="url(#awa-units-time-bridge)"/>
+  <circle class="door" cx="472" cy="168" r="15"/>
+  <text class="td" x="472" y="173" text-anchor="middle">÷</text>
+  <text class="t2" x="472" y="198" text-anchor="middle">distance ÷ time = speed — the s enters as s⁻¹</text>
+
+  <!-- the × door: a duration enters, and the s⁻¹ cancels -->
+  <text class="tc" x="472" y="262" text-anchor="middle">meas[u·s⁻¹] × duration  →  meas[u]</text>
+  <path class="edgea" d="M292,288 H656" marker-end="url(#awa-units-time-bridge)"/>
+  <circle class="door" cx="472" cy="288" r="15"/>
+  <text class="td" x="472" y="293" text-anchor="middle">×</text>
+  <text class="t2" x="472" y="316" text-anchor="middle">speed × time = distance — the s⁻¹ cancels</text>
+
+  <!-- the return: a tag that nets to pure time comes home as a duration -->
+  <path class="edgea" d="M780,344 V416 H164 V348" marker-end="url(#awa-units-time-bridge)"/>
+  <text class="tc" x="472" y="408" text-anchor="middle">meas[m] ÷ meas[m·s⁻¹]  →  duration — an ETA</text>
+  <text class="t2" x="472" y="436" text-anchor="middle">the tag nets to pure time — the algebra returns a duration, never a meas[s]</text>
+
+  <!-- the exit that does not exist -->
+  <path class="edgew" d="M780,424 V450" marker-end="url(#aww-units-time-bridge)"/>
+  <rect class="boxw" x="656" y="456" width="264" height="64" rx="10"/>
+  <text class="tw" x="680" y="484">✗ meas[s] — stranded pure time</text>
+  <text class="t2" x="680" y="506">unreachable — no door mints it</text>
+
+  <!-- one duration riding the loop (hidden under prefers-reduced-motion) -->
+  <g class="pulses" aria-hidden="true">
+    <path class="pulse" pathLength="100" d="M292,168 H656"            style="animation-delay:0s"/>
+    <path class="pulse" pathLength="100" d="M292,288 H656"            style="animation-delay:-1.4s"/>
+    <path class="pulse" pathLength="100" d="M780,344 V416 H164 V348"  style="animation-delay:-.7s"/>
+  </g>
+
+  <text class="t2" x="40" y="484">The loop is closed — in only through a door,</text>
+  <text class="t2" x="40" y="506">out only as a duration — pure time cannot strand in a tag.</text>
+</svg>

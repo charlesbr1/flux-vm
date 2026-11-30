@@ -1,0 +1,120 @@
+<svg viewBox="0 0 960 560" xmlns="http://www.w3.org/2000/svg" role="img">
+  <title>The text pipeline: bytes to render, and what may enter the journal</title>
+  <desc>Bytes from a fetched body or a draft string are decoded by the Md codec, a closed and versioned grammar with declared caps, into a bounded node-pool tree of MdNode. The tree is pure data and carries no authority. The host sanitizer admits only vetted constructs, and the render turns them into ui: text as text, never markup. Below, the editing protocol holds the caret and the selection in grapheme clusters and applies EditOp values through one pinned total reducer, text.apply. Only committed edits enter the application journal; intermediate IME composition states are presentation-local and are never journaled.</desc>
+  <defs>
+    <marker id="aw-text-pipeline" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7f8b96" fill-opacity=".7"/>
+    </marker>
+    <marker id="awa-text-pipeline" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#22d3a3" fill-opacity=".9"/>
+    </marker>
+    <marker id="aww-text-pipeline" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#d96b76" fill-opacity=".9"/>
+    </marker>
+  </defs>
+  <style>
+    .t  { fill:#7f8b96; font:600 13px ui-sans-serif,system-ui,sans-serif; }
+    .t2 { fill:#7f8b96; opacity:.8; font:400 11.5px ui-sans-serif,system-ui,sans-serif; }
+    .tc { fill:#7f8b96; font:500 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .tt { fill:#7f8b96; font:700 15px ui-sans-serif,system-ui,sans-serif; }
+    .ta { fill:#17a583; font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .tw { fill:#c25b66; font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .box  { fill:rgba(127,139,150,.07); stroke:#7f8b96; stroke-opacity:.55; stroke-width:1.5; }
+    .boxa { fill:rgba(34,211,163,.08); stroke:#22d3a3; stroke-opacity:.8; stroke-width:1.5; }
+    .boxw { fill:rgba(217,107,118,.07); stroke:#d96b76; stroke-opacity:.7; stroke-width:1.5; }
+    .edge  { stroke:#7f8b96; stroke-opacity:.6; stroke-width:1.5; fill:none; }
+    .edgea { stroke:#22d3a3; stroke-opacity:.85; stroke-width:1.8; fill:none; }
+    .edgew { stroke:#d96b76; stroke-opacity:.8; stroke-width:1.6; fill:none; stroke-dasharray:6 4; }
+    .pulse  { fill:none; stroke:#22d3a3; stroke-width:3.5; stroke-linecap:round;
+              stroke-dasharray:13 87; stroke-dashoffset:100;
+              animation:flow 2.6s linear infinite; }
+    .pulseg { fill:none; stroke:#7f8b96; stroke-width:3.5; stroke-linecap:round;
+              stroke-dasharray:13 87; stroke-dashoffset:100;
+              animation:flow 2.6s linear infinite; }
+    @keyframes flow { to { stroke-dashoffset:0; } }
+    @media (prefers-reduced-motion: reduce) { .pulse, .pulseg { display:none; } }
+  </style>
+
+  <text class="tt" x="40" y="36">The text pipeline — every stage bounded, every authority host-side</text>
+  <text class="t2" x="40" y="58">Green = the host holds the authority. The script only ever holds data.</text>
+
+  <!-- pipeline -->
+  <rect class="box" x="40" y="80" width="152" height="112" rx="10"/>
+  <text class="t"  x="58" y="108">bytes</text>
+  <text class="t2" x="58" y="132">a fetched body</text>
+  <text class="t2" x="58" y="150">or a draft</text>
+  <text class="t2" x="58" y="172">no authority</text>
+
+  <rect class="box" x="222" y="80" width="152" height="112" rx="10"/>
+  <text class="t"  x="240" y="108">Md codec</text>
+  <text class="tc" x="240" y="132">md.parse</text>
+  <text class="t2" x="240" y="150">closed grammar</text>
+  <text class="t2" x="240" y="172">bounded caps</text>
+
+  <rect class="box" x="404" y="80" width="152" height="112" rx="10"/>
+  <text class="t"  x="422" y="108">the tree</text>
+  <text class="tc" x="422" y="132">Tree(MdNode,N)</text>
+  <text class="t2" x="422" y="150">pure data —</text>
+  <text class="t2" x="422" y="172">an href is a string</text>
+
+  <rect class="boxa" x="586" y="80" width="152" height="112" rx="10"/>
+  <text class="t"  x="604" y="108">sanitizer</text>
+  <text class="t2" x="604" y="132">vetted constructs</text>
+  <text class="t2" x="604" y="150">links, images</text>
+  <text class="t2" x="604" y="172">resolved by policy</text>
+
+  <rect class="boxa" x="768" y="80" width="152" height="112" rx="10"/>
+  <text class="t"  x="786" y="108">render</text>
+  <text class="tc" x="786" y="132">richText -&gt; ui</text>
+  <text class="t2" x="786" y="150">text as text,</text>
+  <text class="t2" x="786" y="172">never markup</text>
+
+  <path class="edge"  d="M194,136 L218,136" marker-end="url(#aw-text-pipeline)"/>
+  <path class="edge"  d="M376,136 L400,136" marker-end="url(#aw-text-pipeline)"/>
+  <path class="edgea" d="M558,136 L582,136" marker-end="url(#awa-text-pipeline)"/>
+  <path class="edgea" d="M740,136 L764,136" marker-end="url(#awa-text-pipeline)"/>
+
+  <text class="t2" x="40" y="222">no raw markup passthrough — the grammar has no production for it</text>
+
+  <!-- the doc is the tree: edit cycle -->
+  <path class="edgea" d="M480,244 L480,198" marker-start="url(#awa-text-pipeline)" marker-end="url(#awa-text-pipeline)"/>
+  <text class="t2" x="492" y="228">the doc IS the tree; an edit yields a new one</text>
+
+  <!-- editing protocol -->
+  <rect class="box" x="40" y="248" width="520" height="210" rx="10"/>
+  <text class="tt" x="64" y="280">EDITING PROTOCOL</text>
+  <text class="t2" x="64" y="302">positions are data — a protocol, not a widget</text>
+  <text class="tc" x="64" y="330">Caret { node, off }</text>
+  <text class="t2" x="238" y="330">off is a grapheme index, never a UTF-16 unit</text>
+  <text class="tc" x="64" y="354">Sel { anchor, focus }</text>
+  <text class="tc" x="64" y="382">EditOp  Insert | Delete | Replace | SetSel | SetMark</text>
+  <text class="tc" x="64" y="406">text.apply(doc, op)</text>
+  <text class="t2" x="238" y="406">one pinned, total reducer — clamps, never throws</text>
+  <text class="ta" x="64" y="436">only COMMITTED edits enter the journal</text>
+
+  <!-- journal -->
+  <rect class="boxa" x="620" y="248" width="300" height="120" rx="10"/>
+  <text class="tt" x="644" y="280">THE JOURNAL</text>
+  <text class="t2" x="644" y="302">the single source of truth</text>
+  <text class="tc" x="644" y="328">undo = truncate + re-fold</text>
+  <text class="t2" x="644" y="350">no second undo stack</text>
+
+  <path class="edgea" d="M564,300 L616,300" marker-end="url(#awa-text-pipeline)"/>
+
+  <!-- IME -->
+  <rect class="boxw" x="620" y="400" width="300" height="110" rx="10"/>
+  <text class="tw" x="644" y="430">IME COMPOSITION</text>
+  <text class="t2" x="644" y="452">intermediate states are</text>
+  <text class="t2" x="644" y="470">presentation-local</text>
+  <text class="tw" x="644" y="494">✗ never journaled</text>
+
+  <path class="edgew" d="M770,396 L770,374" marker-end="url(#aww-text-pipeline)"/>
+  <!-- L→R through the pipeline; a mint bead carries the committed edit into the journal; the red IME edge stays dead -->
+  <g class="pulses" aria-hidden="true">
+    <path class="pulseg" pathLength="100" d="M194,136 L218,136" style="animation-delay:0s"/>
+    <path class="pulseg" pathLength="100" d="M376,136 L400,136" style="animation-delay:-.3s"/>
+    <path class="pulse"  pathLength="100" d="M558,136 L582,136" style="animation-delay:-.6s"/>
+    <path class="pulse"  pathLength="100" d="M740,136 L764,136" style="animation-delay:-.9s"/>
+    <path class="pulse"  pathLength="100" d="M564,300 L616,300" style="animation-delay:-1.2s"/>
+  </g>
+</svg>

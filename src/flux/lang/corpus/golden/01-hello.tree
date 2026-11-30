@@ -1,0 +1,4 @@
+Program
+  PlotStmt
+    plot "plot"
+    Ident "close"

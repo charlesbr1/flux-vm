@@ -1,0 +1,10 @@
+[
+ {
+  "code": "ErrUnbound",
+  "from": 42
+ },
+ {
+  "code": "ErrUnbound",
+  "from": 52
+ }
+]

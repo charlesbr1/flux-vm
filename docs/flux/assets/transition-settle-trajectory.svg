@@ -1,0 +1,28 @@
+<svg viewBox="0 0 960 300" xmlns="http://www.w3.org/2000/svg" role="img">
+  <title>The settle value is determined; the trajectory between endpoints is not</title>
+  <desc>Two clients interpolate the same two endpoints along different curves, yet both land on the identical settle value and journal Done at the same rank. The path in between is the GPU's business alone and is never in the oracle.</desc>
+  <style>
+    .t2{fill:#7f8b96;opacity:.85;font:400 12px ui-sans-serif,system-ui,sans-serif}
+    .tt{fill:#7f8b96;font:700 15px ui-sans-serif,system-ui,sans-serif}
+    .ta{fill:#17a583;font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace}
+    .end{fill:#22d3a3}
+    .pathA{fill:none;stroke:#7f8b96;stroke-opacity:.7;stroke-width:2;stroke-dasharray:5 5}
+    .pathB{fill:none;stroke:#7f8b96;stroke-opacity:.7;stroke-width:2;stroke-dasharray:5 5}
+    .gate{stroke:#22d3a3;stroke-opacity:.6;stroke-width:1.5;stroke-dasharray:4 4}
+    .boxa{fill:rgba(34,211,163,.08);stroke:#22d3a3;stroke-opacity:.8;stroke-width:1.5}
+  </style>
+  <text class="tt" x="40" y="34">Same endpoints, different curves, one settle</text>
+  <circle class="end" cx="150" cy="150" r="7"/>
+  <text class="ta" x="120" y="188">start</text>
+  <circle class="end" cx="720" cy="150" r="7"/>
+  <text class="ta" x="690" y="188">settle</text>
+  <path class="pathA" d="M150,150 C 320,60 520,60 720,150"/>
+  <path class="pathB" d="M150,150 C 320,240 520,240 720,150"/>
+  <text class="t2" x="360" y="92">client A's curve</text>
+  <text class="t2" x="360" y="222">client B's curve</text>
+  <line class="gate" x1="720" y1="70" x2="720" y2="230"/>
+  <rect class="boxa" x="770" y="120" width="150" height="60" rx="10"/>
+  <text class="ta" x="845" y="146" text-anchor="middle">journal</text>
+  <text class="t2" x="845" y="166" text-anchor="middle">Done @ rank r</text>
+  <text class="t2" x="40" y="278">Only the settle value and the terminal edge are in the oracle — the trajectory is the GPU's alone.</text>
+</svg>

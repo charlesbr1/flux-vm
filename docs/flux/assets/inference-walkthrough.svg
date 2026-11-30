@@ -1,0 +1,129 @@
+<svg viewBox="0 0 960 620" xmlns="http://www.w3.org/2000/svg" role="img">
+  <title>Kind inference, bottom-up, on sma(close, 20) + 2 * stdev(close, 20)</title>
+  <desc>The expression tree of sma(close, 20) plus 2 times stdev(close, 20). Kinds flow bottom-up: close synthesizes price, the literal 20 synthesizes lit, sma is an affine-polymorphic family so sma(close, 20) is price, stdev(close, 20) is level, multiplying a level by the literal 2 preserves the role and stays level, and price plus level is a point plus a vector, so the root is price. The plot statement then derives the presentation from the kind: overlay on the shared price axis. A warning panel shows that close + rsi(close, 14) has no affine meaning and raises ErrDim.</desc>
+  <defs>
+    <marker id="aw-inference-walkthrough" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7f8b96" fill-opacity=".7"/>
+    </marker>
+    <marker id="awa-inference-walkthrough" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#22d3a3" fill-opacity=".9"/>
+    </marker>
+  </defs>
+  <style>
+    .t  { fill:#7f8b96; font:600 13px ui-sans-serif,system-ui,sans-serif; }
+    .t2 { fill:#7f8b96; opacity:.8; font:400 11.5px ui-sans-serif,system-ui,sans-serif; }
+    .tc { fill:#7f8b96; font:500 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .tt { fill:#7f8b96; font:700 15px ui-sans-serif,system-ui,sans-serif; }
+    .ta { fill:#17a583; font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .tw { fill:#c25b66; font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .box  { fill:rgba(127,139,150,.07); stroke:#7f8b96; stroke-opacity:.55; stroke-width:1.5; }
+    .boxa { fill:rgba(34,211,163,.08); stroke:#22d3a3; stroke-opacity:.8; stroke-width:1.5; }
+    .boxw { fill:rgba(217,107,118,.07); stroke:#d96b76; stroke-opacity:.7; stroke-width:1.5; }
+    .edge  { stroke:#7f8b96; stroke-opacity:.6; stroke-width:1.5; fill:none; }
+    .edgea { stroke:#22d3a3; stroke-opacity:.85; stroke-width:1.8; fill:none; }
+    .pulse  { fill:none; stroke:#22d3a3; stroke-width:3.5; stroke-linecap:round;
+              stroke-dasharray:13 87; stroke-dashoffset:100;
+              animation:flow 2.6s linear infinite; }
+    .pulseg { fill:none; stroke:#7f8b96; stroke-width:3.5; stroke-linecap:round;
+              stroke-dasharray:13 87; stroke-dashoffset:100;
+              animation:flow 2.6s linear infinite; }
+    @keyframes flow { to { stroke-dashoffset:0; } }
+    @media (prefers-reduced-motion: reduce) { .pulse, .pulseg { display:none; } }
+  </style>
+
+  <text class="tt" x="40" y="36">Kinds flow bottom-up — sma(close, 20) + 2 * stdev(close, 20)</text>
+
+  <!-- root -->
+  <rect class="boxa" x="288" y="72" width="200" height="80" rx="10"/>
+  <text class="tc" x="312" y="98">+</text>
+  <text class="ta" x="312" y="118">: price</text>
+  <text class="t2" x="312" y="138">point + vector → point</text>
+
+  <!-- level 1 -->
+  <rect class="box" x="72" y="208" width="224" height="80" rx="10"/>
+  <text class="tc" x="96" y="234">sma(close, 20)</text>
+  <text class="ta" x="96" y="254">: price</text>
+  <text class="t2" x="96" y="274">[CallPoly] α := price</text>
+
+  <rect class="box" x="440" y="208" width="200" height="80" rx="10"/>
+  <text class="tc" x="464" y="234">2 * stdev(…)</text>
+  <text class="ta" x="464" y="254">: level</text>
+  <text class="t2" x="464" y="274">lit × κ → κ (role kept)</text>
+
+  <!-- level 2 -->
+  <rect class="box" x="48" y="344" width="112" height="56" rx="10"/>
+  <text class="tc" x="64" y="368">close</text>
+  <text class="ta" x="64" y="388">: price</text>
+
+  <rect class="box" x="184" y="344" width="72" height="56" rx="10"/>
+  <text class="tc" x="200" y="368">20</text>
+  <text class="ta" x="200" y="388">: lit</text>
+
+  <rect class="box" x="408" y="344" width="64" height="56" rx="10"/>
+  <text class="tc" x="424" y="368">2</text>
+  <text class="ta" x="424" y="388">: lit</text>
+
+  <rect class="box" x="496" y="344" width="224" height="80" rx="10"/>
+  <text class="tc" x="520" y="370">stdev(close, 20)</text>
+  <text class="ta" x="520" y="390">: level</text>
+  <text class="t2" x="520" y="410">a dispersion is a vector</text>
+
+  <!-- level 3 (stdev leaves) -->
+  <rect class="box" x="496" y="480" width="112" height="56" rx="10"/>
+  <text class="tc" x="512" y="504">close</text>
+  <text class="ta" x="512" y="524">: price</text>
+
+  <rect class="box" x="632" y="480" width="72" height="56" rx="10"/>
+  <text class="tc" x="648" y="504">20</text>
+  <text class="ta" x="648" y="524">: lit</text>
+
+  <!-- edges, child → parent (bottom-up) -->
+  <path class="edge" d="M104,344 C104,320 152,318 172,294" marker-end="url(#aw-inference-walkthrough)"/>
+  <path class="edge" d="M220,344 C220,322 214,312 210,294" marker-end="url(#aw-inference-walkthrough)"/>
+  <path class="edge" d="M440,344 C440,322 496,318 516,294" marker-end="url(#aw-inference-walkthrough)"/>
+  <path class="edge" d="M608,344 C608,322 576,316 564,294" marker-end="url(#aw-inference-walkthrough)"/>
+  <path class="edge" d="M552,480 C552,458 578,450 590,430" marker-end="url(#aw-inference-walkthrough)"/>
+  <path class="edge" d="M668,480 C668,458 646,450 636,430" marker-end="url(#aw-inference-walkthrough)"/>
+  <path class="edge" d="M184,208 C184,180 300,182 346,158" marker-end="url(#aw-inference-walkthrough)"/>
+  <path class="edge" d="M540,208 C540,180 462,182 430,158" marker-end="url(#aw-inference-walkthrough)"/>
+
+  <!-- presentation payoff -->
+  <path class="edgea" d="M488,112 L670,112" marker-end="url(#awa-inference-walkthrough)"/>
+  <rect class="boxa" x="676" y="72" width="244" height="168" rx="10"/>
+  <text class="t" x="700" y="100">presentation — inferred</text>
+  <text class="ta" x="700" y="126">plot expr   // no config</text>
+  <text class="t2" x="700" y="150">kind price ⇒ overlay mode</text>
+  <text class="t2" x="700" y="168">shared price axis · no pane</text>
+  <text class="t2" x="700" y="186">precision from the dimension</text>
+  <text class="t2" x="700" y="204">cssClass flux-price</text>
+
+  <!-- affine note -->
+  <rect class="box" x="740" y="272" width="180" height="112" rx="10"/>
+  <text class="t" x="764" y="300">the affine check</text>
+  <text class="t2" x="764" y="324">Σλ on points = 1,</text>
+  <text class="t2" x="764" y="342">so it stays a point;</text>
+  <text class="t2" x="764" y="360">2·stdev is a scaled vec</text>
+
+  <!-- negative -->
+  <rect class="boxw" x="740" y="416" width="180" height="108" rx="10"/>
+  <text class="tw" x="764" y="444">✗ close + rsi(close)</text>
+  <text class="t2" x="764" y="468">point + dimensionless</text>
+  <text class="t2" x="764" y="486">has no affine meaning</text>
+  <text class="tw" x="764" y="508">[ErrDim] + quick-fix</text>
+
+  <!-- footer -->
+  <text class="t2" x="40" y="576">Synthesis ⇑ gives every node its least kind, bottom-up; widening ([Sub]) happens only at consumption sites.</text>
+  <text class="t2" x="40" y="594">The registry therefore always reads the lowest kind the checker can prove.</text>
+  <!-- kinds flow bottom-up: a bead rides each tree edge toward the root, then out the mint edge into presentation -->
+  <g class="pulses" aria-hidden="true">
+    <path class="pulseg" pathLength="100" d="M552,480 C552,458 578,450 590,430" style="animation-delay:0s"/>
+    <path class="pulseg" pathLength="100" d="M668,480 C668,458 646,450 636,430" style="animation-delay:0s"/>
+    <path class="pulseg" pathLength="100" d="M104,344 C104,320 152,318 172,294" style="animation-delay:-.3s"/>
+    <path class="pulseg" pathLength="100" d="M220,344 C220,322 214,312 210,294" style="animation-delay:-.3s"/>
+    <path class="pulseg" pathLength="100" d="M440,344 C440,322 496,318 516,294" style="animation-delay:-.3s"/>
+    <path class="pulseg" pathLength="100" d="M608,344 C608,322 576,316 564,294" style="animation-delay:-.3s"/>
+    <path class="pulseg" pathLength="100" d="M184,208 C184,180 300,182 346,158" style="animation-delay:-.6s"/>
+    <path class="pulseg" pathLength="100" d="M540,208 C540,180 462,182 430,158" style="animation-delay:-.6s"/>
+    <path class="pulse"  pathLength="100" d="M488,112 L670,112" style="animation-delay:-.9s"/>
+  </g>
+</svg>

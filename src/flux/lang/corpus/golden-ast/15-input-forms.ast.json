@@ -1,0 +1,203 @@
+{
+ "kind": "Program",
+ "from": 0,
+ "to": 179,
+ "stmts": [
+  {
+   "kind": "Bind",
+   "from": 0,
+   "to": 23,
+   "vis": null,
+   "pat": {
+    "tag": "ident",
+    "name": "len"
+   },
+   "value": {
+    "kind": "Input",
+    "from": 6,
+    "to": 23,
+    "def": {
+     "kind": "Number",
+     "from": 12,
+     "to": 14,
+     "value": 14,
+     "raw": "14"
+    },
+    "extras": [
+     {
+      "tag": "extra",
+      "value": {
+       "kind": "Number",
+       "from": 16,
+       "to": 17,
+       "value": 2,
+       "raw": "2"
+      },
+      "rangeTo": {
+       "kind": "Number",
+       "from": 19,
+       "to": 22,
+       "value": 200,
+       "raw": "200"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "kind": "Bind",
+   "from": 24,
+   "to": 41,
+   "vis": null,
+   "pat": {
+    "tag": "ident",
+    "name": "on2"
+   },
+   "value": {
+    "kind": "Input",
+    "from": 30,
+    "to": 41,
+    "def": {
+     "kind": "Bool",
+     "from": 36,
+     "to": 40,
+     "value": true
+    },
+    "extras": []
+   }
+  },
+  {
+   "kind": "Bind",
+   "from": 42,
+   "to": 60,
+   "vis": null,
+   "pat": {
+    "tag": "ident",
+    "name": "src"
+   },
+   "value": {
+    "kind": "Input",
+    "from": 48,
+    "to": 60,
+    "def": {
+     "kind": "Ident",
+     "from": 54,
+     "to": 59,
+     "name": "close"
+    },
+    "extras": []
+   }
+  },
+  {
+   "kind": "Bind",
+   "from": 61,
+   "to": 113,
+   "vis": null,
+   "pat": {
+    "tag": "ident",
+    "name": "name"
+   },
+   "value": {
+    "kind": "Input",
+    "from": 68,
+    "to": 113,
+    "def": {
+     "kind": "String",
+     "from": 74,
+     "to": 80,
+     "value": "fast"
+    },
+    "extras": [
+     {
+      "tag": "meta",
+      "name": "title",
+      "value": {
+       "kind": "String",
+       "from": 89,
+       "to": 96,
+       "value": "Label"
+      }
+     },
+     {
+      "tag": "meta",
+      "name": "group",
+      "value": {
+       "kind": "String",
+       "from": 105,
+       "to": 112,
+       "value": "Style"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "kind": "Bind",
+   "from": 114,
+   "to": 159,
+   "vis": null,
+   "pat": {
+    "tag": "ident",
+    "name": "mode"
+   },
+   "value": {
+    "kind": "Input",
+    "from": 121,
+    "to": 159,
+    "def": {
+     "kind": "List",
+     "from": 127,
+     "to": 141,
+     "items": [
+      {
+       "kind": "String",
+       "from": 128,
+       "to": 133,
+       "value": "ema"
+      },
+      {
+       "kind": "String",
+       "from": 135,
+       "to": 140,
+       "value": "sma"
+      }
+     ]
+    },
+    "extras": [
+     {
+      "tag": "meta",
+      "name": "tooltip",
+      "value": {
+       "kind": "String",
+       "from": 152,
+       "to": 158,
+       "value": "kind"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "kind": "Bind",
+   "from": 160,
+   "to": 178,
+   "vis": null,
+   "pat": {
+    "tag": "ident",
+    "name": "dec"
+   },
+   "value": {
+    "kind": "Input",
+    "from": 166,
+    "to": 178,
+    "def": {
+     "kind": "Dec",
+     "from": 172,
+     "to": 177,
+     "raw": "1.50d"
+    },
+    "extras": []
+   }
+  }
+ ]
+}

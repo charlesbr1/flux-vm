@@ -1,0 +1,295 @@
+{
+ "kind": "Program",
+ "from": 0,
+ "to": 251,
+ "stmts": [
+  {
+   "kind": "VariantDecl",
+   "from": 0,
+   "to": 43,
+   "vis": null,
+   "name": "Phase",
+   "ctors": [
+    {
+     "from": 16,
+     "to": 19,
+     "name": "ask",
+     "payload": null
+    },
+    {
+     "from": 22,
+     "to": 30,
+     "name": "suspense",
+     "payload": null
+    },
+    {
+     "from": 33,
+     "to": 41,
+     "name": "revealed",
+     "payload": null
+    }
+   ]
+  },
+  {
+   "kind": "VariantDecl",
+   "from": 44,
+   "to": 98,
+   "vis": null,
+   "name": "Tool",
+   "ctors": [
+    {
+     "from": 59,
+     "to": 65,
+     "name": "Select",
+     "payload": null
+    },
+    {
+     "from": 68,
+     "to": 84,
+     "name": "Event",
+     "payload": [
+      {
+       "from": 74,
+       "to": 83,
+       "name": "kind",
+       "kind": {
+        "tag": "name",
+        "name": "num",
+        "args": null,
+        "from": 80,
+        "to": 83
+       }
+      }
+     ]
+    },
+    {
+     "from": 87,
+     "to": 96,
+     "name": "At",
+     "payload": [
+      {
+       "from": 90,
+       "to": 95,
+       "name": null,
+       "kind": {
+        "tag": "name",
+        "name": "price",
+        "args": null,
+        "from": 90,
+        "to": 95
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "kind": "Bind",
+   "from": 99,
+   "to": 175,
+   "vis": null,
+   "pat": {
+    "tag": "ident",
+    "name": "next"
+   },
+   "value": {
+    "kind": "Match",
+    "from": 106,
+    "to": 175,
+    "scrutinee": {
+     "kind": "Member",
+     "from": 112,
+     "to": 119,
+     "receiver": {
+      "kind": "Ident",
+      "from": 112,
+      "to": 113,
+      "name": "m"
+     },
+     "field": "phase"
+    },
+    "arms": [
+     {
+      "from": 124,
+      "to": 139,
+      "patterns": [
+       {
+        "tag": "bind",
+        "name": "ask",
+        "from": 124,
+        "to": 127
+       }
+      ],
+      "guard": null,
+      "body": {
+       "kind": "Ident",
+       "from": 131,
+       "to": 139,
+       "name": "suspense"
+      }
+     },
+     {
+      "from": 142,
+      "to": 162,
+      "patterns": [
+       {
+        "tag": "bind",
+        "name": "suspense",
+        "from": 142,
+        "to": 150
+       }
+      ],
+      "guard": null,
+      "body": {
+       "kind": "Ident",
+       "from": 154,
+       "to": 162,
+       "name": "revealed"
+      }
+     },
+     {
+      "from": 165,
+      "to": 173,
+      "patterns": [
+       {
+        "tag": "bind",
+        "name": "_",
+        "from": 165,
+        "to": 166
+       }
+      ],
+      "guard": null,
+      "body": {
+       "kind": "Ident",
+       "from": 170,
+       "to": 173,
+       "name": "ask"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "kind": "Bind",
+   "from": 176,
+   "to": 230,
+   "vis": null,
+   "pat": {
+    "tag": "ident",
+    "name": "which"
+   },
+   "value": {
+    "kind": "Match",
+    "from": 184,
+    "to": 230,
+    "scrutinee": {
+     "kind": "Ident",
+     "from": 190,
+     "to": 191,
+     "name": "t"
+    },
+    "arms": [
+     {
+      "from": 194,
+      "to": 207,
+      "patterns": [
+       {
+        "tag": "ctor",
+        "name": "Event",
+        "qual": null,
+        "bare": false,
+        "args": [
+         {
+          "tag": "bind",
+          "name": "k",
+          "from": 200,
+          "to": 201
+         }
+        ],
+        "from": 194,
+        "to": 202
+       }
+      ],
+      "guard": null,
+      "body": {
+       "kind": "Ident",
+       "from": 206,
+       "to": 207,
+       "name": "k"
+      }
+     },
+     {
+      "from": 209,
+      "to": 219,
+      "patterns": [
+       {
+        "tag": "ctor",
+        "name": "At",
+        "qual": null,
+        "bare": false,
+        "args": [
+         {
+          "tag": "bind",
+          "name": "p",
+          "from": 212,
+          "to": 213
+         }
+        ],
+        "from": 209,
+        "to": 214
+       }
+      ],
+      "guard": null,
+      "body": {
+       "kind": "Number",
+       "from": 218,
+       "to": 219,
+       "value": 0,
+       "raw": "0"
+      }
+     },
+     {
+      "from": 221,
+      "to": 228,
+      "patterns": [
+       {
+        "tag": "bind",
+        "name": "_",
+        "from": 221,
+        "to": 222
+       }
+      ],
+      "guard": null,
+      "body": {
+       "kind": "Na",
+       "from": 226,
+       "to": 228
+      }
+     }
+    ]
+   }
+  },
+  {
+   "kind": "Bind",
+   "from": 231,
+   "to": 250,
+   "vis": null,
+   "pat": {
+    "tag": "ident",
+    "name": "q"
+   },
+   "value": {
+    "kind": "Member",
+    "from": 235,
+    "to": 250,
+    "receiver": {
+     "kind": "Ident",
+     "from": 235,
+     "to": 244,
+     "name": "SaveState"
+    },
+    "field": "Saved"
+   }
+  }
+ ]
+}

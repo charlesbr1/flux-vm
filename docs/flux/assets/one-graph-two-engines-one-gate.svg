@@ -1,0 +1,115 @@
+<svg viewBox="0 0 960 476" xmlns="http://www.w3.org/2000/svg" role="img">
+  <title>Two engines, one gate — byte-exact determinism, verified every compile</title>
+  <desc>One source graph is the single Flux semantics. From it two conforming engines are built: the interpreter, which evaluates the graph directly and acts as the trusted oracle, and the compiled WebAssembly module, the very instance that ships — identical on ARM and x86. A hostile adaptive corpus — holes, plus and minus infinity, negative zero, raw non-canonical NaN bit patterns, exact half-integers, flat and monotone runs and extreme magnitudes, whose size grows every compile — is replayed through both engines, in batch and then live. At the I7 gate every sink column is compared byte for byte as raw f64, never as pixels. A match ships the artifact and the swap is invisible; a single divergence blocks the build while the interpreter keeps serving. Determinism means the same numbers and the same scene on every machine, not the same pixels.</desc>
+  <defs>
+    <marker id="awa-two-engines" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#22d3a3" fill-opacity=".9"/>
+    </marker>
+    <marker id="aw-two-engines" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7f8b96" fill-opacity=".7"/>
+    </marker>
+    <marker id="aww-two-engines" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#d96b76" fill-opacity=".9"/>
+    </marker>
+  </defs>
+  <style>
+    .t  { fill:#7f8b96; font:600 13px ui-sans-serif,system-ui,sans-serif; }
+    .t2 { fill:#7f8b96; opacity:.8; font:400 11.5px ui-sans-serif,system-ui,sans-serif; }
+    .tc { fill:#7f8b96; font:500 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .tt { fill:#7f8b96; font:700 15px ui-sans-serif,system-ui,sans-serif; }
+    .ta { fill:#17a583; font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .tw { fill:#c25b66; font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .box  { fill:rgba(127,139,150,.07); stroke:#7f8b96; stroke-opacity:.55; stroke-width:1.5; }
+    .boxa { fill:rgba(34,211,163,.08); stroke:#22d3a3; stroke-opacity:.8; stroke-width:1.5; }
+    .boxw { fill:rgba(217,107,118,.07); stroke:#d96b76; stroke-opacity:.7; stroke-width:1.5; }
+    .edge  { stroke:#7f8b96; stroke-opacity:.6; stroke-width:1.5; fill:none; }
+    .edgea { stroke:#22d3a3; stroke-opacity:.85; stroke-width:1.8; fill:none; }
+    .edgew { stroke:#d96b76; stroke-opacity:.8; stroke-width:1.6; fill:none; stroke-dasharray:6 4; }
+    /* the same corpus, replayed through BOTH engines at once, converging on the gate.
+       pathLength=100 normalises every edge so parallel beads stay in lock-step —
+       that lock-step IS the claim: one input, two engines, same instant. */
+    .pulse  { fill:none; stroke:#22d3a3; stroke-width:3.5; stroke-linecap:round;
+              stroke-dasharray:13 87; stroke-dashoffset:100;
+              animation:flow 3s linear infinite; }
+    .pulseg { fill:none; stroke:#7f8b96; stroke-width:3.5; stroke-linecap:round;
+              stroke-dasharray:13 87; stroke-dashoffset:100;
+              animation:flow 3s linear infinite; }
+    @keyframes flow { to { stroke-dashoffset:0; } }
+    @media (prefers-reduced-motion: reduce) { .pulse, .pulseg { display:none; } }
+  </style>
+
+  <text class="tt" x="40" y="30">Two engines, one gate — one semantics, verified byte-for-byte every compile</text>
+  <text class="t2" x="40" y="52">The interpreter is the oracle; the compiled WASM module is the candidate that ships. Same numbers, same scene on ARM and x86 — not the same pixels.</text>
+
+  <!-- one source graph -->
+  <rect class="boxa" x="40" y="92" width="204" height="72" rx="10"/>
+  <text class="ta" x="142" y="124" text-anchor="middle">one source graph</text>
+  <text class="t2" x="142" y="146" text-anchor="middle">one FVM semantics · typed DAG</text>
+
+  <!-- hostile adaptive corpus -->
+  <rect class="box" x="40" y="214" width="204" height="110" rx="10"/>
+  <text class="t" x="54" y="240">hostile adaptive corpus</text>
+  <text class="t2" x="54" y="262">holes · ±inf · −0 · raw NaN bits</text>
+  <text class="t2" x="54" y="280">half-integers · flat &amp; monotone</text>
+  <text class="t2" x="54" y="298">extremes 1e±9 · batch, then live</text>
+  <text class="t2" x="54" y="316">— n grows every compile</text>
+
+  <!-- interpreter / oracle -->
+  <rect class="boxa" x="296" y="88" width="252" height="80" rx="10"/>
+  <text class="ta" x="422" y="118" text-anchor="middle">interpreter — the ORACLE</text>
+  <text class="t2" x="422" y="140" text-anchor="middle">evaluates the graph directly</text>
+  <text class="t2" x="422" y="158" text-anchor="middle">f64 reference — trusted</text>
+
+  <!-- wasm / candidate -->
+  <rect class="box" x="296" y="214" width="252" height="80" rx="10"/>
+  <text class="tc" x="422" y="244" text-anchor="middle">WASM module — the CANDIDATE</text>
+  <text class="t2" x="422" y="266" text-anchor="middle">the very instance that ships</text>
+  <text class="t2" x="422" y="284" text-anchor="middle">compiled · ARM ≡ x86</text>
+
+  <!-- source graph forks to both engines (mint) -->
+  <path class="edgea" d="M244,116 C270,110 272,118 294,118" marker-end="url(#awa-two-engines)"/>
+  <path class="edgea" d="M244,150 C270,160 272,228 294,228" marker-end="url(#awa-two-engines)"/>
+  <!-- the SAME corpus drives both engines (grey) -->
+  <path class="edge" d="M244,248 C270,242 274,158 294,158" marker-end="url(#aw-two-engines)"/>
+  <path class="edge" d="M244,268 C268,270 276,270 294,270" marker-end="url(#aw-two-engines)"/>
+
+  <!-- I7 gate -->
+  <rect class="boxa" x="628" y="132" width="224" height="138" rx="10"/>
+  <text class="ta" x="740" y="176" text-anchor="middle">I7 gate — byte-for-byte</text>
+  <text class="t2" x="740" y="200" text-anchor="middle">compare every sink column</text>
+  <text class="t2" x="740" y="220" text-anchor="middle">raw f64 bytes, not pixels</text>
+  <text class="t2" x="740" y="240" text-anchor="middle">same numbers · same scene</text>
+
+  <!-- both engines converge on the gate (mint) -->
+  <path class="edgea" d="M548,128 C592,128 602,176 626,178" marker-end="url(#awa-two-engines)"/>
+  <path class="edgea" d="M548,254 C592,254 602,226 626,224" marker-end="url(#awa-two-engines)"/>
+
+  <!-- verdicts -->
+  <rect class="boxa" x="530" y="350" width="210" height="76" rx="10"/>
+  <text class="ta" x="635" y="384" text-anchor="middle">match → the artifact ships</text>
+  <text class="t2" x="635" y="406" text-anchor="middle">the swap is invisible — same bytes</text>
+
+  <rect class="boxw" x="750" y="350" width="185" height="76" rx="10"/>
+  <text class="tw" x="842" y="384" text-anchor="middle">diverge → BLOCKED</text>
+  <text class="t2" x="842" y="406" text-anchor="middle">the oracle keeps serving</text>
+
+  <text class="ta" x="655" y="308">match</text>
+  <text class="tw" x="810" y="308">diverge</text>
+  <path class="edgea" d="M700,270 C676,312 650,332 638,350" marker-end="url(#awa-two-engines)"/>
+  <path class="edgew" d="M800,270 C818,310 838,332 842,350" marker-end="url(#aww-two-engines)"/>
+
+  <!-- one input, two engines, one gate: corpus + graph feed both engines in lock-step,
+       both converge on the gate, the match edge ships; the coral divergence edge stays dead -->
+  <g class="pulses" aria-hidden="true">
+    <path class="pulse"  pathLength="100" d="M244,116 C270,110 272,118 294,118" style="animation-delay:0s"/>
+    <path class="pulse"  pathLength="100" d="M244,150 C270,160 272,228 294,228" style="animation-delay:0s"/>
+    <path class="pulseg" pathLength="100" d="M244,248 C270,242 274,158 294,158" style="animation-delay:0s"/>
+    <path class="pulseg" pathLength="100" d="M244,268 C268,270 276,270 294,270" style="animation-delay:0s"/>
+    <path class="pulse"  pathLength="100" d="M548,128 C592,128 602,176 626,178" style="animation-delay:-.55s"/>
+    <path class="pulse"  pathLength="100" d="M548,254 C592,254 602,226 626,224" style="animation-delay:-.55s"/>
+    <path class="pulse"  pathLength="100" d="M700,270 C676,312 650,332 638,350" style="animation-delay:-1.1s"/>
+  </g>
+
+  <text class="t2" x="40" y="450">One semantics, two conforming engines: every compile replays the hostile corpus through both and compares raw f64 bytes.</text>
+  <text class="t2" x="40" y="468">A match ships the artifact; a single divergence blocks the build. Determinism = same numbers and same scene on every machine, not the same pixels.</text>
+</svg>

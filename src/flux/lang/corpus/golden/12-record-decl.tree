@@ -1,0 +1,61 @@
+Program
+  DeclStmt
+    RecordDecl
+      record "record"
+      Ident "Level"
+      RecordBody
+        FieldDecl
+          Ident "price"
+          KindExpr
+            Ident "price"
+        FieldDecl
+          Ident "kind"
+          KindExpr
+            Ident "num"
+          Number "3"
+        FieldDecl
+          Ident "label"
+          KindExpr
+            Ident "string"
+  DeclStmt
+    RecordDecl
+      record "record"
+      Ident "Inline"
+      RecordBody
+        FieldDecl
+          Ident "state"
+          KindExpr
+            variant "variant"
+            VariantBody
+              CtorDecl
+                Ident "Connecting"
+              CtorDecl
+                Ident "Ready"
+        FieldDecl
+          Ident "bounds"
+          KindExpr
+            record "record"
+            RecordBody
+              FieldDecl
+                Ident "x"
+                KindExpr
+                  Ident "ratio"
+              FieldDecl
+                Ident "y"
+                KindExpr
+                  Ident "ratio"
+        FieldDecl
+          Ident "slots"
+          KindExpr
+            Ident "vec"
+            KindArgs
+              KindExpr
+                Ident "Level"
+              Number "100"
+        FieldDecl
+          Ident "bands"
+          KindExpr
+            Ident "osc"
+            KindArgs
+              Number "100"
+              Number "100"

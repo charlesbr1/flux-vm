@@ -1,0 +1,223 @@
+{
+ "kind": "Program",
+ "from": 0,
+ "to": 122,
+ "stmts": [
+  {
+   "kind": "Bind",
+   "from": 0,
+   "to": 9,
+   "vis": null,
+   "pat": {
+    "tag": "ident",
+    "name": "a"
+   },
+   "value": {
+    "kind": "Dec",
+    "from": 4,
+    "to": 9,
+    "raw": "1.50d"
+   }
+  },
+  {
+   "kind": "Bind",
+   "from": 10,
+   "to": 25,
+   "vis": null,
+   "pat": {
+    "tag": "ident",
+    "name": "b"
+   },
+   "value": {
+    "kind": "Binary",
+    "from": 14,
+    "to": 25,
+    "op": "+",
+    "lhs": {
+     "kind": "Dur",
+     "from": 14,
+     "to": 18,
+     "raw": "300s"
+    },
+    "rhs": {
+     "kind": "Dur",
+     "from": 21,
+     "to": 25,
+     "raw": "20ms"
+    }
+   }
+  },
+  {
+   "kind": "Bind",
+   "from": 26,
+   "to": 33,
+   "vis": null,
+   "pat": {
+    "tag": "ident",
+    "name": "c"
+   },
+   "value": {
+    "kind": "Pct",
+    "from": 30,
+    "to": 33,
+    "raw": "50%"
+   }
+  },
+  {
+   "kind": "Bind",
+   "from": 34,
+   "to": 41,
+   "vis": null,
+   "pat": {
+    "tag": "ident",
+    "name": "d"
+   },
+   "value": {
+    "kind": "Px",
+    "from": 38,
+    "to": 41,
+    "raw": "4px"
+   }
+  },
+  {
+   "kind": "Bind",
+   "from": 42,
+   "to": 50,
+   "vis": null,
+   "pat": {
+    "tag": "ident",
+    "name": "r"
+   },
+   "value": {
+    "kind": "Rate",
+    "from": 46,
+    "to": 50,
+    "raw": "40/s"
+   }
+  },
+  {
+   "kind": "Bind",
+   "from": 51,
+   "to": 70,
+   "vis": null,
+   "pat": {
+    "tag": "ident",
+    "name": "sp"
+   },
+   "value": {
+    "kind": "Call",
+    "from": 56,
+    "to": 70,
+    "callee": {
+     "kind": "Ident",
+     "from": 56,
+     "to": 60,
+     "name": "life"
+    },
+    "args": [
+     {
+      "from": 61,
+      "to": 69,
+      "label": null,
+      "value": {
+       "kind": "Span",
+       "from": 61,
+       "to": 69,
+       "raw": "200 bars"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "kind": "Bind",
+   "from": 71,
+   "to": 80,
+   "vis": null,
+   "pat": {
+    "tag": "ident",
+    "name": "half"
+   },
+   "value": {
+    "kind": "Number",
+    "from": 78,
+    "to": 80,
+    "value": 0.5,
+    "raw": ".5"
+   }
+  },
+  {
+   "kind": "Bind",
+   "from": 81,
+   "to": 93,
+   "vis": null,
+   "pat": {
+    "tag": "ident",
+    "name": "sci"
+   },
+   "value": {
+    "kind": "Dec",
+    "from": 87,
+    "to": 93,
+    "raw": "1.5e3d"
+   }
+  },
+  {
+   "kind": "Bind",
+   "from": 94,
+   "to": 110,
+   "vis": null,
+   "pat": {
+    "tag": "ident",
+    "name": "range"
+   },
+   "value": {
+    "kind": "Paren",
+    "from": 102,
+    "to": 110,
+    "items": [
+     {
+      "from": 103,
+      "to": 109,
+      "value": {
+       "kind": "Number",
+       "from": 103,
+       "to": 104,
+       "value": 2,
+       "raw": "2"
+      },
+      "rangeTo": {
+       "kind": "Number",
+       "from": 106,
+       "to": 109,
+       "value": 200,
+       "raw": "200"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "kind": "Bind",
+   "from": 111,
+   "to": 121,
+   "vis": null,
+   "pat": {
+    "tag": "ident",
+    "name": "neg"
+   },
+   "value": {
+    "kind": "Neg",
+    "from": 117,
+    "to": 121,
+    "operand": {
+     "kind": "Number",
+     "from": 118,
+     "to": 121,
+     "value": 0.5,
+     "raw": "0.5"
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,49 @@
+Program
+  DeclStmt
+    BindStmt
+      Ident "a"
+      Dec "1.50d"
+  DeclStmt
+    BindStmt
+      Ident "b"
+      AddExpr
+        Dur "300s"
+        Dur "20ms"
+  DeclStmt
+    BindStmt
+      Ident "c"
+      Pct "50%"
+  DeclStmt
+    BindStmt
+      Ident "d"
+      Px "4px"
+  DeclStmt
+    BindStmt
+      Ident "r"
+      Rate "40/s"
+  DeclStmt
+    BindStmt
+      Ident "sp"
+      CallExpr
+        Ident "life"
+        Span "200 bars"
+  DeclStmt
+    BindStmt
+      Ident "half"
+      Number ".5"
+  DeclStmt
+    BindStmt
+      Ident "sci"
+      Dec "1.5e3d"
+  DeclStmt
+    BindStmt
+      Ident "range"
+      ParenForm
+        Number "2"
+        RANGE ".."
+        Number "200"
+  DeclStmt
+    BindStmt
+      Ident "neg"
+      UnaryExpr
+        Number "0.5"

@@ -1,0 +1,112 @@
+Program
+  LineComment "// S3 — gardes de bras et alternances, verrouillées en forme d'arbre."
+  LineComment "// La garde est un condExpr (elle ne peut pas avaler la flèche du bras) ; les alternances"
+  LineComment "// NULLAIRES d'ici gardent leur forme historique (depuis F/β, les charges alternent aussi —"
+  LineComment "// corpus 37). Une garde ne couvre RIEN : chacun de ces matchs garde un bras NON gardé."
+  DeclStmt
+    VariantDecl
+      variant "variant"
+      Ident "Phase"
+      VariantBody
+        CtorDecl
+          Ident "ask"
+        CtorDecl
+          Ident "suspense"
+        CtorDecl
+          Ident "revealed"
+  DeclStmt
+    VariantDecl
+      variant "variant"
+      Ident "Tool"
+      VariantBody
+        CtorDecl
+          Ident "Select"
+        CtorDecl
+          Ident "Event"
+          CtorField
+            Ident "kind"
+            KindExpr
+              Ident "num"
+        CtorDecl
+          Ident "At"
+          CtorField
+            KindExpr
+              Ident "price"
+  DeclStmt
+    BindStmt
+      Ident "step"
+      MatchExpr
+        match "match"
+        MemberExpr
+          Ident "m"
+          Ident "phase"
+        MatchArm
+          Ident "ask"
+          Ident "suspense"
+          ARROW "->"
+          Ident "revealed"
+        MatchArm
+          Ident "revealed"
+          ARROW "->"
+          Ident "ask"
+  DeclStmt
+    BindStmt
+      Ident "lit"
+      MatchExpr
+        match "match"
+        Ident "t"
+        MatchArm
+          CtorPat
+            Ident "Event"
+            Ident "k"
+          if "if"
+          CmpExpr
+            Ident "k"
+            Number "0"
+          ARROW "->"
+          Ident "k"
+        MatchArm
+          CtorPat
+            Ident "Event"
+            Ident "k"
+          ARROW "->"
+          Number "0"
+        MatchArm
+          CtorPat
+            Ident "At"
+            Ident "p"
+          ARROW "->"
+          UnaryExpr
+            Number "1"
+        MatchArm
+          Ident "Select"
+          ARROW "->"
+          UnaryExpr
+            Number "2"
+  DeclStmt
+    BindStmt
+      Ident "guarded"
+      MatchExpr
+        match "match"
+        Ident "close"
+        MatchArm
+          Ident "v"
+          if "if"
+          CmpExpr
+            Ident "v"
+            Number "0"
+          ARROW "->"
+          Ident "v"
+        MatchArm
+          Na
+            na "na"
+          ARROW "->"
+          Number "0"
+        MatchArm
+          Ident "w"
+          ARROW "->"
+          UnaryExpr
+            Ident "w"
+  PlotStmt
+    plot "plot"
+    Ident "lit"

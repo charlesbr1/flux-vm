@@ -1,0 +1,328 @@
+// flux/lang/grammar/flux.grammar — the ONE normative Flux grammar (DESIGN-flux-lang.md §4.1).
+// Lezer transcription of the frozen EBNF §4.1.2: one grammar for the 3 plans (+ REPR/TOOL/APP/
+// import), stratified precedence §4.1.3 (no cross-recursion ⇒ LR(1) by stratification), the
+// 8 disambiguation points §4.1.4, conflict catalog C1-C35 §4.1.5. The build being conflict-free
+// IS the machine-check of the "non-ambiguous" property (§4.5).
+//
+// Reserved-word policy (C28): Tier-0 core is @specialize (hard keyword everywhere); Tier-1
+// heads are @extend (keyword at their head/medial position, plain Ident in the five binding
+// slots). TERM (significant newline), the numeric-literal family, string interpolation and
+// CAPREF live in external tokenizers (./tokens.ts).
+//
+// Deliberate, semantics-preserving transcription notes (documented, not spec reopenings):
+//   • kindExpr's `vec(E,N)` / `osc(0,100)` / alias `Series(price)` are all parsed by the one
+//     `Ident KindArgs?` form (arity/shape checked at name resolution, as §4.1.2 already
+//     prescribes); `variant{…}`/`record{…}` inline (C29) keep their keyword heads.
+//   • `everyExpr`'s (DUR|SPAN|addExpr) collapses to addExpr — DUR/SPAN are primaries of it.
+//   • Positions that admit BOTH a stmt-level Block and an expression (§4.1.4 pt 6: hook
+//     values, a ContentPrim operand, an EffectStmt target) take the nb* strata — identical
+//     except the brace-led primaries (RecordLit/BlockExpr) are excluded at the LEFT CORNER
+//     only (wrap in parens to pass one); this realizes "un `{` y est un Block" as distinct
+//     LR states instead of a fork. Expression positions keep the full primary set.
+//   • UiElement's head is the shared expr derivation ("même arbre Call", C19): the container
+//     restriction is semantic. At statement level it keeps the spec-exact Ident-headed form
+//     (no statement may start with a brace-led expression, C23).
+
+@context trackContext from "./tokens"
+
+@external tokens strings from "./tokens" { String, StrHead, StrMid, StrTail }
+@external tokens numerics from "./tokens" { Number, Dec, Dur, Pct, Px, Rate, Span }
+@external tokens caprefs from "./tokens" { CapRef }
+@external tokens newlines from "./tokens" { term, newlineSkip }
+
+@precedence {
+  attach @left,     // optional trailing Block / UiBlock after an expression head (§4.1.4 pt 2/6)
+  list @left,       // `plot a, b` inside a Block: the "," extends the exprList, never separates items
+  clockCall @left,  // `x@tf(5)`: the call belongs to the clockOperand (§4.1.3 "@ RHS restreinte")
+  else @right,
+  cmp @left,
+  arrow @right
+}
+
+kw<word> { @specialize[@name={word}]<Ident, word> }
+ckw<word> { @extend[@name={word}]<Ident, word> }
+
+@top Program { term* (statement (termsep statement)* termsep?)? }
+
+termsep { (term | ";")+ }
+sep { (term | "," | ";")+ }
+
+statement {
+  DeclStmt | PlotStmt | MarkStmt | FillStmt | ColorBarsStmt | AlertStmt | AssertStmt |
+  OnStmt | GroupStmt | RepeatStmt | ForStmt | StmtUiElement | PrimStmt | SpawnStmt | TweenStmt |
+  EffectStmt | SetStmt | MorphStmt | FocusStmt | ReplayStmt | AppStmt | ImportStmt | ReservedStmt
+}
+
+// ── declarations (§4.1.2 declStmt, C28/C32 visMod left-factored) ────────────
+
+DeclStmt { VisMod? (BindStmt | DefStmt | TypeDecl | VariantDecl | RecordDecl | ReprStmt | ToolStmt) }
+VisMod { ckw<"pub"> | ckw<"private"> | ckw<"package"> }
+
+BindStmt { letPat "=" expr }
+letPat { RecordPat | Ident }
+
+DefStmt { kw<"def"> Ident "(" params? ")" "=" expr }
+params { Param ("," Param)* }
+Param { Ident ("=" literal)? }
+
+VariantDecl { kw<"variant"> Ident VariantBody }
+VariantBody { "{" term* CtorDecl ("|" CtorDecl)* sep? "}" }
+CtorDecl { Ident ("(" (CtorField ("," CtorField)*)? ")")? }
+CtorField { (Ident ":")? KindExpr }                        // C30 — positional payload, name documentary
+
+RecordDecl { kw<"record"> Ident RecordBody }
+RecordBody { "{" term* FieldDecl (sep FieldDecl)* sep? "}" }
+FieldDecl { Ident ":" KindExpr ("=" (literal | Na))? }
+
+KindExpr {
+  kw<"variant"> VariantBody |                              // C29 — structural inline
+  kw<"record"> RecordBody |
+  Ident KindArgs?                                          // named kind / vec(E,N) / osc(0,100) / alias
+}
+KindArgs { "(" kindArg ("," kindArg)* ")" }
+kindArg { KindExpr | minus? Number }
+
+TypeDecl { ckw<"type"> Ident ("(" Ident ("," Ident)* ")")? "=" KindExpr }  // C33
+
+// ── ANALYSE statements ──────────────────────────────────────────────────────
+
+PlotStmt { ckw<"plot"> exprList (kw<"as"> Ident)? (!attach Block)? }
+MarkStmt { ckw<"mark"> condExpr strLit? (!attach Block)? }
+FillStmt { ckw<"fill"> addExpr RANGE addExpr (!attach Block)? }
+ColorBarsStmt { ckw<"color"> ckw<"bars"> ":" condExpr }    // C27 — `color` contextual head
+AlertStmt { ckw<"alert"> condExpr strLit? }
+AssertStmt { ckw<"assert"> condExpr strLit? (ckw<"at"> addExpr)? }  // C22
+strLit { String | InterpStr }
+exprList { expr (!list "," expr)* }
+
+InputExpr[@dynamicPrecedence=1] { ckw<"input"> "(" inputDefault ("," inputArg)* ")" }
+inputDefault { addExpr }                                   // addExpr (inclut literal/Ident/ListLit/unaire/binaire) : défaut CONST calculé input(1+2)/input(-5) — const-foldé en ast ; non-const → infer ErrArg
+inputArg { MetaArg | InputExtra }
+MetaArg { Ident ":" strLit }                               // meta-UI: title:/group:/tooltip:/inline:
+InputExtra { addExpr (RANGE addExpr)? }
+
+// ── CANVAS statements ───────────────────────────────────────────────────────
+
+OnStmt { ckw<"on"> eventExpr ARROW action }
+eventExpr {
+  ckw<"hover"> | ckw<"click"> | ckw<"drag"> | ckw<"enter"> | ckw<"exit"> | ckw<"move"> | ckw<"wheel"> |
+  EveryExpr | condExpr
+}
+EveryExpr[@dynamicPrecedence=1] { ckw<"every"> "(" "~"? addExpr ")" }
+action { statement | Block }
+
+GroupStmt { ckw<"group"> (!attach Block)? }
+RepeatStmt { ckw<"repeat"> addExpr kw<"as"> Ident (!attach Block)? }
+// C14/C18 — the ONE `for` production, with the ONE child form: a brace body, spliced in block
+// order once per element (A, syntax-refinements S2 ; the arrow form is RETIRÉE — ruling owner
+// Q1, 2026-07-25 : deux écritures pour un même terme, dont une plafonnée à un enfant, ne
+// valaient pas leur ambiguïté de lecture ; `parse.ts` nomme la forme retirée et donne le
+// remède). Le `{` est déterministe après condExpr : une accolade ne peut jamais CONTINUER une
+// expression (RecordLit/BlockExpr sont des primaires de DÉBUT, note ligne 19).
+// ⚠ La flèche N'EST PLUS une lecture de `for` : le compte des lectures de `->` passe de 5 à 4.
+ForStmt { kw<"for"> Ident kw<"in"> condExpr UiBlock }
+
+StmtUiElement[@name=UiElement,@dynamicPrecedence=-1] { Ident ("(" argList? ")")? !attach UiBlock }  // C19/C23
+UiElement[@dynamicPrecedence=-1] { expr !attach UiBlock }  // C19 in view/member positions
+UiBlock { "{" term* (uiChild (sep uiChild)* sep?)? "}" }
+uiChild { UiElement | ForStmt | WhenChild | PrimStmt | expr }
+WhenChild { ckw<"when"> condExpr ":" uiChild }
+
+PrimStmt[@dynamicPrecedence=1] { primitive (ckw<"when"> condExpr)? }
+primitive { ShapePrim (!attach Block)? | ContentPrim nbCondExpr? (!attach Block)? }
+ShapePrim {
+  ckw<"dot"> | ckw<"circle"> | ckw<"ring"> | ckw<"rect"> | ckw<"square"> | ckw<"triangle"> |
+  ckw<"poly"> | ckw<"line"> | ckw<"path"> | ckw<"backdrop"> | ckw<"column">
+}
+ContentPrim { ckw<"text"> | ckw<"image"> | ckw<"svg"> | ckw<"sparkline"> }
+
+SpawnStmt { (ckw<"spawn"> | ckw<"burst"> "(" addExpr ")" | ckw<"emit"> ckw<"rate"> "(" addExpr ")") primitive }
+TweenStmt { ckw<"tween"> PropPath ArrowPair OverClause? }
+SetStmt { ckw<"set"> PropPath "=" expr }
+EffectStmt { (ckw<"flash"> | ckw<"bounce"> | ckw<"pulse"> | ckw<"shake">) nbPostfix? (!attach Block)? }
+PropPath { Ident ("." Ident)* }
+
+// ── TRANSITION statements ───────────────────────────────────────────────────
+
+MorphStmt { ckw<"morph"> Ident OverClause? (!attach Block)? }   // "chart" is an Ident here
+OverClause { ckw<"over"> condExpr }
+FocusStmt { ckw<"focus"> "(" ckw<"view"> ("," arg)* ")" }
+ReplayStmt { ckw<"replay"> kw<"from"> condExpr OverClause }
+
+// ── REPRESENTATION / TOOL (§4.1.2, contrat ④ §8.1) ─────────────────────────
+
+ReprStmt { ckw<"representation"> Ident "(" params? ")" ReprBlock }
+ReprBlock { "{" term* (ReprHook (sep ReprHook)* sep?)? "}" }
+ReprHook { ReprKey ":" hookVal }
+ReprKey {
+  ckw<"transform"> | ckw<"render"> | ckw<"reduce"> | ckw<"liveReduce"> |
+  ckw<"updateLastUnit"> | ckw<"persistKey">
+}
+
+ToolStmt { ckw<"tool"> Ident "(" params? ")" ToolBlock }
+ToolBlock { "{" term* (ToolHook (sep ToolHook)* sep?)? "}" }
+ToolHook { ToolKey ":" hookVal }
+ToolKey { ckw<"barExtent"> | ckw<"priceExtent"> | ckw<"render"> }
+
+hookVal { PrimStmt | Block | nbExpr }                      // a `{` here is a Block (§4.1.4 pt 6)
+
+// ── APP plane (C24/C25) ─────────────────────────────────────────────────────
+
+AppStmt { kw<"app"> Ident AppBody }
+AppBody { "{" term* (appMember (sep appMember)* sep?)? "}" }
+appMember { CapEntry | MemberDef }
+CapEntry { ckw<"capabilities"> ":" CapList }
+CapList { "[" (capRef ("," capRef)* ","?)? "]" }
+capRef { CapRef | Ident }
+MemberDef { memberHead "(" params? ")" "=" memberBody }
+memberHead { ckw<"init"> | ckw<"update"> | ckw<"view"> | ckw<"subs"> | ckw<"contributes"> }
+memberBody { UiElement | expr }
+ImportStmt { ckw<"import"> PkgRef (kw<"as"> Ident)? }      // C32
+PkgRef { Ident "/" Ident }
+
+// ── mots réservés-pour-le-futur (§4.1.1) : le lexer bloque le mot dès v1 (kw = @specialize, keyword DUR
+//    partout ⇒ IDENT libre nulle part) ; la PRODUCTION du bloc est ajoutée AU SHIP (§4.6.4). `test` = bloc
+//    de test différé post-v1 : ce stub réserve le mot pour l'anti-shadowing SANS figer la syntaxe du bloc.
+//    Message clair en tête d'énoncé via parse.ts ; au ship, remplacer par `TestStmt { kw<"test"> strLit Block }`.
+ReservedStmt { kw<"test"> }
+
+// ── expressions (strata §4.1.3, parameterized by their primary set) ─────────
+// Left-corner restriction only: operands after an operator/keyword are FULL expressions.
+
+expr { exprT<primary> }
+nbExpr { exprT<nbPrimary> }
+condExpr { condT<primary> }
+nbCondExpr { condT<nbPrimary> }
+coalExpr { coalT<primary> }
+andExpr { andT<primary> }
+notExpr { notT<primary> }
+addExpr { addT<primary> }
+mulExpr { mulT<primary> }
+unary { unaryT<primary> }
+nbPostfix { postfixT<nbPrimary> }
+
+exprT<p> { arrowT<p> }
+arrowT<p> { ArrowT<p> | condT<p> }
+ArrowT[@name=Arrow]<p> { condT<p> !arrow ARROW expr }      // ONE arrow production (§4.1.4 pt 1)
+condT<p> { IfExpr | LetExpr | ternT<p> }
+IfExpr { kw<"if"> expr kw<"then"> expr !else kw<"else"> expr }
+LetExpr { kw<"let"> letPat "=" expr kw<"in"> expr }
+ternT<p> { TernT<p> | coalT<p> }
+TernT[@name=Ternary]<p> { coalT<p> "?" expr ":" expr }     // C34 — ≡ if/then/else
+CoalT[@name=Coalesce]<p> { orT<p> coal coalExpr }          // C34 — right-assoc, ≡ nz
+coalT<p> { CoalT<p> | orT<p> }
+
+// #8 — binary levels as CHAIN-REPEATS (n-ary nodes, left-folded to Binary at lowering):
+// Lezer BALANCES repeats → constant LR stack + O(log n) trees (100k terms proven, 72 ms).
+// The stratified left-recursion force-reduced at Rec.CutDepth (~500 terms) and the flat
+// @left idiom crash-builds left-nested trees (~5k depth). Language IDENTICAL: precedence
+// via level nesting, cmp NON-assoc (binary, arms = add level), `not` placement unchanged.
+orT<p> { OrT<p> | andT<p> }
+OrT[@name=OrExpr]<p> { andT<p> (kw<"or"> andExpr)+ }
+andT<p> { AndT<p> | notT<p> }
+AndT[@name=AndExpr]<p> { notT<p> (kw<"and"> notExpr)+ }
+notT<p> { NotExpr | cmpT<p> }
+NotExpr { kw<"not"> notExpr }
+cmpT<p> { CmpT<p> | addT<p> }
+CmpT[@name=CmpExpr]<p> { addT<p> !cmp cmpOp addExpr }      // NON-assoc: a<b<c rejected
+cmpOp { "<" | ">" | "<=" | ">=" | "==" | "!=" | kw<"cross_up"> | kw<"cross_down"> }
+addT<p> { AddT<p> | mulT<p> }
+AddT[@name=AddExpr]<p> { mulT<p> (("+" | minus) mulExpr)+ }
+mulT<p> { MulT<p> | unaryT<p> }
+MulT[@name=MulExpr]<p> { unaryT<p> (("*" | "/" | "%") unary)+ }
+unaryT<p> { UnaryExpr | postfixT<p> }
+UnaryExpr { minus unary }                                  // unary `-` tighter than * / (§4.1.3)
+
+postfixT<p> { CallT<p> | IndexT<p> | MemberT<p> | SafeNavT<p> | ClockT<p> | WithT<p> | p }
+CallT[@name=CallExpr]<p> { postfixT<p> "(" argList? ")" }
+IndexT[@name=IndexExpr]<p> { postfixT<p> "[" expr "]" }    // [Delay]/[Index] — by receiver kind (pt 7)
+// c.3 — le prélude stdlib exporte `order.then` / `pred.not` (homonymes de mots-clés) : les
+// tokens SPÉCIALISÉS `then`/`not` sont admis en position de CHAMP de membre — et SEULEMENT là
+// (après le `.`, l'état LR n'attend qu'un champ ⇒ zéro ambiguïté avec IfExpr/NotExpr ; QualPat,
+// PropPath, SafeNav, params, binds restent Ident-only : `then` nu reste un mot-clé partout).
+MemberT[@name=MemberExpr]<p> { postfixT<p> "." memberField }
+memberField { Ident | kw<"then"> | kw<"not"> }
+SafeNavT[@name=SafeNavExpr]<p> { postfixT<p> safenav Ident }
+ClockT[@name=ClockExpr]<p> { postfixT<p> "@" clockOperand }
+WithT[@name=WithExpr]<p> { postfixT<p> kw<"with"> RecordUpdateBody }  // pt 8 — brace guarded by `with`
+clockOperand { String | Ident (!clockCall "(" argList? ")")? | "(" expr ")" }
+RecordUpdateBody { "{" term* (FieldAssign (sep FieldAssign)* sep?)? "}" }
+FieldAssign { Ident ":" expr }
+
+argList { arg ("," arg)* }
+arg { (Ident ":")? expr }                                  // C28e — label by lookahead-1
+ArrowPair { condExpr ARROW condExpr }
+
+primary {
+  Number | Dec | Dur | Pct | Px | Rate | Span | String | InterpStr | Bool | Na | Ident |
+  InputExpr | TweenSig | MatchExpr | ListLit | RecordLit | BlockExpr | SceneExpr | ParenForm
+}
+nbPrimary {
+  Number | Dec | Dur | Pct | Px | Rate | Span | String | InterpStr | Bool | Na | Ident |
+  InputExpr | TweenSig | MatchExpr | ListLit | SceneExpr | ParenForm
+}
+Bool { kw<"true"> | kw<"false"> }
+Na { kw<"na"> }
+
+RecordLit { "{" term* FieldAssign (sep FieldAssign)* sep? "}" }        // C15 — ≥1 field
+BlockExpr { "{" term* (BlockBind sep)* expr term* "}" }                // C35
+BlockBind { Ident "=" expr }
+ListLit { "[" (expr ("," expr)*)? ","? "]" }                           // C17
+InterpStr { StrHead expr (StrMid expr)* StrTail }                      // C13
+MatchExpr { kw<"match"> condExpr "{" term* MatchArm (sep MatchArm)* sep? "}" }  // C16
+// D+E (syntax-refinements S3) — ALTERNANCE puis GARDE, dans cet ordre : `A | B if c -> e`.
+// Le `|` des motifs vit dans les états matchArm, disjoint du séparateur de VariantBody (:69)
+// et des kinds inline C29 ; `if` est Tier-0 (jamais un Ident-motif), donc la garde est
+// déterministe. v1 : une alternance ne porte que des ctors SANS charge (contrainte SÉMANTIQUE,
+// vérifiée à l'inférence — la grammaire, elle, accepte n'importe quel motif de chaque côté).
+// La garde est un `condExpr`, PAS un `expr` : le stratum arrow est EXCLU (§4.1.4 pt 1, la
+// même discipline que `on EVENT ->` et `for … in coll ->`). Avec `expr`, la garde absorbait
+// la flèche du bras (`A if 1 > 0 -> 1` se lisait « garde = (1 > 0 -> 1) », puis flèche
+// manquante ⇒ erreur de parse) — 0-conflit ne dit rien de ce piège, seul le runtime le montre.
+MatchArm { pattern ("|" pattern)* (kw<"if"> condExpr)? ARROW expr }
+pattern { Na | CtorPat | QualPat | RecordPat | Ident }     // `_` is an Ident (discard-binding)
+CtorPat { Ident "(" (pattern ("," pattern)*)? ")" }
+QualPat { Ident "." Ident QualArgs? }                      // Q4b — ctor QUALIFIÉ en motif : `T.A`, `T.A(x)` (symétrie avec l'expression C20 ; le `.` discrimine au lookahead-1 après l'Ident ; QualArgs NOMMÉ ⇒ l'AST sait si les parens sont là — F2 s'applique au parenless-à-charge)
+QualArgs { "(" (pattern ("," pattern)*)? ")" }
+RecordPat { "{" (Ident ~destr ("," Ident)*)? "}" }  // ~destr: vs PropEntry in a Block (C23 transposed) — only a trailing `} =` makes it a pattern
+TweenSig[@dynamicPrecedence=1] { ckw<"tween"> "(" ArrowPair ("," argList)? ")" }
+SceneExpr[@dynamicPrecedence=1] { ckw<"scene"> UiBlock }                         // C26
+ParenForm { "(" (parenItem ("," parenItem)*)? ")" }
+parenItem { expr (RANGE expr)? }
+
+// ── blocks & props (ONE block, §4.1.2) ─────────────────────────────────────
+
+Block { "{" term* (item (sep item)* sep?)? "}" }
+item { PropEntry | statement }                             // props-vs-stmts restriction is SEMANTIC (pt 2)
+PropEntry[@dynamicPrecedence=1] { Ident ~destr (":" propValue)? }
+propValue { ArrowPair | PropRange | condExpr }
+PropRange { addExpr RANGE addExpr }
+
+literal { Number | Dec | Dur | Pct | Px | Span | String | Bool }
+
+// ── lexer ───────────────────────────────────────────────────────────────────
+
+@skip { space | LineComment | DocComment | BlockComment | newlineSkip }
+
+@tokens {
+  space { $[ \t\r]+ }
+  DocComment { "///" ![\n]* }
+  LineComment { "//" ![\n]* }
+  // C (syntax-refinements S1) — bloc NON IMBRIQUÉ (`/* /* */ */` ferme tôt, erreur bruyante :
+  // imbriquer exigerait un tokenizer externe — différé jusqu'à friction réelle). Un commentaire
+  // est du BLANC : il n'émet JAMAIS de TERM (un bloc multi-ligne AVALE le newline ⇒ la ligne
+  // continue) — les deux moitiés du scanner de newline (tokens.ts) le dépouillent comme `//`.
+  BlockComment { "/*" blockCommentRest }
+  blockCommentRest { ![*] blockCommentRest | "*" blockCommentAfterStar }
+  blockCommentAfterStar { "/" | "*" blockCommentAfterStar | ![/*] blockCommentRest }
+  Ident { $[A-Za-z_] $[A-Za-z0-9_]* }
+  ARROW { "->" }
+  RANGE { ".." }
+  minus { "-" }
+  coal { "??" }
+  safenav { "?." }
+  @precedence { DocComment, LineComment, BlockComment, "/" }
+  @precedence { coal, safenav, "?" }
+  @precedence { ARROW, minus }
+  @precedence { RANGE, "." }
+}

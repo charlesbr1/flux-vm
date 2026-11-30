@@ -1,0 +1,86 @@
+Program
+  LineComment "// S2 — la compréhension à ACCOLADES : plusieurs enfants par itération, spliced dans"
+  LineComment "// l'ordre du bloc. La forme fléchée reste légale (elle est le cas à un seul enfant) et"
+  LineComment "// les deux abaissent le même terme."
+  DeclStmt
+    DefStmt
+      def "def"
+      Ident "overlayOf"
+      Param
+        Ident "d"
+      SceneExpr
+        scene "scene"
+        UiBlock
+          ForStmt
+            for "for"
+            Ident "it"
+            in "in"
+            CallExpr
+              Ident "items"
+              Ident "d"
+            UiBlock
+              PrimStmt
+                ShapePrim
+                  dot "dot"
+                Block
+                  PropEntry
+                    Ident "at"
+                    ParenForm
+                      MemberExpr
+                        Ident "it"
+                        Ident "bar"
+                      MemberExpr
+                        Ident "it"
+                        Ident "price"
+              PrimStmt
+                ContentPrim
+                  text "text"
+                String "\"x\""
+                Block
+                  PropEntry
+                    Ident "at"
+                    ParenForm
+                      MemberExpr
+                        Ident "it"
+                        Ident "bar"
+                      MemberExpr
+                        Ident "it"
+                        Ident "price"
+          ForStmt
+            for "for"
+            Ident "it"
+            in "in"
+            CallExpr
+              Ident "items"
+              Ident "d"
+            UiBlock
+              PrimStmt
+                ShapePrim
+                  circle "circle"
+                Block
+                  PropEntry
+                    Ident "at"
+                    ParenForm
+                      MemberExpr
+                        Ident "it"
+                        Ident "bar"
+                      MemberExpr
+                        Ident "it"
+                        Ident "price"
+  UiElement
+    Ident "panel"
+    Ident "slot"
+    Ident "side"
+    UiBlock
+      ForStmt
+        for "for"
+        Ident "s"
+        in "in"
+        Ident "slots"
+        UiBlock
+          CallExpr
+            Ident "renderSlot"
+            Ident "s"
+          CallExpr
+            Ident "renderBadge"
+            Ident "s"

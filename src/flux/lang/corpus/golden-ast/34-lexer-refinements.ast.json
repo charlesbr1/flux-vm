@@ -1,0 +1,278 @@
+{
+ "kind": "Program",
+ "from": 0,
+ "to": 610,
+ "stmts": [
+  {
+   "kind": "Bind",
+   "from": 305,
+   "to": 320,
+   "vis": null,
+   "pat": {
+    "tag": "ident",
+    "name": "big"
+   },
+   "value": {
+    "kind": "Number",
+    "from": 311,
+    "to": 320,
+    "value": 1000000,
+    "raw": "1000000"
+   }
+  },
+  {
+   "kind": "Bind",
+   "from": 321,
+   "to": 339,
+   "vis": null,
+   "pat": {
+    "tag": "ident",
+    "name": "frac"
+   },
+   "value": {
+    "kind": "Number",
+    "from": 328,
+    "to": 339,
+    "value": 1234.5678,
+    "raw": "1234.5678"
+   }
+  },
+  {
+   "kind": "Bind",
+   "from": 340,
+   "to": 353,
+   "vis": null,
+   "pat": {
+    "tag": "ident",
+    "name": "sci"
+   },
+   "value": {
+    "kind": "Number",
+    "from": 346,
+    "to": 353,
+    "value": 15000000000,
+    "raw": "1.5e10"
+   }
+  },
+  {
+   "kind": "Bind",
+   "from": 354,
+   "to": 369,
+   "vis": null,
+   "pat": {
+    "tag": "ident",
+    "name": "dec"
+   },
+   "value": {
+    "kind": "Dec",
+    "from": 360,
+    "to": 369,
+    "raw": "1000.50d"
+   }
+  },
+  {
+   "kind": "Bind",
+   "from": 370,
+   "to": 383,
+   "vis": null,
+   "pat": {
+    "tag": "ident",
+    "name": "dur"
+   },
+   "value": {
+    "kind": "Dur",
+    "from": 376,
+    "to": 383,
+    "raw": "1500ms"
+   }
+  },
+  {
+   "kind": "Bind",
+   "from": 384,
+   "to": 394,
+   "vis": null,
+   "pat": {
+    "tag": "ident",
+    "name": "pct"
+   },
+   "value": {
+    "kind": "Pct",
+    "from": 390,
+    "to": 394,
+    "raw": "50%"
+   }
+  },
+  {
+   "kind": "Bind",
+   "from": 395,
+   "to": 405,
+   "vis": null,
+   "pat": {
+    "tag": "ident",
+    "name": "px"
+   },
+   "value": {
+    "kind": "Px",
+    "from": 400,
+    "to": 405,
+    "raw": "16px"
+   }
+  },
+  {
+   "kind": "Bind",
+   "from": 406,
+   "to": 418,
+   "vis": null,
+   "pat": {
+    "tag": "ident",
+    "name": "rate"
+   },
+   "value": {
+    "kind": "Rate",
+    "from": 413,
+    "to": 418,
+    "raw": "40/s"
+   }
+  },
+  {
+   "kind": "Bind",
+   "from": 419,
+   "to": 433,
+   "vis": null,
+   "pat": {
+    "tag": "ident",
+    "name": "sp"
+   },
+   "value": {
+    "kind": "Span",
+    "from": 424,
+    "to": 433,
+    "raw": "200 bars"
+   }
+  },
+  {
+   "kind": "Bind",
+   "from": 434,
+   "to": 455,
+   "vis": null,
+   "pat": {
+    "tag": "ident",
+    "name": "win"
+   },
+   "value": {
+    "kind": "Call",
+    "from": 440,
+    "to": 455,
+    "callee": {
+     "kind": "Ident",
+     "from": 440,
+     "to": 443,
+     "name": "sma"
+    },
+    "args": [
+     {
+      "from": 444,
+      "to": 449,
+      "label": null,
+      "value": {
+       "kind": "Ident",
+       "from": 444,
+       "to": 449,
+       "name": "close"
+      }
+     },
+     {
+      "from": 451,
+      "to": 454,
+      "label": null,
+      "value": {
+       "kind": "Number",
+       "from": 451,
+       "to": 454,
+       "value": 20,
+       "raw": "20"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "kind": "Bind",
+   "from": 456,
+   "to": 489,
+   "vis": null,
+   "pat": {
+    "tag": "ident",
+    "name": "mid"
+   },
+   "value": {
+    "kind": "Binary",
+    "from": 462,
+    "to": 489,
+    "op": "+",
+    "lhs": {
+     "kind": "Ident",
+     "from": 462,
+     "to": 467,
+     "name": "close"
+    },
+    "rhs": {
+     "kind": "Number",
+     "from": 486,
+     "to": 489,
+     "value": 10,
+     "raw": "10"
+    }
+   }
+  },
+  {
+   "kind": "Bind",
+   "from": 490,
+   "to": 528,
+   "vis": null,
+   "pat": {
+    "tag": "ident",
+    "name": "stacked"
+   },
+   "value": {
+    "kind": "Binary",
+    "from": 500,
+    "to": 528,
+    "op": "-",
+    "lhs": {
+     "kind": "Ident",
+     "from": 500,
+     "to": 505,
+     "name": "close"
+    },
+    "rhs": {
+     "kind": "Ident",
+     "from": 524,
+     "to": 528,
+     "name": "open"
+    }
+   }
+  },
+  {
+   "kind": "Plot",
+   "from": 592,
+   "to": 609,
+   "exprs": [
+    {
+     "kind": "Ident",
+     "from": 597,
+     "to": 600,
+     "name": "mid"
+    },
+    {
+     "kind": "Ident",
+     "from": 602,
+     "to": 609,
+     "name": "stacked"
+    }
+   ],
+   "alias": null,
+   "style": null
+  }
+ ]
+}

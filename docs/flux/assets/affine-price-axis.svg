@@ -1,0 +1,76 @@
+<svg viewBox="0 0 960 456" xmlns="http://www.w3.org/2000/svg" role="img">
+  <title>The affine substrate — one price axis: points, displacements, scalars</title>
+  <desc>The price axis drawn as a one-dimensional affine line. Two grey points sit on it, open and close, each of kind price. Above the axis a mint arrow runs from open to close: close minus open is a displacement of kind level, so point minus point is a vector. Below the axis a mint arrow carries close forward by atr(14) and lands on a new mint point, close plus atr(14), of kind price: point plus or minus vector is a point. Two panels underneath: ratio is a dimensionless scalar centred on 1 — close divided by open — because division subtracts dimension exponents; and point plus point has no geometric meaning — with no origin, open plus close names no place on the axis, and the checker erases its dimension with a WarnAffine, though the barycentre (open plus close) over 2 is a price because its coefficients sum to 1.</desc>
+  <defs>
+    <marker id="awa-affine-price-axis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#22d3a3" fill-opacity=".9"/>
+    </marker>
+  </defs>
+  <style>
+    .t  { fill:#7f8b96; font:600 13px ui-sans-serif,system-ui,sans-serif; }
+    .t2 { fill:#7f8b96; opacity:.8; font:400 11.5px ui-sans-serif,system-ui,sans-serif; }
+    .tc { fill:#7f8b96; font:500 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .tt { fill:#7f8b96; font:700 15px ui-sans-serif,system-ui,sans-serif; }
+    .ta { fill:#17a583; font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .tw { fill:#c25b66; font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .box  { fill:rgba(127,139,150,.07); stroke:#7f8b96; stroke-opacity:.55; stroke-width:1.5; }
+    .boxw { fill:rgba(217,107,118,.07); stroke:#d96b76; stroke-opacity:.7; stroke-width:1.5; }
+    .edgea { stroke:#22d3a3; stroke-opacity:.85; stroke-width:1.8; fill:none; }
+    .axis  { stroke:#7f8b96; stroke-opacity:.7; stroke-width:2; fill:none; }
+    .drop  { stroke:#7f8b96; stroke-opacity:.35; stroke-width:1.2; stroke-dasharray:3 4; fill:none; }
+    .pt  { fill:#7f8b96; fill-opacity:.85; }
+    .ptm { fill:#22d3a3; fill-opacity:.9; }
+    /* A displacement is a journey, not a place: a short bright bead rides each vector
+       tail-to-head. pathLength=100 normalises both edges so the beads sweep in step. */
+    .pulse { fill:none; stroke:#22d3a3; stroke-width:3.5; stroke-linecap:round;
+             stroke-dasharray:13 87; stroke-dashoffset:100;
+             animation:travel 2.8s linear infinite; }
+    @keyframes travel { to { stroke-dashoffset:0; } }
+    @media (prefers-reduced-motion: reduce) { .pulse { display:none; } }
+  </style>
+
+  <text class="tt" x="40" y="32">The affine substrate — one price axis</text>
+  <text class="t2" x="40" y="54">an affine space has no distinguished origin — only points, and the displacements between them</text>
+
+  <!-- lane above the axis: point − point = vector -->
+  <text class="t2" x="428" y="80" text-anchor="middle">point − point = vector (a displacement)</text>
+  <text class="ta" x="428" y="100" text-anchor="middle">close - open : level</text>
+  <path class="edgea" d="M300,114 L556,114" marker-end="url(#awa-affine-price-axis)"/>
+  <path class="pulse" pathLength="100" d="M300,114 L556,114"/>
+  <line class="drop" x1="300" y1="114" x2="300" y2="163"/>
+  <line class="drop" x1="560" y1="114" x2="560" y2="163"/>
+
+  <!-- the axis itself -->
+  <text class="t2" x="880" y="152" text-anchor="end">the price axis — a one-dimensional affine space</text>
+  <line class="axis" x1="60" y1="170" x2="900" y2="170"/>
+  <circle class="pt"  cx="300" cy="170" r="5"/>
+  <circle class="pt"  cx="560" cy="170" r="5"/>
+  <circle class="ptm" cx="740" cy="170" r="5"/>
+  <text class="tc" x="300" y="196" text-anchor="middle">open : price</text>
+  <text class="t2" x="300" y="214" text-anchor="middle">a point</text>
+  <text class="tc" x="560" y="196" text-anchor="middle">close : price</text>
+  <text class="t2" x="560" y="214" text-anchor="middle">a point</text>
+  <text class="ta" x="740" y="196" text-anchor="middle">close + atr(14) : price</text>
+  <text class="t2" x="740" y="214" text-anchor="middle">point ± vector = point</text>
+
+  <!-- lane below the axis: point + vector = point -->
+  <line class="drop" x1="560" y1="177" x2="560" y2="240"/>
+  <line class="drop" x1="740" y1="177" x2="740" y2="240"/>
+  <path class="edgea" d="M560,240 L736,240" marker-end="url(#awa-affine-price-axis)"/>
+  <path class="pulse" pathLength="100" d="M560,240 L736,240" style="animation-delay:-1.4s"/>
+  <text class="ta" x="648" y="262" text-anchor="middle">+ atr(14) : level</text>
+
+  <!-- the scalar: off the axis entirely -->
+  <rect class="box" x="40" y="308" width="424" height="112" rx="10"/>
+  <text class="t"  x="64" y="336">ratio — a dimensionless scalar centred on 1</text>
+  <text class="ta" x="64" y="362">close / open : ratio</text>
+  <text class="t2" x="64" y="384">÷ subtracts dimension exponents: P¹ − P¹ = P⁰</text>
+  <text class="t2" x="64" y="404">a pure scale factor — it names no place on the axis</text>
+
+  <!-- the meaningless sum -->
+  <rect class="boxw" x="496" y="308" width="424" height="112" rx="10"/>
+  <text class="tw" x="520" y="336">✗  point + point — no geometric meaning</text>
+  <text class="tc" x="520" y="362">open + close  →  Σλ = 2, quantity + [WarnAffine]</text>
+  <text class="t2" x="520" y="384">with no origin, the sum names no place on the axis</text>
+  <text class="t2" x="520" y="404">the barycentre does: (open + close) / 2 : price — Σλ = 1</text>
+</svg>

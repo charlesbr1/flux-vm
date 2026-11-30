@@ -1,0 +1,112 @@
+{
+ "kind": "Program",
+ "from": 0,
+ "to": 47,
+ "stmts": [
+  {
+   "kind": "Bind",
+   "from": 0,
+   "to": 14,
+   "vis": null,
+   "pat": {
+    "tag": "ident",
+    "name": "xs"
+   },
+   "value": {
+    "kind": "List",
+    "from": 5,
+    "to": 14,
+    "items": [
+     {
+      "kind": "Number",
+      "from": 6,
+      "to": 7,
+      "value": 1,
+      "raw": "1"
+     },
+     {
+      "kind": "Number",
+      "from": 9,
+      "to": 10,
+      "value": 2,
+      "raw": "2"
+     },
+     {
+      "kind": "Number",
+      "from": 12,
+      "to": 13,
+      "value": 3,
+      "raw": "3"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "Bind",
+   "from": 15,
+   "to": 25,
+   "vis": null,
+   "pat": {
+    "tag": "ident",
+    "name": "empty"
+   },
+   "value": {
+    "kind": "List",
+    "from": 23,
+    "to": 25,
+    "items": []
+   }
+  },
+  {
+   "kind": "Bind",
+   "from": 26,
+   "to": 46,
+   "vis": null,
+   "pat": {
+    "tag": "ident",
+    "name": "s"
+   },
+   "value": {
+    "kind": "Binary",
+    "from": 30,
+    "to": 46,
+    "op": "+",
+    "lhs": {
+     "kind": "Index",
+     "from": 30,
+     "to": 35,
+     "receiver": {
+      "kind": "Ident",
+      "from": 30,
+      "to": 32,
+      "name": "xs"
+     },
+     "index": {
+      "kind": "Number",
+      "from": 33,
+      "to": 34,
+      "value": 1,
+      "raw": "1"
+     }
+    },
+    "rhs": {
+     "kind": "Index",
+     "from": 38,
+     "to": 46,
+     "receiver": {
+      "kind": "Ident",
+      "from": 38,
+      "to": 43,
+      "name": "slots"
+     },
+     "index": {
+      "kind": "Ident",
+      "from": 44,
+      "to": 45,
+      "name": "i"
+     }
+    }
+   }
+  }
+ ]
+}

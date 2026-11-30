@@ -1,0 +1,58 @@
+{
+ "kind": "Program",
+ "from": 0,
+ "to": 27,
+ "stmts": [
+  {
+   "kind": "Plot",
+   "from": 0,
+   "to": 26,
+   "exprs": [
+    {
+     "kind": "Call",
+     "from": 5,
+     "to": 26,
+     "callee": {
+      "kind": "Ident",
+      "from": 5,
+      "to": 8,
+      "name": "rsi"
+     },
+     "args": [
+      {
+       "from": 9,
+       "to": 14,
+       "label": null,
+       "value": {
+        "kind": "Ident",
+        "from": 9,
+        "to": 14,
+        "name": "close"
+       }
+      },
+      {
+       "from": 16,
+       "to": 25,
+       "label": null,
+       "value": {
+        "kind": "Input",
+        "from": 16,
+        "to": 25,
+        "def": {
+         "kind": "Number",
+         "from": 22,
+         "to": 24,
+         "value": 14,
+         "raw": "14"
+        },
+        "extras": []
+       }
+      }
+     ]
+    }
+   ],
+   "alias": null,
+   "style": null
+  }
+ ]
+}

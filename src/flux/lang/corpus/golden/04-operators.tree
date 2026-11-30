@@ -1,0 +1,79 @@
+Program
+  DeclStmt
+    BindStmt
+      Ident "a"
+      AddExpr
+        MulExpr
+          UnaryExpr
+            Ident "close"
+          Number "2"
+        MulExpr
+          Ident "high"
+          Ident "low"
+          Number "3"
+  DeclStmt
+    BindStmt
+      Ident "b"
+      OrExpr
+        AndExpr
+          NotExpr
+            not "not"
+            ParenForm
+              CmpExpr
+                Ident "close"
+                Ident "open"
+          and "and"
+          CmpExpr
+            Ident "low"
+            Ident "high"
+        or "or"
+        CmpExpr
+          Ident "close"
+          Ident "open"
+  DeclStmt
+    BindStmt
+      Ident "c"
+      CmpExpr
+        Ident "close"
+        Ident "open"
+  DeclStmt
+    BindStmt
+      Ident "d"
+      CmpExpr
+        Ident "close"
+        cross_up "cross_up"
+        CallExpr
+          Ident "ema"
+          Ident "close"
+          Number "20"
+  DeclStmt
+    BindStmt
+      Ident "e"
+      CmpExpr
+        Ident "close"
+        cross_down "cross_down"
+        CallExpr
+          Ident "ema"
+          Ident "close"
+          Number "50"
+  DeclStmt
+    BindStmt
+      Ident "t"
+      Ternary
+        CmpExpr
+          Ident "close"
+          Ident "open"
+        Number "1"
+        Number "0"
+  DeclStmt
+    BindStmt
+      Ident "z"
+      Coalesce
+        Ident "maybe"
+        Number "0"
+  DeclStmt
+    BindStmt
+      Ident "s"
+      SafeNavExpr
+        Ident "bb"
+        Ident "upper"

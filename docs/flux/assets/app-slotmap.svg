@@ -1,0 +1,97 @@
+<svg viewBox="0 0 960 440" xmlns="http://www.w3.org/2000/svg" role="img">
+  <title>The slotmap: a bounded collection with stable removal</title>
+  <desc>A bounded vector of slots holds the items; a parallel signal vector marks which slots are live. Removing an item writes a tombstone into its slot and clears its live bit — nothing is compacted and no neighbour moves, so every handle stays valid and the memory plan stays flat. Iteration masks the vector, and tombstones produce no children. Identity is dual: a domain id is what messages, undo and serialization carry, while the slot and generation pair is an internal execution index rebuilt on load.</desc>
+  <defs>
+    <marker id="aww-app-slotmap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#d96b76" fill-opacity=".9"/>
+    </marker>
+    <marker id="awa-app-slotmap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#22d3a3" fill-opacity=".9"/>
+    </marker>
+  </defs>
+  <style>
+    .t  { fill:#7f8b96; font:600 13px ui-sans-serif,system-ui,sans-serif; }
+    .t2 { fill:#7f8b96; opacity:.8; font:400 11.5px ui-sans-serif,system-ui,sans-serif; }
+    .tc { fill:#7f8b96; font:500 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .tt { fill:#7f8b96; font:700 15px ui-sans-serif,system-ui,sans-serif; }
+    .ta { fill:#17a583; font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .tw { fill:#c25b66; font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .box  { fill:rgba(127,139,150,.07); stroke:#7f8b96; stroke-opacity:.55; stroke-width:1.5; }
+    .boxa { fill:rgba(34,211,163,.08); stroke:#22d3a3; stroke-opacity:.8; stroke-width:1.5; }
+    .boxw { fill:rgba(217,107,118,.07); stroke:#d96b76; stroke-opacity:.7; stroke-width:1.5; }
+    .edgea { stroke:#22d3a3; stroke-opacity:.85; stroke-width:1.6; fill:none; }
+    .edgew { stroke:#d96b76; stroke-opacity:.8; stroke-width:1.6; fill:none; stroke-dasharray:6 4; }
+    /* A single remove, looped: the live chip that remove(m,h) points at (slot 330) cross-fades
+       to its `na` tombstone while its live bit fades 1→0 IN LOCKSTEP. Only opacity animates —
+       no element translates, so every neighbour stays pixel-fixed (the whole lesson: removal by
+       tombstone, never compaction, handles stay valid). Base styles ARE the reduced-motion
+       frozen frame: the tombstoned end state (live layer hidden, `na`/`0` shown). */
+    .rm-out { opacity:0; animation:rm-out 3.2s ease-in-out infinite; }
+    .rm-in  { opacity:1; animation:rm-in  3.2s ease-in-out infinite; }
+    @keyframes rm-out { 0%{opacity:1;} 10%{opacity:1;} 25%{opacity:0;} 60%{opacity:0;} 75%{opacity:1;} 100%{opacity:1;} }
+    @keyframes rm-in  { 0%{opacity:0;} 10%{opacity:0;} 25%{opacity:1;} 60%{opacity:1;} 75%{opacity:0;} 100%{opacity:0;} }
+    @media (prefers-reduced-motion: reduce) {
+      .rm-out, .rm-in { animation:none !important; }
+    }
+  </style>
+
+  <text class="tt" x="40" y="30">The slotmap — remove by tombstone, never by compaction</text>
+
+  <!-- slots -->
+  <text class="t2" x="40" y="88">slots : vec(Level, N)</text>
+  <rect class="boxa" x="210" y="66" width="110" height="38" rx="8"/>
+  <text class="ta" x="265" y="90" text-anchor="middle">Level#1</text>
+  <rect class="boxw rm-in" x="330" y="66" width="110" height="38" rx="8"/>
+  <text class="tw rm-in" x="385" y="90" text-anchor="middle">na</text>
+  <rect class="boxa rm-out" x="330" y="66" width="110" height="38" rx="8"/>
+  <text class="ta rm-out" x="385" y="91" text-anchor="middle">Level#2</text>
+  <rect class="boxa" x="450" y="66" width="110" height="38" rx="8"/>
+  <text class="ta" x="505" y="90" text-anchor="middle">Level#3</text>
+  <rect class="boxa" x="570" y="66" width="110" height="38" rx="8"/>
+  <text class="ta" x="625" y="90" text-anchor="middle">Level#4</text>
+  <rect class="boxw" x="690" y="66" width="110" height="38" rx="8"/>
+  <text class="tw" x="745" y="90" text-anchor="middle">na</text>
+  <rect class="box" x="810" y="66" width="110" height="38" rx="8"/>
+  <text class="t2" x="865" y="90" text-anchor="middle">… up to N</text>
+
+  <!-- live -->
+  <text class="t2" x="40" y="146">live : vec(signal, N)</text>
+  <rect class="boxa" x="210" y="124" width="110" height="34" rx="8"/>
+  <text class="ta" x="265" y="146" text-anchor="middle">1</text>
+  <rect class="box rm-in" x="330" y="124" width="110" height="34" rx="8"/>
+  <text class="t2 rm-in" x="385" y="146" text-anchor="middle">0</text>
+  <rect class="boxa rm-out" x="330" y="124" width="110" height="34" rx="8"/>
+  <text class="ta rm-out" x="385" y="147" text-anchor="middle">1</text>
+  <rect class="boxa" x="450" y="124" width="110" height="34" rx="8"/>
+  <text class="ta" x="505" y="146" text-anchor="middle">1</text>
+  <rect class="boxa" x="570" y="124" width="110" height="34" rx="8"/>
+  <text class="ta" x="625" y="146" text-anchor="middle">1</text>
+  <rect class="box" x="690" y="124" width="110" height="34" rx="8"/>
+  <text class="t2" x="745" y="146" text-anchor="middle">0</text>
+  <rect class="box" x="810" y="124" width="110" height="34" rx="8"/>
+  <text class="t2" x="865" y="146" text-anchor="middle">0</text>
+
+  <!-- removal -->
+  <rect class="boxw" x="210" y="196" width="360" height="70" rx="10"/>
+  <text class="tw" x="226" y="220">remove(m, h)</text>
+  <text class="tc" x="226" y="242">vec.setAt(m.slots, h.slot, na)</text>
+  <text class="t2" x="226" y="258">length-preserving · no neighbour moves</text>
+  <path class="edgew" d="M385,192 V162" marker-end="url(#aww-app-slotmap)"/>
+
+  <!-- iteration -->
+  <rect class="boxa" x="600" y="196" width="320" height="70" rx="10"/>
+  <text class="ta" x="616" y="220">for lvl in vec.mask(slots, live)</text>
+  <text class="t2" x="616" y="242">same length, `na` where live = 0 —</text>
+  <text class="t2" x="616" y="258">a tombstone produces NO child at all</text>
+  <path class="edgea" d="M745,162 V192" marker-end="url(#awa-app-slotmap)"/>
+
+  <!-- dual identity -->
+  <rect class="box" x="40" y="300" width="880" height="88" rx="10"/>
+  <text class="t" x="60" y="326">identity is DUAL — and both halves are load-bearing</text>
+  <text class="ta" x="60" y="350">domain id : num</text>
+  <text class="t2" x="200" y="350">what messages, undo and serialization carry. Monotone in the Model; a UUID when shared.</text>
+  <text class="ta" x="60" y="372">slot / gen</text>
+  <text class="t2" x="200" y="372">the internal execution index, rebuilt on load. Bumping `gen` on reuse makes a stale handle read `na`.</text>
+
+  <text class="t2" x="40" y="424">Filling N is not a crash — it is an application state: the add arm returns a message and the app decides what to say.</text>
+</svg>

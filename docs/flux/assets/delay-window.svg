@@ -1,0 +1,90 @@
+<svg viewBox="0 0 960 380" xmlns="http://www.w3.org/2000/svg" role="img">
+  <title>Delay and window over a stream</title>
+  <desc>A stream indexed by bar. The delay form shifts it one step into the past and reads na before the first bar. The window form gathers a fixed capacity of recent values into a vector, whose tail is na during warm-up. Both are bounded by a constant, which is what keeps cost per bar computable at compile time; negative indices do not exist, so looking into the future is not expressible.</desc>
+  <defs>
+    <marker id="aw-delay-window" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7f8b96" fill-opacity=".7"/>
+    </marker>
+  </defs>
+  <style>
+    .t  { fill:#7f8b96; font:600 13px ui-sans-serif,system-ui,sans-serif; }
+    .t2 { fill:#7f8b96; opacity:.8; font:400 11.5px ui-sans-serif,system-ui,sans-serif; }
+    .tc { fill:#7f8b96; font:500 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .tt { fill:#7f8b96; font:700 15px ui-sans-serif,system-ui,sans-serif; }
+    .ta { fill:#17a583; font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .box  { fill:rgba(127,139,150,.07); stroke:#7f8b96; stroke-opacity:.55; stroke-width:1.5; }
+    .boxa { fill:rgba(34,211,163,.08); stroke:#22d3a3; stroke-opacity:.8; stroke-width:1.5; }
+    .dim  { fill:rgba(127,139,150,.04); stroke:#7f8b96; stroke-opacity:.3; stroke-width:1.2; stroke-dasharray:4 4; }
+    .edge  { stroke:#7f8b96; stroke-opacity:.6; stroke-width:1.5; fill:none; }
+    /* The 4-cell window slides along the stream: its right edge tracks the newest bar, from
+       [x₀..x₃] to [x₂..x₅] — the two static snapshots unified into one motion. Only the frame
+       translates (translateX 0→196); the cells and their labels never move. Both extremes stay
+       on the 960 canvas (x 150..530 and 346..726). Base transform = the bar-5 rest position,
+       so reduced motion freezes the frame over [x₂..x₅]. */
+    .wframe { fill:rgba(34,211,163,.10); stroke:#22d3a3; stroke-opacity:.8; stroke-width:2;
+              transform:translateX(196px); animation:winslide 3.2s ease-in-out infinite; }
+    @keyframes winslide {
+      0%   { transform:translateX(0); }
+      15%  { transform:translateX(0); }
+      50%  { transform:translateX(196px); }
+      65%  { transform:translateX(196px); }
+      100% { transform:translateX(0); }
+    }
+    @media (prefers-reduced-motion: reduce) { .wframe { animation:none !important; } }
+  </style>
+
+  <text class="tt" x="40" y="30">x[1] and window(x, 4) — both bounded, both past-only</text>
+
+  <!-- the stream -->
+  <text class="t2" x="40" y="76">the stream x</text>
+  <rect class="box" x="150" y="56" width="86" height="36" rx="8"/>
+  <text class="tc" x="193" y="80" text-anchor="middle">x₀</text>
+  <rect class="box" x="248" y="56" width="86" height="36" rx="8"/>
+  <text class="tc" x="291" y="80" text-anchor="middle">x₁</text>
+  <rect class="box" x="346" y="56" width="86" height="36" rx="8"/>
+  <text class="tc" x="389" y="80" text-anchor="middle">x₂</text>
+  <rect class="box" x="444" y="56" width="86" height="36" rx="8"/>
+  <text class="tc" x="487" y="80" text-anchor="middle">x₃</text>
+  <rect class="box" x="542" y="56" width="86" height="36" rx="8"/>
+  <text class="tc" x="585" y="80" text-anchor="middle">x₄</text>
+  <rect class="box" x="640" y="56" width="86" height="36" rx="8"/>
+  <text class="tc" x="683" y="80" text-anchor="middle">x₅</text>
+
+  <!-- the sliding 4-cell window frame; parked over [x₂..x₅] under reduced motion -->
+  <rect class="wframe" x="150" y="48" width="380" height="52" rx="10" aria-hidden="true"/>
+
+  <!-- x[1] -->
+  <text class="ta" x="40" y="152">x[1]</text>
+  <rect class="dim" x="150" y="132" width="86" height="36" rx="8"/>
+  <text class="t2" x="193" y="156" text-anchor="middle">na</text>
+  <rect class="boxa" x="248" y="132" width="86" height="36" rx="8"/>
+  <text class="ta" x="291" y="156" text-anchor="middle">x₀</text>
+  <rect class="boxa" x="346" y="132" width="86" height="36" rx="8"/>
+  <text class="ta" x="389" y="156" text-anchor="middle">x₁</text>
+  <rect class="boxa" x="444" y="132" width="86" height="36" rx="8"/>
+  <text class="ta" x="487" y="156" text-anchor="middle">x₂</text>
+  <rect class="boxa" x="542" y="132" width="86" height="36" rx="8"/>
+  <text class="ta" x="585" y="156" text-anchor="middle">x₃</text>
+  <rect class="boxa" x="640" y="132" width="86" height="36" rx="8"/>
+  <text class="ta" x="683" y="156" text-anchor="middle">x₄</text>
+  <path class="edge" d="M236,74 C242,74 242,132 244,132"/>
+  <text class="t2" x="748" y="150">shifted one step —</text>
+  <text class="t2" x="748" y="168">`na` before bar 0</text>
+
+  <!-- window -->
+  <text class="ta" x="40" y="240">window(x, 4)</text>
+  <text class="t2" x="40" y="260">at bar 5</text>
+  <rect class="boxa" x="346" y="216" width="380" height="46" rx="10"/>
+  <text class="ta" x="536" y="245" text-anchor="middle">[ x₂ , x₃ , x₄ , x₅ ]   :  vec(price, 4)</text>
+  <path class="edge" d="M683,92 V212" marker-end="url(#aw-delay-window)"/>
+  <text class="t2" x="748" y="245">a capacity of 4 — never more</text>
+
+  <!-- warm-up -->
+  <text class="t2" x="40" y="304">at bar 1</text>
+  <rect class="box" x="150" y="284" width="380" height="42" rx="10"/>
+  <text class="tc" x="340" y="304" text-anchor="middle">[ x₀ , x₁ , na , na ]</text>
+  <text class="t2" x="340" y="320" text-anchor="middle">the tail is `na` during warm-up</text>
+
+  <text class="t2" x="40" y="352">Both lengths are const-folded and capped (≤ 10 000), so the cost of a bar is known before the bar runs.</text>
+  <text class="t2" x="40" y="370">There is no negative index: reaching into the future has no syntax.</text>
+</svg>

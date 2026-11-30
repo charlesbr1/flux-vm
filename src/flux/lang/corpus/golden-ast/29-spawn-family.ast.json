@@ -1,0 +1,352 @@
+{
+ "kind": "Program",
+ "from": 0,
+ "to": 190,
+ "stmts": [
+  {
+   "kind": "Spawn",
+   "from": 0,
+   "to": 31,
+   "mode": {
+    "tag": "spawn"
+   },
+   "prim": {
+    "kind": "Prim",
+    "from": 0,
+    "to": 31,
+    "prim": "dot",
+    "content": null,
+    "style": [
+     {
+      "tag": "prop",
+      "prop": {
+       "from": 12,
+       "to": 29,
+       "name": "at",
+       "value": {
+        "tag": "expr",
+        "expr": {
+         "kind": "Paren",
+         "from": 15,
+         "to": 29,
+         "items": [
+          {
+           "from": 16,
+           "to": 21,
+           "value": {
+            "kind": "Member",
+            "from": 16,
+            "to": 21,
+            "receiver": {
+             "kind": "Ident",
+             "from": 16,
+             "to": 19,
+             "name": "bar"
+            },
+            "field": "i"
+           },
+           "rangeTo": null
+          },
+          {
+           "from": 23,
+           "to": 28,
+           "value": {
+            "kind": "Ident",
+            "from": 23,
+            "to": 28,
+            "name": "close"
+           },
+           "rangeTo": null
+          }
+         ]
+        }
+       }
+      }
+     }
+    ],
+    "when": null
+   }
+  },
+  {
+   "kind": "Spawn",
+   "from": 32,
+   "to": 55,
+   "mode": {
+    "tag": "burst",
+    "count": {
+     "kind": "Number",
+     "from": 38,
+     "to": 40,
+     "value": 40,
+     "raw": "40"
+    }
+   },
+   "prim": {
+    "kind": "Prim",
+    "from": 32,
+    "to": 55,
+    "prim": "ring",
+    "content": null,
+    "style": [
+     {
+      "tag": "prop",
+      "prop": {
+       "from": 49,
+       "to": 53,
+       "name": "r",
+       "value": {
+        "tag": "expr",
+        "expr": {
+         "kind": "Number",
+         "from": 52,
+         "to": 53,
+         "value": 3,
+         "raw": "3"
+        }
+       }
+      }
+     }
+    ],
+    "when": null
+   }
+  },
+  {
+   "kind": "Spawn",
+   "from": 56,
+   "to": 90,
+   "mode": {
+    "tag": "rate",
+    "rate": {
+     "kind": "Number",
+     "from": 66,
+     "to": 68,
+     "value": 12,
+     "raw": "12"
+    }
+   },
+   "prim": {
+    "kind": "Prim",
+    "from": 56,
+    "to": 90,
+    "prim": "triangle",
+    "content": null,
+    "style": [
+     {
+      "tag": "prop",
+      "prop": {
+       "from": 81,
+       "to": 88,
+       "name": "rot",
+       "value": {
+        "tag": "expr",
+        "expr": {
+         "kind": "Number",
+         "from": 86,
+         "to": 88,
+         "value": 45,
+         "raw": "45"
+        }
+       }
+      }
+     }
+    ],
+    "when": null
+   }
+  },
+  {
+   "kind": "Repeat",
+   "from": 91,
+   "to": 137,
+   "count": {
+    "kind": "Number",
+    "from": 98,
+    "to": 99,
+    "value": 8,
+    "raw": "8"
+   },
+   "binder": "i",
+   "body": [
+    {
+     "tag": "stmt",
+     "stmt": {
+      "kind": "Plot",
+      "from": 107,
+      "to": 135,
+      "exprs": [
+       {
+        "kind": "Call",
+        "from": 112,
+        "to": 135,
+        "callee": {
+         "kind": "Ident",
+         "from": 112,
+         "to": 115,
+         "name": "ema"
+        },
+        "args": [
+         {
+          "from": 116,
+          "to": 121,
+          "label": null,
+          "value": {
+           "kind": "Ident",
+           "from": 116,
+           "to": 121,
+           "name": "close"
+          }
+         },
+         {
+          "from": 123,
+          "to": 134,
+          "label": null,
+          "value": {
+           "kind": "Binary",
+           "from": 123,
+           "to": 134,
+           "op": "*",
+           "lhs": {
+            "kind": "Number",
+            "from": 123,
+            "to": 124,
+            "value": 8,
+            "raw": "8"
+           },
+           "rhs": {
+            "kind": "Paren",
+            "from": 127,
+            "to": 134,
+            "items": [
+             {
+              "from": 128,
+              "to": 133,
+              "value": {
+               "kind": "Binary",
+               "from": 128,
+               "to": 133,
+               "op": "+",
+               "lhs": {
+                "kind": "Ident",
+                "from": 128,
+                "to": 129,
+                "name": "i"
+               },
+               "rhs": {
+                "kind": "Number",
+                "from": 132,
+                "to": 133,
+                "value": 1,
+                "raw": "1"
+               }
+              },
+              "rangeTo": null
+             }
+            ]
+           }
+          }
+         }
+        ]
+       }
+      ],
+      "alias": null,
+      "style": null
+     }
+    }
+   ]
+  },
+  {
+   "kind": "Group",
+   "from": 138,
+   "to": 189,
+   "body": [
+    {
+     "tag": "stmt",
+     "stmt": {
+      "kind": "Prim",
+      "from": 146,
+      "to": 187,
+      "prim": "backdrop",
+      "content": null,
+      "style": [
+       {
+        "tag": "prop",
+        "prop": {
+         "from": 157,
+         "to": 185,
+         "name": "fill",
+         "value": {
+          "tag": "expr",
+          "expr": {
+           "kind": "Call",
+           "from": 163,
+           "to": 185,
+           "callee": {
+            "kind": "Ident",
+            "from": 163,
+            "to": 166,
+            "name": "mix"
+           },
+           "args": [
+            {
+             "from": 167,
+             "to": 171,
+             "label": null,
+             "value": {
+              "kind": "Ident",
+              "from": 167,
+              "to": 171,
+              "name": "down"
+             }
+            },
+            {
+             "from": 173,
+             "to": 175,
+             "label": null,
+             "value": {
+              "kind": "Ident",
+              "from": 173,
+              "to": 175,
+              "name": "up"
+             }
+            },
+            {
+             "from": 177,
+             "to": 184,
+             "label": null,
+             "value": {
+              "kind": "Call",
+              "from": 177,
+              "to": 184,
+              "callee": {
+               "kind": "Ident",
+               "from": 177,
+               "to": 181,
+               "name": "norm"
+              },
+              "args": [
+               {
+                "from": 182,
+                "to": 183,
+                "label": null,
+                "value": {
+                 "kind": "Ident",
+                 "from": 182,
+                 "to": 183,
+                 "name": "x"
+                }
+               }
+              ]
+             }
+            }
+           ]
+          }
+         }
+        }
+       }
+      ],
+      "when": null
+     }
+    }
+   ]
+  }
+ ]
+}

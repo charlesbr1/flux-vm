@@ -1,0 +1,52 @@
+Program
+  UiElement
+    Ident "row"
+    UiBlock
+      PrimStmt
+        ContentPrim
+          text "text"
+        String "\"a\""
+      PrimStmt
+        ContentPrim
+          text "text"
+        String "\"b\""
+  UiElement
+    Ident "panel"
+    Ident "slot"
+    Ident "side"
+    UiBlock
+      UiElement
+        Ident "col"
+        UiBlock
+          ForStmt
+            for "for"
+            Ident "s"
+            in "in"
+            Ident "slots"
+            UiBlock
+              CallExpr
+                Ident "renderSlot"
+                Ident "s"
+  UiElement
+    Ident "grid"
+    Ident "cols"
+    Number "2"
+    UiBlock
+      WhenChild
+        when "when"
+        MemberExpr
+          Ident "m"
+          Ident "on"
+        PrimStmt
+          ContentPrim
+            text "text"
+          String "\"on\""
+      UiElement
+        CallExpr
+          Ident "sub"
+          Number "1"
+        UiBlock
+          PrimStmt
+            ContentPrim
+              text "text"
+            String "\"deep\""

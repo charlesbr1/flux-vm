@@ -1,0 +1,382 @@
+[
+ {
+  "src": "dot { at: (bar.i, close), r: 4 }",
+  "dl": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"cols\":[[749.02,1043.75,108.2,139.32999999999998,335.06,551.23,1010.72,418.97,161.42000000000002,106.39,954.2,783.09]],\"events\":[],\"feeds\":1,\"lastBar\":11,\"n\":12,\"nodes\":[{\"count\":null,\"key\":null,\"op\":0,\"parent\":-1,\"perBar\":true,\"props\":{\"at\":{\"r\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"r\":\"bar\"},\"y\":{\"c\":0,\"r\":\"col\"}},\"r\":{\"r\":\"num\",\"v\":4}},\"t\":\"dot\",\"when\":null}],\"plan\":\"scene-plan-v1\",\"pools\":[],\"v\":\"draw-list-v1\"}"
+ },
+ {
+  "src": "square { at: (screen.cx, screen.cy), size: 12, fill: neutral }",
+  "dl": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"cols\":[],\"events\":[],\"feeds\":0,\"lastBar\":11,\"n\":12,\"nodes\":[{\"count\":null,\"key\":null,\"op\":0,\"parent\":-1,\"perBar\":false,\"props\":{\"at\":{\"r\":\"coord\",\"space\":\"screen\",\"x\":{\"f\":\"cx\",\"r\":\"screen\"},\"y\":{\"f\":\"cy\",\"r\":\"screen\"}},\"fill\":{\"r\":\"token\",\"t\":\"neutral\"},\"size\":{\"r\":\"num\",\"v\":12}},\"t\":\"square\",\"when\":null}],\"plan\":\"scene-plan-v1\",\"pools\":[],\"v\":\"draw-list-v1\"}"
+ },
+ {
+  "src": "dot { at: (bar.i, ema(close, 20) - ema(close, 50)), r: 4 }",
+  "dl": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"cols\":[[749.02,1043.75,108.2,139.32999999999998,335.06,551.23,1010.72,418.97,161.42000000000002,106.39,954.2,783.09]],\"events\":[],\"feeds\":1,\"lastBar\":11,\"n\":12,\"nodes\":[{\"count\":null,\"key\":null,\"op\":0,\"parent\":-1,\"perBar\":true,\"props\":{\"at\":{\"r\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"r\":\"bar\"},\"y\":{\"c\":0,\"r\":\"col\"}},\"r\":{\"r\":\"num\",\"v\":4}},\"t\":\"dot\",\"when\":null}],\"plan\":\"scene-plan-v1\",\"pools\":[],\"v\":\"draw-list-v1\"}"
+ },
+ {
+  "src": "dot { at: (bar.i, rsi(close, 14)) }\ncircle { at: (bar.i, rsi(close, 14)), r: 2 }",
+  "dl": "{\"ambient\":[],\"budgets\":{\"instances\":2,\"ops\":2},\"cols\":[[749.02,1043.75,108.2,139.32999999999998,335.06,551.23,1010.72,418.97,161.42000000000002,106.39,954.2,783.09]],\"events\":[],\"feeds\":1,\"lastBar\":11,\"n\":12,\"nodes\":[{\"count\":null,\"key\":null,\"op\":0,\"parent\":-1,\"perBar\":true,\"props\":{\"at\":{\"r\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"r\":\"bar\"},\"y\":{\"c\":0,\"r\":\"col\"}}},\"t\":\"dot\",\"when\":null},{\"count\":null,\"key\":null,\"op\":1,\"parent\":-1,\"perBar\":true,\"props\":{\"at\":{\"r\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"r\":\"bar\"},\"y\":{\"c\":0,\"r\":\"col\"}},\"r\":{\"r\":\"num\",\"v\":2}},\"t\":\"circle\",\"when\":null}],\"plan\":\"scene-plan-v1\",\"pools\":[],\"v\":\"draw-list-v1\"}"
+ },
+ {
+  "src": "dot { at: (bar.i - 26, close) }",
+  "dl": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"cols\":[[749.02,1043.75,108.2,139.32999999999998,335.06,551.23,1010.72,418.97,161.42000000000002,106.39,954.2,783.09]],\"events\":[],\"feeds\":1,\"lastBar\":11,\"n\":12,\"nodes\":[{\"count\":null,\"key\":null,\"op\":0,\"parent\":-1,\"perBar\":true,\"props\":{\"at\":{\"r\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":-26,\"r\":\"bar\"},\"y\":{\"c\":0,\"r\":\"col\"}}},\"t\":\"dot\",\"when\":null}],\"plan\":\"scene-plan-v1\",\"pools\":[],\"v\":\"draw-list-v1\"}"
+ },
+ {
+  "src": "backdrop { fill: mix(down, up, norm(ema(close, 50) - ema(close, 200))), opacity: 5% + 4% * noise() }",
+  "dl": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"cols\":[[749.02,1043.75,108.2,139.32999999999998,335.06,551.23,1010.72,418.97,161.42000000000002,106.39,954.2,783.09]],\"events\":[],\"feeds\":1,\"lastBar\":11,\"n\":12,\"nodes\":[{\"count\":null,\"key\":null,\"op\":0,\"parent\":-1,\"perBar\":true,\"props\":{\"fill\":{\"c\":0,\"r\":\"col\"},\"opacity\":{\"a\":{\"r\":\"num\",\"v\":0.05},\"b\":{\"a\":{\"r\":\"num\",\"v\":0.04},\"b\":{\"args\":[],\"g\":\"noise\",\"r\":\"gen\"},\"op\":\"*\",\"r\":\"mod\"},\"op\":\"+\",\"r\":\"mod\"}},\"t\":\"backdrop\",\"when\":null}],\"plan\":\"scene-plan-v1\",\"pools\":[],\"v\":\"draw-list-v1\"}"
+ },
+ {
+  "src": "circle { at: (spring(close)), glow: 16, trail: 24 }",
+  "dl": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"cols\":[[749.02,1043.75,108.2,139.32999999999998,335.06,551.23,1010.72,418.97,161.42000000000002,106.39,954.2,783.09]],\"events\":[],\"feeds\":1,\"lastBar\":11,\"n\":12,\"nodes\":[{\"count\":null,\"key\":null,\"op\":0,\"parent\":-1,\"perBar\":true,\"props\":{\"at\":{\"r\":\"coord\",\"space\":\"data\",\"x\":null,\"y\":{\"args\":[{\"c\":0,\"r\":\"col\"}],\"g\":\"spring\",\"r\":\"gen\"}},\"glow\":{\"r\":\"num\",\"v\":16},\"trail\":{\"r\":\"num\",\"v\":24}},\"t\":\"circle\",\"when\":null}],\"plan\":\"scene-plan-v1\",\"pools\":[],\"v\":\"draw-list-v1\"}"
+ },
+ {
+  "src": "dot { at: (bar.i, close), glow: norm(volume).lerp(2, 0.5) }",
+  "dl": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"cols\":[[749.02,1043.75,108.2,139.32999999999998,335.06,551.23,1010.72,418.97,161.42000000000002,106.39,954.2,783.09],[471.86,905.95,651.2,1030.01,959.02,null,1025.4,509.01,950.82,370.51,914.48,586.0899999999999]],\"events\":[],\"feeds\":2,\"lastBar\":11,\"n\":12,\"nodes\":[{\"count\":null,\"key\":null,\"op\":0,\"parent\":-1,\"perBar\":true,\"props\":{\"at\":{\"r\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"r\":\"bar\"},\"y\":{\"c\":0,\"r\":\"col\"}},\"glow\":{\"c\":1,\"r\":\"col\"}},\"t\":\"dot\",\"when\":null}],\"plan\":\"scene-plan-v1\",\"pools\":[],\"v\":\"draw-list-v1\"}"
+ },
+ {
+  "src": "dot { at: (bar.i, close), opacity: since(close > open) }",
+  "dl": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"cols\":[[749.02,1043.75,108.2,139.32999999999998,335.06,551.23,1010.72,418.97,161.42000000000002,106.39,954.2,783.09],[471.86,905.95,651.2,1030.01,959.02,null,1025.4,509.01,950.82,370.51,914.48,586.0899999999999]],\"events\":[],\"feeds\":2,\"lastBar\":11,\"n\":12,\"nodes\":[{\"count\":null,\"key\":null,\"op\":0,\"parent\":-1,\"perBar\":true,\"props\":{\"at\":{\"r\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"r\":\"bar\"},\"y\":{\"c\":0,\"r\":\"col\"}},\"opacity\":{\"c\":1,\"r\":\"col\"}},\"t\":\"dot\",\"when\":null}],\"plan\":\"scene-plan-v1\",\"pools\":[],\"v\":\"draw-list-v1\"}"
+ },
+ {
+  "src": "dot { at: (bar.i, close), glow: lerp(2, 24, throb(0.4)) }",
+  "dl": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"cols\":[[749.02,1043.75,108.2,139.32999999999998,335.06,551.23,1010.72,418.97,161.42000000000002,106.39,954.2,783.09]],\"events\":[],\"feeds\":1,\"lastBar\":11,\"n\":12,\"nodes\":[{\"count\":null,\"key\":null,\"op\":0,\"parent\":-1,\"perBar\":true,\"props\":{\"at\":{\"r\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"r\":\"bar\"},\"y\":{\"c\":0,\"r\":\"col\"}},\"glow\":{\"args\":[{\"r\":\"num\",\"v\":2},{\"r\":\"num\",\"v\":24},{\"args\":[{\"r\":\"num\",\"v\":0.4}],\"g\":\"throb\",\"r\":\"gen\"}],\"g\":\"lerp\",\"r\":\"gen\"}},\"t\":\"dot\",\"when\":null}],\"plan\":\"scene-plan-v1\",\"pools\":[],\"v\":\"draw-list-v1\"}"
+ },
+ {
+  "src": "text \"hi\" { at: (bar.i, high + 8px) }\ntext \"lo\" { at: (bar.i, low - 8px) }\ndot { at: (screen.cx + 10px, screen.cy - 10px) }",
+  "dl": "{\"ambient\":[],\"budgets\":{\"instances\":3,\"ops\":3},\"cols\":[[749.02,1043.75,108.2,139.32999999999998,335.06,551.23,1010.72,418.97,161.42000000000002,106.39,954.2,783.09],[471.86,905.95,651.2,1030.01,959.02,null,1025.4,509.01,950.82,370.51,914.48,586.0899999999999]],\"events\":[],\"feeds\":2,\"lastBar\":11,\"n\":12,\"nodes\":[{\"count\":null,\"key\":null,\"op\":0,\"parent\":-1,\"perBar\":true,\"props\":{\"at\":{\"r\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"r\":\"bar\"},\"y\":{\"base\":{\"c\":0,\"r\":\"col\"},\"dxPx\":8,\"r\":\"anchor\"}},\"content\":{\"r\":\"str\",\"v\":\"hi\"}},\"t\":\"text\",\"when\":null},{\"count\":null,\"key\":null,\"op\":1,\"parent\":-1,\"perBar\":true,\"props\":{\"at\":{\"r\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"r\":\"bar\"},\"y\":{\"base\":{\"c\":1,\"r\":\"col\"},\"dxPx\":-8,\"r\":\"anchor\"}},\"content\":{\"r\":\"str\",\"v\":\"lo\"}},\"t\":\"text\",\"when\":null},{\"count\":null,\"key\":null,\"op\":2,\"parent\":-1,\"perBar\":false,\"props\":{\"at\":{\"r\":\"coord\",\"space\":\"screen\",\"x\":{\"base\":{\"f\":\"cx\",\"r\":\"screen\"},\"dxPx\":10,\"r\":\"anchor\"},\"y\":{\"base\":{\"f\":\"cy\",\"r\":\"screen\"},\"dxPx\":-10,\"r\":\"anchor\"}}},\"t\":\"dot\",\"when\":null}],\"plan\":\"scene-plan-v1\",\"pools\":[],\"v\":\"draw-list-v1\"}"
+ },
+ {
+  "src": "def sw() = screen.w\ndot { at: (bar.i, sw()) }",
+  "dl": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"cols\":[],\"events\":[],\"feeds\":0,\"lastBar\":11,\"n\":12,\"nodes\":[{\"count\":null,\"key\":null,\"op\":0,\"parent\":-1,\"perBar\":true,\"props\":{\"at\":{\"r\":\"coord\",\"space\":\"screen\",\"x\":{\"dx\":0,\"r\":\"bar\"},\"y\":{\"f\":\"w\",\"r\":\"screen\"}}},\"t\":\"dot\",\"when\":null}],\"plan\":\"scene-plan-v1\",\"pools\":[],\"v\":\"draw-list-v1\"}"
+ },
+ {
+  "src": "dot { at: (close, throb(0.4)) }",
+  "dl": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"cols\":[[749.02,1043.75,108.2,139.32999999999998,335.06,551.23,1010.72,418.97,161.42000000000002,106.39,954.2,783.09]],\"events\":[],\"feeds\":1,\"lastBar\":11,\"n\":12,\"nodes\":[{\"count\":null,\"key\":null,\"op\":0,\"parent\":-1,\"perBar\":true,\"props\":{\"at\":{\"r\":\"coord\",\"space\":\"data\",\"x\":{\"c\":0,\"r\":\"col\"},\"y\":{\"args\":[{\"r\":\"num\",\"v\":0.4}],\"g\":\"throb\",\"r\":\"gen\"}}},\"t\":\"dot\",\"when\":null}],\"plan\":\"scene-plan-v1\",\"pools\":[],\"v\":\"draw-list-v1\"}"
+ },
+ {
+  "src": "group { s = screen\n dot { at: (s.w * 0.5, s.h * 0.5) } }",
+  "dl": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":2},\"cols\":[],\"events\":[],\"feeds\":0,\"lastBar\":11,\"n\":12,\"nodes\":[{\"count\":null,\"key\":null,\"op\":0,\"parent\":-1,\"perBar\":false,\"props\":{},\"t\":\"group\",\"when\":null},{\"count\":null,\"key\":null,\"op\":1,\"parent\":0,\"perBar\":false,\"props\":{\"at\":{\"r\":\"coord\",\"space\":\"screen\",\"x\":{\"a\":{\"f\":\"w\",\"r\":\"screen\"},\"b\":{\"r\":\"num\",\"v\":0.5},\"op\":\"*\",\"r\":\"mod\"},\"y\":{\"a\":{\"f\":\"h\",\"r\":\"screen\"},\"b\":{\"r\":\"num\",\"v\":0.5},\"op\":\"*\",\"r\":\"mod\"}}},\"t\":\"dot\",\"when\":null}],\"plan\":\"scene-plan-v1\",\"pools\":[],\"v\":\"draw-list-v1\"}"
+ },
+ {
+  "src": "def sw() = screen.w\ndot { at: (sw() * 0.5, screen.h) }",
+  "dl": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"cols\":[],\"events\":[],\"feeds\":0,\"lastBar\":11,\"n\":12,\"nodes\":[{\"count\":null,\"key\":null,\"op\":0,\"parent\":-1,\"perBar\":false,\"props\":{\"at\":{\"r\":\"coord\",\"space\":\"screen\",\"x\":{\"a\":{\"f\":\"w\",\"r\":\"screen\"},\"b\":{\"r\":\"num\",\"v\":0.5},\"op\":\"*\",\"r\":\"mod\"},\"y\":{\"f\":\"h\",\"r\":\"screen\"}}},\"t\":\"dot\",\"when\":null}],\"plan\":\"scene-plan-v1\",\"pools\":[],\"v\":\"draw-list-v1\"}"
+ },
+ {
+  "src": "group { m = ema(close, 5)\n dot { at: (bar.i, m) } }",
+  "dl": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":2},\"cols\":[[749.02,1043.75,108.2,139.32999999999998,335.06,551.23,1010.72,418.97,161.42000000000002,106.39,954.2,783.09]],\"events\":[],\"feeds\":1,\"lastBar\":11,\"n\":12,\"nodes\":[{\"count\":null,\"key\":null,\"op\":0,\"parent\":-1,\"perBar\":false,\"props\":{},\"t\":\"group\",\"when\":null},{\"count\":null,\"key\":null,\"op\":1,\"parent\":0,\"perBar\":true,\"props\":{\"at\":{\"r\":\"coord\",\"space\":\"neutral\",\"x\":{\"dx\":0,\"r\":\"bar\"},\"y\":{\"c\":0,\"r\":\"col\"}}},\"t\":\"dot\",\"when\":null}],\"plan\":\"scene-plan-v1\",\"pools\":[],\"v\":\"draw-list-v1\"}"
+ },
+ {
+  "src": "group { k = 3\n dot { at: (bar.i, close + k) } }",
+  "dl": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":2},\"cols\":[[749.02,1043.75,108.2,139.32999999999998,335.06,551.23,1010.72,418.97,161.42000000000002,106.39,954.2,783.09]],\"events\":[],\"feeds\":1,\"lastBar\":11,\"n\":12,\"nodes\":[{\"count\":null,\"key\":null,\"op\":0,\"parent\":-1,\"perBar\":false,\"props\":{},\"t\":\"group\",\"when\":null},{\"count\":null,\"key\":null,\"op\":1,\"parent\":0,\"perBar\":true,\"props\":{\"at\":{\"r\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"r\":\"bar\"},\"y\":{\"c\":0,\"r\":\"col\"}}},\"t\":\"dot\",\"when\":null}],\"plan\":\"scene-plan-v1\",\"pools\":[],\"v\":\"draw-list-v1\"}"
+ },
+ {
+  "src": "on click -> { g = ema(close, 9)\n set self.y = g }",
+  "dl": "{\"ambient\":[],\"budgets\":{\"instances\":0,\"ops\":0},\"cols\":[[749.02,1043.75,108.2,139.32999999999998,335.06,551.23,1010.72,418.97,161.42000000000002,106.39,954.2,783.09]],\"events\":[{\"do\":[{\"a\":\"set\",\"path\":\"self.y\",\"v\":{\"col\":0,\"p\":\"feed\"}}],\"on\":{\"e\":\"host\",\"name\":\"click\"}}],\"feeds\":1,\"lastBar\":11,\"n\":12,\"nodes\":[],\"plan\":\"scene-plan-v1\",\"pools\":[],\"v\":\"draw-list-v1\"}"
+ },
+ {
+  "src": "m = ema(close, 5)\ndot { at: (bar.i, m) }",
+  "dl": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"cols\":[[749.02,1043.75,108.2,139.32999999999998,335.06,551.23,1010.72,418.97,161.42000000000002,106.39,954.2,783.09]],\"events\":[],\"feeds\":1,\"lastBar\":11,\"n\":12,\"nodes\":[{\"count\":null,\"key\":null,\"op\":0,\"parent\":-1,\"perBar\":true,\"props\":{\"at\":{\"r\":\"coord\",\"space\":\"neutral\",\"x\":{\"dx\":0,\"r\":\"bar\"},\"y\":{\"c\":0,\"r\":\"col\"}}},\"t\":\"dot\",\"when\":null}],\"plan\":\"scene-plan-v1\",\"pools\":[],\"v\":\"draw-list-v1\"}"
+ },
+ {
+  "src": "repeat 2 as i { group { m = ema(close, 5 * (i + 1))\n dot { at: (bar.i, m) } } }",
+  "dl": "{\"ambient\":[],\"budgets\":{\"instances\":2,\"ops\":3},\"cols\":[[749.02,1043.75,108.2,139.32999999999998,335.06,551.23,1010.72,418.97,161.42000000000002,106.39,954.2,783.09],[471.86,905.95,651.2,1030.01,959.02,null,1025.4,509.01,950.82,370.51,914.48,586.0899999999999]],\"events\":[],\"feeds\":2,\"lastBar\":11,\"n\":12,\"nodes\":[{\"count\":2,\"key\":null,\"op\":0,\"parent\":-1,\"perBar\":false,\"props\":{},\"t\":\"repeat\",\"when\":null},{\"count\":null,\"key\":null,\"op\":1,\"parent\":0,\"perBar\":false,\"props\":{},\"t\":\"group\",\"when\":null},{\"count\":null,\"key\":null,\"op\":2,\"parent\":1,\"perBar\":true,\"props\":{\"at\":{\"r\":\"coord\",\"space\":\"neutral\",\"x\":{\"dx\":0,\"r\":\"bar\"},\"y\":{\"r\":\"per\",\"vals\":[{\"c\":0,\"r\":\"col\"},{\"c\":1,\"r\":\"col\"}]}}},\"t\":\"dot\",\"when\":null}],\"plan\":\"scene-plan-v1\",\"pools\":[],\"v\":\"draw-list-v1\"}"
+ },
+ {
+  "src": "group { n = 3\n repeat n as i { dot { at: (bar.i, close) } } }",
+  "dl": "{\"ambient\":[],\"budgets\":{\"instances\":3,\"ops\":3},\"cols\":[[749.02,1043.75,108.2,139.32999999999998,335.06,551.23,1010.72,418.97,161.42000000000002,106.39,954.2,783.09]],\"events\":[],\"feeds\":1,\"lastBar\":11,\"n\":12,\"nodes\":[{\"count\":null,\"key\":null,\"op\":0,\"parent\":-1,\"perBar\":false,\"props\":{},\"t\":\"group\",\"when\":null},{\"count\":3,\"key\":null,\"op\":1,\"parent\":0,\"perBar\":false,\"props\":{},\"t\":\"repeat\",\"when\":null},{\"count\":null,\"key\":null,\"op\":2,\"parent\":1,\"perBar\":true,\"props\":{\"at\":{\"r\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"r\":\"bar\"},\"y\":{\"c\":0,\"r\":\"col\"}}},\"t\":\"dot\",\"when\":null}],\"plan\":\"scene-plan-v1\",\"pools\":[],\"v\":\"draw-list-v1\"}"
+ },
+ {
+  "src": "def since(x) = x + 999\ndot { at: (bar.i, since(close)) }",
+  "dl": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"cols\":[[749.02,1043.75,108.2,139.32999999999998,335.06,551.23,1010.72,418.97,161.42000000000002,106.39,954.2,783.09]],\"events\":[],\"feeds\":1,\"lastBar\":11,\"n\":12,\"nodes\":[{\"count\":null,\"key\":null,\"op\":0,\"parent\":-1,\"perBar\":true,\"props\":{\"at\":{\"r\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"r\":\"bar\"},\"y\":{\"c\":0,\"r\":\"col\"}}},\"t\":\"dot\",\"when\":null}],\"plan\":\"scene-plan-v1\",\"pools\":[],\"v\":\"draw-list-v1\"}"
+ },
+ {
+  "src": "def lerp(a, b, c) = a\ndot { at: (bar.i, lerp(close, open, high)) }",
+  "dl": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"cols\":[[749.02,1043.75,108.2,139.32999999999998,335.06,551.23,1010.72,418.97,161.42000000000002,106.39,954.2,783.09]],\"events\":[],\"feeds\":1,\"lastBar\":11,\"n\":12,\"nodes\":[{\"count\":null,\"key\":null,\"op\":0,\"parent\":-1,\"perBar\":true,\"props\":{\"at\":{\"r\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"r\":\"bar\"},\"y\":{\"c\":0,\"r\":\"col\"}}},\"t\":\"dot\",\"when\":null}],\"plan\":\"scene-plan-v1\",\"pools\":[],\"v\":\"draw-list-v1\"}"
+ },
+ {
+  "src": "def barssince(x) = x\ndot { at: (bar.i, close), opacity: since(close > open) }",
+  "dl": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"cols\":[[749.02,1043.75,108.2,139.32999999999998,335.06,551.23,1010.72,418.97,161.42000000000002,106.39,954.2,783.09],[471.86,905.95,651.2,1030.01,959.02,null,1025.4,509.01,950.82,370.51,914.48,586.0899999999999]],\"events\":[],\"feeds\":2,\"lastBar\":11,\"n\":12,\"nodes\":[{\"count\":null,\"key\":null,\"op\":0,\"parent\":-1,\"perBar\":true,\"props\":{\"at\":{\"r\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"r\":\"bar\"},\"y\":{\"c\":0,\"r\":\"col\"}},\"opacity\":{\"c\":1,\"r\":\"col\"}},\"t\":\"dot\",\"when\":null}],\"plan\":\"scene-plan-v1\",\"pools\":[],\"v\":\"draw-list-v1\"}"
+ },
+ {
+  "src": "spawn dot { at: (bar.i, close), life: 2s }\non click -> burst(3) ring { at: (bar.i, close) }",
+  "dl": "{\"ambient\":[{\"a\":\"pool\",\"pool\":0}],\"budgets\":{\"instances\":512,\"ops\":4},\"cols\":[[749.02,1043.75,108.2,139.32999999999998,335.06,551.23,1010.72,418.97,161.42000000000002,106.39,954.2,783.09]],\"events\":[{\"do\":[{\"a\":\"pool\",\"pool\":1}],\"on\":{\"e\":\"host\",\"name\":\"click\"}}],\"feeds\":1,\"lastBar\":11,\"n\":12,\"nodes\":[{\"count\":null,\"key\":null,\"op\":0,\"parent\":-1,\"perBar\":true,\"props\":{\"at\":{\"r\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"r\":\"bar\"},\"y\":{\"c\":0,\"r\":\"col\"}},\"life\":{\"ms\":2000,\"r\":\"dur\"}},\"t\":\"dot\",\"when\":null},{\"count\":null,\"key\":null,\"op\":1,\"parent\":-1,\"perBar\":true,\"props\":{\"at\":{\"r\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"r\":\"bar\"},\"y\":{\"c\":0,\"r\":\"col\"}}},\"t\":\"ring\",\"when\":null}],\"plan\":\"scene-plan-v1\",\"pools\":[{\"cap\":256,\"mode\":{\"m\":\"spawn\"},\"prim\":0},{\"cap\":256,\"mode\":{\"m\":\"burst\",\"n\":3},\"prim\":1}],\"v\":\"draw-list-v1\"}"
+ },
+ {
+  "src": "group { st = superTrend(10, 3)\n dot { at: (bar.i, st.st) } }",
+  "dl": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":2},\"cols\":[[749.02,1043.75,108.2,139.32999999999998,335.06,551.23,1010.72,418.97,161.42000000000002,106.39,954.2,783.09]],\"events\":[],\"feeds\":1,\"lastBar\":11,\"n\":12,\"nodes\":[{\"count\":null,\"key\":null,\"op\":0,\"parent\":-1,\"perBar\":false,\"props\":{},\"t\":\"group\",\"when\":null},{\"count\":null,\"key\":null,\"op\":1,\"parent\":0,\"perBar\":true,\"props\":{\"at\":{\"r\":\"coord\",\"space\":\"neutral\",\"x\":{\"dx\":0,\"r\":\"bar\"},\"y\":{\"c\":0,\"r\":\"col\"}}},\"t\":\"dot\",\"when\":null}],\"plan\":\"scene-plan-v1\",\"pools\":[],\"v\":\"draw-list-v1\"}"
+ },
+ {
+  "src": "dot { at: (sweep(0 -> 100, 2s), screen.cy) }",
+  "dl": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"cols\":[],\"events\":[],\"feeds\":0,\"lastBar\":11,\"n\":12,\"nodes\":[{\"count\":null,\"key\":null,\"op\":0,\"parent\":-1,\"perBar\":false,\"props\":{\"at\":{\"r\":\"coord\",\"space\":\"screen\",\"x\":{\"args\":[{\"a\":{\"r\":\"num\",\"v\":0},\"b\":{\"r\":\"num\",\"v\":100},\"r\":\"pair\"},{\"ms\":2000,\"r\":\"dur\"}],\"g\":\"sweep\",\"r\":\"gen\"},\"y\":{\"f\":\"cy\",\"r\":\"screen\"}}},\"t\":\"dot\",\"when\":null}],\"plan\":\"scene-plan-v1\",\"pools\":[],\"v\":\"draw-list-v1\"}"
+ },
+ {
+  "src": "repeat 3 as i { dot { at: (bar.i, ema(close, 8 * (i + 1))), r: 2 } }",
+  "dl": "{\"ambient\":[],\"budgets\":{\"instances\":3,\"ops\":2},\"cols\":[[749.02,1043.75,108.2,139.32999999999998,335.06,551.23,1010.72,418.97,161.42000000000002,106.39,954.2,783.09],[471.86,905.95,651.2,1030.01,959.02,null,1025.4,509.01,950.82,370.51,914.48,586.0899999999999],[766.22,341.91,184.92000000000002,618.93,265.22,null,436.24,1061.13,866.62,925.19,381,281.25]],\"events\":[],\"feeds\":3,\"lastBar\":11,\"n\":12,\"nodes\":[{\"count\":3,\"key\":null,\"op\":0,\"parent\":-1,\"perBar\":false,\"props\":{},\"t\":\"repeat\",\"when\":null},{\"count\":null,\"key\":null,\"op\":1,\"parent\":0,\"perBar\":true,\"props\":{\"at\":{\"r\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"r\":\"bar\"},\"y\":{\"r\":\"per\",\"vals\":[{\"c\":0,\"r\":\"col\"},{\"c\":1,\"r\":\"col\"},{\"c\":2,\"r\":\"col\"}]}},\"r\":{\"r\":\"num\",\"v\":2}},\"t\":\"dot\",\"when\":null}],\"plan\":\"scene-plan-v1\",\"pools\":[],\"v\":\"draw-list-v1\"}"
+ },
+ {
+  "src": "repeat 4 as i { dot { at: (bar.i, close), r: 2 } }",
+  "dl": "{\"ambient\":[],\"budgets\":{\"instances\":4,\"ops\":2},\"cols\":[[749.02,1043.75,108.2,139.32999999999998,335.06,551.23,1010.72,418.97,161.42000000000002,106.39,954.2,783.09]],\"events\":[],\"feeds\":1,\"lastBar\":11,\"n\":12,\"nodes\":[{\"count\":4,\"key\":null,\"op\":0,\"parent\":-1,\"perBar\":false,\"props\":{},\"t\":\"repeat\",\"when\":null},{\"count\":null,\"key\":null,\"op\":1,\"parent\":0,\"perBar\":true,\"props\":{\"at\":{\"r\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"r\":\"bar\"},\"y\":{\"c\":0,\"r\":\"col\"}},\"r\":{\"r\":\"num\",\"v\":2}},\"t\":\"dot\",\"when\":null}],\"plan\":\"scene-plan-v1\",\"pools\":[],\"v\":\"draw-list-v1\"}"
+ },
+ {
+  "src": "repeat 2 as i { repeat 2 as j { dot { at: (bar.i, ema(close, (i + 1) * (j + 1) * 5)), r: 1 } } }",
+  "dl": "{\"ambient\":[],\"budgets\":{\"instances\":4,\"ops\":3},\"cols\":[[749.02,1043.75,108.2,139.32999999999998,335.06,551.23,1010.72,418.97,161.42000000000002,106.39,954.2,783.09],[471.86,905.95,651.2,1030.01,959.02,null,1025.4,509.01,950.82,370.51,914.48,586.0899999999999],[766.22,341.91,184.92000000000002,618.93,265.22,null,436.24,1061.13,866.62,925.19,381,281.25]],\"events\":[],\"feeds\":3,\"lastBar\":11,\"n\":12,\"nodes\":[{\"count\":2,\"key\":null,\"op\":0,\"parent\":-1,\"perBar\":false,\"props\":{},\"t\":\"repeat\",\"when\":null},{\"count\":2,\"key\":null,\"op\":1,\"parent\":0,\"perBar\":false,\"props\":{},\"t\":\"repeat\",\"when\":null},{\"count\":null,\"key\":null,\"op\":2,\"parent\":1,\"perBar\":true,\"props\":{\"at\":{\"r\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"r\":\"bar\"},\"y\":{\"r\":\"per\",\"vals\":[{\"c\":0,\"r\":\"col\"},{\"c\":1,\"r\":\"col\"},{\"c\":1,\"r\":\"col\"},{\"c\":2,\"r\":\"col\"}]}},\"r\":{\"r\":\"num\",\"v\":1}},\"t\":\"dot\",\"when\":null}],\"plan\":\"scene-plan-v1\",\"pools\":[],\"v\":\"draw-list-v1\"}"
+ },
+ {
+  "src": "repeat 2 as i { x = ema(close, 10 * (i + 1))\n plot x\n dot { at: (bar.i, x), r: 1 } }",
+  "dl": "{\"ambient\":[],\"budgets\":{\"instances\":2,\"ops\":2},\"cols\":[[749.02,1043.75,108.2,139.32999999999998,335.06,551.23,1010.72,418.97,161.42000000000002,106.39,954.2,783.09],[471.86,905.95,651.2,1030.01,959.02,null,1025.4,509.01,950.82,370.51,914.48,586.0899999999999]],\"events\":[],\"feeds\":2,\"lastBar\":11,\"n\":12,\"nodes\":[{\"count\":2,\"key\":null,\"op\":0,\"parent\":-1,\"perBar\":false,\"props\":{},\"t\":\"repeat\",\"when\":null},{\"count\":null,\"key\":null,\"op\":1,\"parent\":0,\"perBar\":true,\"props\":{\"at\":{\"r\":\"coord\",\"space\":\"neutral\",\"x\":{\"dx\":0,\"r\":\"bar\"},\"y\":{\"r\":\"per\",\"vals\":[{\"c\":0,\"r\":\"col\"},{\"c\":1,\"r\":\"col\"}]}},\"r\":{\"r\":\"num\",\"v\":1}},\"t\":\"dot\",\"when\":null}],\"plan\":\"scene-plan-v1\",\"pools\":[],\"v\":\"draw-list-v1\"}"
+ },
+ {
+  "src": "dot { at: (bar.i, close), r: 1 }\nrepeat 0 as i { dot { at: (bar.i, close), r: 3 } }",
+  "dl": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"cols\":[[749.02,1043.75,108.2,139.32999999999998,335.06,551.23,1010.72,418.97,161.42000000000002,106.39,954.2,783.09]],\"events\":[],\"feeds\":1,\"lastBar\":11,\"n\":12,\"nodes\":[{\"count\":null,\"key\":null,\"op\":0,\"parent\":-1,\"perBar\":true,\"props\":{\"at\":{\"r\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"r\":\"bar\"},\"y\":{\"c\":0,\"r\":\"col\"}},\"r\":{\"r\":\"num\",\"v\":1}},\"t\":\"dot\",\"when\":null}],\"plan\":\"scene-plan-v1\",\"pools\":[],\"v\":\"draw-list-v1\"}"
+ },
+ {
+  "src": "on close > highest(close, 250)[1] -> burst(40) dot { at: (bar.i, close), life: 2s }",
+  "dl": "{\"ambient\":[],\"budgets\":{\"instances\":256,\"ops\":2},\"cols\":[[749.02,1043.75,108.2,139.32999999999998,335.06,551.23,1010.72,418.97,161.42000000000002,106.39,954.2,783.09],[471.86,905.95,651.2,1030.01,959.02,null,1025.4,509.01,950.82,370.51,914.48,586.0899999999999]],\"events\":[{\"do\":[{\"a\":\"pool\",\"pool\":0}],\"on\":{\"e\":\"cond\",\"on\":{\"col\":0,\"p\":\"feed\"}}}],\"feeds\":2,\"lastBar\":11,\"n\":12,\"nodes\":[{\"count\":null,\"key\":null,\"op\":0,\"parent\":-1,\"perBar\":true,\"props\":{\"at\":{\"r\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"r\":\"bar\"},\"y\":{\"c\":1,\"r\":\"col\"}},\"life\":{\"ms\":2000,\"r\":\"dur\"}},\"t\":\"dot\",\"when\":null}],\"plan\":\"scene-plan-v1\",\"pools\":[{\"cap\":256,\"mode\":{\"m\":\"burst\",\"n\":40},\"prim\":0}],\"v\":\"draw-list-v1\"}"
+ },
+ {
+  "src": "emit rate(norm(volume) * 40) dot { at: (bar.i, close), r: 2, life: 3s }",
+  "dl": "{\"ambient\":[{\"a\":\"pool\",\"pool\":0}],\"budgets\":{\"instances\":256,\"ops\":2},\"cols\":[[749.02,1043.75,108.2,139.32999999999998,335.06,551.23,1010.72,418.97,161.42000000000002,106.39,954.2,783.09],[471.86,905.95,651.2,1030.01,959.02,null,1025.4,509.01,950.82,370.51,914.48,586.0899999999999]],\"events\":[],\"feeds\":2,\"lastBar\":11,\"n\":12,\"nodes\":[{\"count\":null,\"key\":null,\"op\":0,\"parent\":-1,\"perBar\":true,\"props\":{\"at\":{\"r\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"r\":\"bar\"},\"y\":{\"c\":0,\"r\":\"col\"}},\"life\":{\"ms\":3000,\"r\":\"dur\"},\"r\":{\"r\":\"num\",\"v\":2}},\"t\":\"dot\",\"when\":null}],\"plan\":\"scene-plan-v1\",\"pools\":[{\"cap\":256,\"mode\":{\"m\":\"rate\",\"r\":{\"col\":1,\"p\":\"feed\"}},\"prim\":0}],\"v\":\"draw-list-v1\"}"
+ },
+ {
+  "src": "dot { at: (bar.i, close), key: 7 }",
+  "dl": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"cols\":[[749.02,1043.75,108.2,139.32999999999998,335.06,551.23,1010.72,418.97,161.42000000000002,106.39,954.2,783.09]],\"events\":[],\"feeds\":1,\"lastBar\":11,\"n\":12,\"nodes\":[{\"count\":null,\"key\":{\"r\":\"num\",\"v\":7},\"op\":0,\"parent\":-1,\"perBar\":true,\"props\":{\"at\":{\"r\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"r\":\"bar\"},\"y\":{\"c\":0,\"r\":\"col\"}}},\"t\":\"dot\",\"when\":null}],\"plan\":\"scene-plan-v1\",\"pools\":[],\"v\":\"draw-list-v1\"}"
+ },
+ {
+  "src": "group { rotate: 45, opacity: 0.8, stagger\n  dot { at: (bar.i, close), r: 3 }\n}",
+  "dl": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":2},\"cols\":[[749.02,1043.75,108.2,139.32999999999998,335.06,551.23,1010.72,418.97,161.42000000000002,106.39,954.2,783.09]],\"events\":[],\"feeds\":1,\"lastBar\":11,\"n\":12,\"nodes\":[{\"count\":null,\"key\":null,\"op\":0,\"parent\":-1,\"perBar\":false,\"props\":{\"opacity\":{\"r\":\"num\",\"v\":0.8},\"rotate\":{\"r\":\"num\",\"v\":45},\"stagger\":{\"r\":\"num\",\"v\":1}},\"t\":\"group\",\"when\":null},{\"count\":null,\"key\":null,\"op\":1,\"parent\":0,\"perBar\":true,\"props\":{\"at\":{\"r\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"r\":\"bar\"},\"y\":{\"c\":0,\"r\":\"col\"}},\"r\":{\"r\":\"num\",\"v\":3}},\"t\":\"dot\",\"when\":null}],\"plan\":\"scene-plan-v1\",\"pools\":[],\"v\":\"draw-list-v1\"}"
+ },
+ {
+  "src": "backdrop { fill: up, blend: add }",
+  "dl": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"cols\":[],\"events\":[],\"feeds\":0,\"lastBar\":11,\"n\":12,\"nodes\":[{\"count\":null,\"key\":null,\"op\":0,\"parent\":-1,\"perBar\":false,\"props\":{\"blend\":{\"r\":\"token\",\"t\":\"add\"},\"fill\":{\"r\":\"token\",\"t\":\"up\"}},\"t\":\"backdrop\",\"when\":null}],\"plan\":\"scene-plan-v1\",\"pools\":[],\"v\":\"draw-list-v1\"}"
+ },
+ {
+  "src": "on click -> dot { at: (bar.i, close), r: 3 }",
+  "dl": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"cols\":[[749.02,1043.75,108.2,139.32999999999998,335.06,551.23,1010.72,418.97,161.42000000000002,106.39,954.2,783.09]],\"events\":[{\"do\":[{\"a\":\"nodes\",\"nodes\":[0]}],\"on\":{\"e\":\"host\",\"name\":\"click\"}}],\"feeds\":1,\"lastBar\":11,\"n\":12,\"nodes\":[{\"count\":null,\"key\":null,\"op\":0,\"parent\":-1,\"perBar\":true,\"props\":{\"at\":{\"r\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"r\":\"bar\"},\"y\":{\"c\":0,\"r\":\"col\"}},\"r\":{\"r\":\"num\",\"v\":3}},\"t\":\"dot\",\"when\":null}],\"plan\":\"scene-plan-v1\",\"pools\":[],\"v\":\"draw-list-v1\"}"
+ },
+ {
+  "src": "on click -> group { dot { at: (bar.i, close), r: 1 }\n triangle { at: (bar.i, close), r: 2 } }",
+  "dl": "{\"ambient\":[],\"budgets\":{\"instances\":2,\"ops\":3},\"cols\":[[749.02,1043.75,108.2,139.32999999999998,335.06,551.23,1010.72,418.97,161.42000000000002,106.39,954.2,783.09]],\"events\":[{\"do\":[{\"a\":\"nodes\",\"nodes\":[0]}],\"on\":{\"e\":\"host\",\"name\":\"click\"}}],\"feeds\":1,\"lastBar\":11,\"n\":12,\"nodes\":[{\"count\":null,\"key\":null,\"op\":0,\"parent\":-1,\"perBar\":false,\"props\":{},\"t\":\"group\",\"when\":null},{\"count\":null,\"key\":null,\"op\":1,\"parent\":0,\"perBar\":true,\"props\":{\"at\":{\"r\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"r\":\"bar\"},\"y\":{\"c\":0,\"r\":\"col\"}},\"r\":{\"r\":\"num\",\"v\":1}},\"t\":\"dot\",\"when\":null},{\"count\":null,\"key\":null,\"op\":2,\"parent\":0,\"perBar\":true,\"props\":{\"at\":{\"r\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"r\":\"bar\"},\"y\":{\"c\":0,\"r\":\"col\"}},\"r\":{\"r\":\"num\",\"v\":2}},\"t\":\"triangle\",\"when\":null}],\"plan\":\"scene-plan-v1\",\"pools\":[],\"v\":\"draw-list-v1\"}"
+ },
+ {
+  "src": "def g(x = 3) = throb(x)\ndot { at: (bar.i, close), glow: g() }",
+  "dl": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"cols\":[[749.02,1043.75,108.2,139.32999999999998,335.06,551.23,1010.72,418.97,161.42000000000002,106.39,954.2,783.09]],\"events\":[],\"feeds\":1,\"lastBar\":11,\"n\":12,\"nodes\":[{\"count\":null,\"key\":null,\"op\":0,\"parent\":-1,\"perBar\":true,\"props\":{\"at\":{\"r\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"r\":\"bar\"},\"y\":{\"c\":0,\"r\":\"col\"}},\"glow\":{\"args\":[{\"r\":\"num\",\"v\":3}],\"g\":\"throb\",\"r\":\"gen\"}},\"t\":\"dot\",\"when\":null}],\"plan\":\"scene-plan-v1\",\"pools\":[],\"v\":\"draw-list-v1\"}"
+ },
+ {
+  "src": "def bump(v, x) = throb(v)\ndot { at: (bar.i, close), glow: hover.bump(3) }",
+  "dl": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"cols\":[[749.02,1043.75,108.2,139.32999999999998,335.06,551.23,1010.72,418.97,161.42000000000002,106.39,954.2,783.09]],\"events\":[],\"feeds\":1,\"lastBar\":11,\"n\":12,\"nodes\":[{\"count\":null,\"key\":null,\"op\":0,\"parent\":-1,\"perBar\":true,\"props\":{\"at\":{\"r\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"r\":\"bar\"},\"y\":{\"c\":0,\"r\":\"col\"}},\"glow\":{\"args\":[{\"args\":[],\"g\":\"hover\",\"r\":\"gen\"}],\"g\":\"throb\",\"r\":\"gen\"}},\"t\":\"dot\",\"when\":null}],\"plan\":\"scene-plan-v1\",\"pools\":[],\"v\":\"draw-list-v1\"}"
+ },
+ {
+  "src": "dot { at: close }",
+  "dl": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"cols\":[[749.02,1043.75,108.2,139.32999999999998,335.06,551.23,1010.72,418.97,161.42000000000002,106.39,954.2,783.09]],\"events\":[],\"feeds\":1,\"lastBar\":11,\"n\":12,\"nodes\":[{\"count\":null,\"key\":null,\"op\":0,\"parent\":-1,\"perBar\":true,\"props\":{\"at\":{\"r\":\"coord\",\"space\":\"data\",\"x\":null,\"y\":{\"c\":0,\"r\":\"col\"}}},\"t\":\"dot\",\"when\":null}],\"plan\":\"scene-plan-v1\",\"pools\":[],\"v\":\"draw-list-v1\"}"
+ },
+ {
+  "src": "dot { at: (chart.lastBar, close) }",
+  "dl": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"cols\":[[749.02,1043.75,108.2,139.32999999999998,335.06,551.23,1010.72,418.97,161.42000000000002,106.39,954.2,783.09]],\"events\":[],\"feeds\":1,\"lastBar\":11,\"n\":12,\"nodes\":[{\"count\":null,\"key\":null,\"op\":0,\"parent\":-1,\"perBar\":true,\"props\":{\"at\":{\"r\":\"coord\",\"space\":\"data\",\"x\":{\"r\":\"lastBar\"},\"y\":{\"c\":0,\"r\":\"col\"}}},\"t\":\"dot\",\"when\":null}],\"plan\":\"scene-plan-v1\",\"pools\":[],\"v\":\"draw-list-v1\"}"
+ },
+ {
+  "src": "dot { at: (bar.i, close) } when bar.isLast",
+  "dl": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"cols\":[[749.02,1043.75,108.2,139.32999999999998,335.06,551.23,1010.72,418.97,161.42000000000002,106.39,954.2,783.09]],\"events\":[],\"feeds\":1,\"lastBar\":11,\"n\":12,\"nodes\":[{\"count\":null,\"key\":null,\"op\":0,\"parent\":-1,\"perBar\":true,\"props\":{\"at\":{\"r\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"r\":\"bar\"},\"y\":{\"c\":0,\"r\":\"col\"}}},\"t\":\"dot\",\"when\":{\"r\":\"isLast\"}}],\"plan\":\"scene-plan-v1\",\"pools\":[],\"v\":\"draw-list-v1\"}"
+ },
+ {
+  "src": "dot { at: (bar.i, close), opacity: -throb(0.4) }",
+  "dl": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"cols\":[[749.02,1043.75,108.2,139.32999999999998,335.06,551.23,1010.72,418.97,161.42000000000002,106.39,954.2,783.09]],\"events\":[],\"feeds\":1,\"lastBar\":11,\"n\":12,\"nodes\":[{\"count\":null,\"key\":null,\"op\":0,\"parent\":-1,\"perBar\":true,\"props\":{\"at\":{\"r\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"r\":\"bar\"},\"y\":{\"c\":0,\"r\":\"col\"}},\"opacity\":{\"a\":{\"args\":[{\"r\":\"num\",\"v\":0.4}],\"g\":\"throb\",\"r\":\"gen\"},\"r\":\"neg\"}},\"t\":\"dot\",\"when\":null}],\"plan\":\"scene-plan-v1\",\"pools\":[],\"v\":\"draw-list-v1\"}"
+ },
+ {
+  "src": "on every(~ 500ms) -> pulse\ndot { at: (bar.i, close) }",
+  "dl": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"cols\":[[749.02,1043.75,108.2,139.32999999999998,335.06,551.23,1010.72,418.97,161.42000000000002,106.39,954.2,783.09]],\"events\":[{\"do\":[{\"a\":\"effect\",\"fx\":\"pulse\",\"props\":{},\"target\":null}],\"on\":{\"approx\":true,\"e\":\"every\",\"ms\":500}}],\"feeds\":1,\"lastBar\":11,\"n\":12,\"nodes\":[{\"count\":null,\"key\":null,\"op\":0,\"parent\":-1,\"perBar\":true,\"props\":{\"at\":{\"r\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"r\":\"bar\"},\"y\":{\"c\":0,\"r\":\"col\"}}},\"t\":\"dot\",\"when\":null}],\"plan\":\"scene-plan-v1\",\"pools\":[],\"v\":\"draw-list-v1\"}"
+ },
+ {
+  "src": "dot { at: (bar.i, close), glow: throb(0.4) * (hover -> 1) }",
+  "dl": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"cols\":[[749.02,1043.75,108.2,139.32999999999998,335.06,551.23,1010.72,418.97,161.42000000000002,106.39,954.2,783.09]],\"events\":[],\"feeds\":1,\"lastBar\":11,\"n\":12,\"nodes\":[{\"count\":null,\"key\":null,\"op\":0,\"parent\":-1,\"perBar\":true,\"props\":{\"at\":{\"r\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"r\":\"bar\"},\"y\":{\"c\":0,\"r\":\"col\"}},\"glow\":{\"a\":{\"args\":[{\"r\":\"num\",\"v\":0.4}],\"g\":\"throb\",\"r\":\"gen\"},\"b\":{\"a\":{\"args\":[],\"g\":\"hover\",\"r\":\"gen\"},\"b\":{\"r\":\"num\",\"v\":1},\"r\":\"pair\"},\"op\":\"*\",\"r\":\"mod\"}},\"t\":\"dot\",\"when\":null}],\"plan\":\"scene-plan-v1\",\"pools\":[],\"v\":\"draw-list-v1\"}"
+ },
+ {
+  "src": "dot { at: (bar.i, close), glow: wave(sin, 4, 2s) }",
+  "dl": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"cols\":[[749.02,1043.75,108.2,139.32999999999998,335.06,551.23,1010.72,418.97,161.42000000000002,106.39,954.2,783.09]],\"events\":[],\"feeds\":1,\"lastBar\":11,\"n\":12,\"nodes\":[{\"count\":null,\"key\":null,\"op\":0,\"parent\":-1,\"perBar\":true,\"props\":{\"at\":{\"r\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"r\":\"bar\"},\"y\":{\"c\":0,\"r\":\"col\"}},\"glow\":{\"args\":[{\"args\":[],\"g\":\"sin\",\"r\":\"gen\"},{\"r\":\"num\",\"v\":4},{\"ms\":2000,\"r\":\"dur\"}],\"g\":\"wave\",\"r\":\"gen\"}},\"t\":\"dot\",\"when\":null}],\"plan\":\"scene-plan-v1\",\"pools\":[],\"v\":\"draw-list-v1\"}"
+ },
+ {
+  "src": "dot { at: (bar.i, close), fill: 2 + 3 }",
+  "dl": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"cols\":[[749.02,1043.75,108.2,139.32999999999998,335.06,551.23,1010.72,418.97,161.42000000000002,106.39,954.2,783.09]],\"events\":[],\"feeds\":1,\"lastBar\":11,\"n\":12,\"nodes\":[{\"count\":null,\"key\":null,\"op\":0,\"parent\":-1,\"perBar\":true,\"props\":{\"at\":{\"r\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"r\":\"bar\"},\"y\":{\"c\":0,\"r\":\"col\"}},\"fill\":{\"r\":\"num\",\"v\":5}},\"t\":\"dot\",\"when\":null}],\"plan\":\"scene-plan-v1\",\"pools\":[],\"v\":\"draw-list-v1\"}"
+ },
+ {
+  "src": "on every(1e3ms) -> pulse\non every(.5s) -> pulse\ndot { at: (bar.i, close), life: 5e-1s }",
+  "dl": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"cols\":[[749.02,1043.75,108.2,139.32999999999998,335.06,551.23,1010.72,418.97,161.42000000000002,106.39,954.2,783.09]],\"events\":[{\"do\":[{\"a\":\"effect\",\"fx\":\"pulse\",\"props\":{},\"target\":null}],\"on\":{\"approx\":false,\"e\":\"every\",\"ms\":1000}},{\"do\":[{\"a\":\"effect\",\"fx\":\"pulse\",\"props\":{},\"target\":null}],\"on\":{\"approx\":false,\"e\":\"every\",\"ms\":500}}],\"feeds\":1,\"lastBar\":11,\"n\":12,\"nodes\":[{\"count\":null,\"key\":null,\"op\":0,\"parent\":-1,\"perBar\":true,\"props\":{\"at\":{\"r\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"r\":\"bar\"},\"y\":{\"c\":0,\"r\":\"col\"}},\"life\":{\"ms\":500,\"r\":\"dur\"}},\"t\":\"dot\",\"when\":null}],\"plan\":\"scene-plan-v1\",\"pools\":[],\"v\":\"draw-list-v1\"}"
+ },
+ {
+  "src": "dot { at: (bar.i, high + 1e3px) }\ndot { at: (bar.i, high + .5px) }\ndot { at: (bar.i, low - 2E-1px) }\ndot { at: (bar.i, close), r: 1e2px }\nsparkline close@\"1d\" { at: (screen.cx, screen.cy), w: 1e3px, h: 20 }",
+  "dl": "{\"ambient\":[],\"budgets\":{\"instances\":5,\"ops\":5},\"cols\":[[749.02,1043.75,108.2,139.32999999999998,335.06,551.23,1010.72,418.97,161.42000000000002,106.39,954.2,783.09],[471.86,905.95,651.2,1030.01,959.02,null,1025.4,509.01,950.82,370.51,914.48,586.0899999999999],[766.22,341.91,184.92000000000002,618.93,265.22,null,436.24,1061.13,866.62,925.19,381,281.25],[108.25999999999999,72.91,1052.4,496.1700000000001,878.62,null,781.16,316.28999999999996,652.82,486.9100000000001,427.36,1044.5700000000002]],\"events\":[],\"feeds\":4,\"lastBar\":11,\"n\":12,\"nodes\":[{\"count\":null,\"key\":null,\"op\":0,\"parent\":-1,\"perBar\":true,\"props\":{\"at\":{\"r\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"r\":\"bar\"},\"y\":{\"base\":{\"c\":0,\"r\":\"col\"},\"dxPx\":1000,\"r\":\"anchor\"}}},\"t\":\"dot\",\"when\":null},{\"count\":null,\"key\":null,\"op\":1,\"parent\":-1,\"perBar\":true,\"props\":{\"at\":{\"r\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"r\":\"bar\"},\"y\":{\"base\":{\"c\":0,\"r\":\"col\"},\"dxPx\":0.5,\"r\":\"anchor\"}}},\"t\":\"dot\",\"when\":null},{\"count\":null,\"key\":null,\"op\":2,\"parent\":-1,\"perBar\":true,\"props\":{\"at\":{\"r\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"r\":\"bar\"},\"y\":{\"base\":{\"c\":1,\"r\":\"col\"},\"dxPx\":-0.2,\"r\":\"anchor\"}}},\"t\":\"dot\",\"when\":null},{\"count\":null,\"key\":null,\"op\":3,\"parent\":-1,\"perBar\":true,\"props\":{\"at\":{\"r\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"r\":\"bar\"},\"y\":{\"c\":2,\"r\":\"col\"}},\"r\":{\"r\":\"num\",\"v\":100}},\"t\":\"dot\",\"when\":null},{\"count\":null,\"key\":null,\"op\":4,\"parent\":-1,\"perBar\":true,\"props\":{\"at\":{\"r\":\"coord\",\"space\":\"screen\",\"x\":{\"f\":\"cx\",\"r\":\"screen\"},\"y\":{\"f\":\"cy\",\"r\":\"screen\"}},\"content\":{\"c\":3,\"r\":\"col\"},\"h\":{\"r\":\"num\",\"v\":20},\"w\":{\"r\":\"num\",\"v\":1000}},\"t\":\"sparkline\",\"when\":null}],\"plan\":\"scene-plan-v1\",\"pools\":[],\"v\":\"draw-list-v1\"}"
+ },
+ {
+  "src": "dot { at: (bar.i, high), r: 4, fill: up, glow: throb(0.4) } when volume > sma(volume, 20) * 2",
+  "dl": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"cols\":[[749.02,1043.75,108.2,139.32999999999998,335.06,551.23,1010.72,418.97,161.42000000000002,106.39,954.2,783.09],[471.86,905.95,651.2,1030.01,959.02,null,1025.4,509.01,950.82,370.51,914.48,586.0899999999999]],\"events\":[],\"feeds\":2,\"lastBar\":11,\"n\":12,\"nodes\":[{\"count\":null,\"key\":null,\"op\":0,\"parent\":-1,\"perBar\":true,\"props\":{\"at\":{\"r\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"r\":\"bar\"},\"y\":{\"c\":0,\"r\":\"col\"}},\"fill\":{\"r\":\"token\",\"t\":\"up\"},\"glow\":{\"args\":[{\"r\":\"num\",\"v\":0.4}],\"g\":\"throb\",\"r\":\"gen\"},\"r\":{\"r\":\"num\",\"v\":4}},\"t\":\"dot\",\"when\":{\"c\":1,\"r\":\"col\"}}],\"plan\":\"scene-plan-v1\",\"pools\":[],\"v\":\"draw-list-v1\"}"
+ },
+ {
+  "src": "emit rate(12) dot { at: (bar.i, close), r: 2, life: 3s }",
+  "dl": "{\"ambient\":[{\"a\":\"pool\",\"pool\":0}],\"budgets\":{\"instances\":256,\"ops\":2},\"cols\":[[749.02,1043.75,108.2,139.32999999999998,335.06,551.23,1010.72,418.97,161.42000000000002,106.39,954.2,783.09]],\"events\":[],\"feeds\":1,\"lastBar\":11,\"n\":12,\"nodes\":[{\"count\":null,\"key\":null,\"op\":0,\"parent\":-1,\"perBar\":true,\"props\":{\"at\":{\"r\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"r\":\"bar\"},\"y\":{\"c\":0,\"r\":\"col\"}},\"life\":{\"ms\":3000,\"r\":\"dur\"},\"r\":{\"r\":\"num\",\"v\":2}},\"t\":\"dot\",\"when\":null}],\"plan\":\"scene-plan-v1\",\"pools\":[{\"cap\":256,\"mode\":{\"m\":\"rate\",\"r\":{\"p\":\"const\",\"v\":12}},\"prim\":0}],\"v\":\"draw-list-v1\"}"
+ },
+ {
+  "src": "dot { at: (bar.i, close), glow: tween(0 -> 100, 300ms, linear) }\ndot { at: (bar.i, close), opacity: tween(0 -> 1, 200ms, cubicBezier(.1, -.5, .3, 1)) }",
+  "dl": "{\"ambient\":[],\"budgets\":{\"instances\":2,\"ops\":2},\"cols\":[[749.02,1043.75,108.2,139.32999999999998,335.06,551.23,1010.72,418.97,161.42000000000002,106.39,954.2,783.09]],\"events\":[],\"feeds\":1,\"lastBar\":11,\"n\":12,\"nodes\":[{\"count\":null,\"key\":null,\"op\":0,\"parent\":-1,\"perBar\":true,\"props\":{\"at\":{\"r\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"r\":\"bar\"},\"y\":{\"c\":0,\"r\":\"col\"}},\"glow\":{\"args\":[{\"a\":{\"r\":\"num\",\"v\":0},\"b\":{\"r\":\"num\",\"v\":100},\"r\":\"pair\"},{\"ms\":300,\"r\":\"dur\"},{\"args\":[],\"g\":\"linear\",\"r\":\"gen\"}],\"g\":\"tween\",\"r\":\"gen\"}},\"t\":\"dot\",\"when\":null},{\"count\":null,\"key\":null,\"op\":1,\"parent\":-1,\"perBar\":true,\"props\":{\"at\":{\"r\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"r\":\"bar\"},\"y\":{\"c\":0,\"r\":\"col\"}},\"opacity\":{\"args\":[{\"a\":{\"r\":\"num\",\"v\":0},\"b\":{\"r\":\"num\",\"v\":1},\"r\":\"pair\"},{\"ms\":200,\"r\":\"dur\"},{\"args\":[{\"r\":\"num\",\"v\":0.1},{\"r\":\"num\",\"v\":-0.5},{\"r\":\"num\",\"v\":0.3},{\"r\":\"num\",\"v\":1}],\"g\":\"cubicBezier\",\"r\":\"gen\"}],\"g\":\"tween\",\"r\":\"gen\"}},\"t\":\"dot\",\"when\":null}],\"plan\":\"scene-plan-v1\",\"pools\":[],\"v\":\"draw-list-v1\"}"
+ },
+ {
+  "src": "dot { at: (bar.i, close), glow: tween(0 -> 1, 100ms, inOutCubic) }",
+  "dl": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"cols\":[[749.02,1043.75,108.2,139.32999999999998,335.06,551.23,1010.72,418.97,161.42000000000002,106.39,954.2,783.09]],\"events\":[],\"feeds\":1,\"lastBar\":11,\"n\":12,\"nodes\":[{\"count\":null,\"key\":null,\"op\":0,\"parent\":-1,\"perBar\":true,\"props\":{\"at\":{\"r\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"r\":\"bar\"},\"y\":{\"c\":0,\"r\":\"col\"}},\"glow\":{\"args\":[{\"a\":{\"r\":\"num\",\"v\":0},\"b\":{\"r\":\"num\",\"v\":1},\"r\":\"pair\"},{\"ms\":100,\"r\":\"dur\"},{\"args\":[],\"g\":\"inOutCubic\",\"r\":\"gen\"}],\"g\":\"tween\",\"r\":\"gen\"}},\"t\":\"dot\",\"when\":null}],\"plan\":\"scene-plan-v1\",\"pools\":[],\"v\":\"draw-list-v1\"}"
+ },
+ {
+  "src": "on every(3) -> pulse\ndot { at: (bar.i, close) }",
+  "dl": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"cols\":[[749.02,1043.75,108.2,139.32999999999998,335.06,551.23,1010.72,418.97,161.42000000000002,106.39,954.2,783.09]],\"events\":[{\"do\":[{\"a\":\"effect\",\"fx\":\"pulse\",\"props\":{},\"target\":null}],\"on\":{\"approx\":false,\"bars\":3,\"e\":\"every\"}}],\"feeds\":1,\"lastBar\":11,\"n\":12,\"nodes\":[{\"count\":null,\"key\":null,\"op\":0,\"parent\":-1,\"perBar\":true,\"props\":{\"at\":{\"r\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"r\":\"bar\"},\"y\":{\"c\":0,\"r\":\"col\"}}},\"t\":\"dot\",\"when\":null}],\"plan\":\"scene-plan-v1\",\"pools\":[],\"v\":\"draw-list-v1\"}"
+ },
+ {
+  "src": "spawn dot { at: (bar.i, close), life: 200 bars }",
+  "dl": "{\"ambient\":[{\"a\":\"pool\",\"pool\":0}],\"budgets\":{\"instances\":256,\"ops\":2},\"cols\":[[749.02,1043.75,108.2,139.32999999999998,335.06,551.23,1010.72,418.97,161.42000000000002,106.39,954.2,783.09]],\"events\":[],\"feeds\":1,\"lastBar\":11,\"n\":12,\"nodes\":[{\"count\":null,\"key\":null,\"op\":0,\"parent\":-1,\"perBar\":true,\"props\":{\"at\":{\"r\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"r\":\"bar\"},\"y\":{\"c\":0,\"r\":\"col\"}},\"life\":{\"bars\":200,\"r\":\"span\"}},\"t\":\"dot\",\"when\":null}],\"plan\":\"scene-plan-v1\",\"pools\":[{\"cap\":256,\"mode\":{\"m\":\"spawn\"},\"prim\":0}],\"v\":\"draw-list-v1\"}"
+ },
+ {
+  "src": "on click -> tween self.opacity 0 -> 1 over 10 bars",
+  "dl": "{\"ambient\":[],\"budgets\":{\"instances\":0,\"ops\":0},\"cols\":[],\"events\":[{\"do\":[{\"a\":\"tween\",\"ease\":null,\"from\":{\"p\":\"const\",\"v\":0},\"over\":{\"bars\":10,\"p\":\"span\"},\"path\":\"self.opacity\",\"to\":{\"p\":\"const\",\"v\":1}}],\"on\":{\"e\":\"host\",\"name\":\"click\"}}],\"feeds\":0,\"lastBar\":11,\"n\":12,\"nodes\":[],\"plan\":\"scene-plan-v1\",\"pools\":[],\"v\":\"draw-list-v1\"}"
+ },
+ {
+  "src": "tween self.opacity 0 -> 1 over 300ms\nset self.glow = 4\nflash { color: up, over: 100ms }",
+  "dl": "{\"ambient\":[{\"a\":\"tween\",\"ease\":null,\"from\":{\"p\":\"const\",\"v\":0},\"over\":{\"ms\":300,\"p\":\"dur\"},\"path\":\"self.opacity\",\"to\":{\"p\":\"const\",\"v\":1}},{\"a\":\"set\",\"path\":\"self.glow\",\"v\":{\"p\":\"const\",\"v\":4}},{\"a\":\"effect\",\"fx\":\"flash\",\"props\":{\"color\":{\"p\":\"token\",\"t\":\"up\"},\"over\":{\"ms\":100,\"p\":\"dur\"}},\"target\":null}],\"budgets\":{\"instances\":0,\"ops\":0},\"cols\":[],\"events\":[],\"feeds\":0,\"lastBar\":11,\"n\":12,\"nodes\":[],\"plan\":\"scene-plan-v1\",\"pools\":[],\"v\":\"draw-list-v1\"}"
+ },
+ {
+  "src": "line { at: (bar.i - 5, low) -> (bar.i, high), width: 1 }",
+  "dl": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"cols\":[[749.02,1043.75,108.2,139.32999999999998,335.06,551.23,1010.72,418.97,161.42000000000002,106.39,954.2,783.09],[471.86,905.95,651.2,1030.01,959.02,null,1025.4,509.01,950.82,370.51,914.48,586.0899999999999]],\"events\":[],\"feeds\":2,\"lastBar\":11,\"n\":12,\"nodes\":[{\"count\":null,\"key\":null,\"op\":0,\"parent\":-1,\"perBar\":true,\"props\":{\"at\":{\"a\":{\"r\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":-5,\"r\":\"bar\"},\"y\":{\"c\":0,\"r\":\"col\"}},\"b\":{\"r\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"r\":\"bar\"},\"y\":{\"c\":1,\"r\":\"col\"}},\"r\":\"pair\"},\"width\":{\"r\":\"num\",\"v\":1}},\"t\":\"line\",\"when\":null}],\"plan\":\"scene-plan-v1\",\"pools\":[],\"v\":\"draw-list-v1\"}"
+ },
+ {
+  "src": "dot { at: (bar.i, close), glow: lerp(norm(close), norm(open), 0.5) }",
+  "dl": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"cols\":[[749.02,1043.75,108.2,139.32999999999998,335.06,551.23,1010.72,418.97,161.42000000000002,106.39,954.2,783.09],[471.86,905.95,651.2,1030.01,959.02,null,1025.4,509.01,950.82,370.51,914.48,586.0899999999999]],\"events\":[],\"feeds\":2,\"lastBar\":11,\"n\":12,\"nodes\":[{\"count\":null,\"key\":null,\"op\":0,\"parent\":-1,\"perBar\":true,\"props\":{\"at\":{\"r\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"r\":\"bar\"},\"y\":{\"c\":0,\"r\":\"col\"}},\"glow\":{\"c\":1,\"r\":\"col\"}},\"t\":\"dot\",\"when\":null}],\"plan\":\"scene-plan-v1\",\"pools\":[],\"v\":\"draw-list-v1\"}"
+ },
+ {
+  "src": "sig = close > open\nspawn dot { at: (bar.i, close), life: sig.since() }",
+  "dl": "{\"ambient\":[{\"a\":\"pool\",\"pool\":0}],\"budgets\":{\"instances\":256,\"ops\":2},\"cols\":[[749.02,1043.75,108.2,139.32999999999998,335.06,551.23,1010.72,418.97,161.42000000000002,106.39,954.2,783.09],[471.86,905.95,651.2,1030.01,959.02,null,1025.4,509.01,950.82,370.51,914.48,586.0899999999999]],\"events\":[],\"feeds\":2,\"lastBar\":11,\"n\":12,\"nodes\":[{\"count\":null,\"key\":null,\"op\":0,\"parent\":-1,\"perBar\":true,\"props\":{\"at\":{\"r\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"r\":\"bar\"},\"y\":{\"c\":0,\"r\":\"col\"}},\"life\":{\"c\":1,\"r\":\"col\"}},\"t\":\"dot\",\"when\":null}],\"plan\":\"scene-plan-v1\",\"pools\":[{\"cap\":256,\"mode\":{\"m\":\"spawn\"},\"prim\":0}],\"v\":\"draw-list-v1\"}"
+ },
+ {
+  "src": "group { lerp = 4\n dot { at: (bar.i, close), glow: lerp(norm(close), norm(open), 0.5) } }",
+  "dl": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":2},\"cols\":[[749.02,1043.75,108.2,139.32999999999998,335.06,551.23,1010.72,418.97,161.42000000000002,106.39,954.2,783.09],[471.86,905.95,651.2,1030.01,959.02,null,1025.4,509.01,950.82,370.51,914.48,586.0899999999999]],\"events\":[],\"feeds\":2,\"lastBar\":11,\"n\":12,\"nodes\":[{\"count\":null,\"key\":null,\"op\":0,\"parent\":-1,\"perBar\":false,\"props\":{},\"t\":\"group\",\"when\":null},{\"count\":null,\"key\":null,\"op\":1,\"parent\":0,\"perBar\":true,\"props\":{\"at\":{\"r\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"r\":\"bar\"},\"y\":{\"c\":0,\"r\":\"col\"}},\"glow\":{\"c\":1,\"r\":\"col\"}},\"t\":\"dot\",\"when\":null}],\"plan\":\"scene-plan-v1\",\"pools\":[],\"v\":\"draw-list-v1\"}"
+ },
+ {
+  "src": "group { since = 4\n dot { at: (bar.i, close), life: since(close > open) } }",
+  "dl": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":2},\"cols\":[[749.02,1043.75,108.2,139.32999999999998,335.06,551.23,1010.72,418.97,161.42000000000002,106.39,954.2,783.09],[471.86,905.95,651.2,1030.01,959.02,null,1025.4,509.01,950.82,370.51,914.48,586.0899999999999]],\"events\":[],\"feeds\":2,\"lastBar\":11,\"n\":12,\"nodes\":[{\"count\":null,\"key\":null,\"op\":0,\"parent\":-1,\"perBar\":false,\"props\":{},\"t\":\"group\",\"when\":null},{\"count\":null,\"key\":null,\"op\":1,\"parent\":0,\"perBar\":true,\"props\":{\"at\":{\"r\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"r\":\"bar\"},\"y\":{\"c\":0,\"r\":\"col\"}},\"life\":{\"c\":1,\"r\":\"col\"}},\"t\":\"dot\",\"when\":null}],\"plan\":\"scene-plan-v1\",\"pools\":[],\"v\":\"draw-list-v1\"}"
+ },
+ {
+  "src": "dot { at: (bar.i, close), opacity: 1 - throb(0.4) }",
+  "dl": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"cols\":[[749.02,1043.75,108.2,139.32999999999998,335.06,551.23,1010.72,418.97,161.42000000000002,106.39,954.2,783.09]],\"events\":[],\"feeds\":1,\"lastBar\":11,\"n\":12,\"nodes\":[{\"count\":null,\"key\":null,\"op\":0,\"parent\":-1,\"perBar\":true,\"props\":{\"at\":{\"r\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"r\":\"bar\"},\"y\":{\"c\":0,\"r\":\"col\"}},\"opacity\":{\"a\":{\"r\":\"num\",\"v\":1},\"b\":{\"args\":[{\"r\":\"num\",\"v\":0.4}],\"g\":\"throb\",\"r\":\"gen\"},\"op\":\"-\",\"r\":\"mod\"}},\"t\":\"dot\",\"when\":null}],\"plan\":\"scene-plan-v1\",\"pools\":[],\"v\":\"draw-list-v1\"}"
+ },
+ {
+  "src": "dot { at: (bar.i, close), opacity: throb(0.4) / 2 }",
+  "dl": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"cols\":[[749.02,1043.75,108.2,139.32999999999998,335.06,551.23,1010.72,418.97,161.42000000000002,106.39,954.2,783.09]],\"events\":[],\"feeds\":1,\"lastBar\":11,\"n\":12,\"nodes\":[{\"count\":null,\"key\":null,\"op\":0,\"parent\":-1,\"perBar\":true,\"props\":{\"at\":{\"r\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"r\":\"bar\"},\"y\":{\"c\":0,\"r\":\"col\"}},\"opacity\":{\"a\":{\"args\":[{\"r\":\"num\",\"v\":0.4}],\"g\":\"throb\",\"r\":\"gen\"},\"b\":{\"r\":\"num\",\"v\":2},\"op\":\"/\",\"r\":\"mod\"}},\"t\":\"dot\",\"when\":null}],\"plan\":\"scene-plan-v1\",\"pools\":[],\"v\":\"draw-list-v1\"}"
+ },
+ {
+  "src": "dot { at: (bar.i, close), opacity: throb(0.4) % 2 }",
+  "dl": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"cols\":[[749.02,1043.75,108.2,139.32999999999998,335.06,551.23,1010.72,418.97,161.42000000000002,106.39,954.2,783.09]],\"events\":[],\"feeds\":1,\"lastBar\":11,\"n\":12,\"nodes\":[{\"count\":null,\"key\":null,\"op\":0,\"parent\":-1,\"perBar\":true,\"props\":{\"at\":{\"r\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"r\":\"bar\"},\"y\":{\"c\":0,\"r\":\"col\"}},\"opacity\":{\"a\":{\"args\":[{\"r\":\"num\",\"v\":0.4}],\"g\":\"throb\",\"r\":\"gen\"},\"b\":{\"r\":\"num\",\"v\":2},\"op\":\"%\",\"r\":\"mod\"}},\"t\":\"dot\",\"when\":null}],\"plan\":\"scene-plan-v1\",\"pools\":[],\"v\":\"draw-list-v1\"}"
+ },
+ {
+  "src": "dot { at: (bar.i + 3, close) }",
+  "dl": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"cols\":[[749.02,1043.75,108.2,139.32999999999998,335.06,551.23,1010.72,418.97,161.42000000000002,106.39,954.2,783.09]],\"events\":[],\"feeds\":1,\"lastBar\":11,\"n\":12,\"nodes\":[{\"count\":null,\"key\":null,\"op\":0,\"parent\":-1,\"perBar\":true,\"props\":{\"at\":{\"r\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":3,\"r\":\"bar\"},\"y\":{\"c\":0,\"r\":\"col\"}}},\"t\":\"dot\",\"when\":null}],\"plan\":\"scene-plan-v1\",\"pools\":[],\"v\":\"draw-list-v1\"}"
+ },
+ {
+  "src": "dot { at: (chart.lastBar - 26, close) }",
+  "dl": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"cols\":[[749.02,1043.75,108.2,139.32999999999998,335.06,551.23,1010.72,418.97,161.42000000000002,106.39,954.2,783.09]],\"events\":[],\"feeds\":1,\"lastBar\":11,\"n\":12,\"nodes\":[{\"count\":null,\"key\":null,\"op\":0,\"parent\":-1,\"perBar\":true,\"props\":{\"at\":{\"r\":\"coord\",\"space\":\"data\",\"x\":{\"a\":{\"r\":\"lastBar\"},\"b\":{\"r\":\"num\",\"v\":26},\"op\":\"-\",\"r\":\"mod\"},\"y\":{\"c\":0,\"r\":\"col\"}}},\"t\":\"dot\",\"when\":null}],\"plan\":\"scene-plan-v1\",\"pools\":[],\"v\":\"draw-list-v1\"}"
+ },
+ {
+  "src": "dot { at: (bar.i, close), glow: self }",
+  "dl": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"cols\":[[749.02,1043.75,108.2,139.32999999999998,335.06,551.23,1010.72,418.97,161.42000000000002,106.39,954.2,783.09]],\"events\":[],\"feeds\":1,\"lastBar\":11,\"n\":12,\"nodes\":[{\"count\":null,\"key\":null,\"op\":0,\"parent\":-1,\"perBar\":true,\"props\":{\"at\":{\"r\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"r\":\"bar\"},\"y\":{\"c\":0,\"r\":\"col\"}},\"glow\":{\"r\":\"na\"}},\"t\":\"dot\",\"when\":null}],\"plan\":\"scene-plan-v1\",\"pools\":[],\"v\":\"draw-list-v1\"}"
+ },
+ {
+  "src": "poly { at: (bar.i, close), n: 6, r: 8 }\npath { at: (screen.cx, screen.cy), d: \"M 0 0 L 10 5 Q 4 4 8 8 C 1 2 3 4 5 6 Z\" }",
+  "dl": "{\"ambient\":[],\"budgets\":{\"instances\":2,\"ops\":2},\"cols\":[[749.02,1043.75,108.2,139.32999999999998,335.06,551.23,1010.72,418.97,161.42000000000002,106.39,954.2,783.09]],\"events\":[],\"feeds\":1,\"lastBar\":11,\"n\":12,\"nodes\":[{\"count\":null,\"key\":null,\"op\":0,\"parent\":-1,\"perBar\":true,\"props\":{\"at\":{\"r\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"r\":\"bar\"},\"y\":{\"c\":0,\"r\":\"col\"}},\"n\":{\"r\":\"num\",\"v\":6},\"r\":{\"r\":\"num\",\"v\":8}},\"t\":\"poly\",\"when\":null},{\"count\":null,\"key\":null,\"op\":1,\"parent\":-1,\"perBar\":false,\"props\":{\"at\":{\"r\":\"coord\",\"space\":\"screen\",\"x\":{\"f\":\"cx\",\"r\":\"screen\"},\"y\":{\"f\":\"cy\",\"r\":\"screen\"}},\"d\":{\"cmds\":[{\"c\":\"M\",\"xs\":[0,0]},{\"c\":\"L\",\"xs\":[10,5]},{\"c\":\"Q\",\"xs\":[4,4,8,8]},{\"c\":\"C\",\"xs\":[1,2,3,4,5,6]},{\"c\":\"Z\",\"xs\":[]}],\"r\":\"path\"}},\"t\":\"path\",\"when\":null}],\"plan\":\"scene-plan-v1\",\"pools\":[],\"v\":\"draw-list-v1\"}"
+ },
+ {
+  "src": "on close > open -> burst(3) dot { at: (bar.i, close), life: 2 bars }\ndot { at: (bar.i, close), key: 7 } when close > open",
+  "dl": "{\"ambient\":[],\"budgets\":{\"instances\":257,\"ops\":3},\"cols\":[[749.02,1043.75,108.2,139.32999999999998,335.06,551.23,1010.72,418.97,161.42000000000002,106.39,954.2,783.09],[471.86,905.95,651.2,1030.01,959.02,null,1025.4,509.01,950.82,370.51,914.48,586.0899999999999]],\"events\":[{\"do\":[{\"a\":\"pool\",\"pool\":0}],\"on\":{\"e\":\"cond\",\"on\":{\"col\":0,\"p\":\"feed\"}}}],\"feeds\":2,\"lastBar\":11,\"n\":12,\"nodes\":[{\"count\":null,\"key\":null,\"op\":0,\"parent\":-1,\"perBar\":true,\"props\":{\"at\":{\"r\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"r\":\"bar\"},\"y\":{\"c\":1,\"r\":\"col\"}},\"life\":{\"bars\":2,\"r\":\"span\"}},\"t\":\"dot\",\"when\":null},{\"count\":null,\"key\":{\"r\":\"num\",\"v\":7},\"op\":1,\"parent\":-1,\"perBar\":true,\"props\":{\"at\":{\"r\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"r\":\"bar\"},\"y\":{\"c\":1,\"r\":\"col\"}}},\"t\":\"dot\",\"when\":{\"c\":0,\"r\":\"col\"}}],\"plan\":\"scene-plan-v1\",\"pools\":[{\"cap\":256,\"mode\":{\"m\":\"burst\",\"n\":3},\"prim\":0}],\"v\":\"draw-list-v1\"}"
+ },
+ {
+  "src": "text \"hi\" { at: (bar.i, high + 8px), size: 12 }",
+  "dl": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"cols\":[[749.02,1043.75,108.2,139.32999999999998,335.06,551.23,1010.72,418.97,161.42000000000002,106.39,954.2,783.09]],\"events\":[],\"feeds\":1,\"lastBar\":11,\"n\":12,\"nodes\":[{\"count\":null,\"key\":null,\"op\":0,\"parent\":-1,\"perBar\":true,\"props\":{\"at\":{\"r\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"r\":\"bar\"},\"y\":{\"base\":{\"c\":0,\"r\":\"col\"},\"dxPx\":8,\"r\":\"anchor\"}},\"content\":{\"r\":\"str\",\"v\":\"hi\"},\"size\":{\"r\":\"num\",\"v\":12}},\"t\":\"text\",\"when\":null}],\"plan\":\"scene-plan-v1\",\"pools\":[],\"v\":\"draw-list-v1\"}"
+ },
+ {
+  "src": "group { b = 2\n dot { at: (bar.i, lerp(close, open, b / 4)), r: 1 } }",
+  "dl": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":2},\"cols\":[[749.02,1043.75,108.2,139.32999999999998,335.06,551.23,1010.72,418.97,161.42000000000002,106.39,954.2,783.09]],\"events\":[],\"feeds\":1,\"lastBar\":11,\"n\":12,\"nodes\":[{\"count\":null,\"key\":null,\"op\":0,\"parent\":-1,\"perBar\":false,\"props\":{},\"t\":\"group\",\"when\":null},{\"count\":null,\"key\":null,\"op\":1,\"parent\":0,\"perBar\":true,\"props\":{\"at\":{\"r\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"r\":\"bar\"},\"y\":{\"c\":0,\"r\":\"col\"}},\"r\":{\"r\":\"num\",\"v\":1}},\"t\":\"dot\",\"when\":null}],\"plan\":\"scene-plan-v1\",\"pools\":[],\"v\":\"draw-list-v1\"}"
+ },
+ {
+  "src": "group { b = close > open\n dot { at: (bar.i, since(b)), r: 1 } }",
+  "dl": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":2},\"cols\":[[749.02,1043.75,108.2,139.32999999999998,335.06,551.23,1010.72,418.97,161.42000000000002,106.39,954.2,783.09]],\"events\":[],\"feeds\":1,\"lastBar\":11,\"n\":12,\"nodes\":[{\"count\":null,\"key\":null,\"op\":0,\"parent\":-1,\"perBar\":false,\"props\":{},\"t\":\"group\",\"when\":null},{\"count\":null,\"key\":null,\"op\":1,\"parent\":0,\"perBar\":true,\"props\":{\"at\":{\"r\":\"coord\",\"space\":\"neutral\",\"x\":{\"dx\":0,\"r\":\"bar\"},\"y\":{\"c\":0,\"r\":\"col\"}},\"r\":{\"r\":\"num\",\"v\":1}},\"t\":\"dot\",\"when\":null}],\"plan\":\"scene-plan-v1\",\"pools\":[],\"v\":\"draw-list-v1\"}"
+ },
+ {
+  "src": "group { b = 3\n dot { at: (bar.i, close.lerp(open, b / 4)), r: 1 } }",
+  "dl": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":2},\"cols\":[[749.02,1043.75,108.2,139.32999999999998,335.06,551.23,1010.72,418.97,161.42000000000002,106.39,954.2,783.09]],\"events\":[],\"feeds\":1,\"lastBar\":11,\"n\":12,\"nodes\":[{\"count\":null,\"key\":null,\"op\":0,\"parent\":-1,\"perBar\":false,\"props\":{},\"t\":\"group\",\"when\":null},{\"count\":null,\"key\":null,\"op\":1,\"parent\":0,\"perBar\":true,\"props\":{\"at\":{\"r\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"r\":\"bar\"},\"y\":{\"c\":0,\"r\":\"col\"}},\"r\":{\"r\":\"num\",\"v\":1}},\"t\":\"dot\",\"when\":null}],\"plan\":\"scene-plan-v1\",\"pools\":[],\"v\":\"draw-list-v1\"}"
+ },
+ {
+  "src": "group { b = close > open\n dot { at: (bar.i, b.since()), r: 1 } }",
+  "dl": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":2},\"cols\":[[749.02,1043.75,108.2,139.32999999999998,335.06,551.23,1010.72,418.97,161.42000000000002,106.39,954.2,783.09]],\"events\":[],\"feeds\":1,\"lastBar\":11,\"n\":12,\"nodes\":[{\"count\":null,\"key\":null,\"op\":0,\"parent\":-1,\"perBar\":false,\"props\":{},\"t\":\"group\",\"when\":null},{\"count\":null,\"key\":null,\"op\":1,\"parent\":0,\"perBar\":true,\"props\":{\"at\":{\"r\":\"coord\",\"space\":\"neutral\",\"x\":{\"dx\":0,\"r\":\"bar\"},\"y\":{\"c\":0,\"r\":\"col\"}},\"r\":{\"r\":\"num\",\"v\":1}},\"t\":\"dot\",\"when\":null}],\"plan\":\"scene-plan-v1\",\"pools\":[],\"v\":\"draw-list-v1\"}"
+ },
+ {
+  "src": "group { b = 9\n dot { at: (bar.i, close.ema(b)), r: 1 } }",
+  "dl": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":2},\"cols\":[[749.02,1043.75,108.2,139.32999999999998,335.06,551.23,1010.72,418.97,161.42000000000002,106.39,954.2,783.09]],\"events\":[],\"feeds\":1,\"lastBar\":11,\"n\":12,\"nodes\":[{\"count\":null,\"key\":null,\"op\":0,\"parent\":-1,\"perBar\":false,\"props\":{},\"t\":\"group\",\"when\":null},{\"count\":null,\"key\":null,\"op\":1,\"parent\":0,\"perBar\":true,\"props\":{\"at\":{\"r\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"r\":\"bar\"},\"y\":{\"c\":0,\"r\":\"col\"}},\"r\":{\"r\":\"num\",\"v\":1}},\"t\":\"dot\",\"when\":null}],\"plan\":\"scene-plan-v1\",\"pools\":[],\"v\":\"draw-list-v1\"}"
+ },
+ {
+  "src": "repeat 2 as i { b = i + 1\n dot { at: (bar.i, lerp(close, open, b / 4)), r: 1 } }",
+  "dl": "{\"ambient\":[],\"budgets\":{\"instances\":2,\"ops\":2},\"cols\":[[749.02,1043.75,108.2,139.32999999999998,335.06,551.23,1010.72,418.97,161.42000000000002,106.39,954.2,783.09],[471.86,905.95,651.2,1030.01,959.02,null,1025.4,509.01,950.82,370.51,914.48,586.0899999999999]],\"events\":[],\"feeds\":2,\"lastBar\":11,\"n\":12,\"nodes\":[{\"count\":2,\"key\":null,\"op\":0,\"parent\":-1,\"perBar\":false,\"props\":{},\"t\":\"repeat\",\"when\":null},{\"count\":null,\"key\":null,\"op\":1,\"parent\":0,\"perBar\":true,\"props\":{\"at\":{\"r\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"r\":\"bar\"},\"y\":{\"r\":\"per\",\"vals\":[{\"c\":0,\"r\":\"col\"},{\"c\":1,\"r\":\"col\"}]}},\"r\":{\"r\":\"num\",\"v\":1}},\"t\":\"dot\",\"when\":null}],\"plan\":\"scene-plan-v1\",\"pools\":[],\"v\":\"draw-list-v1\"}"
+ },
+ {
+  "src": "repeat 2 as i { b = close > open + i\n dot { at: (bar.i, since(b)), r: 1 } }",
+  "dl": "{\"ambient\":[],\"budgets\":{\"instances\":2,\"ops\":2},\"cols\":[[749.02,1043.75,108.2,139.32999999999998,335.06,551.23,1010.72,418.97,161.42000000000002,106.39,954.2,783.09],[471.86,905.95,651.2,1030.01,959.02,null,1025.4,509.01,950.82,370.51,914.48,586.0899999999999]],\"events\":[],\"feeds\":2,\"lastBar\":11,\"n\":12,\"nodes\":[{\"count\":2,\"key\":null,\"op\":0,\"parent\":-1,\"perBar\":false,\"props\":{},\"t\":\"repeat\",\"when\":null},{\"count\":null,\"key\":null,\"op\":1,\"parent\":0,\"perBar\":true,\"props\":{\"at\":{\"r\":\"coord\",\"space\":\"neutral\",\"x\":{\"dx\":0,\"r\":\"bar\"},\"y\":{\"r\":\"per\",\"vals\":[{\"c\":0,\"r\":\"col\"},{\"c\":1,\"r\":\"col\"}]}},\"r\":{\"r\":\"num\",\"v\":1}},\"t\":\"dot\",\"when\":null}],\"plan\":\"scene-plan-v1\",\"pools\":[],\"v\":\"draw-list-v1\"}"
+ },
+ {
+  "src": "group { b = 1\n dot { at: (bar.i, if b > 0 then close else open), r: 1 } }",
+  "dl": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":2},\"cols\":[[749.02,1043.75,108.2,139.32999999999998,335.06,551.23,1010.72,418.97,161.42000000000002,106.39,954.2,783.09]],\"events\":[],\"feeds\":1,\"lastBar\":11,\"n\":12,\"nodes\":[{\"count\":null,\"key\":null,\"op\":0,\"parent\":-1,\"perBar\":false,\"props\":{},\"t\":\"group\",\"when\":null},{\"count\":null,\"key\":null,\"op\":1,\"parent\":0,\"perBar\":true,\"props\":{\"at\":{\"r\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"r\":\"bar\"},\"y\":{\"c\":0,\"r\":\"col\"}},\"r\":{\"r\":\"num\",\"v\":1}},\"t\":\"dot\",\"when\":null}],\"plan\":\"scene-plan-v1\",\"pools\":[],\"v\":\"draw-list-v1\"}"
+ },
+ {
+  "src": "group { b = 1\n dot { at: (bar.i, close[b]), r: 1 } }",
+  "dl": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":2},\"cols\":[[749.02,1043.75,108.2,139.32999999999998,335.06,551.23,1010.72,418.97,161.42000000000002,106.39,954.2,783.09]],\"events\":[],\"feeds\":1,\"lastBar\":11,\"n\":12,\"nodes\":[{\"count\":null,\"key\":null,\"op\":0,\"parent\":-1,\"perBar\":false,\"props\":{},\"t\":\"group\",\"when\":null},{\"count\":null,\"key\":null,\"op\":1,\"parent\":0,\"perBar\":true,\"props\":{\"at\":{\"r\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"r\":\"bar\"},\"y\":{\"c\":0,\"r\":\"col\"}},\"r\":{\"r\":\"num\",\"v\":1}},\"t\":\"dot\",\"when\":null}],\"plan\":\"scene-plan-v1\",\"pools\":[],\"v\":\"draw-list-v1\"}"
+ },
+ {
+  "src": "group { b = 1\n dot { at: (bar.i, -b + close), r: 1 } }",
+  "dl": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":2},\"cols\":[[749.02,1043.75,108.2,139.32999999999998,335.06,551.23,1010.72,418.97,161.42000000000002,106.39,954.2,783.09]],\"events\":[],\"feeds\":1,\"lastBar\":11,\"n\":12,\"nodes\":[{\"count\":null,\"key\":null,\"op\":0,\"parent\":-1,\"perBar\":false,\"props\":{},\"t\":\"group\",\"when\":null},{\"count\":null,\"key\":null,\"op\":1,\"parent\":0,\"perBar\":true,\"props\":{\"at\":{\"r\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"r\":\"bar\"},\"y\":{\"c\":0,\"r\":\"col\"}},\"r\":{\"r\":\"num\",\"v\":1}},\"t\":\"dot\",\"when\":null}],\"plan\":\"scene-plan-v1\",\"pools\":[],\"v\":\"draw-list-v1\"}"
+ },
+ {
+  "src": "group { b = 1\n dot { at: (bar.i, (b + close) * 2), r: 1 } }",
+  "dl": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":2},\"cols\":[[749.02,1043.75,108.2,139.32999999999998,335.06,551.23,1010.72,418.97,161.42000000000002,106.39,954.2,783.09]],\"events\":[],\"feeds\":1,\"lastBar\":11,\"n\":12,\"nodes\":[{\"count\":null,\"key\":null,\"op\":0,\"parent\":-1,\"perBar\":false,\"props\":{},\"t\":\"group\",\"when\":null},{\"count\":null,\"key\":null,\"op\":1,\"parent\":0,\"perBar\":true,\"props\":{\"at\":{\"r\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"r\":\"bar\"},\"y\":{\"c\":0,\"r\":\"col\"}},\"r\":{\"r\":\"num\",\"v\":1}},\"t\":\"dot\",\"when\":null}],\"plan\":\"scene-plan-v1\",\"pools\":[],\"v\":\"draw-list-v1\"}"
+ },
+ {
+  "src": "dot { at: (bar.i, foo.vwap), r: 1 }",
+  "dl": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"cols\":[[749.02,1043.75,108.2,139.32999999999998,335.06,551.23,1010.72,418.97,161.42000000000002,106.39,954.2,783.09]],\"events\":[],\"feeds\":1,\"lastBar\":11,\"n\":12,\"nodes\":[{\"count\":null,\"key\":null,\"op\":0,\"parent\":-1,\"perBar\":true,\"props\":{\"at\":{\"r\":\"coord\",\"space\":\"neutral\",\"x\":{\"dx\":0,\"r\":\"bar\"},\"y\":{\"c\":0,\"r\":\"col\"}},\"r\":{\"r\":\"num\",\"v\":1}},\"t\":\"dot\",\"when\":null}],\"plan\":\"scene-plan-v1\",\"pools\":[],\"v\":\"draw-list-v1\"}"
+ },
+ {
+  "src": "group { b = 5\n dot { at: (bar.i, close), r: 2 } when close > b }",
+  "dl": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":2},\"cols\":[[749.02,1043.75,108.2,139.32999999999998,335.06,551.23,1010.72,418.97,161.42000000000002,106.39,954.2,783.09],[471.86,905.95,651.2,1030.01,959.02,null,1025.4,509.01,950.82,370.51,914.48,586.0899999999999]],\"events\":[],\"feeds\":2,\"lastBar\":11,\"n\":12,\"nodes\":[{\"count\":null,\"key\":null,\"op\":0,\"parent\":-1,\"perBar\":false,\"props\":{},\"t\":\"group\",\"when\":null},{\"count\":null,\"key\":null,\"op\":1,\"parent\":0,\"perBar\":true,\"props\":{\"at\":{\"r\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"r\":\"bar\"},\"y\":{\"c\":0,\"r\":\"col\"}},\"r\":{\"r\":\"num\",\"v\":2}},\"t\":\"dot\",\"when\":{\"c\":1,\"r\":\"col\"}}],\"plan\":\"scene-plan-v1\",\"pools\":[],\"v\":\"draw-list-v1\"}"
+ },
+ {
+  "src": "group { b = 2\n dot { at: (bar.i, (b + close)@\"1d\"), r: 1 } }",
+  "dl": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":2},\"cols\":[[749.02,1043.75,108.2,139.32999999999998,335.06,551.23,1010.72,418.97,161.42000000000002,106.39,954.2,783.09]],\"events\":[],\"feeds\":1,\"lastBar\":11,\"n\":12,\"nodes\":[{\"count\":null,\"key\":null,\"op\":0,\"parent\":-1,\"perBar\":false,\"props\":{},\"t\":\"group\",\"when\":null},{\"count\":null,\"key\":null,\"op\":1,\"parent\":0,\"perBar\":true,\"props\":{\"at\":{\"r\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"r\":\"bar\"},\"y\":{\"c\":0,\"r\":\"col\"}},\"r\":{\"r\":\"num\",\"v\":1}},\"t\":\"dot\",\"when\":null}],\"plan\":\"scene-plan-v1\",\"pools\":[],\"v\":\"draw-list-v1\"}"
+ },
+ {
+  "src": "group { n = 2\n repeat n as i { dot { at: (bar.i, ema(close, 8 * (i + 1))), r: 1 } } }",
+  "dl": "{\"ambient\":[],\"budgets\":{\"instances\":2,\"ops\":3},\"cols\":[[749.02,1043.75,108.2,139.32999999999998,335.06,551.23,1010.72,418.97,161.42000000000002,106.39,954.2,783.09],[471.86,905.95,651.2,1030.01,959.02,null,1025.4,509.01,950.82,370.51,914.48,586.0899999999999]],\"events\":[],\"feeds\":2,\"lastBar\":11,\"n\":12,\"nodes\":[{\"count\":null,\"key\":null,\"op\":0,\"parent\":-1,\"perBar\":false,\"props\":{},\"t\":\"group\",\"when\":null},{\"count\":2,\"key\":null,\"op\":1,\"parent\":0,\"perBar\":false,\"props\":{},\"t\":\"repeat\",\"when\":null},{\"count\":null,\"key\":null,\"op\":2,\"parent\":1,\"perBar\":true,\"props\":{\"at\":{\"r\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"r\":\"bar\"},\"y\":{\"r\":\"per\",\"vals\":[{\"c\":0,\"r\":\"col\"},{\"c\":1,\"r\":\"col\"}]}},\"r\":{\"r\":\"num\",\"v\":1}},\"t\":\"dot\",\"when\":null}],\"plan\":\"scene-plan-v1\",\"pools\":[],\"v\":\"draw-list-v1\"}"
+ },
+ {
+  "src": "dot { at: (bar.i, na), r: 1 }",
+  "dl": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"cols\":[],\"events\":[],\"feeds\":0,\"lastBar\":11,\"n\":12,\"nodes\":[{\"count\":null,\"key\":null,\"op\":0,\"parent\":-1,\"perBar\":true,\"props\":{\"at\":{\"r\":\"coord\",\"space\":\"neutral\",\"x\":{\"dx\":0,\"r\":\"bar\"},\"y\":{\"r\":\"na\"}},\"r\":{\"r\":\"num\",\"v\":1}},\"t\":\"dot\",\"when\":null}],\"plan\":\"scene-plan-v1\",\"pools\":[],\"v\":\"draw-list-v1\"}"
+ },
+ {
+  "src": "dot { at: (bar.i, close), r: na }",
+  "dl": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"cols\":[[749.02,1043.75,108.2,139.32999999999998,335.06,551.23,1010.72,418.97,161.42000000000002,106.39,954.2,783.09]],\"events\":[],\"feeds\":1,\"lastBar\":11,\"n\":12,\"nodes\":[{\"count\":null,\"key\":null,\"op\":0,\"parent\":-1,\"perBar\":true,\"props\":{\"at\":{\"r\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"r\":\"bar\"},\"y\":{\"c\":0,\"r\":\"col\"}},\"r\":{\"r\":\"na\"}},\"t\":\"dot\",\"when\":null}],\"plan\":\"scene-plan-v1\",\"pools\":[],\"v\":\"draw-list-v1\"}"
+ },
+ {
+  "src": "dot { at: (bar.i, close), c: accent, r: 2 }",
+  "dl": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"cols\":[[749.02,1043.75,108.2,139.32999999999998,335.06,551.23,1010.72,418.97,161.42000000000002,106.39,954.2,783.09]],\"events\":[],\"feeds\":1,\"lastBar\":11,\"n\":12,\"nodes\":[{\"count\":null,\"key\":null,\"op\":0,\"parent\":-1,\"perBar\":true,\"props\":{\"at\":{\"r\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"r\":\"bar\"},\"y\":{\"c\":0,\"r\":\"col\"}},\"r\":{\"r\":\"num\",\"v\":2}},\"t\":\"dot\",\"when\":null}],\"plan\":\"scene-plan-v1\",\"pools\":[],\"v\":\"draw-list-v1\"}"
+ },
+ {
+  "src": "text { at: (bar.i, close), content: \"hi\", size: 12 }",
+  "dl": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"cols\":[[749.02,1043.75,108.2,139.32999999999998,335.06,551.23,1010.72,418.97,161.42000000000002,106.39,954.2,783.09]],\"events\":[],\"feeds\":1,\"lastBar\":11,\"n\":12,\"nodes\":[{\"count\":null,\"key\":null,\"op\":0,\"parent\":-1,\"perBar\":true,\"props\":{\"at\":{\"r\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"r\":\"bar\"},\"y\":{\"c\":0,\"r\":\"col\"}},\"content\":{\"r\":\"str\",\"v\":\"hi\"},\"size\":{\"r\":\"num\",\"v\":12}},\"t\":\"text\",\"when\":null}],\"plan\":\"scene-plan-v1\",\"pools\":[],\"v\":\"draw-list-v1\"}"
+ },
+ {
+  "src": "dot { at: (lastbar.i + 4, close), r: 2 }",
+  "dl": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"cols\":[[749.02,1043.75,108.2,139.32999999999998,335.06,551.23,1010.72,418.97,161.42000000000002,106.39,954.2,783.09],[471.86,905.95,651.2,1030.01,959.02,null,1025.4,509.01,950.82,370.51,914.48,586.0899999999999]],\"events\":[],\"feeds\":2,\"lastBar\":11,\"n\":12,\"nodes\":[{\"count\":null,\"key\":null,\"op\":0,\"parent\":-1,\"perBar\":true,\"props\":{\"at\":{\"r\":\"coord\",\"space\":\"data\",\"x\":{\"c\":0,\"r\":\"col\"},\"y\":{\"c\":1,\"r\":\"col\"}},\"r\":{\"r\":\"num\",\"v\":2}},\"t\":\"dot\",\"when\":null}],\"plan\":\"scene-plan-v1\",\"pools\":[],\"v\":\"draw-list-v1\"}"
+ },
+ {
+  "src": "repeat 4 as k {\n  opacity: 0.4\n  rotate: 10\n  scale: 1.5\n  dot { at: (bar.i, close), r: 3 + k }\n}",
+  "dl": "{\"ambient\":[],\"budgets\":{\"instances\":4,\"ops\":2},\"cols\":[[749.02,1043.75,108.2,139.32999999999998,335.06,551.23,1010.72,418.97,161.42000000000002,106.39,954.2,783.09]],\"events\":[],\"feeds\":1,\"lastBar\":11,\"n\":12,\"nodes\":[{\"count\":4,\"key\":null,\"op\":0,\"parent\":-1,\"perBar\":false,\"props\":{\"opacity\":{\"r\":\"num\",\"v\":0.4},\"rotate\":{\"r\":\"num\",\"v\":10},\"scale\":{\"r\":\"num\",\"v\":1.5}},\"t\":\"repeat\",\"when\":null},{\"count\":null,\"key\":null,\"op\":1,\"parent\":0,\"perBar\":true,\"props\":{\"at\":{\"r\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"r\":\"bar\"},\"y\":{\"c\":0,\"r\":\"col\"}},\"r\":{\"r\":\"per\",\"vals\":[{\"r\":\"num\",\"v\":3},{\"r\":\"num\",\"v\":4},{\"r\":\"num\",\"v\":5},{\"r\":\"num\",\"v\":6}]}},\"t\":\"dot\",\"when\":null}],\"plan\":\"scene-plan-v1\",\"pools\":[],\"v\":\"draw-list-v1\"}"
+ },
+ {
+  "src": "repeat 3 as k {\n  stagger: 0.4\n  opacity: 0.6\n  dot { at: (bar.i, close), r: 3 + k }\n}",
+  "dl": "{\"ambient\":[],\"budgets\":{\"instances\":3,\"ops\":2},\"cols\":[[749.02,1043.75,108.2,139.32999999999998,335.06,551.23,1010.72,418.97,161.42000000000002,106.39,954.2,783.09]],\"events\":[],\"feeds\":1,\"lastBar\":11,\"n\":12,\"nodes\":[{\"count\":3,\"key\":null,\"op\":0,\"parent\":-1,\"perBar\":false,\"props\":{\"opacity\":{\"r\":\"num\",\"v\":0.6},\"stagger\":{\"r\":\"num\",\"v\":0.4}},\"t\":\"repeat\",\"when\":null},{\"count\":null,\"key\":null,\"op\":1,\"parent\":0,\"perBar\":true,\"props\":{\"at\":{\"r\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"r\":\"bar\"},\"y\":{\"c\":0,\"r\":\"col\"}},\"r\":{\"r\":\"per\",\"vals\":[{\"r\":\"num\",\"v\":3},{\"r\":\"num\",\"v\":4},{\"r\":\"num\",\"v\":5}]}},\"t\":\"dot\",\"when\":null}],\"plan\":\"scene-plan-v1\",\"pools\":[],\"v\":\"draw-list-v1\"}"
+ }
+]

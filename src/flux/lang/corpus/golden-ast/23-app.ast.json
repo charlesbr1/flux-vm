@@ -1,0 +1,498 @@
+{
+ "kind": "Program",
+ "from": 0,
+ "to": 428,
+ "stmts": [
+  {
+   "kind": "App",
+   "from": 0,
+   "to": 427,
+   "name": "structureGame",
+   "capabilities": [
+    {
+     "from": 37,
+     "to": 47,
+     "ns": "chart",
+     "verb": "read"
+    },
+    {
+     "from": 49,
+     "to": 60,
+     "ns": "storage",
+     "verb": "own"
+    },
+    {
+     "from": 62,
+     "to": 74,
+     "ns": "levels",
+     "verb": "write"
+    },
+    {
+     "from": 76,
+     "to": 79,
+     "ns": null,
+     "verb": "sfx"
+    },
+    {
+     "from": 81,
+     "to": 91,
+     "ns": "app",
+     "verb": "launch"
+    }
+   ],
+   "members": [
+    {
+     "from": 95,
+     "to": 127,
+     "head": "init",
+     "params": [
+      {
+       "from": 100,
+       "to": 101,
+       "name": "p",
+       "default_": null
+      }
+     ],
+     "body": {
+      "tag": "expr",
+      "expr": {
+       "kind": "Record",
+       "from": 105,
+       "to": 127,
+       "fields": [
+        {
+         "from": 106,
+         "to": 114,
+         "name": "score",
+         "value": {
+          "kind": "Number",
+          "from": 113,
+          "to": 114,
+          "value": 0,
+          "raw": "0"
+         }
+        },
+        {
+         "from": 116,
+         "to": 126,
+         "name": "phase",
+         "value": {
+          "kind": "Ident",
+          "from": 123,
+          "to": 126,
+          "name": "ask"
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "from": 130,
+     "to": 218,
+     "head": "update",
+     "params": [
+      {
+       "from": 137,
+       "to": 138,
+       "name": "m",
+       "default_": null
+      },
+      {
+       "from": 140,
+       "to": 143,
+       "name": "msg",
+       "default_": null
+      }
+     ],
+     "body": {
+      "tag": "expr",
+      "expr": {
+       "kind": "Match",
+       "from": 147,
+       "to": 218,
+       "scrutinee": {
+        "kind": "Ident",
+        "from": 153,
+        "to": 156,
+        "name": "msg"
+       },
+       "arms": [
+        {
+         "from": 163,
+         "to": 203,
+         "patterns": [
+          {
+           "tag": "ctor",
+           "name": "Tick",
+           "qual": null,
+           "bare": false,
+           "args": [
+            {
+             "tag": "bind",
+             "name": "dt",
+             "from": 168,
+             "to": 170
+            }
+           ],
+           "from": 163,
+           "to": 171
+          }
+         ],
+         "guard": null,
+         "body": {
+          "kind": "With",
+          "from": 175,
+          "to": 203,
+          "receiver": {
+           "kind": "Ident",
+           "from": 175,
+           "to": 176,
+           "name": "m"
+          },
+          "fields": [
+           {
+            "from": 183,
+            "to": 202,
+            "name": "score",
+            "value": {
+             "kind": "Binary",
+             "from": 190,
+             "to": 202,
+             "op": "+",
+             "lhs": {
+              "kind": "Member",
+              "from": 190,
+              "to": 197,
+              "receiver": {
+               "kind": "Ident",
+               "from": 190,
+               "to": 191,
+               "name": "m"
+              },
+              "field": "score"
+             },
+             "rhs": {
+              "kind": "Ident",
+              "from": 200,
+              "to": 202,
+              "name": "dt"
+             }
+            }
+           }
+          ]
+         }
+        },
+        {
+         "from": 208,
+         "to": 214,
+         "patterns": [
+          {
+           "tag": "bind",
+           "name": "_",
+           "from": 208,
+           "to": 209
+          }
+         ],
+         "guard": null,
+         "body": {
+          "kind": "Ident",
+          "from": 213,
+          "to": 214,
+          "name": "m"
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "from": 221,
+     "to": 350,
+     "head": "view",
+     "params": [
+      {
+       "from": 226,
+       "to": 227,
+       "name": "m",
+       "default_": null
+      }
+     ],
+     "body": {
+      "tag": "ui",
+      "ui": {
+       "kind": "UiElement",
+       "from": 231,
+       "to": 350,
+       "head": {
+        "kind": "Call",
+        "from": 231,
+        "to": 248,
+        "callee": {
+         "kind": "Ident",
+         "from": 231,
+         "to": 236,
+         "name": "panel"
+        },
+        "args": [
+         {
+          "from": 237,
+          "to": 247,
+          "label": "slot",
+          "value": {
+           "kind": "Ident",
+           "from": 243,
+           "to": 247,
+           "name": "side"
+          }
+         }
+        ]
+       },
+       "children": [
+        {
+         "tag": "element",
+         "el": {
+          "kind": "UiElement",
+          "from": 255,
+          "to": 313,
+          "head": {
+           "kind": "Ident",
+           "from": 255,
+           "to": 258,
+           "name": "row"
+          },
+          "children": [
+           {
+            "tag": "prim",
+            "prim": {
+             "kind": "Prim",
+             "from": 261,
+             "to": 283,
+             "prim": "text",
+             "content": {
+              "kind": "Interp",
+              "from": 266,
+              "to": 283,
+              "frags": [
+               "score ",
+               ""
+              ],
+              "exprs": [
+               {
+                "kind": "Member",
+                "from": 274,
+                "to": 281,
+                "receiver": {
+                 "kind": "Ident",
+                 "from": 274,
+                 "to": 275,
+                 "name": "m"
+                },
+                "field": "score"
+               }
+              ]
+             },
+             "style": null,
+             "when": null
+            }
+           },
+           {
+            "tag": "when",
+            "cond": {
+             "kind": "Member",
+             "from": 290,
+             "to": 296,
+             "receiver": {
+              "kind": "Ident",
+              "from": 290,
+              "to": 291,
+              "name": "m"
+             },
+             "field": "done"
+            },
+            "child": {
+             "tag": "expr",
+             "expr": {
+              "kind": "Call",
+              "from": 298,
+              "to": 311,
+              "callee": {
+               "kind": "Ident",
+               "from": 298,
+               "to": 304,
+               "name": "button"
+              },
+              "args": [
+               {
+                "from": 305,
+                "to": 310,
+                "label": null,
+                "value": {
+                 "kind": "Ident",
+                 "from": 305,
+                 "to": 310,
+                 "name": "reset"
+                }
+               }
+              ]
+             }
+            }
+           }
+          ]
+         }
+        },
+        {
+         "tag": "for",
+         "stmt": {
+          "kind": "For",
+          "from": 318,
+          "to": 346,
+          "binder": "t",
+          "coll": {
+           "kind": "Ident",
+           "from": 327,
+           "to": 332,
+           "name": "TOOLS"
+          },
+          "children": [
+           {
+            "tag": "expr",
+            "expr": {
+             "kind": "Call",
+             "from": 335,
+             "to": 344,
+             "callee": {
+              "kind": "Ident",
+              "from": 335,
+              "to": 341,
+              "name": "button"
+             },
+             "args": [
+              {
+               "from": 342,
+               "to": 343,
+               "label": null,
+               "value": {
+                "kind": "Ident",
+                "from": 342,
+                "to": 343,
+                "name": "t"
+               }
+              }
+             ]
+            }
+           }
+          ]
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "from": 353,
+     "to": 377,
+     "head": "subs",
+     "params": [
+      {
+       "from": 358,
+       "to": 359,
+       "name": "m",
+       "default_": null
+      }
+     ],
+     "body": {
+      "tag": "expr",
+      "expr": {
+       "kind": "List",
+       "from": 363,
+       "to": 377,
+       "items": [
+        {
+         "kind": "Call",
+         "from": 364,
+         "to": 376,
+         "callee": {
+          "kind": "Ident",
+          "from": 364,
+          "to": 370,
+          "name": "OnTick"
+         },
+         "args": [
+          {
+           "from": 371,
+           "to": 375,
+           "label": null,
+           "value": {
+            "kind": "Ident",
+            "from": 371,
+            "to": 375,
+            "name": "Tick"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     }
+    },
+    {
+     "from": 380,
+     "to": 425,
+     "head": "contributes",
+     "params": [
+      {
+       "from": 392,
+       "to": 396,
+       "name": "slot",
+       "default_": null
+      }
+     ],
+     "body": {
+      "tag": "ui",
+      "ui": {
+       "kind": "UiElement",
+       "from": 400,
+       "to": 425,
+       "head": {
+        "kind": "Ident",
+        "from": 400,
+        "to": 408,
+        "name": "leftRail"
+       },
+       "children": [
+        {
+         "tag": "expr",
+         "expr": {
+          "kind": "Call",
+          "from": 411,
+          "to": 423,
+          "callee": {
+           "kind": "Ident",
+           "from": 411,
+           "to": 417,
+           "name": "button"
+          },
+          "args": [
+           {
+            "from": 418,
+            "to": 422,
+            "label": null,
+            "value": {
+             "kind": "Ident",
+             "from": 418,
+             "to": 422,
+             "name": "open"
+            }
+           }
+          ]
+         }
+        }
+       ]
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,90 @@
+<svg viewBox="0 0 960 616" xmlns="http://www.w3.org/2000/svg" role="img">
+  <title>How a newline is classified — TERM versus continuation</title>
+  <desc>A newline is classified by three clauses. Clause a: the open parenthesis or bracket depth is greater than zero, so the newline is pure whitespace. Clause b: the line is pending — its last significant token awaits an operand. Clause c: the next token is a continuator, which can only extend an expression and never begin a new item. If any clause holds, no TERM is emitted and the statement continues across the newline. If none holds, the lexer emits TERM and the statement ends at the end of its line.</desc>
+  <defs>
+    <marker id="aw-newline-term-decision" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7f8b96" fill-opacity=".7"/>
+    </marker>
+    <marker id="awa-newline-term-decision" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#22d3a3" fill-opacity=".9"/>
+    </marker>
+  </defs>
+  <style>
+    .t  { fill:#7f8b96; font:600 13px ui-sans-serif,system-ui,sans-serif; }
+    .t2 { fill:#7f8b96; opacity:.8; font:400 11.5px ui-sans-serif,system-ui,sans-serif; }
+    .tc { fill:#7f8b96; font:500 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .tt { fill:#7f8b96; font:700 15px ui-sans-serif,system-ui,sans-serif; }
+    .ta { fill:#17a583; font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .box  { fill:rgba(127,139,150,.07); stroke:#7f8b96; stroke-opacity:.55; stroke-width:1.5; }
+    .boxa { fill:rgba(34,211,163,.08); stroke:#22d3a3; stroke-opacity:.8; stroke-width:1.5; }
+    .edge  { stroke:#7f8b96; stroke-opacity:.6; stroke-width:1.5; fill:none; }
+    .edgea { stroke:#22d3a3; stroke-opacity:.85; stroke-width:1.8; fill:none; }
+    .pulse { fill:none; stroke:#22d3a3; stroke-width:3.5; stroke-linecap:round;
+             stroke-dasharray:24 76; stroke-dashoffset:100;
+             animation:flow 2.8s linear infinite; }
+    @keyframes flow { to { stroke-dashoffset:0; } }
+    @media (prefers-reduced-motion: reduce) { .pulse { display:none; } }
+  </style>
+
+  <text class="tt" x="40" y="36">How a newline is classified — TERM or continuation</text>
+
+  <!-- the newline arrives -->
+  <rect class="box" x="64" y="64" width="440" height="44" rx="10"/>
+  <text class="t" x="88" y="91">a newline is reached — is the line visibly unfinished?</text>
+
+  <!-- clause (a) -->
+  <rect class="box" x="64" y="144" width="440" height="84" rx="10"/>
+  <text class="t"  x="88" y="170">(a) open parenthesis or bracket</text>
+  <text class="t2" x="88" y="190">( / [ depth &gt; 0 — the newline is pure whitespace</text>
+  <text class="tc" x="88" y="212">multi = sma(⏎  close,⏎  20)</text>
+
+  <!-- clause (b) -->
+  <rect class="box" x="64" y="264" width="440" height="84" rx="10"/>
+  <text class="t"  x="88" y="290">(b) the line is pending</text>
+  <text class="t2" x="88" y="310">ends on an operator, opener, separator or pending keyword</text>
+  <text class="tc" x="88" y="332">total = open -⏎  low</text>
+
+  <!-- clause (c) -->
+  <rect class="box" x="64" y="384" width="440" height="84" rx="10"/>
+  <text class="t"  x="88" y="410">(c) the next token is a continuator</text>
+  <text class="t2" x="88" y="430">it can only extend an expression, never begin a new item</text>
+  <text class="tc" x="88" y="452">u = bollinger(close, 20)⏎  .upper</text>
+
+  <!-- outcome: continuation -->
+  <rect class="box" x="640" y="144" width="280" height="324" rx="10"/>
+  <text class="t"  x="780" y="288" text-anchor="middle">no TERM is emitted</text>
+  <text class="t2" x="780" y="310" text-anchor="middle">the statement continues</text>
+  <text class="t2" x="780" y="328" text-anchor="middle">across the newline</text>
+
+  <!-- outcome: TERM -->
+  <rect class="boxa" x="64" y="508" width="440" height="60" rx="10"/>
+  <text class="ta" x="88" y="534">emit TERM — the statement ends</text>
+  <text class="t2" x="88" y="554">none of the three clauses holds</text>
+
+  <!-- the spine: each clause is tried in turn -->
+  <path class="edge" d="M284,108 L284,140" marker-end="url(#aw-newline-term-decision)"/>
+  <path class="edge" d="M284,228 L284,260" marker-end="url(#aw-newline-term-decision)"/>
+  <text class="t2" x="296" y="250">does not hold</text>
+  <path class="edge" d="M284,348 L284,380" marker-end="url(#aw-newline-term-decision)"/>
+  <text class="t2" x="296" y="370">does not hold</text>
+  <path class="edgea" d="M284,468 L284,504" marker-end="url(#awa-newline-term-decision)"/>
+  <text class="t2" x="296" y="490">does not hold</text>
+
+  <!-- any clause that holds continues the statement -->
+  <path class="edge" d="M504,186 L636,186" marker-end="url(#aw-newline-term-decision)"/>
+  <text class="t2" x="570" y="178" text-anchor="middle">clause holds</text>
+  <path class="edge" d="M504,306 L636,306" marker-end="url(#aw-newline-term-decision)"/>
+  <text class="t2" x="570" y="298" text-anchor="middle">clause holds</text>
+  <path class="edge" d="M504,426 L636,426" marker-end="url(#aw-newline-term-decision)"/>
+  <text class="t2" x="570" y="418" text-anchor="middle">clause holds</text>
+
+  <text class="t2" x="64" y="596">decidable from at most one token of lookahead and the counters the lexer already carries — O(1) per line</text>
+
+  <!-- one classification falling through the three tests to TERM -->
+  <g class="pulses" aria-hidden="true">
+    <path class="pulse" pathLength="100" d="M284,108 L284,140" style="animation-delay:0s"/>
+    <path class="pulse" pathLength="100" d="M284,228 L284,260" style="animation-delay:.7s"/>
+    <path class="pulse" pathLength="100" d="M284,348 L284,380" style="animation-delay:1.4s"/>
+    <path class="pulse" pathLength="100" d="M284,468 L284,504" style="animation-delay:2.1s"/>
+  </g>
+</svg>

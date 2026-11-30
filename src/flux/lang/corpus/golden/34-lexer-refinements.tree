@@ -1,0 +1,65 @@
+Program
+  BlockComment "/* S1 — les deux raffinements de lexer, verrouillés en forme d'arbre.\n   B : le `_` se lit entre deux chiffres, dans les TROIS parties du littéral, et la\n   famille des suffixes le porte entière. C : le bloc est du blanc — en tête, au\n   milieu d'une expression, empilé, ou étalé sur plusieurs lignes. */"
+  DeclStmt
+    BindStmt
+      Ident "big"
+      Number "1_000_000"
+  DeclStmt
+    BindStmt
+      Ident "frac"
+      Number "1_234.567_8"
+  DeclStmt
+    BindStmt
+      Ident "sci"
+      Number "1.5e1_0"
+  DeclStmt
+    BindStmt
+      Ident "dec"
+      Dec "1_000.50d"
+  DeclStmt
+    BindStmt
+      Ident "dur"
+      Dur "1_500ms"
+  DeclStmt
+    BindStmt
+      Ident "pct"
+      Pct "5_0%"
+  DeclStmt
+    BindStmt
+      Ident "px"
+      Px "1_6px"
+  DeclStmt
+    BindStmt
+      Ident "rate"
+      Rate "4_0/s"
+  DeclStmt
+    BindStmt
+      Ident "sp"
+      Span "20_0 bars"
+  DeclStmt
+    BindStmt
+      Ident "win"
+      CallExpr
+        Ident "sma"
+        Ident "close"
+        Number "2_0"
+  DeclStmt
+    BindStmt
+      Ident "mid"
+      AddExpr
+        Ident "close"
+        BlockComment "/* au milieu */"
+        Number "1_0"
+  DeclStmt
+    BindStmt
+      Ident "stacked"
+      AddExpr
+        Ident "close"
+        BlockComment "/* a */"
+        BlockComment "/* b */"
+        Ident "open"
+  BlockComment "/* un bloc\n   sur plusieurs lignes\n   ne coupe aucun énoncé */"
+  PlotStmt
+    plot "plot"
+    Ident "mid"
+    Ident "stacked"

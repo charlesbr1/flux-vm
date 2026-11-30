@@ -1,0 +1,64 @@
+Program
+  FillStmt
+    fill "fill"
+    MemberExpr
+      Ident "bb"
+      Ident "upper"
+    RANGE ".."
+    MemberExpr
+      Ident "bb"
+      Ident "lower"
+  ColorBarsStmt
+    color "color"
+    bars "bars"
+    IfExpr
+      if "if"
+      CmpExpr
+        Ident "close"
+        ClockExpr
+          CallExpr
+            Ident "ema"
+            Ident "close"
+            Number "200"
+          String "\"1d\""
+      then "then"
+      Ident "up"
+      else "else"
+      Ident "down"
+  AlertStmt
+    alert "alert"
+    CmpExpr
+      Ident "close"
+      cross_up "cross_up"
+      Ident "open"
+    String "\"crossed\""
+  AssertStmt
+    assert "assert"
+    CmpExpr
+      CallExpr
+        Ident "rsi"
+        Ident "close"
+        Number "14"
+      Number "100"
+    String "\"rsi borné\""
+  AssertStmt
+    assert "assert"
+    CmpExpr
+      Ident "equity"
+      Number "0"
+    String "\"positive\""
+    at "at"
+    Number "500"
+  MarkStmt
+    mark "mark"
+    CallExpr
+      Ident "doji"
+      Ident "open"
+      Ident "high"
+      Ident "low"
+      Ident "close"
+    String "\"doji\""
+    Block
+      PropEntry
+        Ident "size"
+        Number "8"

@@ -1,0 +1,412 @@
+{
+ "kind": "Program",
+ "from": 0,
+ "to": 230,
+ "stmts": [
+  {
+   "kind": "Bind",
+   "from": 0,
+   "to": 31,
+   "vis": null,
+   "pat": {
+    "tag": "ident",
+    "name": "a"
+   },
+   "value": {
+    "kind": "Binary",
+    "from": 4,
+    "to": 31,
+    "op": "+",
+    "lhs": {
+     "kind": "Binary",
+     "from": 4,
+     "to": 14,
+     "op": "*",
+     "lhs": {
+      "kind": "Neg",
+      "from": 4,
+      "to": 10,
+      "operand": {
+       "kind": "Ident",
+       "from": 5,
+       "to": 10,
+       "name": "close"
+      }
+     },
+     "rhs": {
+      "kind": "Number",
+      "from": 13,
+      "to": 14,
+      "value": 2,
+      "raw": "2"
+     }
+    },
+    "rhs": {
+     "kind": "Binary",
+     "from": 17,
+     "to": 31,
+     "op": "%",
+     "lhs": {
+      "kind": "Binary",
+      "from": 17,
+      "to": 27,
+      "op": "/",
+      "lhs": {
+       "kind": "Ident",
+       "from": 17,
+       "to": 21,
+       "name": "high"
+      },
+      "rhs": {
+       "kind": "Ident",
+       "from": 24,
+       "to": 27,
+       "name": "low"
+      }
+     },
+     "rhs": {
+      "kind": "Number",
+      "from": 30,
+      "to": 31,
+      "value": 3,
+      "raw": "3"
+     }
+    }
+   }
+  },
+  {
+   "kind": "Bind",
+   "from": 32,
+   "to": 87,
+   "vis": null,
+   "pat": {
+    "tag": "ident",
+    "name": "b"
+   },
+   "value": {
+    "kind": "Binary",
+    "from": 36,
+    "to": 87,
+    "op": "or",
+    "lhs": {
+     "kind": "Binary",
+     "from": 36,
+     "to": 70,
+     "op": "and",
+     "lhs": {
+      "kind": "Not",
+      "from": 36,
+      "to": 54,
+      "operand": {
+       "kind": "Paren",
+       "from": 40,
+       "to": 54,
+       "items": [
+        {
+         "from": 41,
+         "to": 53,
+         "value": {
+          "kind": "Binary",
+          "from": 41,
+          "to": 53,
+          "op": ">",
+          "lhs": {
+           "kind": "Ident",
+           "from": 41,
+           "to": 46,
+           "name": "close"
+          },
+          "rhs": {
+           "kind": "Ident",
+           "from": 49,
+           "to": 53,
+           "name": "open"
+          }
+         },
+         "rangeTo": null
+        }
+       ]
+      }
+     },
+     "rhs": {
+      "kind": "Binary",
+      "from": 59,
+      "to": 70,
+      "op": "<=",
+      "lhs": {
+       "kind": "Ident",
+       "from": 59,
+       "to": 62,
+       "name": "low"
+      },
+      "rhs": {
+       "kind": "Ident",
+       "from": 66,
+       "to": 70,
+       "name": "high"
+      }
+     }
+    },
+    "rhs": {
+     "kind": "Binary",
+     "from": 74,
+     "to": 87,
+     "op": "==",
+     "lhs": {
+      "kind": "Ident",
+      "from": 74,
+      "to": 79,
+      "name": "close"
+     },
+     "rhs": {
+      "kind": "Ident",
+      "from": 83,
+      "to": 87,
+      "name": "open"
+     }
+    }
+   }
+  },
+  {
+   "kind": "Bind",
+   "from": 88,
+   "to": 105,
+   "vis": null,
+   "pat": {
+    "tag": "ident",
+    "name": "c"
+   },
+   "value": {
+    "kind": "Binary",
+    "from": 92,
+    "to": 105,
+    "op": "!=",
+    "lhs": {
+     "kind": "Ident",
+     "from": 92,
+     "to": 97,
+     "name": "close"
+    },
+    "rhs": {
+     "kind": "Ident",
+     "from": 101,
+     "to": 105,
+     "name": "open"
+    }
+   }
+  },
+  {
+   "kind": "Bind",
+   "from": 106,
+   "to": 139,
+   "vis": null,
+   "pat": {
+    "tag": "ident",
+    "name": "d"
+   },
+   "value": {
+    "kind": "Binary",
+    "from": 110,
+    "to": 139,
+    "op": "cross_up",
+    "lhs": {
+     "kind": "Ident",
+     "from": 110,
+     "to": 115,
+     "name": "close"
+    },
+    "rhs": {
+     "kind": "Call",
+     "from": 125,
+     "to": 139,
+     "callee": {
+      "kind": "Ident",
+      "from": 125,
+      "to": 128,
+      "name": "ema"
+     },
+     "args": [
+      {
+       "from": 129,
+       "to": 134,
+       "label": null,
+       "value": {
+        "kind": "Ident",
+        "from": 129,
+        "to": 134,
+        "name": "close"
+       }
+      },
+      {
+       "from": 136,
+       "to": 138,
+       "label": null,
+       "value": {
+        "kind": "Number",
+        "from": 136,
+        "to": 138,
+        "value": 20,
+        "raw": "20"
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "kind": "Bind",
+   "from": 140,
+   "to": 175,
+   "vis": null,
+   "pat": {
+    "tag": "ident",
+    "name": "e"
+   },
+   "value": {
+    "kind": "Binary",
+    "from": 144,
+    "to": 175,
+    "op": "cross_down",
+    "lhs": {
+     "kind": "Ident",
+     "from": 144,
+     "to": 149,
+     "name": "close"
+    },
+    "rhs": {
+     "kind": "Call",
+     "from": 161,
+     "to": 175,
+     "callee": {
+      "kind": "Ident",
+      "from": 161,
+      "to": 164,
+      "name": "ema"
+     },
+     "args": [
+      {
+       "from": 165,
+       "to": 170,
+       "label": null,
+       "value": {
+        "kind": "Ident",
+        "from": 165,
+        "to": 170,
+        "name": "close"
+       }
+      },
+      {
+       "from": 172,
+       "to": 174,
+       "label": null,
+       "value": {
+        "kind": "Number",
+        "from": 172,
+        "to": 174,
+        "value": 50,
+        "raw": "50"
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "kind": "Bind",
+   "from": 176,
+   "to": 200,
+   "vis": null,
+   "pat": {
+    "tag": "ident",
+    "name": "t"
+   },
+   "value": {
+    "kind": "Ternary",
+    "from": 180,
+    "to": 200,
+    "cond": {
+     "kind": "Binary",
+     "from": 180,
+     "to": 192,
+     "op": ">",
+     "lhs": {
+      "kind": "Ident",
+      "from": 180,
+      "to": 185,
+      "name": "close"
+     },
+     "rhs": {
+      "kind": "Ident",
+      "from": 188,
+      "to": 192,
+      "name": "open"
+     }
+    },
+    "then": {
+     "kind": "Number",
+     "from": 195,
+     "to": 196,
+     "value": 1,
+     "raw": "1"
+    },
+    "else": {
+     "kind": "Number",
+     "from": 199,
+     "to": 200,
+     "value": 0,
+     "raw": "0"
+    }
+   }
+  },
+  {
+   "kind": "Bind",
+   "from": 201,
+   "to": 215,
+   "vis": null,
+   "pat": {
+    "tag": "ident",
+    "name": "z"
+   },
+   "value": {
+    "kind": "Coalesce",
+    "from": 205,
+    "to": 215,
+    "lhs": {
+     "kind": "Ident",
+     "from": 205,
+     "to": 210,
+     "name": "maybe"
+    },
+    "rhs": {
+     "kind": "Number",
+     "from": 214,
+     "to": 215,
+     "value": 0,
+     "raw": "0"
+    }
+   }
+  },
+  {
+   "kind": "Bind",
+   "from": 216,
+   "to": 229,
+   "vis": null,
+   "pat": {
+    "tag": "ident",
+    "name": "s"
+   },
+   "value": {
+    "kind": "SafeNav",
+    "from": 220,
+    "to": 229,
+    "receiver": {
+     "kind": "Ident",
+     "from": 220,
+     "to": 222,
+     "name": "bb"
+    },
+    "field": "upper"
+   }
+  }
+ ]
+}

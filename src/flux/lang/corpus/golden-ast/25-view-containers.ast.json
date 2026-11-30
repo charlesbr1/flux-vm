@@ -1,0 +1,224 @@
+{
+ "kind": "Program",
+ "from": 0,
+ "to": 152,
+ "stmts": [
+  {
+   "kind": "UiElement",
+   "from": 0,
+   "to": 26,
+   "head": {
+    "kind": "Ident",
+    "from": 0,
+    "to": 3,
+    "name": "row"
+   },
+   "children": [
+    {
+     "tag": "prim",
+     "prim": {
+      "kind": "Prim",
+      "from": 6,
+      "to": 14,
+      "prim": "text",
+      "content": {
+       "kind": "String",
+       "from": 11,
+       "to": 14,
+       "value": "a"
+      },
+      "style": null,
+      "when": null
+     }
+    },
+    {
+     "tag": "prim",
+     "prim": {
+      "kind": "Prim",
+      "from": 16,
+      "to": 24,
+      "prim": "text",
+      "content": {
+       "kind": "String",
+       "from": 21,
+       "to": 24,
+       "value": "b"
+      },
+      "style": null,
+      "when": null
+     }
+    }
+   ]
+  },
+  {
+   "kind": "UiElement",
+   "from": 27,
+   "to": 88,
+   "head": {
+    "kind": "Ident",
+    "from": 27,
+    "to": 32,
+    "name": "panel"
+   },
+   "children": [
+    {
+     "tag": "element",
+     "el": {
+      "kind": "UiElement",
+      "from": 47,
+      "to": 86,
+      "head": {
+       "kind": "Ident",
+       "from": 47,
+       "to": 50,
+       "name": "col"
+      },
+      "children": [
+       {
+        "tag": "for",
+        "stmt": {
+         "kind": "For",
+         "from": 53,
+         "to": 85,
+         "binder": "s",
+         "coll": {
+          "kind": "Ident",
+          "from": 62,
+          "to": 67,
+          "name": "slots"
+         },
+         "children": [
+          {
+           "tag": "expr",
+           "expr": {
+            "kind": "Call",
+            "from": 70,
+            "to": 83,
+            "callee": {
+             "kind": "Ident",
+             "from": 70,
+             "to": 80,
+             "name": "renderSlot"
+            },
+            "args": [
+             {
+              "from": 81,
+              "to": 82,
+              "label": null,
+              "value": {
+               "kind": "Ident",
+               "from": 81,
+               "to": 82,
+               "name": "s"
+              }
+             }
+            ]
+           }
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "kind": "UiElement",
+   "from": 89,
+   "to": 151,
+   "head": {
+    "kind": "Ident",
+    "from": 89,
+    "to": 93,
+    "name": "grid"
+   },
+   "children": [
+    {
+     "tag": "when",
+     "cond": {
+      "kind": "Member",
+      "from": 110,
+      "to": 114,
+      "receiver": {
+       "kind": "Ident",
+       "from": 110,
+       "to": 111,
+       "name": "m"
+      },
+      "field": "on"
+     },
+     "child": {
+      "tag": "prim",
+      "prim": {
+       "kind": "Prim",
+       "from": 116,
+       "to": 125,
+       "prim": "text",
+       "content": {
+        "kind": "String",
+        "from": 121,
+        "to": 125,
+        "value": "on"
+       },
+       "style": null,
+       "when": null
+      }
+     }
+    },
+    {
+     "tag": "element",
+     "el": {
+      "kind": "UiElement",
+      "from": 127,
+      "to": 149,
+      "head": {
+       "kind": "Call",
+       "from": 127,
+       "to": 133,
+       "callee": {
+        "kind": "Ident",
+        "from": 127,
+        "to": 130,
+        "name": "sub"
+       },
+       "args": [
+        {
+         "from": 131,
+         "to": 132,
+         "label": null,
+         "value": {
+          "kind": "Number",
+          "from": 131,
+          "to": 132,
+          "value": 1,
+          "raw": "1"
+         }
+        }
+       ]
+      },
+      "children": [
+       {
+        "tag": "prim",
+        "prim": {
+         "kind": "Prim",
+         "from": 136,
+         "to": 147,
+         "prim": "text",
+         "content": {
+          "kind": "String",
+          "from": 141,
+          "to": 147,
+          "value": "deep"
+         },
+         "style": null,
+         "when": null
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

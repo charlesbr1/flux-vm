@@ -1,0 +1,104 @@
+<svg viewBox="0 0 960 400" xmlns="http://www.w3.org/2000/svg" role="img">
+  <title>Columnar evaluation and derived ring positions</title>
+  <desc>Each node of the graph produces one column of doubles for the whole bar range, and a record produces one column per field — a struct-of-arrays layout. Windowed kernels keep their history in a ring of their period; the slot for a bar is the bar counter modulo the period, so no write index is ever stored and a checkpoint has nothing extra to carry.</desc>
+  <defs>
+    <marker id="awa-soa-ring" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#22d3a3" fill-opacity=".9"/>
+    </marker>
+  </defs>
+  <style>
+    .t  { fill:#7f8b96; font:600 13px ui-sans-serif,system-ui,sans-serif; }
+    .t2 { fill:#7f8b96; opacity:.8; font:400 11.5px ui-sans-serif,system-ui,sans-serif; }
+    .tc { fill:#7f8b96; font:500 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .tt { fill:#7f8b96; font:700 15px ui-sans-serif,system-ui,sans-serif; }
+    .ta { fill:#17a583; font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .box  { fill:rgba(127,139,150,.07); stroke:#7f8b96; stroke-opacity:.55; stroke-width:1.5; }
+    .boxa { fill:rgba(34,211,163,.08); stroke:#22d3a3; stroke-opacity:.8; stroke-width:1.5; }
+    .edgea { stroke:#22d3a3; stroke-opacity:.85; stroke-width:1.6; fill:none; }
+    .ringc { fill:none; stroke:#7f8b96; stroke-opacity:.5; stroke-width:1.5; }
+    /* The write-cursor advances one slot per beat: slot = k mod p, wrapping the ring.
+       Only opacity animates — the dot never translates, so nothing can leave its cell. */
+    .rcur { fill:#22d3a3; fill-opacity:.9; opacity:0; animation:ringbeat 3.2s ease-in-out infinite; }
+    @keyframes ringbeat {
+      0%    { opacity:0; }
+      6%    { opacity:1; }
+      12.5% { opacity:1; }
+      18%   { opacity:0; }
+      100%  { opacity:0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .rcur { animation:none !important; }
+      .rcur.park { opacity:1; }
+    }
+  </style>
+
+  <text class="tt" x="40" y="30">One column per node — and a ring whose position is derived</text>
+
+  <!-- columns -->
+  <text class="t2" x="40" y="76">a node = one Float64Array over the bar range</text>
+  <rect class="boxa" x="40" y="90" width="120" height="150" rx="8"/>
+  <text class="ta" x="100" y="112" text-anchor="middle">close</text>
+  <text class="tc" x="100" y="140" text-anchor="middle">…</text>
+  <text class="tc" x="100" y="164" text-anchor="middle">…</text>
+  <text class="tc" x="100" y="188" text-anchor="middle">…</text>
+  <text class="tc" x="100" y="212" text-anchor="middle">…</text>
+
+  <rect class="boxa" x="180" y="90" width="120" height="150" rx="8"/>
+  <text class="ta" x="240" y="112" text-anchor="middle">ema(…)</text>
+  <text class="tc" x="240" y="140" text-anchor="middle">…</text>
+  <text class="tc" x="240" y="164" text-anchor="middle">…</text>
+  <text class="tc" x="240" y="188" text-anchor="middle">…</text>
+  <text class="tc" x="240" y="212" text-anchor="middle">…</text>
+
+  <rect class="box" x="320" y="90" width="120" height="150" rx="8"/>
+  <text class="tc" x="380" y="112" text-anchor="middle">bb.upper</text>
+  <text class="tc" x="380" y="140" text-anchor="middle">…</text>
+  <text class="tc" x="380" y="164" text-anchor="middle">…</text>
+  <text class="tc" x="380" y="188" text-anchor="middle">…</text>
+  <text class="tc" x="380" y="212" text-anchor="middle">…</text>
+
+  <rect class="box" x="460" y="90" width="120" height="150" rx="8"/>
+  <text class="tc" x="520" y="112" text-anchor="middle">bb.lower</text>
+  <text class="tc" x="520" y="140" text-anchor="middle">…</text>
+  <text class="tc" x="520" y="164" text-anchor="middle">…</text>
+  <text class="tc" x="520" y="188" text-anchor="middle">…</text>
+  <text class="tc" x="520" y="212" text-anchor="middle">…</text>
+
+  <text class="t2" x="40" y="266">a record is struct-of-arrays: one column per field — never an array of objects</text>
+
+  <!-- ring -->
+  <circle class="ringc" cx="760" cy="160" r="80"/>
+  <circle class="box" cx="760" cy="80" r="12"/>
+  <circle class="box" cx="817" cy="103" r="12"/>
+  <circle class="box" cx="840" cy="160" r="12"/>
+  <circle class="box" cx="817" cy="217" r="12"/>
+  <circle class="box" cx="760" cy="240" r="12"/>
+  <circle class="box" cx="703" cy="217" r="12"/>
+  <circle class="box" cx="680" cy="160" r="12"/>
+  <circle class="box" cx="703" cy="103" r="12"/>
+
+  <!-- the write-cursor: one bright dot per slot, lit in turn (k mod p), wrapping the ring.
+       frozen on slot 0 under prefers-reduced-motion -->
+  <g aria-hidden="true">
+    <circle class="rcur park" cx="760" cy="80"  r="9" style="animation-delay:0s"/>
+    <circle class="rcur"      cx="817" cy="103" r="9" style="animation-delay:-.4s"/>
+    <circle class="rcur"      cx="840" cy="160" r="9" style="animation-delay:-.8s"/>
+    <circle class="rcur"      cx="817" cy="217" r="9" style="animation-delay:-1.2s"/>
+    <circle class="rcur"      cx="760" cy="240" r="9" style="animation-delay:-1.6s"/>
+    <circle class="rcur"      cx="703" cy="217" r="9" style="animation-delay:-2s"/>
+    <circle class="rcur"      cx="680" cy="160" r="9" style="animation-delay:-2.4s"/>
+    <circle class="rcur"      cx="703" cy="103" r="9" style="animation-delay:-2.8s"/>
+  </g>
+
+  <text class="ta" x="760" y="160" text-anchor="middle">ring(p)</text>
+  <text class="t2" x="760" y="180" text-anchor="middle">period p</text>
+  <path class="edgea" d="M660,230 C680,220 700,120 744,82" marker-end="url(#awa-soa-ring)"/>
+  <text class="ta" x="620" y="248">slot = k mod p</text>
+  <text class="t2" x="620" y="268">derived from the bar counter —</text>
+  <text class="t2" x="620" y="286">never stored, so a checkpoint</text>
+  <text class="t2" x="620" y="304">has nothing extra to carry</text>
+
+  <text class="t2" x="40" y="330">The hot loop allocates nothing: every buffer is allocated once, from the graph, before the first bar is stepped.</text>
+  <text class="t2" x="40" y="352">No allocation, no free, no fragmentation — and therefore no pause, no jitter, and no “it was fine on my machine”.</text>
+  <text class="t2" x="40" y="382">Multiple co-active scripts merge into ONE graph, so a shared subexpression is one column, computed once, for all of them.</text>
+</svg>

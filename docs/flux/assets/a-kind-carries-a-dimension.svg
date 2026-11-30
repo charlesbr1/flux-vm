@@ -1,0 +1,92 @@
+<svg viewBox="0 0 960 500" xmlns="http://www.w3.org/2000/svg" role="img">
+  <title>Kinds carry dimension — the physics does the type-checking</title>
+  <desc>A bare literal 42.0 acquires a kind and becomes price with dimension BTC over USD. That inferred kind then propagates into every downstream expression, and each one is checked by its physics. Subtracting a price from a price is accepted and yields a level — a delta in the same dimension. Adding a level back onto a price is accepted and yields a price. But adding price BTC over USD to price ETH over USD is rejected as a dimension error, ErrDim, because two absolute prices of different assets cannot be summed; the compiler suggests the meaningful alternative, subtracting them for a spread. The point is that the kind carries the physics, so a confident-looking wrong answer — mixing two assets by addition — is a compile error rather than a silent, plausible number. This is a designed static guarantee of the kind system, not a runtime check that fires after bad data has already flowed.</desc>
+  <defs>
+    <marker id="aw-kcd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7f8b96" fill-opacity=".7"/>
+    </marker>
+    <marker id="awa-kcd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#22d3a3" fill-opacity=".9"/>
+    </marker>
+  </defs>
+  <style>
+    .t   { fill:#7f8b96; font:600 13px ui-sans-serif,system-ui,sans-serif; }
+    .t2  { fill:#7f8b96; opacity:.82; font:400 11.5px ui-sans-serif,system-ui,sans-serif; }
+    .tc  { fill:#7f8b96; font:500 13px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .tt  { fill:#7f8b96; font:700 15px ui-sans-serif,system-ui,sans-serif; }
+    .ta  { fill:#17a583; font:600 12px ui-sans-serif,system-ui,sans-serif; }
+    .tm  { fill:#22d3a3; font:700 15px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .lit { fill:#7f8b96; font:700 18px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .cav { fill:#c25b66; font:600 12px ui-sans-serif,system-ui,sans-serif; }
+    .cavm{ fill:#c25b66; font:500 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .box  { fill:rgba(127,139,150,.07); stroke:#7f8b96; stroke-opacity:.55; stroke-width:1.5; }
+    .boxa { fill:rgba(34,211,163,.08); stroke:#22d3a3; stroke-opacity:.8; stroke-width:1.5; }
+    .boxc { fill:rgba(217,107,118,.07); stroke:#d96b76; stroke-opacity:.7; stroke-width:1.5; }
+    .edge  { stroke:#7f8b96; stroke-opacity:.6; stroke-width:1.5; fill:none; }
+    .edgea { stroke:#22d3a3; stroke-opacity:.85; stroke-width:1.8; fill:none; }
+    /* The inferred kind travels the wiring: a short bright bead rides the morph arrow, then
+       flows down the trunk and out to every equation. pathLength=100 normalises each route so
+       the bead sweeps each in step; no bead ever leaves its connector. */
+    .pulse { fill:none; stroke:#22d3a3; stroke-width:3.5; stroke-linecap:round;
+             stroke-dasharray:12 88; stroke-dashoffset:100;
+             animation:flow 3.2s linear infinite; }
+    @keyframes flow { to { stroke-dashoffset:0; } }
+    @media (prefers-reduced-motion: reduce) { .pulse { display:none; } }
+  </style>
+
+  <text class="tt" x="44" y="32">Kinds carry dimension — the physics does the type-checking</text>
+  <text class="t2" x="44" y="54">a literal acquires a kind, that kind infers through the whole chart, and each expression is accepted or rejected on its dimension</text>
+
+  <!-- morph: a bare literal acquires a kind -->
+  <rect class="box" x="44" y="88" width="150" height="64" rx="10"/>
+  <text class="lit" x="119" y="122" text-anchor="middle">42.0</text>
+  <text class="t2" x="119" y="142" text-anchor="middle">bare literal — no kind</text>
+
+  <path class="edgea" d="M194,120 H296" marker-end="url(#awa-kcd)"/>
+  <text class="ta" x="245" y="110" text-anchor="middle">infer</text>
+
+  <rect class="boxa" x="300" y="88" width="250" height="64" rx="10"/>
+  <text class="tm" x="425" y="118" text-anchor="middle">price[BTC, USD]</text>
+  <text class="t2" x="425" y="140" text-anchor="middle">kind: price · dim [BTC, USD]</text>
+
+  <text class="t2" x="570" y="112">one literal now knows what it measures —</text>
+  <text class="t2" x="570" y="130">every downstream expression inherits the dimension.</text>
+
+  <!-- the kind propagates into every expression -->
+  <text class="t" x="44" y="196">then the kind flows into each expression, and each is checked on its dimension</text>
+
+  <!-- wiring trunk + left rail + arms into each equation card -->
+  <path class="edgea" d="M415,152 V208 H90 V384"/>
+  <path class="edgea" d="M90,252 H116" marker-end="url(#awa-kcd)"/>
+  <path class="edgea" d="M90,312 H116" marker-end="url(#awa-kcd)"/>
+  <path class="edgea" d="M90,384 H116" marker-end="url(#awa-kcd)"/>
+
+  <!-- ok: price - price = level -->
+  <rect class="boxa" x="120" y="228" width="796" height="48" rx="10"/>
+  <text class="tc" x="140" y="257">price[BTC,USD]  −  price[BTC,USD]  =  <tspan fill="#22d3a3" font-weight="700">level[BTC,USD]</tspan></text>
+  <text class="ta" x="600" y="257">✓  a price − a price → a level</text>
+
+  <!-- ok: price + level = price -->
+  <rect class="boxa" x="120" y="288" width="796" height="48" rx="10"/>
+  <text class="tc" x="140" y="317">price[BTC,USD]  +  level[BTC,USD]  =  <tspan fill="#22d3a3" font-weight="700">price[BTC,USD]</tspan></text>
+  <text class="ta" x="600" y="317">✓  shift a price by a level → a price</text>
+
+  <!-- reject: price + price = ErrDim, with did-you-mean -->
+  <rect class="boxc" x="120" y="348" width="796" height="72" rx="10"/>
+  <text class="tc" x="140" y="378">price[BTC,USD]  +  price[ETH,USD]  =  <tspan fill="#c25b66" font-weight="700">ErrDim</tspan></text>
+  <text class="cav" x="600" y="378">✗  can't add two absolute prices</text>
+  <text class="cavm" x="140" y="404">did you mean  <tspan fill="#22d3a3">price[BTC,USD] − price[ETH,USD]</tspan>  (a spread)?</text>
+
+  <!-- the kind, travelling the wiring (frozen under prefers-reduced-motion) -->
+  <g class="pulses" aria-hidden="true">
+    <path class="pulse" pathLength="100" d="M194,120 H296"                     style="animation-delay:0s"/>
+    <path class="pulse" pathLength="100" d="M415,152 V208 H90 V252 H116"       style="animation-delay:-.9s"/>
+    <path class="pulse" pathLength="100" d="M415,152 V208 H90 V312 H116"       style="animation-delay:-1.3s"/>
+    <path class="pulse" pathLength="100" d="M415,152 V208 H90 V384 H116"       style="animation-delay:-1.7s"/>
+  </g>
+
+  <!-- takeaway -->
+  <rect class="boxa" x="44" y="440" width="872" height="48" rx="10"/>
+  <text class="ta" x="62" y="462">Kinds carry the physics — so a whole class of bugs stops compiling.</text>
+  <text class="t2" x="62" y="482">Not a runtime check on bad data — the confident-looking wrong answer never type-checks in the first place. A designed guarantee.</text>
+</svg>

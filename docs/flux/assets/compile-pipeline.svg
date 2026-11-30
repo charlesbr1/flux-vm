@@ -1,0 +1,95 @@
+<svg viewBox="0 0 960 400" xmlns="http://www.w3.org/2000/svg" role="img">
+  <title>The Flux compilation pipeline</title>
+  <desc>Source is parsed incrementally, names and function bodies are inlined into a typed graph, causality is checked, the graph is optimized, and a liveness plan produces an exact memory map. Two back-ends are then emitted from the same graph: interpreter closures that serve editing, preview and debugging and act as the oracle, and a WebAssembly module that serves the run. A blocking gate compares them byte for byte at every compilation.</desc>
+  <defs>
+    <marker id="awa-compile-pipeline" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#22d3a3" fill-opacity=".9"/>
+    </marker>
+    <marker id="aw-compile-pipeline" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7f8b96" fill-opacity=".7"/>
+    </marker>
+  </defs>
+  <style>
+    .t  { fill:#7f8b96; font:600 13px ui-sans-serif,system-ui,sans-serif; }
+    .t2 { fill:#7f8b96; opacity:.8; font:400 11.5px ui-sans-serif,system-ui,sans-serif; }
+    .tc { fill:#7f8b96; font:500 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .tt { fill:#7f8b96; font:700 15px ui-sans-serif,system-ui,sans-serif; }
+    .ta { fill:#17a583; font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .box  { fill:rgba(127,139,150,.07); stroke:#7f8b96; stroke-opacity:.55; stroke-width:1.5; }
+    .boxa { fill:rgba(34,211,163,.08); stroke:#22d3a3; stroke-opacity:.8; stroke-width:1.5; }
+    .edge  { stroke:#7f8b96; stroke-opacity:.6; stroke-width:1.5; fill:none; }
+    .edgea { stroke:#22d3a3; stroke-opacity:.85; stroke-width:1.8; fill:none; }
+    .pulse  { fill:none; stroke:#22d3a3; stroke-width:3.5; stroke-linecap:round;
+              stroke-dasharray:13 87; stroke-dashoffset:100;
+              animation:flow 2.6s linear infinite; }
+    .pulseg { fill:none; stroke:#7f8b96; stroke-width:3.5; stroke-linecap:round;
+              stroke-dasharray:13 87; stroke-dashoffset:100;
+              animation:flow 2.6s linear infinite; }
+    @keyframes flow { to { stroke-dashoffset:0; } }
+    @media (prefers-reduced-motion: reduce) { .pulse, .pulseg { display:none; } }
+  </style>
+
+  <text class="tt" x="40" y="30">One graph, two back-ends, one gate</text>
+
+  <!-- front end -->
+  <rect class="box" x="40" y="70" width="130" height="46" rx="9"/>
+  <text class="tc" x="105" y="98" text-anchor="middle">parse</text>
+  <rect class="box" x="188" y="70" width="130" height="46" rx="9"/>
+  <text class="tc" x="253" y="98" text-anchor="middle">inline defs</text>
+  <rect class="boxa" x="336" y="70" width="150" height="46" rx="9"/>
+  <text class="ta" x="411" y="98" text-anchor="middle">typed DAG</text>
+  <rect class="box" x="504" y="70" width="150" height="46" rx="9"/>
+  <text class="tc" x="579" y="98" text-anchor="middle">causality check</text>
+  <rect class="box" x="672" y="70" width="120" height="46" rx="9"/>
+  <text class="tc" x="732" y="98" text-anchor="middle">optimize</text>
+  <rect class="box" x="810" y="70" width="110" height="46" rx="9"/>
+  <text class="tc" x="865" y="98" text-anchor="middle">plan memory</text>
+
+  <path class="edge" d="M170,93 H184" marker-end="url(#aw-compile-pipeline)"/>
+  <path class="edge" d="M318,93 H332" marker-end="url(#aw-compile-pipeline)"/>
+  <path class="edge" d="M486,93 H500" marker-end="url(#aw-compile-pipeline)"/>
+  <path class="edge" d="M654,93 H668" marker-end="url(#aw-compile-pipeline)"/>
+  <path class="edge" d="M792,93 H806" marker-end="url(#aw-compile-pipeline)"/>
+
+  <text class="t2" x="40" y="140">incremental · total</text>
+  <text class="t2" x="188" y="140">acyclic ⇒ terminates</text>
+  <text class="t2" x="336" y="140">kinds bottom-up</text>
+  <text class="t2" x="504" y="140">a cycle needs a delay</text>
+  <text class="t2" x="672" y="140">CSE · DCE · fold</text>
+  <text class="t2" x="810" y="140">peak, not sum</text>
+
+  <!-- two backends -->
+  <rect class="boxa" x="150" y="192" width="280" height="80" rx="10"/>
+  <text class="ta" x="290" y="220" text-anchor="middle">interpreter closures</text>
+  <text class="t2" x="290" y="242" text-anchor="middle">edit · live preview · debugger</text>
+  <text class="t2" x="290" y="260" text-anchor="middle">— and THE ORACLE</text>
+
+  <rect class="box" x="530" y="192" width="280" height="80" rx="10"/>
+  <text class="tc" x="670" y="220" text-anchor="middle">WebAssembly module</text>
+  <text class="t2" x="670" y="242" text-anchor="middle">run · distribute · per-pane app</text>
+  <text class="t2" x="670" y="260" text-anchor="middle">— the candidate</text>
+
+  <path class="edgea" d="M860,116 C860,160 400,150 300,188" marker-end="url(#awa-compile-pipeline)"/>
+  <path class="edge" d="M880,116 C900,160 720,150 680,188" marker-end="url(#aw-compile-pipeline)"/>
+
+  <!-- gate -->
+  <rect class="boxa" x="330" y="308" width="300" height="52" rx="10"/>
+  <text class="ta" x="480" y="332" text-anchor="middle">GATE — byte-for-byte, every compile</text>
+  <text class="t2" x="480" y="350" text-anchor="middle">divergence ⇒ the module is NOT shipped</text>
+  <path class="edgea" d="M290,272 C290,300 330,306 360,308" marker-end="url(#awa-compile-pipeline)"/>
+  <path class="edgea" d="M670,272 C670,300 630,306 600,308" marker-end="url(#awa-compile-pipeline)"/>
+
+  <text class="t2" x="40" y="388">A registered script serves IMMEDIATELY on the interpreter; the worker compiles and gates atomically; the upgrade is invisible — same bytes.</text>
+  <!-- one graph, two back-ends, one gate: L→R front end, fork to both back-ends, converge into the gate -->
+  <g class="pulses" aria-hidden="true">
+    <path class="pulseg" pathLength="100" d="M170,93 H184" style="animation-delay:0s"/>
+    <path class="pulseg" pathLength="100" d="M318,93 H332" style="animation-delay:-.3s"/>
+    <path class="pulseg" pathLength="100" d="M486,93 H500" style="animation-delay:-.6s"/>
+    <path class="pulseg" pathLength="100" d="M654,93 H668" style="animation-delay:-.9s"/>
+    <path class="pulseg" pathLength="100" d="M792,93 H806" style="animation-delay:-1.2s"/>
+    <path class="pulse"  pathLength="100" d="M860,116 C860,160 400,150 300,188" style="animation-delay:-1.5s"/>
+    <path class="pulseg" pathLength="100" d="M880,116 C900,160 720,150 680,188" style="animation-delay:-1.5s"/>
+    <path class="pulse"  pathLength="100" d="M290,272 C290,300 330,306 360,308" style="animation-delay:-1.8s"/>
+    <path class="pulse"  pathLength="100" d="M670,272 C670,300 630,306 600,308" style="animation-delay:-1.8s"/>
+  </g>
+</svg>

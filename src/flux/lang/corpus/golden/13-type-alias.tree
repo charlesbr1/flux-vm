@@ -1,0 +1,37 @@
+Program
+  DeclStmt
+    TypeDecl
+      type "type"
+      Ident "long"
+      KindExpr
+        Ident "decimal"
+        KindArgs
+          Number "18"
+          Number "0"
+  DeclStmt
+    TypeDecl
+      type "type"
+      Ident "Series"
+      Ident "T"
+      KindExpr
+        Ident "vec"
+        KindArgs
+          KindExpr
+            Ident "T"
+          Number "500"
+  DeclStmt
+    RecordDecl
+      record "record"
+      Ident "Wallet"
+      RecordBody
+        FieldDecl
+          Ident "total"
+          KindExpr
+            Ident "long"
+        FieldDecl
+          Ident "hist"
+          KindExpr
+            Ident "Series"
+            KindArgs
+              KindExpr
+                Ident "price"

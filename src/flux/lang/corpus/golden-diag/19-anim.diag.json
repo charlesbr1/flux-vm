@@ -1,0 +1,22 @@
+[
+ {
+  "code": "ErrArg",
+  "from": 0
+ },
+ {
+  "code": "ErrArg",
+  "from": 27
+ },
+ {
+  "code": "ErrUnbound",
+  "from": 45
+ },
+ {
+  "code": "ErrArg",
+  "from": 58
+ },
+ {
+  "code": "ErrFirewall",
+  "from": 84
+ }
+]

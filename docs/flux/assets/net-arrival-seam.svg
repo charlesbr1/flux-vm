@@ -1,0 +1,118 @@
+<svg viewBox="0 0 960 532" xmlns="http://www.w3.org/2000/svg" role="img">
+  <title>The seam into analysis: journaled arrivals fold into closed bars and cross once, append-only</title>
+  <desc>A tick stream arrives on the APP plane: the host-held connection delivers every tick (back: Block) as journaled messages, shown as a row of message ticks. A causal scan, bars(tf("1m")), folds the arrivals into closed bars. The stream crosses into the ANALYSIS plane through exactly one seam, toSource("BTC-ext"), which the host ingests append-only — a closed bar is never revised. On the analysis side it is an ordinary causal series that plot ema(series("BTC-ext").close, 20) at tf("1h") reads, so the ordinary resample operator applies. A dashed warning arrow attempting a second crossing from analysis back to the wire is refused as ErrFirewall: there is no other crossing.</desc>
+  <defs>
+    <marker id="aw-net-arrival-seam" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7f8b96" fill-opacity=".7"/>
+    </marker>
+    <marker id="awa-net-arrival-seam" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#22d3a3" fill-opacity=".9"/>
+    </marker>
+    <marker id="aww-net-arrival-seam" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#d96b76" fill-opacity=".9"/>
+    </marker>
+  </defs>
+  <style>
+    .t  { fill:#7f8b96; font:600 13px ui-sans-serif,system-ui,sans-serif; }
+    .t2 { fill:#7f8b96; opacity:.8; font:400 11.5px ui-sans-serif,system-ui,sans-serif; }
+    .tc { fill:#7f8b96; font:500 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .tt { fill:#7f8b96; font:700 15px ui-sans-serif,system-ui,sans-serif; }
+    .ta { fill:#17a583; font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .tw { fill:#c25b66; font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .box  { fill:rgba(127,139,150,.07); stroke:#7f8b96; stroke-opacity:.55; stroke-width:1.5; }
+    .boxa { fill:rgba(34,211,163,.08); stroke:#22d3a3; stroke-opacity:.8; stroke-width:1.5; }
+    .edge  { stroke:#7f8b96; stroke-opacity:.6; stroke-width:1.5; fill:none; }
+    .edgea { stroke:#22d3a3; stroke-opacity:.85; stroke-width:1.8; fill:none; }
+    .edgew { stroke:#d96b76; stroke-opacity:.8; stroke-width:1.6; fill:none; stroke-dasharray:6 4; }
+    .seam  { stroke:#22d3a3; stroke-opacity:.5; stroke-width:2; stroke-dasharray:2 6; fill:none; }
+    .tick  { fill:rgba(127,139,150,.14); stroke:#7f8b96; stroke-opacity:.55; stroke-width:1.3; }
+    .barc  { fill:rgba(34,211,163,.16); stroke:#22d3a3; stroke-opacity:.85; stroke-width:1.3; }
+    /* One datum rides the whole path: wire -> journal -> scan -> toSource -> series -> plot.
+       pathLength=100 normalises every edge, so the beads sweep in step. */
+    .pulse { fill:none; stroke:#22d3a3; stroke-width:3.5; stroke-linecap:round;
+             stroke-dasharray:13 87; stroke-dashoffset:100;
+             animation:seamflow 2.8s linear infinite; }
+    @keyframes seamflow { to { stroke-dashoffset:0; } }
+    @media (prefers-reduced-motion: reduce) { .pulse { display:none; } }
+  </style>
+
+  <text class="tt" x="40" y="30">The seam into analysis — ticks arrive, a causal scan closes bars, toSource crosses once</text>
+
+  <!-- APP plane: arrivals live here -->
+  <rect class="box" x="40" y="56" width="880" height="192" rx="10"/>
+  <text class="tt" x="64" y="84">APP plane</text>
+  <text class="t2" x="200" y="84">clock: arrival — the network arrives when it arrives</text>
+
+  <!-- the feed -->
+  <rect class="box" x="64" y="112" width="224" height="96" rx="10"/>
+  <text class="t"  x="80" y="136">the feed</text>
+  <text class="tc" x="80" y="158">connect(ws("exchange.ws"))</text>
+  <text class="tc" x="80" y="180">back: Block — every tick</text>
+  <text class="t2" x="80" y="200">the host holds the socket</text>
+
+  <!-- journaled messages -->
+  <rect class="box" x="344" y="112" width="240" height="96" rx="10"/>
+  <text class="t" x="360" y="136">journaled messages</text>
+  <rect class="tick" x="360" y="144" width="16" height="26" rx="4"/>
+  <rect class="tick" x="391" y="144" width="16" height="26" rx="4"/>
+  <rect class="tick" x="422" y="144" width="16" height="26" rx="4"/>
+  <rect class="tick" x="453" y="144" width="16" height="26" rx="4"/>
+  <rect class="tick" x="484" y="144" width="16" height="26" rx="4"/>
+  <rect class="tick" x="515" y="144" width="16" height="26" rx="4"/>
+  <text class="tc" x="360" y="196">Got(f: Recv)</text>
+
+  <!-- the causal scan -->
+  <rect class="box" x="640" y="112" width="256" height="96" rx="10"/>
+  <text class="t"  x="656" y="136">the causal scan</text>
+  <text class="tc" x="656" y="158">.bars(tf("1m"))</text>
+  <text class="t2" x="656" y="180">folds arrivals into closed bars</text>
+  <rect class="barc" x="656" y="186" width="20" height="16" rx="3"/>
+  <rect class="barc" x="684" y="182" width="20" height="20" rx="3"/>
+  <rect class="barc" x="712" y="184" width="20" height="18" rx="3"/>
+
+  <!-- flow inside the APP plane -->
+  <path class="edge" d="M288,160 H340" marker-end="url(#aw-net-arrival-seam)"/>
+  <path class="edge" d="M584,160 H636" marker-end="url(#aw-net-arrival-seam)"/>
+  <text class="t2" x="64" y="232">arrival is non-deterministic — it enters as a journaled message and contaminates nothing</text>
+
+  <!-- the seam: exactly one crossing -->
+  <line class="seam" x1="40" y1="288" x2="646" y2="288"/>
+  <line class="seam" x1="886" y1="288" x2="920" y2="288"/>
+  <text class="ta" x="240" y="280">promotion into analysis — exactly one seam</text>
+
+  <path class="edgea" d="M768,208 V258" marker-end="url(#awa-net-arrival-seam)"/>
+  <rect class="boxa" x="658" y="262" width="220" height="52" rx="10"/>
+  <text class="ta" x="768" y="284" text-anchor="middle">.toSource("BTC-ext")</text>
+  <text class="t2" x="768" y="303" text-anchor="middle">append-only — never revised</text>
+  <path class="edgea" d="M768,314 V374" marker-end="url(#awa-net-arrival-seam)"/>
+
+  <!-- the crossing that is refused -->
+  <path class="edgew" d="M90,346 V252" marker-end="url(#aww-net-arrival-seam)"/>
+  <text class="tw" x="104" y="280">✗ [ErrFirewall]</text>
+  <text class="t2" x="104" y="302">no other crossing</text>
+
+  <!-- ANALYSIS plane: an ordinary, causal series -->
+  <rect class="boxa" x="40" y="336" width="880" height="128" rx="10"/>
+  <text class="tt" x="64" y="366">ANALYSIS plane</text>
+  <text class="t2" x="200" y="366">clock: the bar — an ordinary, causal series</text>
+
+  <rect class="boxa" x="658" y="380" width="220" height="48" rx="10"/>
+  <text class="ta" x="768" y="402" text-anchor="middle">series("BTC-ext")</text>
+  <text class="t2" x="768" y="419" text-anchor="middle">closed bars — never revised</text>
+
+  <path class="edgea" d="M654,404 H448" marker-end="url(#awa-net-arrival-seam)"/>
+  <text class="tc" x="80" y="408">plot ema(series("BTC-ext").close, 20) @ tf("1h")</text>
+  <text class="t2" x="80" y="430">the ordinary resample operator applies</text>
+
+  <!-- the datum travelling the seam (hidden under prefers-reduced-motion) -->
+  <g aria-hidden="true">
+    <path class="pulse" pathLength="100" d="M288,160 H340" style="animation-delay:0s"/>
+    <path class="pulse" pathLength="100" d="M584,160 H636" style="animation-delay:-.35s"/>
+    <path class="pulse" pathLength="100" d="M768,208 V258" style="animation-delay:-.7s"/>
+    <path class="pulse" pathLength="100" d="M768,314 V374" style="animation-delay:-1.05s"/>
+    <path class="pulse" pathLength="100" d="M654,404 H448" style="animation-delay:-1.4s"/>
+  </g>
+
+  <text class="t" x="40" y="494">the one seam by which the network becomes causal data — and the no-repaint guarantee survives it</text>
+  <text class="t2" x="40" y="516">the host ingests append-only: a closed bar is never revised — not because the network is trusted, but because the seam refuses to rewrite history</text>
+</svg>

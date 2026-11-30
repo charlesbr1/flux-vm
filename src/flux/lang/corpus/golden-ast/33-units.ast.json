@@ -1,0 +1,1461 @@
+{
+ "kind": "Program",
+ "from": 0,
+ "to": 1004,
+ "stmts": [
+  {
+   "kind": "Bind",
+   "from": 239,
+   "to": 253,
+   "vis": null,
+   "pat": {
+    "tag": "ident",
+    "name": "d"
+   },
+   "value": {
+    "kind": "Call",
+    "from": 243,
+    "to": 253,
+    "callee": {
+     "kind": "Member",
+     "from": 243,
+     "to": 250,
+     "receiver": {
+      "kind": "Ident",
+      "from": 243,
+      "to": 247,
+      "name": "unit"
+     },
+     "field": "km"
+    },
+    "args": [
+     {
+      "from": 251,
+      "to": 252,
+      "label": null,
+      "value": {
+       "kind": "Number",
+       "from": 251,
+       "to": 252,
+       "value": 2,
+       "raw": "2"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "kind": "Bind",
+   "from": 254,
+   "to": 284,
+   "vis": null,
+   "pat": {
+    "tag": "ident",
+    "name": "area"
+   },
+   "value": {
+    "kind": "Binary",
+    "from": 261,
+    "to": 284,
+    "op": "*",
+    "lhs": {
+     "kind": "Call",
+     "from": 261,
+     "to": 271,
+     "callee": {
+      "kind": "Member",
+      "from": 261,
+      "to": 268,
+      "receiver": {
+       "kind": "Ident",
+       "from": 261,
+       "to": 265,
+       "name": "unit"
+      },
+      "field": "km"
+     },
+     "args": [
+      {
+       "from": 269,
+       "to": 270,
+       "label": null,
+       "value": {
+        "kind": "Number",
+        "from": 269,
+        "to": 270,
+        "value": 1,
+        "raw": "1"
+       }
+      }
+     ]
+    },
+    "rhs": {
+     "kind": "Call",
+     "from": 274,
+     "to": 284,
+     "callee": {
+      "kind": "Member",
+      "from": 274,
+      "to": 280,
+      "receiver": {
+       "kind": "Ident",
+       "from": 274,
+       "to": 278,
+       "name": "unit"
+      },
+      "field": "m"
+     },
+     "args": [
+      {
+       "from": 281,
+       "to": 283,
+       "label": null,
+       "value": {
+        "kind": "Number",
+        "from": 281,
+        "to": 283,
+        "value": 30,
+        "raw": "30"
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "kind": "Bind",
+   "from": 285,
+   "to": 313,
+   "vis": null,
+   "pat": {
+    "tag": "ident",
+    "name": "r"
+   },
+   "value": {
+    "kind": "Binary",
+    "from": 289,
+    "to": 313,
+    "op": "/",
+    "lhs": {
+     "kind": "Call",
+     "from": 289,
+     "to": 299,
+     "callee": {
+      "kind": "Member",
+      "from": 289,
+      "to": 296,
+      "receiver": {
+       "kind": "Ident",
+       "from": 289,
+       "to": 293,
+       "name": "unit"
+      },
+      "field": "km"
+     },
+     "args": [
+      {
+       "from": 297,
+       "to": 298,
+       "label": null,
+       "value": {
+        "kind": "Number",
+        "from": 297,
+        "to": 298,
+        "value": 2,
+        "raw": "2"
+       }
+      }
+     ]
+    },
+    "rhs": {
+     "kind": "Call",
+     "from": 302,
+     "to": 313,
+     "callee": {
+      "kind": "Member",
+      "from": 302,
+      "to": 308,
+      "receiver": {
+       "kind": "Ident",
+       "from": 302,
+       "to": 306,
+       "name": "unit"
+      },
+      "field": "m"
+     },
+     "args": [
+      {
+       "from": 309,
+       "to": 312,
+       "label": null,
+       "value": {
+        "kind": "Number",
+        "from": 309,
+        "to": 312,
+        "value": 500,
+        "raw": "500"
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "kind": "Bind",
+   "from": 314,
+   "to": 333,
+   "vis": null,
+   "pat": {
+    "tag": "ident",
+    "name": "conv"
+   },
+   "value": {
+    "kind": "Call",
+    "from": 321,
+    "to": 333,
+    "callee": {
+     "kind": "Ident",
+     "from": 321,
+     "to": 327,
+     "name": "toUnit"
+    },
+    "args": [
+     {
+      "from": 328,
+      "to": 329,
+      "label": null,
+      "value": {
+       "kind": "Ident",
+       "from": 328,
+       "to": 329,
+       "name": "d"
+      }
+     },
+     {
+      "from": 331,
+      "to": 332,
+      "label": null,
+      "value": {
+       "kind": "Ident",
+       "from": 331,
+       "to": 332,
+       "name": "m"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "kind": "Bind",
+   "from": 334,
+   "to": 353,
+   "vis": null,
+   "pat": {
+    "tag": "ident",
+    "name": "chain"
+   },
+   "value": {
+    "kind": "Call",
+    "from": 342,
+    "to": 353,
+    "callee": {
+     "kind": "Member",
+     "from": 342,
+     "to": 350,
+     "receiver": {
+      "kind": "Ident",
+      "from": 342,
+      "to": 343,
+      "name": "d"
+     },
+     "field": "toUnit"
+    },
+    "args": [
+     {
+      "from": 351,
+      "to": 352,
+      "label": null,
+      "value": {
+       "kind": "Ident",
+       "from": 351,
+       "to": 352,
+       "name": "m"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "kind": "Bind",
+   "from": 354,
+   "to": 371,
+   "vis": null,
+   "pat": {
+    "tag": "ident",
+    "name": "v"
+   },
+   "value": {
+    "kind": "Call",
+    "from": 358,
+    "to": 371,
+    "callee": {
+     "kind": "Member",
+     "from": 358,
+     "to": 368,
+     "receiver": {
+      "kind": "Ident",
+      "from": 358,
+      "to": 362,
+      "name": "meas"
+     },
+     "field": "value"
+    },
+    "args": [
+     {
+      "from": 369,
+      "to": 370,
+      "label": null,
+      "value": {
+       "kind": "Ident",
+       "from": 369,
+       "to": 370,
+       "name": "d"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "kind": "Bind",
+   "from": 372,
+   "to": 396,
+   "vis": null,
+   "pat": {
+    "tag": "ident",
+    "name": "vin"
+   },
+   "value": {
+    "kind": "Call",
+    "from": 378,
+    "to": 396,
+    "callee": {
+     "kind": "Member",
+     "from": 378,
+     "to": 390,
+     "receiver": {
+      "kind": "Ident",
+      "from": 378,
+      "to": 382,
+      "name": "meas"
+     },
+     "field": "valueIn"
+    },
+    "args": [
+     {
+      "from": 391,
+      "to": 392,
+      "label": null,
+      "value": {
+       "kind": "Ident",
+       "from": 391,
+       "to": 392,
+       "name": "d"
+      }
+     },
+     {
+      "from": 394,
+      "to": 395,
+      "label": null,
+      "value": {
+       "kind": "Ident",
+       "from": 394,
+       "to": 395,
+       "name": "m"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "kind": "Bind",
+   "from": 397,
+   "to": 431,
+   "vis": null,
+   "pat": {
+    "tag": "ident",
+    "name": "knob"
+   },
+   "value": {
+    "kind": "Input",
+    "from": 404,
+    "to": 431,
+    "def": {
+     "kind": "Number",
+     "from": 410,
+     "to": 411,
+     "value": 5,
+     "raw": "5"
+    },
+    "extras": [
+     {
+      "tag": "extra",
+      "value": {
+       "kind": "Number",
+       "from": 413,
+       "to": 414,
+       "value": 0,
+       "raw": "0"
+      },
+      "rangeTo": {
+       "kind": "Number",
+       "from": 416,
+       "to": 419,
+       "value": 100,
+       "raw": "100"
+      }
+     },
+     {
+      "tag": "meta",
+      "name": "unit",
+      "value": {
+       "kind": "String",
+       "from": 426,
+       "to": 430,
+       "value": "km"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "kind": "Bind",
+   "from": 432,
+   "to": 463,
+   "vis": null,
+   "pat": {
+    "tag": "ident",
+    "name": "speed"
+   },
+   "value": {
+    "kind": "Input",
+    "from": 440,
+    "to": 463,
+    "def": {
+     "kind": "Number",
+     "from": 446,
+     "to": 447,
+     "value": 1,
+     "raw": "1"
+    },
+    "extras": [
+     {
+      "tag": "meta",
+      "name": "unit",
+      "value": {
+       "kind": "String",
+       "from": 454,
+       "to": 462,
+       "value": "km·h⁻¹"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "kind": "Bind",
+   "from": 464,
+   "to": 486,
+   "vis": null,
+   "pat": {
+    "tag": "ident",
+    "name": "inches"
+   },
+   "value": {
+    "kind": "Call",
+    "from": 473,
+    "to": 486,
+    "callee": {
+     "kind": "Member",
+     "from": 473,
+     "to": 482,
+     "receiver": {
+      "kind": "Ident",
+      "from": 473,
+      "to": 477,
+      "name": "unit"
+     },
+     "field": "inch"
+    },
+    "args": [
+     {
+      "from": 483,
+      "to": 485,
+      "label": null,
+      "value": {
+       "kind": "Number",
+       "from": 483,
+       "to": 485,
+       "value": 12,
+       "raw": "12"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "kind": "Bind",
+   "from": 487,
+   "to": 508,
+   "vis": null,
+   "pat": {
+    "tag": "ident",
+    "name": "warm"
+   },
+   "value": {
+    "kind": "Call",
+    "from": 494,
+    "to": 508,
+    "callee": {
+     "kind": "Member",
+     "from": 494,
+     "to": 504,
+     "receiver": {
+      "kind": "Ident",
+      "from": 494,
+      "to": 498,
+      "name": "unit"
+     },
+     "field": "tempC"
+    },
+    "args": [
+     {
+      "from": 505,
+      "to": 507,
+      "label": null,
+      "value": {
+       "kind": "Number",
+       "from": 505,
+       "to": 507,
+       "value": 20,
+       "raw": "20"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "kind": "Bind",
+   "from": 509,
+   "to": 532,
+   "vis": null,
+   "pat": {
+    "tag": "ident",
+    "name": "dw"
+   },
+   "value": {
+    "kind": "Call",
+    "from": 514,
+    "to": 532,
+    "callee": {
+     "kind": "Member",
+     "from": 514,
+     "to": 529,
+     "receiver": {
+      "kind": "Ident",
+      "from": 514,
+      "to": 518,
+      "name": "unit"
+     },
+     "field": "tempCDelta"
+    },
+    "args": [
+     {
+      "from": 530,
+      "to": 531,
+      "label": null,
+      "value": {
+       "kind": "Number",
+       "from": 530,
+       "to": 531,
+       "value": 5,
+       "raw": "5"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "kind": "Bind",
+   "from": 533,
+   "to": 555,
+   "vis": null,
+   "pat": {
+    "tag": "ident",
+    "name": "kelv"
+   },
+   "value": {
+    "kind": "Call",
+    "from": 540,
+    "to": 555,
+    "callee": {
+     "kind": "Member",
+     "from": 540,
+     "to": 550,
+     "receiver": {
+      "kind": "Ident",
+      "from": 540,
+      "to": 544,
+      "name": "unit"
+     },
+     "field": "tempK"
+    },
+    "args": [
+     {
+      "from": 551,
+      "to": 554,
+      "label": null,
+      "value": {
+       "kind": "Number",
+       "from": 551,
+       "to": 554,
+       "value": 300,
+       "raw": "300"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "kind": "Bind",
+   "from": 556,
+   "to": 599,
+   "vis": null,
+   "pat": {
+    "tag": "ident",
+    "name": "mid"
+   },
+   "value": {
+    "kind": "Binary",
+    "from": 562,
+    "to": 599,
+    "op": "/",
+    "lhs": {
+     "kind": "Paren",
+     "from": 562,
+     "to": 595,
+     "items": [
+      {
+       "from": 563,
+       "to": 594,
+       "value": {
+        "kind": "Binary",
+        "from": 563,
+        "to": 594,
+        "op": "+",
+        "lhs": {
+         "kind": "Call",
+         "from": 563,
+         "to": 577,
+         "callee": {
+          "kind": "Member",
+          "from": 563,
+          "to": 573,
+          "receiver": {
+           "kind": "Ident",
+           "from": 563,
+           "to": 567,
+           "name": "unit"
+          },
+          "field": "tempC"
+         },
+         "args": [
+          {
+           "from": 574,
+           "to": 576,
+           "label": null,
+           "value": {
+            "kind": "Number",
+            "from": 574,
+            "to": 576,
+            "value": 20,
+            "raw": "20"
+           }
+          }
+         ]
+        },
+        "rhs": {
+         "kind": "Call",
+         "from": 580,
+         "to": 594,
+         "callee": {
+          "kind": "Member",
+          "from": 580,
+          "to": 590,
+          "receiver": {
+           "kind": "Ident",
+           "from": 580,
+           "to": 584,
+           "name": "unit"
+          },
+          "field": "tempC"
+         },
+         "args": [
+          {
+           "from": 591,
+           "to": 593,
+           "label": null,
+           "value": {
+            "kind": "Number",
+            "from": 591,
+            "to": 593,
+            "value": 30,
+            "raw": "30"
+           }
+          }
+         ]
+        }
+       },
+       "rangeTo": null
+      }
+     ]
+    },
+    "rhs": {
+     "kind": "Number",
+     "from": 598,
+     "to": 599,
+     "value": 2,
+     "raw": "2"
+    }
+   }
+  },
+  {
+   "kind": "Bind",
+   "from": 600,
+   "to": 620,
+   "vis": null,
+   "pat": {
+    "tag": "ident",
+    "name": "anomaly"
+   },
+   "value": {
+    "kind": "Binary",
+    "from": 610,
+    "to": 620,
+    "op": "-",
+    "lhs": {
+     "kind": "Ident",
+     "from": 610,
+     "to": 614,
+     "name": "warm"
+    },
+    "rhs": {
+     "kind": "Ident",
+     "from": 617,
+     "to": 620,
+     "name": "mid"
+    }
+   }
+  },
+  {
+   "kind": "Bind",
+   "from": 621,
+   "to": 643,
+   "vis": null,
+   "pat": {
+    "tag": "ident",
+    "name": "cooled"
+   },
+   "value": {
+    "kind": "Call",
+    "from": 630,
+    "to": 643,
+    "callee": {
+     "kind": "Ident",
+     "from": 630,
+     "to": 636,
+     "name": "toUnit"
+    },
+    "args": [
+     {
+      "from": 637,
+      "to": 639,
+      "label": null,
+      "value": {
+       "kind": "Ident",
+       "from": 637,
+       "to": 639,
+       "name": "dw"
+      }
+     },
+     {
+      "from": 641,
+      "to": 642,
+      "label": null,
+      "value": {
+       "kind": "Ident",
+       "from": 641,
+       "to": 642,
+       "name": "F"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "kind": "Bind",
+   "from": 644,
+   "to": 673,
+   "vis": null,
+   "pat": {
+    "tag": "ident",
+    "name": "exitc"
+   },
+   "value": {
+    "kind": "Call",
+    "from": 652,
+    "to": 673,
+    "callee": {
+     "kind": "Member",
+     "from": 652,
+     "to": 664,
+     "receiver": {
+      "kind": "Ident",
+      "from": 652,
+      "to": 656,
+      "name": "meas"
+     },
+     "field": "valueIn"
+    },
+    "args": [
+     {
+      "from": 665,
+      "to": 669,
+      "label": null,
+      "value": {
+       "kind": "Ident",
+       "from": 665,
+       "to": 669,
+       "name": "warm"
+      }
+     },
+     {
+      "from": 671,
+      "to": 672,
+      "label": null,
+      "value": {
+       "kind": "Ident",
+       "from": 671,
+       "to": 672,
+       "name": "F"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "kind": "Bind",
+   "from": 674,
+   "to": 695,
+   "vis": null,
+   "pat": {
+    "tag": "ident",
+    "name": "sm"
+   },
+   "value": {
+    "kind": "Call",
+    "from": 679,
+    "to": 695,
+    "callee": {
+     "kind": "Ident",
+     "from": 679,
+     "to": 682,
+     "name": "sma"
+    },
+    "args": [
+     {
+      "from": 683,
+      "to": 691,
+      "label": null,
+      "value": {
+       "kind": "Binary",
+       "from": 683,
+       "to": 691,
+       "op": "+",
+       "lhs": {
+        "kind": "Ident",
+        "from": 683,
+        "to": 687,
+        "name": "warm"
+       },
+       "rhs": {
+        "kind": "Number",
+        "from": 690,
+        "to": 691,
+        "value": 0,
+        "raw": "0"
+       }
+      }
+     },
+     {
+      "from": 693,
+      "to": 694,
+      "label": null,
+      "value": {
+       "kind": "Number",
+       "from": 693,
+       "to": 694,
+       "value": 5,
+       "raw": "5"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "kind": "Bind",
+   "from": 696,
+   "to": 727,
+   "vis": null,
+   "pat": {
+    "tag": "ident",
+    "name": "dist"
+   },
+   "value": {
+    "kind": "Binary",
+    "from": 703,
+    "to": 727,
+    "op": "*",
+    "lhs": {
+     "kind": "Ident",
+     "from": 703,
+     "to": 708,
+     "name": "speed"
+    },
+    "rhs": {
+     "kind": "Paren",
+     "from": 711,
+     "to": 727,
+     "items": [
+      {
+       "from": 712,
+       "to": 726,
+       "value": {
+        "kind": "Binary",
+        "from": 712,
+        "to": 726,
+        "op": "-",
+        "lhs": {
+         "kind": "Ident",
+         "from": 712,
+         "to": 716,
+         "name": "time"
+        },
+        "rhs": {
+         "kind": "Index",
+         "from": 719,
+         "to": 726,
+         "receiver": {
+          "kind": "Ident",
+          "from": 719,
+          "to": 723,
+          "name": "time"
+         },
+         "index": {
+          "kind": "Number",
+          "from": 724,
+          "to": 725,
+          "value": 1,
+          "raw": "1"
+         }
+        }
+       },
+       "rangeTo": null
+      }
+     ]
+    }
+   }
+  },
+  {
+   "kind": "Bind",
+   "from": 728,
+   "to": 770,
+   "vis": null,
+   "pat": {
+    "tag": "ident",
+    "name": "eta"
+   },
+   "value": {
+    "kind": "Binary",
+    "from": 734,
+    "to": 770,
+    "op": "/",
+    "lhs": {
+     "kind": "Call",
+     "from": 734,
+     "to": 745,
+     "callee": {
+      "kind": "Member",
+      "from": 734,
+      "to": 740,
+      "receiver": {
+       "kind": "Ident",
+       "from": 734,
+       "to": 738,
+       "name": "unit"
+      },
+      "field": "m"
+     },
+     "args": [
+      {
+       "from": 741,
+       "to": 744,
+       "label": null,
+       "value": {
+        "kind": "Number",
+        "from": 741,
+        "to": 744,
+        "value": 600,
+        "raw": "600"
+       }
+      }
+     ]
+    },
+    "rhs": {
+     "kind": "Input",
+     "from": 748,
+     "to": 770,
+     "def": {
+      "kind": "Number",
+      "from": 754,
+      "to": 755,
+      "value": 2,
+      "raw": "2"
+     },
+     "extras": [
+      {
+       "tag": "meta",
+       "name": "unit",
+       "value": {
+        "kind": "String",
+        "from": 762,
+        "to": 769,
+        "value": "m·s⁻¹"
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "kind": "Bind",
+   "from": 771,
+   "to": 791,
+   "vis": null,
+   "pat": {
+    "tag": "ident",
+    "name": "lbl"
+   },
+   "value": {
+    "kind": "Call",
+    "from": 777,
+    "to": 791,
+    "callee": {
+     "kind": "Member",
+     "from": 777,
+     "to": 785,
+     "receiver": {
+      "kind": "Ident",
+      "from": 777,
+      "to": 780,
+      "name": "fmt"
+     },
+     "field": "meas"
+    },
+    "args": [
+     {
+      "from": 786,
+      "to": 790,
+      "label": null,
+      "value": {
+       "kind": "Ident",
+       "from": 786,
+       "to": 790,
+       "name": "warm"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "kind": "Plot",
+   "from": 792,
+   "to": 798,
+   "exprs": [
+    {
+     "kind": "Ident",
+     "from": 797,
+     "to": 798,
+     "name": "r"
+    }
+   ],
+   "alias": null,
+   "style": null
+  },
+  {
+   "kind": "Plot",
+   "from": 799,
+   "to": 820,
+   "exprs": [
+    {
+     "kind": "Call",
+     "from": 804,
+     "to": 820,
+     "callee": {
+      "kind": "Member",
+      "from": 804,
+      "to": 814,
+      "receiver": {
+       "kind": "Ident",
+       "from": 804,
+       "to": 808,
+       "name": "meas"
+      },
+      "field": "value"
+     },
+     "args": [
+      {
+       "from": 815,
+       "to": 819,
+       "label": null,
+       "value": {
+        "kind": "Ident",
+        "from": 815,
+        "to": 819,
+        "name": "conv"
+       }
+      }
+     ]
+    }
+   ],
+   "alias": null,
+   "style": null
+  },
+  {
+   "kind": "Plot",
+   "from": 821,
+   "to": 843,
+   "exprs": [
+    {
+     "kind": "Call",
+     "from": 826,
+     "to": 843,
+     "callee": {
+      "kind": "Member",
+      "from": 826,
+      "to": 836,
+      "receiver": {
+       "kind": "Ident",
+       "from": 826,
+       "to": 830,
+       "name": "meas"
+      },
+      "field": "value"
+     },
+     "args": [
+      {
+       "from": 837,
+       "to": 842,
+       "label": null,
+       "value": {
+        "kind": "Ident",
+        "from": 837,
+        "to": 842,
+        "name": "chain"
+       }
+      }
+     ]
+    }
+   ],
+   "alias": null,
+   "style": null
+  },
+  {
+   "kind": "Plot",
+   "from": 844,
+   "to": 850,
+   "exprs": [
+    {
+     "kind": "Ident",
+     "from": 849,
+     "to": 850,
+     "name": "v"
+    }
+   ],
+   "alias": null,
+   "style": null
+  },
+  {
+   "kind": "Plot",
+   "from": 851,
+   "to": 859,
+   "exprs": [
+    {
+     "kind": "Ident",
+     "from": 856,
+     "to": 859,
+     "name": "vin"
+    }
+   ],
+   "alias": null,
+   "style": null
+  },
+  {
+   "kind": "Plot",
+   "from": 860,
+   "to": 881,
+   "exprs": [
+    {
+     "kind": "Call",
+     "from": 865,
+     "to": 881,
+     "callee": {
+      "kind": "Member",
+      "from": 865,
+      "to": 875,
+      "receiver": {
+       "kind": "Ident",
+       "from": 865,
+       "to": 869,
+       "name": "meas"
+      },
+      "field": "value"
+     },
+     "args": [
+      {
+       "from": 876,
+       "to": 880,
+       "label": null,
+       "value": {
+        "kind": "Ident",
+        "from": 876,
+        "to": 880,
+        "name": "knob"
+       }
+      }
+     ]
+    }
+   ],
+   "alias": null,
+   "style": null
+  },
+  {
+   "kind": "Plot",
+   "from": 882,
+   "to": 903,
+   "exprs": [
+    {
+     "kind": "Call",
+     "from": 887,
+     "to": 903,
+     "callee": {
+      "kind": "Member",
+      "from": 887,
+      "to": 897,
+      "receiver": {
+       "kind": "Ident",
+       "from": 887,
+       "to": 891,
+       "name": "meas"
+      },
+      "field": "value"
+     },
+     "args": [
+      {
+       "from": 898,
+       "to": 902,
+       "label": null,
+       "value": {
+        "kind": "Ident",
+        "from": 898,
+        "to": 902,
+        "name": "dist"
+       }
+      }
+     ]
+    }
+   ],
+   "alias": null,
+   "style": null
+  },
+  {
+   "kind": "Plot",
+   "from": 904,
+   "to": 914,
+   "exprs": [
+    {
+     "kind": "Ident",
+     "from": 909,
+     "to": 914,
+     "name": "exitc"
+    }
+   ],
+   "alias": null,
+   "style": null
+  },
+  {
+   "kind": "Plot",
+   "from": 915,
+   "to": 939,
+   "exprs": [
+    {
+     "kind": "Call",
+     "from": 920,
+     "to": 939,
+     "callee": {
+      "kind": "Member",
+      "from": 920,
+      "to": 930,
+      "receiver": {
+       "kind": "Ident",
+       "from": 920,
+       "to": 924,
+       "name": "meas"
+      },
+      "field": "value"
+     },
+     "args": [
+      {
+       "from": 931,
+       "to": 938,
+       "label": null,
+       "value": {
+        "kind": "Ident",
+        "from": 931,
+        "to": 938,
+        "name": "anomaly"
+       }
+      }
+     ]
+    }
+   ],
+   "alias": null,
+   "style": null
+  },
+  {
+   "kind": "Plot",
+   "from": 940,
+   "to": 963,
+   "exprs": [
+    {
+     "kind": "Call",
+     "from": 945,
+     "to": 963,
+     "callee": {
+      "kind": "Member",
+      "from": 945,
+      "to": 955,
+      "receiver": {
+       "kind": "Ident",
+       "from": 945,
+       "to": 949,
+       "name": "meas"
+      },
+      "field": "value"
+     },
+     "args": [
+      {
+       "from": 956,
+       "to": 962,
+       "label": null,
+       "value": {
+        "kind": "Ident",
+        "from": 956,
+        "to": 962,
+        "name": "cooled"
+       }
+      }
+     ]
+    }
+   ],
+   "alias": null,
+   "style": null
+  },
+  {
+   "kind": "Plot",
+   "from": 964,
+   "to": 988,
+   "exprs": [
+    {
+     "kind": "Call",
+     "from": 969,
+     "to": 988,
+     "callee": {
+      "kind": "Member",
+      "from": 969,
+      "to": 981,
+      "receiver": {
+       "kind": "Ident",
+       "from": 969,
+       "to": 973,
+       "name": "meas"
+      },
+      "field": "valueIn"
+     },
+     "args": [
+      {
+       "from": 982,
+       "to": 984,
+       "label": null,
+       "value": {
+        "kind": "Ident",
+        "from": 982,
+        "to": 984,
+        "name": "sm"
+       }
+      },
+      {
+       "from": 986,
+       "to": 987,
+       "label": null,
+       "value": {
+        "kind": "Ident",
+        "from": 986,
+        "to": 987,
+        "name": "C"
+       }
+      }
+     ]
+    }
+   ],
+   "alias": null,
+   "style": null
+  },
+  {
+   "kind": "Plot",
+   "from": 989,
+   "to": 1003,
+   "exprs": [
+    {
+     "kind": "Binary",
+     "from": 994,
+     "to": 1003,
+     "op": "/",
+     "lhs": {
+      "kind": "Ident",
+      "from": 994,
+      "to": 997,
+      "name": "eta"
+     },
+     "rhs": {
+      "kind": "Ident",
+      "from": 1000,
+      "to": 1003,
+      "name": "eta"
+     }
+    }
+   ],
+   "alias": null,
+   "style": null
+  }
+ ]
+}

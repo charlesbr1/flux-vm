@@ -1,0 +1,91 @@
+<svg viewBox="0 0 960 420" xmlns="http://www.w3.org/2000/svg" role="img">
+  <title>The seven design pillars of Flux</title>
+  <desc>Seven pillars carry the guarantees a Flux program ships with: totality, causality, byte-level determinism, dimensional kinds, the one-way plane firewall, capability security, and optimizability by construction. Each pillar is a design decision; together they support the properties a program can rely on: bounded cost, immutable history, identical results on every engine, inferred presentation, contained effects, and a verified optimizer.</desc>
+  <style>
+    .t  { fill:#7f8b96; font:600 13px ui-sans-serif,system-ui,sans-serif; }
+    .t2 { fill:#7f8b96; opacity:.8; font:400 11.5px ui-sans-serif,system-ui,sans-serif; }
+    .tc { fill:#7f8b96; font:500 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .tt { fill:#7f8b96; font:700 15px ui-sans-serif,system-ui,sans-serif; }
+    .ta { fill:#17a583; font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .box  { fill:rgba(127,139,150,.07); stroke:#7f8b96; stroke-opacity:.55; stroke-width:1.5; }
+    .boxa { fill:rgba(34,211,163,.08); stroke:#22d3a3; stroke-opacity:.8; stroke-width:1.5; }
+    .beam { fill:rgba(34,211,163,.06); stroke:#22d3a3; stroke-opacity:.55; stroke-width:1.5; }
+  </style>
+
+  <text class="tt" x="40" y="30">Seven pillars — and what they hold up</text>
+
+  <!-- entablature -->
+  <rect class="beam" x="40" y="56" width="880" height="52" rx="10"/>
+  <text class="ta" x="480" y="80" text-anchor="middle">✓ bounded cost   ✓ immutable history   ✓ identical bytes on every engine</text>
+  <text class="ta" x="480" y="99" text-anchor="middle">✓ inferred presentation   ✓ contained effects   ✓ an optimizer you need not trust</text>
+
+  <!-- pillars -->
+  <rect class="box" x="40" y="128" width="118" height="180" rx="8"/>
+  <text class="t" x="99" y="156" text-anchor="middle">total</text>
+  <text class="t2" x="99" y="184" text-anchor="middle">bounded</text>
+  <text class="t2" x="99" y="202" text-anchor="middle">windows,</text>
+  <text class="t2" x="99" y="220" text-anchor="middle">bounded</text>
+  <text class="t2" x="99" y="238" text-anchor="middle">loops</text>
+  <text class="t2" x="99" y="266" text-anchor="middle">cost known</text>
+  <text class="t2" x="99" y="284" text-anchor="middle">at compile</text>
+
+  <rect class="box" x="167" y="128" width="118" height="180" rx="8"/>
+  <text class="t" x="226" y="156" text-anchor="middle">causal</text>
+  <text class="t2" x="226" y="184" text-anchor="middle">delays are</text>
+  <text class="t2" x="226" y="202" text-anchor="middle">past-only;</text>
+  <text class="t2" x="226" y="220" text-anchor="middle">feedback</text>
+  <text class="t2" x="226" y="238" text-anchor="middle">crosses a</text>
+  <text class="t2" x="226" y="256" text-anchor="middle">unit delay</text>
+  <text class="t2" x="226" y="284" text-anchor="middle">no repaint</text>
+
+  <rect class="box" x="294" y="128" width="118" height="180" rx="8"/>
+  <text class="t" x="353" y="156" text-anchor="middle">deterministic</text>
+  <text class="t2" x="353" y="184" text-anchor="middle">scalar f64,</text>
+  <text class="t2" x="353" y="202" text-anchor="middle">pinned math,</text>
+  <text class="t2" x="353" y="220" text-anchor="middle">fixed</text>
+  <text class="t2" x="353" y="238" text-anchor="middle">reduction</text>
+  <text class="t2" x="353" y="256" text-anchor="middle">order</text>
+  <text class="t2" x="353" y="284" text-anchor="middle">byte-identical</text>
+
+  <rect class="boxa" x="421" y="128" width="118" height="180" rx="8"/>
+  <text class="t" x="480" y="156" text-anchor="middle">dimensional</text>
+  <text class="t2" x="480" y="184" text-anchor="middle">data has</text>
+  <text class="t2" x="480" y="202" text-anchor="middle">physics;</text>
+  <text class="t2" x="480" y="220" text-anchor="middle">kinds carry</text>
+  <text class="t2" x="480" y="238" text-anchor="middle">it and the</text>
+  <text class="t2" x="480" y="256" text-anchor="middle">compiler</text>
+  <text class="t2" x="480" y="284" text-anchor="middle">checks it</text>
+
+  <rect class="box" x="548" y="128" width="118" height="180" rx="8"/>
+  <text class="t" x="607" y="156" text-anchor="middle">fire-walled</text>
+  <text class="t2" x="607" y="184" text-anchor="middle">presentation</text>
+  <text class="t2" x="607" y="202" text-anchor="middle">reads</text>
+  <text class="t2" x="607" y="220" text-anchor="middle">analysis —</text>
+  <text class="t2" x="607" y="238" text-anchor="middle">never the</text>
+  <text class="t2" x="607" y="256" text-anchor="middle">reverse</text>
+  <text class="t2" x="607" y="284" text-anchor="middle">one-way</text>
+
+  <rect class="box" x="675" y="128" width="118" height="180" rx="8"/>
+  <text class="t" x="734" y="156" text-anchor="middle">capability</text>
+  <text class="t2" x="734" y="184" text-anchor="middle">no ambient</text>
+  <text class="t2" x="734" y="202" text-anchor="middle">authority;</text>
+  <text class="t2" x="734" y="220" text-anchor="middle">effects are</text>
+  <text class="t2" x="734" y="238" text-anchor="middle">inert data</text>
+  <text class="t2" x="734" y="256" text-anchor="middle">the host runs</text>
+  <text class="t2" x="734" y="284" text-anchor="middle">default-deny</text>
+
+  <rect class="box" x="802" y="128" width="118" height="180" rx="8"/>
+  <text class="t" x="861" y="156" text-anchor="middle">optimizable</text>
+  <text class="t2" x="861" y="184" text-anchor="middle">a pure typed</text>
+  <text class="t2" x="861" y="202" text-anchor="middle">graph makes</text>
+  <text class="t2" x="861" y="220" text-anchor="middle">sharing and</text>
+  <text class="t2" x="861" y="238" text-anchor="middle">pruning safe</text>
+  <text class="t2" x="861" y="266" text-anchor="middle">verified per</text>
+  <text class="t2" x="861" y="284" text-anchor="middle">compilation</text>
+
+  <!-- base -->
+  <rect class="beam" x="40" y="322" width="880" height="34" rx="8"/>
+  <text class="t2" x="480" y="344" text-anchor="middle">each pillar leans on the others: determinism needs totality, the firewall protects causality, the optimizer needs purity</text>
+
+  <text class="t2" x="40" y="392">No pillar is a runtime check. Every one of them is a property of the language, decided before a single bar is evaluated.</text>
+</svg>

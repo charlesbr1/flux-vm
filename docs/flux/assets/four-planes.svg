@@ -1,0 +1,80 @@
+<svg viewBox="0 0 960 560" xmlns="http://www.w3.org/2000/svg" role="img">
+  <title>The four planes of Flux and the one-way firewall</title>
+  <desc>ANALYSIS computes values on the bar clock. CANVAS and TRANSITION present them on the frame clock and may read analysis values across a one-way firewall. The APP plane runs on an event clock, reads series through typed subscriptions, and can never write into ANALYSIS. Arrows from presentation back into analysis are forbidden and raise ErrFirewall.</desc>
+  <defs>
+    <marker id="aw-four-planes" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7f8b96" fill-opacity=".7"/>
+    </marker>
+    <marker id="awa-four-planes" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#22d3a3" fill-opacity=".9"/>
+    </marker>
+    <marker id="aww-four-planes" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#d96b76" fill-opacity=".9"/>
+    </marker>
+  </defs>
+  <style>
+    .t  { fill:#7f8b96; font:600 13px ui-sans-serif,system-ui,sans-serif; }
+    .t2 { fill:#7f8b96; opacity:.8; font:400 11.5px ui-sans-serif,system-ui,sans-serif; }
+    .tc { fill:#7f8b96; font:500 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .tt { fill:#7f8b96; font:700 15px ui-sans-serif,system-ui,sans-serif; }
+    .ta { fill:#17a583; font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .tw { fill:#c25b66; font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .box  { fill:rgba(127,139,150,.07); stroke:#7f8b96; stroke-opacity:.55; stroke-width:1.5; }
+    .boxa { fill:rgba(34,211,163,.08); stroke:#22d3a3; stroke-opacity:.8; stroke-width:1.5; }
+    .boxw { fill:rgba(217,107,118,.07); stroke:#d96b76; stroke-opacity:.7; stroke-width:1.5; }
+    .edge  { stroke:#7f8b96; stroke-opacity:.6; stroke-width:1.5; fill:none; }
+    .edgea { stroke:#22d3a3; stroke-opacity:.85; stroke-width:1.8; fill:none; }
+    .edgew { stroke:#d96b76; stroke-opacity:.8; stroke-width:1.6; fill:none; stroke-dasharray:6 4; }
+    .wall  { stroke:#22d3a3; stroke-opacity:.5; stroke-width:2; stroke-dasharray:2 6; fill:none; }
+  </style>
+
+  <text class="tt" x="40" y="36">The four planes — one language, one one-way firewall</text>
+
+  <!-- firewall -->
+  <line class="wall" x1="480" y1="64" x2="480" y2="380"/>
+  <text class="ta" x="492" y="76">one-way firewall</text>
+
+  <!-- ANALYSIS -->
+  <rect class="boxa" x="40" y="88" width="380" height="200" rx="10"/>
+  <text class="tt" x="64" y="120">ANALYSIS</text>
+  <text class="t2" x="64" y="142">clock: the bar — advances only on closed data</text>
+  <text class="tc" x="64" y="168">total · causal · deterministic · bounded</text>
+  <text class="tc" x="64" y="188">no-repaint: a produced value never changes</text>
+  <text class="ta" x="64" y="222">ema(close, 20)            : price</text>
+  <text class="ta" x="64" y="242">rsi(close, 14)            : osc(0,100)</text>
+  <text class="ta" x="64" y="262">close cross_up ema(close,50) : signal</text>
+
+  <!-- CANVAS -->
+  <rect class="box" x="540" y="88" width="380" height="120" rx="10"/>
+  <text class="tt" x="564" y="120">CANVAS</text>
+  <text class="t2" x="564" y="142">clock: the frame — screen, wall-time, randomness allowed</text>
+  <text class="tc" x="564" y="168">dot { at:(bar.i, close), glow:16, trail:24 }</text>
+  <text class="tc" x="564" y="188">on click -&gt; burst(40) ring { life: 2s }</text>
+
+  <!-- TRANSITION -->
+  <rect class="box" x="540" y="240" width="380" height="104" rx="10"/>
+  <text class="tt" x="564" y="272">TRANSITION</text>
+  <text class="t2" x="564" y="294">interpolates the render between two computed states</text>
+  <text class="tc" x="564" y="320">on switch(asset) -&gt; morph chart over .5s</text>
+
+  <!-- APP -->
+  <rect class="box" x="40" y="416" width="880" height="108" rx="10"/>
+  <text class="tt" x="64" y="448">APP</text>
+  <text class="t2" x="64" y="470">clock: events — The Elm Architecture: Model · update · view · Sub / Cmd</text>
+  <text class="tc" x="64" y="496">capabilities, default-deny:  net:fetch · storage:own · chart:read · notify:send</text>
+  <text class="t2" x="560" y="448">reads series through typed subscriptions;</text>
+  <text class="t2" x="560" y="466">commands are inert data executed by the host;</text>
+  <text class="t2" x="560" y="484">can never write into the ANALYSIS plane.</text>
+
+  <!-- forward edges (legal) -->
+  <path class="edgea" d="M420,148 L536,148" marker-end="url(#awa-four-planes)"/>
+  <text class="t2" x="428" y="140">values (read-only)</text>
+  <path class="edgea" d="M420,268 C470,268 490,292 536,292" marker-end="url(#awa-four-planes)"/>
+  <text class="t2" x="426" y="316">state A → state B</text>
+  <path class="edgea" d="M230,288 L230,412" marker-end="url(#awa-four-planes)"/>
+  <text class="t2" x="242" y="356">Sub OnSeries → typed msg</text>
+
+  <!-- forbidden edge -->
+  <path class="edgew" d="M540,96 C500,80 470,80 428,92" marker-end="url(#aww-four-planes)"/>
+  <text class="tw" x="452" y="60">✗ presentation → analysis  [ErrFirewall]</text>
+</svg>

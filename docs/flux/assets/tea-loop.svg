@@ -1,0 +1,105 @@
+<svg viewBox="0 0 960 470" xmlns="http://www.w3.org/2000/svg" role="img">
+  <title>The application loop: model, update, view, subscriptions and commands</title>
+  <desc>Everything ambient — time, input, randomness, network, analysis values — enters the application as a journaled message. The pure update reduces the model and returns a list of inert command descriptors. The host executes those commands under default-deny capabilities and returns their results as further messages. The pure view produces a tree of vetted primitives that the host diffs, sanitizes and paints. The journal of messages is the single source of truth, so the whole loop can be replayed bit for bit.</desc>
+  <defs>
+    <marker id="aw-tea-loop" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7f8b96" fill-opacity=".7"/>
+    </marker>
+    <marker id="awa-tea-loop" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#22d3a3" fill-opacity=".9"/>
+    </marker>
+  </defs>
+  <style>
+    .t  { fill:#7f8b96; font:600 13px ui-sans-serif,system-ui,sans-serif; }
+    .t2 { fill:#7f8b96; opacity:.8; font:400 11.5px ui-sans-serif,system-ui,sans-serif; }
+    .tc { fill:#7f8b96; font:500 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .tt { fill:#7f8b96; font:700 15px ui-sans-serif,system-ui,sans-serif; }
+    .ta { fill:#17a583; font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .box  { fill:rgba(127,139,150,.07); stroke:#7f8b96; stroke-opacity:.55; stroke-width:1.5; }
+    .boxa { fill:rgba(34,211,163,.08); stroke:#22d3a3; stroke-opacity:.8; stroke-width:1.5; }
+    .edge  { stroke:#7f8b96; stroke-opacity:.6; stroke-width:1.5; fill:none; }
+    .edgea { stroke:#22d3a3; stroke-opacity:.85; stroke-width:1.8; fill:none; }
+    /* A message travels the loop: a short bright bead rides each connector in the flow
+       direction. pathLength=100 normalises every edge, so one bead sweeps each in step. */
+    .pulse { fill:none; stroke:#22d3a3; stroke-width:3.5; stroke-linecap:round;
+             stroke-dasharray:13 87; stroke-dashoffset:100;
+             animation:flow 2.6s linear infinite; }
+    @keyframes flow { to { stroke-dashoffset:0; } }
+    @media (prefers-reduced-motion: reduce) { .pulse { display:none; } }
+  </style>
+
+  <text class="tt" x="40" y="30">The application loop — pure inside, mediated outside</text>
+
+  <!-- ambient in -->
+  <rect class="box" x="40" y="66" width="200" height="128" rx="10"/>
+  <text class="t" x="56" y="90">ambient world</text>
+  <text class="t2" x="56" y="112">time · input · randomness</text>
+  <text class="t2" x="56" y="130">network · analysis values</text>
+  <text class="t2" x="56" y="148">wallet · other users</text>
+  <text class="t2" x="56" y="176">— none of it is readable</text>
+
+  <!-- subs -->
+  <rect class="boxa" x="290" y="86" width="150" height="44" rx="10"/>
+  <text class="ta" x="365" y="113" text-anchor="middle">subs(m)</text>
+  <path class="edge" d="M240,120 H286" marker-end="url(#aw-tea-loop)"/>
+  <text class="t2" x="252" y="80">declared</text>
+
+  <!-- journal -->
+  <rect class="boxa" x="290" y="160" width="150" height="44" rx="10"/>
+  <text class="ta" x="365" y="187" text-anchor="middle">[msg] journal</text>
+  <path class="edgea" d="M365,130 V156" marker-end="url(#awa-tea-loop)"/>
+  <text class="t2" x="200" y="228">the single source of truth</text>
+  <text class="t2" x="200" y="246">— replay re-folds it exactly</text>
+
+  <!-- update -->
+  <rect class="boxa" x="500" y="140" width="180" height="84" rx="10"/>
+  <text class="ta" x="590" y="172" text-anchor="middle">update(m, msg)</text>
+  <text class="t2" x="590" y="194" text-anchor="middle">pure · total</text>
+  <text class="t2" x="590" y="212" text-anchor="middle">deterministic</text>
+  <path class="edgea" d="M440,182 H496" marker-end="url(#awa-tea-loop)"/>
+
+  <!-- model -->
+  <rect class="boxa" x="500" y="60" width="180" height="52" rx="10"/>
+  <text class="ta" x="590" y="84" text-anchor="middle">Model</text>
+  <text class="t2" x="590" y="102" text-anchor="middle">bounded kinds only</text>
+  <path class="edgea" d="M560,140 V116" marker-end="url(#awa-tea-loop)"/>
+  <path class="edgea" d="M620,116 V136" marker-end="url(#awa-tea-loop)"/>
+
+  <!-- view -->
+  <rect class="boxa" x="740" y="60" width="180" height="84" rx="10"/>
+  <text class="ta" x="830" y="90" text-anchor="middle">view(m) → UiTree</text>
+  <text class="t2" x="830" y="112" text-anchor="middle">vetted primitives —</text>
+  <text class="t2" x="830" y="130" text-anchor="middle">a click IS a message</text>
+  <path class="edgea" d="M680,88 H736" marker-end="url(#awa-tea-loop)"/>
+
+  <!-- cmds -->
+  <rect class="box" x="740" y="176" width="180" height="84" rx="10"/>
+  <text class="t" x="830" y="204" text-anchor="middle">[Cmd] — inert data</text>
+  <text class="t2" x="830" y="226" text-anchor="middle">a name, a key, a score</text>
+  <text class="t2" x="830" y="244" text-anchor="middle">never a socket or a token</text>
+  <path class="edge" d="M680,200 H736" marker-end="url(#aw-tea-loop)"/>
+
+  <!-- host -->
+  <rect class="box" x="290" y="300" width="630" height="86" rx="10"/>
+  <text class="t" x="310" y="326">HOST — the only holder of every resource</text>
+  <text class="t2" x="310" y="348">executes a command only if the capability was granted (default-deny) · sanitizes and paints the view</text>
+  <text class="t2" x="310" y="368">returns each result as a further journaled message, through the constructor the command carried</text>
+  <path class="edge" d="M830,260 V296" marker-end="url(#aw-tea-loop)"/>
+  <path class="edge" d="M830,144 V172"/>
+  <path class="edgea" d="M300,346 H262 V182 H286" marker-end="url(#awa-tea-loop)"/>
+
+  <!-- the message, travelling the loop (frozen under prefers-reduced-motion) -->
+  <g class="pulses" aria-hidden="true">
+    <path class="pulse" pathLength="100" d="M240,120 H286"              style="animation-delay:0s"/>
+    <path class="pulse" pathLength="100" d="M365,130 V156"              style="animation-delay:-.25s"/>
+    <path class="pulse" pathLength="100" d="M440,182 H496"              style="animation-delay:-.55s"/>
+    <path class="pulse" pathLength="100" d="M560,140 V116"              style="animation-delay:-.85s"/>
+    <path class="pulse" pathLength="100" d="M680,88 H736"               style="animation-delay:-1.05s"/>
+    <path class="pulse" pathLength="100" d="M680,200 H736"              style="animation-delay:-1.05s"/>
+    <path class="pulse" pathLength="100" d="M830,260 V296"              style="animation-delay:-1.35s"/>
+    <path class="pulse" pathLength="100" d="M300,346 H262 V182 H286"    style="animation-delay:-1.7s"/>
+  </g>
+
+  <text class="t2" x="40" y="424">Nothing crosses into `update` except a message. That is the whole of the determinism argument — and the whole of the security one.</text>
+  <text class="t2" x="40" y="446">A test needs no mock: a command is data you can assert on, and a subscription is goldened on its description, never on its delivery.</text>
+</svg>

@@ -1,0 +1,70 @@
+<svg viewBox="0 0 960 456" xmlns="http://www.w3.org/2000/svg" role="img">
+  <title>The settle is in the oracle; the trajectory is not</title>
+  <desc>One transition drawn between two endpoint states the analysis plane has already computed. Both endpoints — where it starts, at t = 0, and the settle value where the transition lands, at t = 1 — sit inside a mint region labelled the byte-identity oracle and the journal, together with the journal entry that records the terminal edge Done at a deterministic rank, scheduled from the declared duration rather than the wall clock. The interpolated trajectory, t strictly between 0 and 1, is a dashed arc drawn entirely outside the oracle region: it is per-frame, device-dependent, observable by nobody but the eye, and never journaled — no script can read t mid-animation; the plane exposes only the terminal edge. A travelling pulse rides the arc; under prefers-reduced-motion it disappears, and the still shows the same truth: the verdict is identical either way, because nothing outside the oracle was ever in it.</desc>
+  <defs>
+    <marker id="aw-settle-vs-trajectory" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7f8b96" fill-opacity=".9"/>
+    </marker>
+    <marker id="awa-settle-vs-trajectory" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#22d3a3" fill-opacity=".9"/>
+    </marker>
+  </defs>
+  <style>
+    .t  { fill:#7f8b96; font:600 13px ui-sans-serif,system-ui,sans-serif; }
+    .t2 { fill:#7f8b96; opacity:.8; font:400 11.5px ui-sans-serif,system-ui,sans-serif; }
+    .tc { fill:#7f8b96; font:500 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .tt { fill:#7f8b96; font:700 15px ui-sans-serif,system-ui,sans-serif; }
+    .ta { fill:#17a583; font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .tw { fill:#c25b66; font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .box  { fill:rgba(127,139,150,.07); stroke:#7f8b96; stroke-opacity:.55; stroke-width:1.5; }
+    .boxa { fill:rgba(34,211,163,.08); stroke:#22d3a3; stroke-opacity:.8; stroke-width:1.5; }
+    .edgea { stroke:#22d3a3; stroke-opacity:.85; stroke-width:1.8; fill:none; }
+    .traj  { stroke:#7f8b96; stroke-opacity:.55; stroke-width:1.8; fill:none; stroke-dasharray:6 5; }
+    .end   { fill:#22d3a3; fill-opacity:.9; }
+    .pulse { fill:none; stroke:#7f8b96; stroke-width:3.5; stroke-linecap:round;
+             stroke-dasharray:12 88; stroke-dashoffset:100;
+             animation:fly 3s linear infinite; }
+    @keyframes fly { to { stroke-dashoffset:0; } }
+    @media (prefers-reduced-motion: reduce) { .pulse { display:none; } }
+  </style>
+
+  <text class="tt" x="40" y="32">One transition — the endpoints are in the oracle; the trajectory is not</text>
+  <text class="t2" x="40" y="54">two states the analysis plane has already computed — interpolating between them cannot produce a new value</text>
+
+  <!-- OUTSIDE the oracle: the interpolated trajectory, t strictly between 0 and 1 -->
+  <text class="t"  x="480" y="100" text-anchor="middle">the trajectory — how it gets there</text>
+  <text class="tc" x="480" y="121" text-anchor="middle">t ∈ (0,1)</text>
+  <text class="t2" x="480" y="141" text-anchor="middle">per-frame · device-dependent · observable by nobody but the eye</text>
+  <text class="t"  x="44"  y="176">outside the oracle</text>
+
+  <path class="traj" d="M225,274 C320,118 640,118 735,274" marker-end="url(#aw-settle-vs-trajectory)"/>
+  <path class="pulse" pathLength="100" d="M225,274 C320,118 640,118 735,274" aria-hidden="true"/>
+
+  <text class="tw" x="480" y="208" text-anchor="middle">read t = 0.63 mid-animation? — withheld</text>
+  <text class="t2" x="480" y="228" text-anchor="middle">the plane exposes only the terminal edge (Done)</text>
+
+  <!-- INSIDE the oracle: the two endpoint states and the journaled terminal edge -->
+  <rect class="boxa" x="40" y="280" width="880" height="132" rx="10"/>
+  <circle class="end" cx="225" cy="280" r="5"/>
+  <circle class="end" cx="735" cy="280" r="5"/>
+
+  <rect class="box" x="100" y="280" width="250" height="80" rx="10"/>
+  <text class="t"  x="225" y="307" text-anchor="middle">where it starts</text>
+  <text class="t2" x="225" y="327" text-anchor="middle">analysis-computed</text>
+  <text class="tc" x="225" y="348" text-anchor="middle">t = 0</text>
+
+  <rect class="box" x="610" y="280" width="250" height="80" rx="10"/>
+  <text class="t"  x="735" y="307" text-anchor="middle">the settle value</text>
+  <text class="t2" x="735" y="327" text-anchor="middle">where the transition lands</text>
+  <text class="tc" x="735" y="348" text-anchor="middle">t = 1</text>
+
+  <rect class="boxa" x="404" y="296" width="152" height="56" rx="10"/>
+  <text class="ta" x="480" y="320" text-anchor="middle">journal</text>
+  <text class="tc" x="480" y="340" text-anchor="middle">Done @ rank r</text>
+  <path class="edgea" d="M610,324 H562" marker-end="url(#awa-settle-vs-trajectory)"/>
+
+  <text class="t2" x="480" y="376" text-anchor="middle">scheduled from the declared duration, not the wall clock</text>
+  <text class="ta" x="480" y="400" text-anchor="middle">the byte-identity oracle · the journal</text>
+
+  <text class="t2" x="40" y="440">prefers-reduced-motion jumps straight to the settle — the verdict (the numbers, the golden, the replay) is identical either way</text>
+</svg>

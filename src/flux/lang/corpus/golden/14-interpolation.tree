@@ -1,0 +1,38 @@
+Program
+  MarkStmt
+    mark "mark"
+    CmpExpr
+      Ident "close"
+      Ident "open"
+    InterpStr
+      StrHead "\"close {"
+      Ident "close"
+      StrMid "} above {"
+      CallExpr
+        Ident "str"
+        Ident "open"
+      StrTail "} done\""
+  DeclStmt
+    BindStmt
+      Ident "label"
+      InterpStr
+        StrHead "\"nested {"
+        WithExpr
+          Ident "m"
+          with "with"
+          RecordUpdateBody
+            FieldAssign
+              Ident "a"
+              Number "1"
+        StrTail "} brace\""
+  DeclStmt
+    BindStmt
+      Ident "single"
+      InterpStr
+        StrHead "'quote {"
+        Ident "x"
+        StrTail "} style'"
+  DeclStmt
+    BindStmt
+      Ident "plain"
+      String "\"no interpolation\""

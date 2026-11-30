@@ -1,0 +1,48 @@
+Program
+  ImportStmt
+    import "import"
+    PkgRef
+      Ident "acme"
+      Ident "wyckoff"
+    as "as"
+    Ident "wk"
+  DeclStmt
+    VisMod
+      pub "pub"
+    DefStmt
+      def "def"
+      Ident "helper"
+      Param
+        Ident "x"
+      MulExpr
+        Ident "x"
+        Number "2"
+  DeclStmt
+    VisMod
+      private "private"
+    RecordDecl
+      record "record"
+      Ident "Internal"
+      RecordBody
+        FieldDecl
+          Ident "a"
+          KindExpr
+            Ident "num"
+  DeclStmt
+    VisMod
+      package "package"
+    BindStmt
+      Ident "hidden"
+      Number "21"
+  DeclStmt
+    VisMod
+      pub "pub"
+    BindStmt
+      RecordPat
+        Ident "exported"
+        Ident "other"
+      CallExpr
+        Ident "pairOf"
+        MemberExpr
+          Ident "wk"
+          Ident "thing"

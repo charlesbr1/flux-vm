@@ -1,0 +1,110 @@
+Program
+  AppStmt
+    app "app"
+    Ident "structureGame"
+    AppBody
+      CapEntry
+        capabilities "capabilities"
+        CapList
+          CapRef "chart:read"
+          CapRef "storage:own"
+          CapRef "levels:write"
+          Ident "sfx"
+          CapRef "app:launch"
+      MemberDef
+        init "init"
+        Param
+          Ident "p"
+        RecordLit
+          FieldAssign
+            Ident "score"
+            Number "0"
+          FieldAssign
+            Ident "phase"
+            Ident "ask"
+      MemberDef
+        update "update"
+        Param
+          Ident "m"
+        Param
+          Ident "msg"
+        MatchExpr
+          match "match"
+          Ident "msg"
+          MatchArm
+            CtorPat
+              Ident "Tick"
+              Ident "dt"
+            ARROW "->"
+            WithExpr
+              Ident "m"
+              with "with"
+              RecordUpdateBody
+                FieldAssign
+                  Ident "score"
+                  AddExpr
+                    MemberExpr
+                      Ident "m"
+                      Ident "score"
+                    Ident "dt"
+          MatchArm
+            Ident "_"
+            ARROW "->"
+            Ident "m"
+      MemberDef
+        view "view"
+        Param
+          Ident "m"
+        UiElement
+          CallExpr
+            Ident "panel"
+            Ident "slot"
+            Ident "side"
+          UiBlock
+            UiElement
+              Ident "row"
+              UiBlock
+                PrimStmt
+                  ContentPrim
+                    text "text"
+                  InterpStr
+                    StrHead "\"score {"
+                    MemberExpr
+                      Ident "m"
+                      Ident "score"
+                    StrTail "}\""
+                WhenChild
+                  when "when"
+                  MemberExpr
+                    Ident "m"
+                    Ident "done"
+                  CallExpr
+                    Ident "button"
+                    Ident "reset"
+            ForStmt
+              for "for"
+              Ident "t"
+              in "in"
+              Ident "TOOLS"
+              UiBlock
+                CallExpr
+                  Ident "button"
+                  Ident "t"
+      MemberDef
+        subs "subs"
+        Param
+          Ident "m"
+        ListLit
+          CallExpr
+            Ident "OnTick"
+            Ident "Tick"
+      MemberDef
+        contributes "contributes"
+        Param
+          Ident "slot"
+        UiElement
+          Ident "leftRail"
+          UiBlock
+            CallExpr
+              Ident "button"
+              Ident "open"

@@ -1,0 +1,279 @@
+{
+ "kind": "Program",
+ "from": 0,
+ "to": 143,
+ "stmts": [
+  {
+   "kind": "Bind",
+   "from": 0,
+   "to": 15,
+   "vis": null,
+   "pat": {
+    "tag": "ident",
+    "name": "prev"
+   },
+   "value": {
+    "kind": "Index",
+    "from": 7,
+    "to": 15,
+    "receiver": {
+     "kind": "Ident",
+     "from": 7,
+     "to": 12,
+     "name": "close"
+    },
+    "index": {
+     "kind": "Number",
+     "from": 13,
+     "to": 14,
+     "value": 1,
+     "raw": "1"
+    }
+   }
+  },
+  {
+   "kind": "Bind",
+   "from": 16,
+   "to": 41,
+   "vis": null,
+   "pat": {
+    "tag": "ident",
+    "name": "htf"
+   },
+   "value": {
+    "kind": "Clock",
+    "from": 22,
+    "to": 41,
+    "receiver": {
+     "kind": "Call",
+     "from": 22,
+     "to": 36,
+     "callee": {
+      "kind": "Ident",
+      "from": 22,
+      "to": 25,
+      "name": "ema"
+     },
+     "args": [
+      {
+       "from": 26,
+       "to": 31,
+       "label": null,
+       "value": {
+        "kind": "Ident",
+        "from": 26,
+        "to": 31,
+        "name": "close"
+       }
+      },
+      {
+       "from": 33,
+       "to": 35,
+       "label": null,
+       "value": {
+        "kind": "Number",
+        "from": 33,
+        "to": 35,
+        "value": 50,
+        "raw": "50"
+       }
+      }
+     ]
+    },
+    "operand": {
+     "tag": "str",
+     "value": "1d"
+    }
+   }
+  },
+  {
+   "kind": "Bind",
+   "from": 42,
+   "to": 72,
+   "vis": null,
+   "pat": {
+    "tag": "ident",
+    "name": "lower"
+   },
+   "value": {
+    "kind": "Clock",
+    "from": 50,
+    "to": 72,
+    "receiver": {
+     "kind": "Call",
+     "from": 50,
+     "to": 63,
+     "callee": {
+      "kind": "Ident",
+      "from": 50,
+      "to": 53,
+      "name": "sma"
+     },
+     "args": [
+      {
+       "from": 54,
+       "to": 59,
+       "label": null,
+       "value": {
+        "kind": "Ident",
+        "from": 54,
+        "to": 59,
+        "name": "close"
+       }
+      },
+      {
+       "from": 61,
+       "to": 62,
+       "label": null,
+       "value": {
+        "kind": "Number",
+        "from": 61,
+        "to": 62,
+        "value": 9,
+        "raw": "9"
+       }
+      }
+     ]
+    },
+    "operand": {
+     "tag": "ref",
+     "name": "tf",
+     "args": [
+      {
+       "from": 67,
+       "to": 71,
+       "label": null,
+       "value": {
+        "kind": "String",
+        "from": 67,
+        "to": 71,
+        "value": "4h"
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "kind": "Bind",
+   "from": 73,
+   "to": 99,
+   "vis": null,
+   "pat": {
+    "tag": "ident",
+    "name": "paren"
+   },
+   "value": {
+    "kind": "Clock",
+    "from": 81,
+    "to": 99,
+    "receiver": {
+     "kind": "Ident",
+     "from": 81,
+     "to": 86,
+     "name": "close"
+    },
+    "operand": {
+     "tag": "expr",
+     "expr": {
+      "kind": "Call",
+      "from": 88,
+      "to": 98,
+      "callee": {
+       "kind": "Ident",
+       "from": 88,
+       "to": 95,
+       "name": "clockOf"
+      },
+      "args": [
+       {
+        "from": 96,
+        "to": 97,
+        "label": null,
+        "value": {
+         "kind": "Ident",
+         "from": 96,
+         "to": 97,
+         "name": "x"
+        }
+       }
+      ]
+     }
+    }
+   }
+  },
+  {
+   "kind": "Bind",
+   "from": 100,
+   "to": 142,
+   "vis": null,
+   "pat": {
+    "tag": "ident",
+    "name": "chain"
+   },
+   "value": {
+    "kind": "Member",
+    "from": 108,
+    "to": 142,
+    "receiver": {
+     "kind": "Clock",
+     "from": 108,
+     "to": 136,
+     "receiver": {
+      "kind": "Index",
+      "from": 108,
+      "to": 131,
+      "receiver": {
+       "kind": "Call",
+       "from": 108,
+       "to": 128,
+       "callee": {
+        "kind": "Ident",
+        "from": 108,
+        "to": 117,
+        "name": "bollinger"
+       },
+       "args": [
+        {
+         "from": 118,
+         "to": 123,
+         "label": null,
+         "value": {
+          "kind": "Ident",
+          "from": 118,
+          "to": 123,
+          "name": "close"
+         }
+        },
+        {
+         "from": 125,
+         "to": 127,
+         "label": null,
+         "value": {
+          "kind": "Number",
+          "from": 125,
+          "to": 127,
+          "value": 20,
+          "raw": "20"
+         }
+        }
+       ]
+      },
+      "index": {
+       "kind": "Number",
+       "from": 129,
+       "to": 130,
+       "value": 1,
+       "raw": "1"
+      }
+     },
+     "operand": {
+      "tag": "str",
+      "value": "1d"
+     }
+    },
+    "field": "upper"
+   }
+  }
+ ]
+}

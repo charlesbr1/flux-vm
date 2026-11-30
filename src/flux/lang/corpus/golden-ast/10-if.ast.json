@@ -1,0 +1,106 @@
+{
+ "kind": "Program",
+ "from": 0,
+ "to": 75,
+ "stmts": [
+  {
+   "kind": "Plot",
+   "from": 0,
+   "to": 34,
+   "exprs": [
+    {
+     "kind": "If",
+     "from": 5,
+     "to": 34,
+     "cond": {
+      "kind": "Binary",
+      "from": 8,
+      "to": 20,
+      "op": ">",
+      "lhs": {
+       "kind": "Ident",
+       "from": 8,
+       "to": 13,
+       "name": "close"
+      },
+      "rhs": {
+       "kind": "Ident",
+       "from": 16,
+       "to": 20,
+       "name": "open"
+      }
+     },
+     "then": {
+      "kind": "Number",
+      "from": 26,
+      "to": 27,
+      "value": 1,
+      "raw": "1"
+     },
+     "else": {
+      "kind": "Number",
+      "from": 33,
+      "to": 34,
+      "value": 0,
+      "raw": "0"
+     }
+    }
+   ],
+   "alias": null,
+   "style": null
+  },
+  {
+   "kind": "Bind",
+   "from": 35,
+   "to": 74,
+   "vis": null,
+   "pat": {
+    "tag": "ident",
+    "name": "r"
+   },
+   "value": {
+    "kind": "If",
+    "from": 39,
+    "to": 74,
+    "cond": {
+     "kind": "Ident",
+     "from": 42,
+     "to": 43,
+     "name": "a"
+    },
+    "then": {
+     "kind": "If",
+     "from": 49,
+     "to": 67,
+     "cond": {
+      "kind": "Ident",
+      "from": 52,
+      "to": 53,
+      "name": "b"
+     },
+     "then": {
+      "kind": "Number",
+      "from": 59,
+      "to": 60,
+      "value": 1,
+      "raw": "1"
+     },
+     "else": {
+      "kind": "Number",
+      "from": 66,
+      "to": 67,
+      "value": 2,
+      "raw": "2"
+     }
+    },
+    "else": {
+     "kind": "Number",
+     "from": 73,
+     "to": 74,
+     "value": 3,
+     "raw": "3"
+    }
+   }
+  }
+ ]
+}

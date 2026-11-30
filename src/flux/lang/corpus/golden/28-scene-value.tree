@@ -1,0 +1,45 @@
+Program
+  DeclStmt
+    DefStmt
+      def "def"
+      Ident "overlayOf"
+      Param
+        Ident "d"
+      SceneExpr
+        scene "scene"
+        UiBlock
+          PrimStmt
+            ShapePrim
+              line "line"
+            Block
+              PropEntry
+                Ident "a"
+                MemberExpr
+                  Ident "d"
+                  Ident "a"
+              PropEntry
+                Ident "b"
+                MemberExpr
+                  Ident "d"
+                  Ident "b"
+          ForStmt
+            for "for"
+            Ident "it"
+            in "in"
+            CallExpr
+              Ident "items"
+              Ident "d"
+            UiBlock
+              PrimStmt
+                ShapePrim
+                  dot "dot"
+                Block
+                  PropEntry
+                    Ident "at"
+                    ParenForm
+                      MemberExpr
+                        Ident "it"
+                        Ident "bar"
+                      MemberExpr
+                        Ident "it"
+                        Ident "price"

@@ -1,0 +1,184 @@
+{
+ "kind": "Program",
+ "from": 0,
+ "to": 207,
+ "stmts": [
+  {
+   "kind": "RecordDecl",
+   "from": 0,
+   "to": 59,
+   "vis": null,
+   "name": "Level",
+   "fields": [
+    {
+     "from": 15,
+     "to": 27,
+     "name": "price",
+     "kind": {
+      "tag": "name",
+      "name": "price",
+      "args": null,
+      "from": 22,
+      "to": 27
+     },
+     "default_": null
+    },
+    {
+     "from": 29,
+     "to": 42,
+     "name": "kind",
+     "kind": {
+      "tag": "name",
+      "name": "num",
+      "args": null,
+      "from": 35,
+      "to": 38
+     },
+     "default_": {
+      "kind": "Number",
+      "from": 41,
+      "to": 42,
+      "value": 3,
+      "raw": "3"
+     }
+    },
+    {
+     "from": 44,
+     "to": 57,
+     "name": "label",
+     "kind": {
+      "tag": "name",
+      "name": "string",
+      "args": null,
+      "from": 51,
+      "to": 57
+     },
+     "default_": null
+    }
+   ]
+  },
+  {
+   "kind": "RecordDecl",
+   "from": 60,
+   "to": 206,
+   "vis": null,
+   "name": "Inline",
+   "fields": [
+    {
+     "from": 78,
+     "to": 115,
+     "name": "state",
+     "kind": {
+      "tag": "variant",
+      "ctors": [
+       {
+        "from": 95,
+        "to": 105,
+        "name": "Connecting",
+        "payload": null
+       },
+       {
+        "from": 108,
+        "to": 113,
+        "name": "Ready",
+        "payload": null
+       }
+      ],
+      "from": 85,
+      "to": 115
+     },
+     "default_": null
+    },
+    {
+     "from": 118,
+     "to": 155,
+     "name": "bounds",
+     "kind": {
+      "tag": "record",
+      "fields": [
+       {
+        "from": 135,
+        "to": 143,
+        "name": "x",
+        "kind": {
+         "tag": "name",
+         "name": "ratio",
+         "args": null,
+         "from": 138,
+         "to": 143
+        },
+        "default_": null
+       },
+       {
+        "from": 145,
+        "to": 153,
+        "name": "y",
+        "kind": {
+         "tag": "name",
+         "name": "ratio",
+         "args": null,
+         "from": 148,
+         "to": 153
+        },
+        "default_": null
+       }
+      ],
+      "from": 126,
+      "to": 155
+     },
+     "default_": null
+    },
+    {
+     "from": 158,
+     "to": 180,
+     "name": "slots",
+     "kind": {
+      "tag": "name",
+      "name": "vec",
+      "args": [
+       {
+        "tag": "kind",
+        "kind": {
+         "tag": "name",
+         "name": "Level",
+         "args": null,
+         "from": 169,
+         "to": 174
+        }
+       },
+       {
+        "tag": "num",
+        "value": 100
+       }
+      ],
+      "from": 165,
+      "to": 180
+     },
+     "default_": null
+    },
+    {
+     "from": 183,
+     "to": 204,
+     "name": "bands",
+     "kind": {
+      "tag": "name",
+      "name": "osc",
+      "args": [
+       {
+        "tag": "num",
+        "value": -100
+       },
+       {
+        "tag": "num",
+        "value": 100
+       }
+      ],
+      "from": 190,
+      "to": 204
+     },
+     "default_": null
+    }
+   ]
+  }
+ ]
+}

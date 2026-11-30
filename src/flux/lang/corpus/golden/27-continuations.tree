@@ -1,0 +1,68 @@
+Program
+  DeclStmt
+    BindStmt
+      Ident "u"
+      MemberExpr
+        CallExpr
+          Ident "bollinger"
+          Ident "close"
+          Number "20"
+        Ident "upper"
+  DeclStmt
+    BindStmt
+      Ident "total"
+      AddExpr
+        Ident "close"
+        Ident "open"
+        Ident "low"
+  DeclStmt
+    VariantDecl
+      variant "variant"
+      Ident "Wide"
+      VariantBody
+        CtorDecl
+          Ident "A"
+        CtorDecl
+          Ident "B"
+        CtorDecl
+          Ident "C"
+  DeclStmt
+    BindStmt
+      Ident "cond"
+      IfExpr
+        if "if"
+        CmpExpr
+          Ident "close"
+          Ident "open"
+        then "then"
+        Number "1"
+        else "else"
+        Number "0"
+  DeclStmt
+    BindStmt
+      Ident "scoped"
+      LetExpr
+        let "let"
+        Ident "x"
+        Number "9"
+        in "in"
+        MulExpr
+          Ident "x"
+          Ident "x"
+  DeclStmt
+    BindStmt
+      Ident "updated"
+      WithExpr
+        Ident "m"
+        with "with"
+        RecordUpdateBody
+          FieldAssign
+            Ident "a"
+            Number "2"
+  DeclStmt
+    BindStmt
+      Ident "multi"
+      CallExpr
+        Ident "f"
+        Ident "close"
+        Ident "open"

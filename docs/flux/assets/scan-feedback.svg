@@ -1,0 +1,104 @@
+<svg viewBox="0 0 960 400" xmlns="http://www.w3.org/2000/svg" role="img">
+  <title>scan — state advancing under a unit delay</title>
+  <desc>A scan starts from a seed and advances one step per bar. At each bar it reads the previous state and the current bar, and produces both the new state and the emitted value. The feedback edge from state to the next step always passes through a unit delay, which is what makes the recurrence causal: a value, once produced, can never change.</desc>
+  <defs>
+    <marker id="aw-scan-feedback" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7f8b96" fill-opacity=".7"/>
+    </marker>
+    <marker id="awa-scan-feedback" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#22d3a3" fill-opacity=".9"/>
+    </marker>
+  </defs>
+  <style>
+    .t  { fill:#7f8b96; font:600 13px ui-sans-serif,system-ui,sans-serif; }
+    .t2 { fill:#7f8b96; opacity:.8; font:400 11.5px ui-sans-serif,system-ui,sans-serif; }
+    .tc { fill:#7f8b96; font:500 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .tt { fill:#7f8b96; font:700 15px ui-sans-serif,system-ui,sans-serif; }
+    .ta { fill:#17a583; font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .box  { fill:rgba(127,139,150,.07); stroke:#7f8b96; stroke-opacity:.55; stroke-width:1.5; }
+    .boxa { fill:rgba(34,211,163,.08); stroke:#22d3a3; stroke-opacity:.8; stroke-width:1.5; }
+    .edge  { stroke:#7f8b96; stroke-opacity:.6; stroke-width:1.5; fill:none; }
+    .edgea { stroke:#22d3a3; stroke-opacity:.85; stroke-width:1.8; fill:none; }
+    .pulse  { fill:none; stroke:#22d3a3; stroke-width:3.5; stroke-linecap:round;
+              stroke-dasharray:13 87; stroke-dashoffset:100;
+              animation:flow 2.6s linear infinite; }
+    .pulseg { fill:none; stroke:#7f8b96; stroke-width:3.5; stroke-linecap:round;
+              stroke-dasharray:13 87; stroke-dashoffset:100;
+              animation:flow 2.6s linear infinite; }
+    @keyframes flow { to { stroke-dashoffset:0; } }
+    @media (prefers-reduced-motion: reduce) { .pulse, .pulseg { display:none; } }
+  </style>
+
+  <text class="tt" x="40" y="30">scan(seed, (prev) -&gt; …) — the state advances one step per bar</text>
+  <text class="ta" x="40" y="56">def ema0(s, n) = let a = 2/(n+1) in scan(s, (p) -&gt; a*s + (1-a)*p)</text>
+
+  <!-- seed -->
+  <rect class="boxa" x="40" y="150" width="96" height="40" rx="10"/>
+  <text class="ta" x="88" y="175" text-anchor="middle">seed</text>
+
+  <!-- steps -->
+  <rect class="box" x="190" y="140" width="140" height="60" rx="10"/>
+  <text class="t" x="260" y="166" text-anchor="middle">step @ t₀</text>
+  <text class="t2" x="260" y="186" text-anchor="middle">f(prev, bar₀)</text>
+
+  <rect class="box" x="380" y="140" width="140" height="60" rx="10"/>
+  <text class="t" x="450" y="166" text-anchor="middle">step @ t₁</text>
+  <text class="t2" x="450" y="186" text-anchor="middle">f(prev, bar₁)</text>
+
+  <rect class="box" x="570" y="140" width="140" height="60" rx="10"/>
+  <text class="t" x="640" y="166" text-anchor="middle">step @ t₂</text>
+  <text class="t2" x="640" y="186" text-anchor="middle">f(prev, bar₂)</text>
+
+  <rect class="box" x="760" y="140" width="140" height="60" rx="10"/>
+  <text class="t" x="830" y="166" text-anchor="middle">step @ t₃</text>
+  <text class="t2" x="830" y="186" text-anchor="middle">f(prev, bar₃)</text>
+
+  <!-- state chain through unit delays -->
+  <path class="edgea" d="M136,170 H186" marker-end="url(#awa-scan-feedback)"/>
+  <path class="edgea" d="M330,170 H376" marker-end="url(#awa-scan-feedback)"/>
+  <path class="edgea" d="M520,170 H566" marker-end="url(#awa-scan-feedback)"/>
+  <path class="edgea" d="M710,170 H756" marker-end="url(#awa-scan-feedback)"/>
+  <text class="t2" x="333" y="134">z⁻¹</text>
+  <text class="t2" x="523" y="134">z⁻¹</text>
+  <text class="t2" x="713" y="134">z⁻¹</text>
+  <text class="t2" x="150" y="134">z⁻¹</text>
+
+  <!-- bar inputs -->
+  <path class="edge" d="M260,100 V136" marker-end="url(#aw-scan-feedback)"/>
+  <path class="edge" d="M450,100 V136" marker-end="url(#aw-scan-feedback)"/>
+  <path class="edge" d="M640,100 V136" marker-end="url(#aw-scan-feedback)"/>
+  <path class="edge" d="M830,100 V136" marker-end="url(#aw-scan-feedback)"/>
+  <text class="tc" x="260" y="94" text-anchor="middle">bar₀</text>
+  <text class="tc" x="450" y="94" text-anchor="middle">bar₁</text>
+  <text class="tc" x="640" y="94" text-anchor="middle">bar₂</text>
+  <text class="tc" x="830" y="94" text-anchor="middle">bar₃</text>
+
+  <!-- outputs -->
+  <path class="edge" d="M260,200 V240" marker-end="url(#aw-scan-feedback)"/>
+  <path class="edge" d="M450,200 V240" marker-end="url(#aw-scan-feedback)"/>
+  <path class="edge" d="M640,200 V240" marker-end="url(#aw-scan-feedback)"/>
+  <path class="edge" d="M830,200 V240" marker-end="url(#aw-scan-feedback)"/>
+  <text class="ta" x="260" y="262" text-anchor="middle">y₀</text>
+  <text class="ta" x="450" y="262" text-anchor="middle">y₁</text>
+  <text class="ta" x="640" y="262" text-anchor="middle">y₂</text>
+  <text class="ta" x="830" y="262" text-anchor="middle">y₃</text>
+
+  <text class="t2" x="40" y="312">Every feedback edge crosses a unit delay (z⁻¹). That is the whole of causality: step t reads state t−1 and bar t,</text>
+  <text class="t2" x="40" y="332">so a value, once emitted, depends only on the past — and can never be rewritten by a later bar.</text>
+  <text class="t2" x="40" y="360">A cycle with no delay on it is not slow — it is rejected: `[ErrCausal]`.</text>
+  <!-- the recurrence advances one step per bar: a mint bead marches the state chain; each step's bar-in and y-out pulse as the wave passes -->
+  <g class="pulses" aria-hidden="true">
+    <path class="pulse"  pathLength="100" d="M136,170 H186" style="animation-delay:0s"/>
+    <path class="pulse"  pathLength="100" d="M330,170 H376" style="animation-delay:-.3s"/>
+    <path class="pulse"  pathLength="100" d="M520,170 H566" style="animation-delay:-.6s"/>
+    <path class="pulse"  pathLength="100" d="M710,170 H756" style="animation-delay:-.9s"/>
+    <path class="pulseg" pathLength="100" d="M260,100 V136" style="animation-delay:0s"/>
+    <path class="pulseg" pathLength="100" d="M450,100 V136" style="animation-delay:-.3s"/>
+    <path class="pulseg" pathLength="100" d="M640,100 V136" style="animation-delay:-.6s"/>
+    <path class="pulseg" pathLength="100" d="M830,100 V136" style="animation-delay:-.9s"/>
+    <path class="pulseg" pathLength="100" d="M260,200 V240" style="animation-delay:-.3s"/>
+    <path class="pulseg" pathLength="100" d="M450,200 V240" style="animation-delay:-.6s"/>
+    <path class="pulseg" pathLength="100" d="M640,200 V240" style="animation-delay:-.9s"/>
+    <path class="pulseg" pathLength="100" d="M830,200 V240" style="animation-delay:-1.2s"/>
+  </g>
+</svg>

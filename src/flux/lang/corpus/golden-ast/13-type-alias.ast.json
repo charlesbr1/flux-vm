@@ -1,0 +1,109 @@
+{
+ "kind": "Program",
+ "from": 0,
+ "to": 107,
+ "stmts": [
+  {
+   "kind": "TypeDecl",
+   "from": 0,
+   "to": 26,
+   "vis": null,
+   "name": "long",
+   "params": [],
+   "rhs": {
+    "tag": "name",
+    "name": "decimal",
+    "args": [
+     {
+      "tag": "num",
+      "value": 18
+     },
+     {
+      "tag": "num",
+      "value": 0
+     }
+    ],
+    "from": 12,
+    "to": 26
+   }
+  },
+  {
+   "kind": "TypeDecl",
+   "from": 27,
+   "to": 55,
+   "vis": null,
+   "name": "Series",
+   "params": [
+    "T"
+   ],
+   "rhs": {
+    "tag": "name",
+    "name": "vec",
+    "args": [
+     {
+      "tag": "kind",
+      "kind": {
+       "tag": "name",
+       "name": "T",
+       "args": null,
+       "from": 48,
+       "to": 49
+      }
+     },
+     {
+      "tag": "num",
+      "value": 500
+     }
+    ],
+    "from": 44,
+    "to": 55
+   }
+  },
+  {
+   "kind": "RecordDecl",
+   "from": 56,
+   "to": 106,
+   "vis": null,
+   "name": "Wallet",
+   "fields": [
+    {
+     "from": 72,
+     "to": 83,
+     "name": "total",
+     "kind": {
+      "tag": "name",
+      "name": "long",
+      "args": null,
+      "from": 79,
+      "to": 83
+     },
+     "default_": null
+    },
+    {
+     "from": 85,
+     "to": 104,
+     "name": "hist",
+     "kind": {
+      "tag": "name",
+      "name": "Series",
+      "args": [
+       {
+        "tag": "kind",
+        "kind": {
+         "tag": "name",
+         "name": "price",
+         "args": null,
+         "from": 98,
+         "to": 103
+        }
+       }
+      ],
+      "from": 91,
+      "to": 104
+     },
+     "default_": null
+    }
+   ]
+  }
+ ]
+}

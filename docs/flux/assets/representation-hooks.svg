@@ -1,0 +1,84 @@
+<svg viewBox="0 0 960 430" xmlns="http://www.w3.org/2000/svg" role="img">
+  <title>The six hooks of a representation descriptor</title>
+  <desc>A representation declares six hooks: transform, render, reduce, liveReduce, updateLastUnit and persistKey. The class of the representation is derived from what the transform does — an identity gives class A1, a same-length derived store gives class A2, and a re-binning of price gives class B — while the series kind follows the render primitive. Two hooks meet gaps in the host that must close first: reduce needs the per-type decimation gate, and persistKey needs the scoped persistence anchor.</desc>
+  <defs>
+    <marker id="awa-representation-hooks" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#22d3a3" fill-opacity=".9"/>
+    </marker>
+    <marker id="aww-representation-hooks" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#d96b76" fill-opacity=".9"/>
+    </marker>
+  </defs>
+  <style>
+    .t  { fill:#7f8b96; font:600 13px ui-sans-serif,system-ui,sans-serif; }
+    .t2 { fill:#7f8b96; opacity:.8; font:400 11.5px ui-sans-serif,system-ui,sans-serif; }
+    .tc { fill:#7f8b96; font:500 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .tt { fill:#7f8b96; font:700 15px ui-sans-serif,system-ui,sans-serif; }
+    .ta { fill:#17a583; font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .tw { fill:#c25b66; font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .box  { fill:rgba(127,139,150,.07); stroke:#7f8b96; stroke-opacity:.55; stroke-width:1.5; }
+    .boxa { fill:rgba(34,211,163,.08); stroke:#22d3a3; stroke-opacity:.8; stroke-width:1.5; }
+    .boxw { fill:rgba(217,107,118,.07); stroke:#d96b76; stroke-opacity:.7; stroke-width:1.5; }
+    .edgea { stroke:#22d3a3; stroke-opacity:.85; stroke-width:1.6; fill:none; }
+    .edgew { stroke:#d96b76; stroke-opacity:.8; stroke-width:1.6; fill:none; stroke-dasharray:6 4; }
+  </style>
+
+  <text class="tt" x="40" y="30">A representation = six hooks — the class is DERIVED from the transform</text>
+
+  <!-- hooks -->
+  <rect class="boxa" x="40" y="60" width="200" height="46" rx="9"/>
+  <text class="ta" x="56" y="82">transform</text>
+  <text class="t2" x="56" y="98">raw → Series</text>
+
+  <rect class="boxa" x="40" y="118" width="200" height="46" rx="9"/>
+  <text class="ta" x="56" y="140">render</text>
+  <text class="t2" x="56" y="156">the draw primitive</text>
+
+  <rect class="boxw" x="40" y="176" width="200" height="46" rx="9"/>
+  <text class="tw" x="56" y="198">reduce</text>
+  <text class="t2" x="56" y="214">LOD decimator — breach #1</text>
+
+  <rect class="boxa" x="40" y="234" width="200" height="46" rx="9"/>
+  <text class="ta" x="56" y="256">liveReduce</text>
+  <text class="t2" x="56" y="272">extend, or reverse → append</text>
+
+  <rect class="boxa" x="40" y="292" width="200" height="46" rx="9"/>
+  <text class="ta" x="56" y="314">updateLastUnit</text>
+  <text class="t2" x="56" y="330">mutate the head unit in place</text>
+
+  <rect class="boxw" x="40" y="350" width="200" height="46" rx="9"/>
+  <text class="tw" x="56" y="372">persistKey</text>
+  <text class="t2" x="56" y="388">non-lossy anchor — breach #2</text>
+
+  <!-- derivation -->
+  <rect class="box" x="300" y="60" width="300" height="150" rx="10"/>
+  <text class="t" x="318" y="86">derived — never authored</text>
+  <text class="tc" x="318" y="112">transform re-bins price   → klass B</text>
+  <text class="tc" x="318" y="136">same-length derived store → klass A2</text>
+  <text class="tc" x="318" y="160">identity                  → klass A1</text>
+  <text class="t2" x="318" y="188">seriesKind follows the RENDER primitive</text>
+  <path class="edgea" d="M240,84 C270,84 276,110 296,110" marker-end="url(#awa-representation-hooks)"/>
+
+  <!-- the trap -->
+  <rect class="boxa" x="300" y="230" width="300" height="120" rx="10"/>
+  <text class="t" x="318" y="256">the distinction that is easy to invert</text>
+  <text class="t2" x="318" y="280">A Kagi draws a polyline, a Renko a brick —</text>
+  <text class="t2" x="318" y="298">yet both are class B: both RE-BIN price.</text>
+  <text class="t2" x="318" y="322">The class routes the LOD gate and the slot;</text>
+  <text class="t2" x="318" y="340">the render only names the series kind.</text>
+
+  <!-- host side -->
+  <rect class="box" x="660" y="60" width="260" height="290" rx="10"/>
+  <text class="t" x="678" y="86">where each hook meets the host</text>
+  <text class="t2" x="678" y="116">transform  → the series producer</text>
+  <text class="t2" x="678" y="142">render     → the renderer, registered</text>
+  <text class="t2" x="678" y="168">           verbatim for a candle</text>
+  <text class="tw" x="678" y="198">reduce → the LOD gate</text>
+  <text class="t2" x="678" y="224">liveReduce → the live column path</text>
+  <text class="t2" x="678" y="250">updateLast → the head-unit mutation</text>
+  <text class="tw" x="678" y="280">persistKey → the scoped key</text>
+  <text class="t2" x="678" y="312">capabilities is METADATA —</text>
+  <text class="t2" x="678" y="330">the seventh member, not a hook</text>
+  <path class="edgew" d="M240,198 C420,198 470,198 656,198" marker-end="url(#aww-representation-hooks)"/>
+  <path class="edgew" d="M240,372 C420,372 620,300 656,286" marker-end="url(#aww-representation-hooks)"/>
+</svg>

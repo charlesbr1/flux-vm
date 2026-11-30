@@ -1,0 +1,285 @@
+{
+ "kind": "Program",
+ "from": 0,
+ "to": 167,
+ "stmts": [
+  {
+   "kind": "Prim",
+   "from": 0,
+   "to": 58,
+   "prim": "dot",
+   "content": null,
+   "style": [
+    {
+     "tag": "prop",
+     "prop": {
+      "from": 6,
+      "to": 15,
+      "name": "at",
+      "value": {
+       "tag": "expr",
+       "expr": {
+        "kind": "Paren",
+        "from": 9,
+        "to": 15,
+        "items": [
+         {
+          "from": 10,
+          "to": 11,
+          "value": {
+           "kind": "Ident",
+           "from": 10,
+           "to": 11,
+           "name": "x"
+          },
+          "rangeTo": null
+         },
+         {
+          "from": 13,
+          "to": 14,
+          "value": {
+           "kind": "Ident",
+           "from": 13,
+           "to": 14,
+           "name": "y"
+          },
+          "rangeTo": null
+         }
+        ]
+       }
+      }
+     }
+    },
+    {
+     "tag": "prop",
+     "prop": {
+      "from": 17,
+      "to": 25,
+      "name": "r",
+      "value": {
+       "tag": "pair",
+       "pair": {
+        "from": 20,
+        "to": 25,
+        "from_": {
+         "kind": "Number",
+         "from": 20,
+         "to": 21,
+         "value": 6,
+         "raw": "6"
+        },
+        "to_": {
+         "kind": "Number",
+         "from": 23,
+         "to": 25,
+         "value": 24,
+         "raw": "24"
+        }
+       }
+      }
+     }
+    },
+    {
+     "tag": "prop",
+     "prop": {
+      "from": 27,
+      "to": 35,
+      "name": "glow",
+      "value": {
+       "tag": "expr",
+       "expr": {
+        "kind": "Number",
+        "from": 33,
+        "to": 35,
+        "value": 16,
+        "raw": "16"
+       }
+      }
+     }
+    },
+    {
+     "tag": "prop",
+     "prop": {
+      "from": 37,
+      "to": 47,
+      "name": "span",
+      "value": {
+       "tag": "range",
+       "lo": {
+        "kind": "Number",
+        "from": 43,
+        "to": 44,
+        "value": 2,
+        "raw": "2"
+       },
+       "hi": {
+        "kind": "Number",
+        "from": 46,
+        "to": 47,
+        "value": 8,
+        "raw": "8"
+       }
+      }
+     }
+    },
+    {
+     "tag": "prop",
+     "prop": {
+      "from": 49,
+      "to": 56,
+      "name": "stagger",
+      "value": null
+     }
+    }
+   ],
+   "when": null
+  },
+  {
+   "kind": "Prim",
+   "from": 59,
+   "to": 117,
+   "prim": "circle",
+   "content": null,
+   "style": [
+    {
+     "tag": "prop",
+     "prop": {
+      "from": 68,
+      "to": 86,
+      "name": "at",
+      "value": {
+       "tag": "expr",
+       "expr": {
+        "kind": "Paren",
+        "from": 71,
+        "to": 86,
+        "items": [
+         {
+          "from": 72,
+          "to": 85,
+          "value": {
+           "kind": "Call",
+           "from": 72,
+           "to": 85,
+           "callee": {
+            "kind": "Ident",
+            "from": 72,
+            "to": 78,
+            "name": "spring"
+           },
+           "args": [
+            {
+             "from": 79,
+             "to": 84,
+             "label": null,
+             "value": {
+              "kind": "Ident",
+              "from": 79,
+              "to": 84,
+              "name": "close"
+             }
+            }
+           ]
+          },
+          "rangeTo": null
+         }
+        ]
+       }
+      }
+     }
+    },
+    {
+     "tag": "prop",
+     "prop": {
+      "from": 88,
+      "to": 97,
+      "name": "trail",
+      "value": {
+       "tag": "expr",
+       "expr": {
+        "kind": "Number",
+        "from": 95,
+        "to": 97,
+        "value": 24,
+        "raw": "24"
+       }
+      }
+     }
+    }
+   ],
+   "when": {
+    "kind": "Binary",
+    "from": 105,
+    "to": 117,
+    "op": ">",
+    "lhs": {
+     "kind": "Ident",
+     "from": 105,
+     "to": 110,
+     "name": "close"
+    },
+    "rhs": {
+     "kind": "Ident",
+     "from": 113,
+     "to": 117,
+     "name": "open"
+    }
+   }
+  },
+  {
+   "kind": "Prim",
+   "from": 118,
+   "to": 145,
+   "prim": "text",
+   "content": {
+    "kind": "String",
+    "from": 123,
+    "to": 130,
+    "value": "hello"
+   },
+   "style": [
+    {
+     "tag": "prop",
+     "prop": {
+      "from": 133,
+      "to": 143,
+      "name": "size",
+      "value": {
+       "tag": "expr",
+       "expr": {
+        "kind": "Px",
+        "from": 139,
+        "to": 143,
+        "raw": "12px"
+       }
+      }
+     }
+    }
+   ],
+   "when": null
+  },
+  {
+   "kind": "Prim",
+   "from": 146,
+   "to": 166,
+   "prim": "sparkline",
+   "content": {
+    "kind": "Clock",
+    "from": 156,
+    "to": 166,
+    "receiver": {
+     "kind": "Ident",
+     "from": 156,
+     "to": 161,
+     "name": "close"
+    },
+    "operand": {
+     "tag": "str",
+     "value": "1d"
+    }
+   },
+   "style": null,
+   "when": null
+  }
+ ]
+}

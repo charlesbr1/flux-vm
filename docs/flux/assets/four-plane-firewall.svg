@@ -1,0 +1,104 @@
+<svg viewBox="0 0 960 576" xmlns="http://www.w3.org/2000/svg" role="img">
+  <title>The four-plane firewall — a literal one-way valve between analysis and presentation</title>
+  <desc>Three stacked lanes — ANALYSIS on the bar clock, CANVAS and TRANSITION on the frame clock, and APP on the event clock — separated by a single one-way firewall drawn as a check valve. The forward valve is open: a computed value flows from ANALYSIS down into presentation as a read-only pulse, and APP reads the same series through a typed subscription. The reverse valve is sealed: an attempt to write from presentation back into ANALYSIS is stopped at the wall and lights red as ErrFirewall. This is a compile-time property, not a runtime check — the reverse edge does not type. Determinism is architectural, not a discipline you remember: decoration can never touch a computed number. Replay reproduces the same numbers and the same scene, not the same pixels.</desc>
+  <defs>
+    <marker id="awa-fpf" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#22d3a3" fill-opacity=".9"/>
+    </marker>
+    <marker id="aww-fpf" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#d96b76" fill-opacity=".95"/>
+    </marker>
+  </defs>
+  <style>
+    .t2 { fill:#7f8b96; opacity:.82; font:400 11.5px ui-sans-serif,system-ui,sans-serif; }
+    .tc { fill:#7f8b96; font:500 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .tt { fill:#7f8b96; font:700 15px ui-sans-serif,system-ui,sans-serif; }
+    .tl { fill:#7f8b96; font:700 17px ui-sans-serif,system-ui,sans-serif; letter-spacing:.06em; }
+    .ta { fill:#17a583; font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .tam{ fill:#17a583; font:600 12px ui-sans-serif,system-ui,sans-serif; }
+    .tw { fill:#c25b66; font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .twb{ fill:#c25b66; font:700 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .box  { fill:rgba(127,139,150,.07); stroke:#7f8b96; stroke-opacity:.55; stroke-width:1.5; }
+    .boxa { fill:rgba(34,211,163,.08); stroke:#22d3a3; stroke-opacity:.8; stroke-width:1.5; }
+    .edgea { stroke:#22d3a3; stroke-opacity:.85; stroke-width:1.8; fill:none; }
+    .edgew { stroke:#d96b76; stroke-opacity:.85; stroke-width:1.8; fill:none; stroke-dasharray:6 4; }
+    .wall  { stroke:#22d3a3; stroke-opacity:.5; stroke-width:2; stroke-dasharray:2 6; fill:none; }
+    .vopen { fill:rgba(34,211,163,.10); stroke:#22d3a3; stroke-opacity:.9; stroke-width:1.8; }
+    .vseal { fill:rgba(217,107,118,.12); stroke:#d96b76; stroke-opacity:.9; stroke-width:1.8; }
+    .chev  { stroke:#22d3a3; stroke-width:2.2; fill:none; stroke-linecap:round; stroke-linejoin:round; }
+    .seat  { stroke:#d96b76; stroke-width:3; stroke-linecap:round; }
+    /* A read flows freely through the open valve: a bright bead sweeps each legal
+       conduit downward. pathLength=100 normalises every edge so the beads run in step. */
+    .pulse { fill:none; stroke:#22d3a3; stroke-width:3.5; stroke-linecap:round;
+             stroke-dasharray:12 88; stroke-dashoffset:100;
+             animation:flow 3s linear infinite; }
+    @keyframes flow { to { stroke-dashoffset:0; } }
+    /* The sealed valve throbs a calm 'denied' glow — never a travelling bead, so it
+       never reads as motion getting through. */
+    .deny  { animation:deny 3s ease-in-out infinite; transform-origin:560px 236px; }
+    @keyframes deny { 0%,100%{opacity:.55} 50%{opacity:1} }
+    @media (prefers-reduced-motion: reduce) {
+      .pulse { display:none; }
+      .deny  { animation:none; opacity:1; }
+    }
+  </style>
+
+  <text class="tl" x="40" y="34">The four-plane firewall — one-way by construction</text>
+  <text class="t2" x="40" y="56">one language, four planes, a single valve between what is computed and what is drawn — open forward, sealed backward</text>
+
+  <!-- ===================== ANALYSIS lane ===================== -->
+  <rect class="boxa" x="140" y="74" width="680" height="98" rx="10"/>
+  <text class="tt" x="164" y="104">ANALYSIS</text>
+  <text class="t2" x="164" y="124">bar clock — advances only on closed data · total · causal · deterministic · no-repaint</text>
+  <text class="ta" x="164" y="150">ema(close,20) → 41.87    rsi(close,14) → 58.2    close cross_up ema(close,50)</text>
+
+  <!-- ===================== the firewall wall ===================== -->
+  <line class="wall" x1="140" y1="236" x2="820" y2="236"/>
+  <text class="tam" x="150" y="228">one-way firewall</text>
+
+  <!-- legal read A: value ANALYSIS -> presentation, through the OPEN valve -->
+  <path class="edgea" d="M430,172 V300" marker-end="url(#awa-fpf)"/>
+  <text class="tam" x="446" y="196">value (read-only)</text>
+  <!-- open valve body (drawn over the conduit so the flow passes through it) -->
+  <circle class="vopen" cx="430" cy="236" r="22"/>
+  <path class="chev" d="M418,229 L430,241 L442,229"/>
+  <path class="chev" d="M418,222 L430,234 L442,222" opacity=".45"/>
+
+  <!-- illegal write B: presentation -> ANALYSIS, stopped at the SEALED valve -->
+  <path class="edgew" d="M560,300 V262" marker-end="url(#aww-fpf)"/>
+  <g class="deny">
+    <circle class="vseal" cx="560" cy="236" r="22"/>
+    <line class="seat" x1="545" y1="236" x2="575" y2="236"/>
+    <line class="seat" x1="550" y1="226" x2="570" y2="246"/>
+    <line class="seat" x1="570" y1="226" x2="550" y2="246"/>
+  </g>
+  <text class="twb" x="590" y="230">✗ presentation → analysis</text>
+  <text class="tw"  x="590" y="248">[ErrFirewall] — does not compile</text>
+
+  <!-- legal read C: APP subscribes to series (right margin, passes the wall downward) -->
+  <path class="edgea" d="M820,150 H856 V468 H822" marker-end="url(#awa-fpf)"/>
+  <text class="tam" transform="translate(878,262) rotate(90)">typed subscription · read-only</text>
+
+  <!-- ===================== CANVAS / TRANSITION lane ===================== -->
+  <rect class="box" x="140" y="300" width="680" height="104" rx="10"/>
+  <text class="tt" x="164" y="330">CANVAS · TRANSITION</text>
+  <text class="t2" x="164" y="350">frame clock — screen, wall-time, randomness allowed · reads analysis values, never writes them</text>
+  <text class="tc" x="164" y="374">dot { at:(bar.i, close), glow:16 }    on switch(asset) → morph chart over .5s</text>
+  <text class="t2" x="164" y="394">presentation is WebGPU graphics and SDF text — decoration only, downstream of every number</text>
+
+  <!-- ===================== APP lane ===================== -->
+  <rect class="box" x="140" y="432" width="680" height="96" rx="10"/>
+  <text class="tt" x="164" y="462">APP</text>
+  <text class="t2" x="164" y="482">event clock — Model · update · view · Sub / Cmd · capabilities default-deny (net · storage · chart:read · notify)</text>
+  <text class="t2" x="164" y="502">reads series through typed subscriptions; commands are inert data run by the host; can never write into ANALYSIS</text>
+
+  <!-- travelling reads (frozen under prefers-reduced-motion) -->
+  <g aria-hidden="true">
+    <path class="pulse" pathLength="100" d="M430,172 V300"/>
+    <path class="pulse" pathLength="100" d="M820,150 H856 V468 H822" style="animation-delay:-1.2s"/>
+  </g>
+
+  <!-- footer -->
+  <text class="t2" x="40" y="552">Determinism is architectural, not a discipline you remember — decoration can never touch a computed number.</text>
+  <text class="t2" x="40" y="570">The reverse edge is not a runtime check you can forget: it does not type. Replay reproduces the same numbers and the same scene — not the same pixels.</text>
+</svg>

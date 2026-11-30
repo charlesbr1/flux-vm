@@ -1,0 +1,91 @@
+<svg viewBox="0 0 960 450" xmlns="http://www.w3.org/2000/svg" role="img">
+  <title>The five descriptors between the language and the host</title>
+  <desc>Four contracts tie the language to the host registries and the clock: the clock and ordinal contract, the depth and z channel, the representation descriptor, and the open registries. A fifth, the transition descriptor, is cosmetic and lives outside the registries. The language expresses content; the host applies runtime modes such as the two- or three-dimensional projection and the chosen chart type.</desc>
+  <defs>
+    <marker id="awa-five-descriptors" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#22d3a3" fill-opacity=".9"/>
+    </marker>
+    <marker id="aw-five-descriptors" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7f8b96" fill-opacity=".7"/>
+    </marker>
+  </defs>
+  <style>
+    .t  { fill:#7f8b96; font:600 13px ui-sans-serif,system-ui,sans-serif; }
+    .t2 { fill:#7f8b96; opacity:.8; font:400 11.5px ui-sans-serif,system-ui,sans-serif; }
+    .tc { fill:#7f8b96; font:500 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .tt { fill:#7f8b96; font:700 15px ui-sans-serif,system-ui,sans-serif; }
+    .ta { fill:#17a583; font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .box  { fill:rgba(127,139,150,.07); stroke:#7f8b96; stroke-opacity:.55; stroke-width:1.5; }
+    .boxa { fill:rgba(34,211,163,.08); stroke:#22d3a3; stroke-opacity:.8; stroke-width:1.5; }
+    .edge  { stroke:#7f8b96; stroke-opacity:.6; stroke-width:1.5; fill:none; }
+    .edgea { stroke:#22d3a3; stroke-opacity:.85; stroke-width:1.8; fill:none; }
+  </style>
+
+  <text class="tt" x="40" y="30">EXPRESSES vs APPLIES — the five descriptors at the boundary</text>
+
+  <!-- language side -->
+  <rect class="boxa" x="40" y="60" width="230" height="300" rx="10"/>
+  <text class="t" x="58" y="86">the LANGUAGE expresses</text>
+  <text class="ta" x="58" y="116">indicators</text>
+  <text class="ta" x="58" y="140">representations</text>
+  <text class="ta" x="58" y="164">drawings &amp; tools</text>
+  <text class="ta" x="58" y="188">canvas scenes</text>
+  <text class="ta" x="58" y="212">transitions</text>
+  <text class="ta" x="58" y="236">depth values</text>
+  <text class="t2" x="58" y="270">content — never a mode,</text>
+  <text class="t2" x="58" y="288">never a DOM node,</text>
+  <text class="t2" x="58" y="306">never a pane it created</text>
+  <text class="t2" x="58" y="336">itself (`createPane()`</text>
+  <text class="t2" x="58" y="354">does not exist)</text>
+
+  <!-- descriptors -->
+  <rect class="box" x="330" y="60" width="300" height="52" rx="9"/>
+  <text class="tc" x="346" y="82">① CLOCK / ORDINAL</text>
+  <text class="t2" x="346" y="102">x = index · idxAt seeds (I2) · causal (I3)</text>
+
+  <rect class="box" x="330" y="124" width="300" height="52" rx="9"/>
+  <text class="tc" x="346" y="146">② DEPTH / Z</text>
+  <text class="t2" x="346" y="166">script emits; host projects — β = 0 is 2-D</text>
+
+  <rect class="box" x="330" y="188" width="300" height="52" rx="9"/>
+  <text class="tc" x="346" y="210">③ REPRESENTATION</text>
+  <text class="t2" x="346" y="230">6 hooks · klass and capabilities are DERIVED</text>
+
+  <rect class="box" x="330" y="252" width="300" height="52" rx="9"/>
+  <text class="tc" x="346" y="274">④ REGISTRIES (open)</text>
+  <text class="t2" x="346" y="294">a script entry looks just like a built-in</text>
+
+  <rect class="box" x="330" y="316" width="300" height="52" rx="9"/>
+  <text class="tc" x="346" y="338">⑤ TRANSITION</text>
+  <text class="t2" x="346" y="358">cosmetic — outside registries; Flux runs it</text>
+
+  <path class="edgea" d="M270,86 H326" marker-end="url(#awa-five-descriptors)"/>
+  <path class="edgea" d="M270,150 H326" marker-end="url(#awa-five-descriptors)"/>
+  <path class="edgea" d="M270,214 H326" marker-end="url(#awa-five-descriptors)"/>
+  <path class="edgea" d="M270,278 H326" marker-end="url(#awa-five-descriptors)"/>
+  <path class="edgea" d="M270,342 H326" marker-end="url(#awa-five-descriptors)"/>
+
+  <!-- host side -->
+  <rect class="box" x="690" y="60" width="230" height="300" rx="10"/>
+  <text class="t" x="708" y="86">the HOST applies</text>
+  <text class="tc" x="708" y="116">2-D / 3-D projection</text>
+  <text class="tc" x="708" y="140">the chosen chart type</text>
+  <text class="tc" x="708" y="164">level-of-detail decimation</text>
+  <text class="tc" x="708" y="188">hit-testing &amp; placement</text>
+  <text class="tc" x="708" y="212">persistence</text>
+  <text class="tc" x="708" y="236">the pane layout</text>
+  <text class="t2" x="708" y="270">the hot path stays</text>
+  <text class="t2" x="708" y="288">native and byte-</text>
+  <text class="t2" x="708" y="306">identical — a script</text>
+  <text class="t2" x="708" y="324">adds entries, it never</text>
+  <text class="t2" x="708" y="342">replaces the engine</text>
+
+  <path class="edge" d="M630,86 H686" marker-end="url(#aw-five-descriptors)"/>
+  <path class="edge" d="M630,150 H686" marker-end="url(#aw-five-descriptors)"/>
+  <path class="edge" d="M630,214 H686" marker-end="url(#aw-five-descriptors)"/>
+  <path class="edge" d="M630,278 H686" marker-end="url(#aw-five-descriptors)"/>
+  <path class="edge" d="M630,342 H686" marker-end="url(#aw-five-descriptors)"/>
+
+  <text class="t2" x="40" y="400">Four contracts (①–④) tie the language to the registries and the clock. The fifth is cosmetic and sits outside them.</text>
+  <text class="t2" x="40" y="424">The test that settles the design: write Point &amp; Figure as a library script, touching nothing but these contracts.</text>
+</svg>

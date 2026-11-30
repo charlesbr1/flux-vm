@@ -1,0 +1,485 @@
+{
+ "kind": "Program",
+ "from": 0,
+ "to": 300,
+ "stmts": [
+  {
+   "kind": "Def",
+   "from": 88,
+   "to": 152,
+   "vis": null,
+   "doc": null,
+   "name": "ema0",
+   "params": [
+    {
+     "from": 97,
+     "to": 98,
+     "name": "s",
+     "default_": null
+    },
+    {
+     "from": 99,
+     "to": 100,
+     "name": "n",
+     "default_": null
+    }
+   ],
+   "body": {
+    "kind": "Let",
+    "from": 104,
+    "to": 152,
+    "pat": {
+     "tag": "ident",
+     "name": "a"
+    },
+    "value": {
+     "kind": "Binary",
+     "from": 112,
+     "to": 119,
+     "op": "/",
+     "lhs": {
+      "kind": "Number",
+      "from": 112,
+      "to": 113,
+      "value": 2,
+      "raw": "2"
+     },
+     "rhs": {
+      "kind": "Paren",
+      "from": 114,
+      "to": 119,
+      "items": [
+       {
+        "from": 115,
+        "to": 118,
+        "value": {
+         "kind": "Binary",
+         "from": 115,
+         "to": 118,
+         "op": "+",
+         "lhs": {
+          "kind": "Ident",
+          "from": 115,
+          "to": 116,
+          "name": "n"
+         },
+         "rhs": {
+          "kind": "Number",
+          "from": 117,
+          "to": 118,
+          "value": 1,
+          "raw": "1"
+         }
+        },
+        "rangeTo": null
+       }
+      ]
+     }
+    },
+    "body": {
+     "kind": "Call",
+     "from": 123,
+     "to": 152,
+     "callee": {
+      "kind": "Ident",
+      "from": 123,
+      "to": 127,
+      "name": "scan"
+     },
+     "args": [
+      {
+       "from": 128,
+       "to": 129,
+       "label": null,
+       "value": {
+        "kind": "Ident",
+        "from": 128,
+        "to": 129,
+        "name": "s"
+       }
+      },
+      {
+       "from": 131,
+       "to": 151,
+       "label": null,
+       "value": {
+        "kind": "Arrow",
+        "from": 131,
+        "to": 151,
+        "lhs": {
+         "kind": "Paren",
+         "from": 131,
+         "to": 134,
+         "items": [
+          {
+           "from": 132,
+           "to": 133,
+           "value": {
+            "kind": "Ident",
+            "from": 132,
+            "to": 133,
+            "name": "p"
+           },
+           "rangeTo": null
+          }
+         ]
+        },
+        "rhs": {
+         "kind": "Binary",
+         "from": 138,
+         "to": 151,
+         "op": "+",
+         "lhs": {
+          "kind": "Binary",
+          "from": 138,
+          "to": 141,
+          "op": "*",
+          "lhs": {
+           "kind": "Ident",
+           "from": 138,
+           "to": 139,
+           "name": "a"
+          },
+          "rhs": {
+           "kind": "Ident",
+           "from": 140,
+           "to": 141,
+           "name": "s"
+          }
+         },
+         "rhs": {
+          "kind": "Binary",
+          "from": 144,
+          "to": 151,
+          "op": "*",
+          "lhs": {
+           "kind": "Paren",
+           "from": 144,
+           "to": 149,
+           "items": [
+            {
+             "from": 145,
+             "to": 148,
+             "value": {
+              "kind": "Binary",
+              "from": 145,
+              "to": 148,
+              "op": "-",
+              "lhs": {
+               "kind": "Number",
+               "from": 145,
+               "to": 146,
+               "value": 1,
+               "raw": "1"
+              },
+              "rhs": {
+               "kind": "Ident",
+               "from": 147,
+               "to": 148,
+               "name": "a"
+              }
+             },
+             "rangeTo": null
+            }
+           ]
+          },
+          "rhs": {
+           "kind": "Ident",
+           "from": 150,
+           "to": 151,
+           "name": "p"
+          }
+         }
+        }
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "kind": "Def",
+   "from": 153,
+   "to": 255,
+   "vis": null,
+   "doc": null,
+   "name": "macd0",
+   "params": [
+    {
+     "from": 163,
+     "to": 164,
+     "name": "s",
+     "default_": null
+    }
+   ],
+   "body": {
+    "kind": "Let",
+    "from": 169,
+    "to": 255,
+    "pat": {
+     "tag": "ident",
+     "name": "l"
+    },
+    "value": {
+     "kind": "Binary",
+     "from": 177,
+     "to": 200,
+     "op": "-",
+     "lhs": {
+      "kind": "Call",
+      "from": 177,
+      "to": 187,
+      "callee": {
+       "kind": "Ident",
+       "from": 177,
+       "to": 181,
+       "name": "ema0"
+      },
+      "args": [
+       {
+        "from": 182,
+        "to": 183,
+        "label": null,
+        "value": {
+         "kind": "Ident",
+         "from": 182,
+         "to": 183,
+         "name": "s"
+        }
+       },
+       {
+        "from": 184,
+        "to": 186,
+        "label": null,
+        "value": {
+         "kind": "Number",
+         "from": 184,
+         "to": 186,
+         "value": 12,
+         "raw": "12"
+        }
+       }
+      ]
+     },
+     "rhs": {
+      "kind": "Call",
+      "from": 190,
+      "to": 200,
+      "callee": {
+       "kind": "Ident",
+       "from": 190,
+       "to": 194,
+       "name": "ema0"
+      },
+      "args": [
+       {
+        "from": 195,
+        "to": 196,
+        "label": null,
+        "value": {
+         "kind": "Ident",
+         "from": 195,
+         "to": 196,
+         "name": "s"
+        }
+       },
+       {
+        "from": 197,
+        "to": 199,
+        "label": null,
+        "value": {
+         "kind": "Number",
+         "from": 197,
+         "to": 199,
+         "value": 26,
+         "raw": "26"
+        }
+       }
+      ]
+     }
+    },
+    "body": {
+     "kind": "Record",
+     "from": 204,
+     "to": 255,
+     "fields": [
+      {
+       "from": 206,
+       "to": 213,
+       "name": "macd",
+       "value": {
+        "kind": "Ident",
+        "from": 212,
+        "to": 213,
+        "name": "l"
+       }
+      },
+      {
+       "from": 215,
+       "to": 232,
+       "name": "signal",
+       "value": {
+        "kind": "Call",
+        "from": 223,
+        "to": 232,
+        "callee": {
+         "kind": "Ident",
+         "from": 223,
+         "to": 227,
+         "name": "ema0"
+        },
+        "args": [
+         {
+          "from": 228,
+          "to": 229,
+          "label": null,
+          "value": {
+           "kind": "Ident",
+           "from": 228,
+           "to": 229,
+           "name": "l"
+          }
+         },
+         {
+          "from": 230,
+          "to": 231,
+          "label": null,
+          "value": {
+           "kind": "Number",
+           "from": 230,
+           "to": 231,
+           "value": 9,
+           "raw": "9"
+          }
+         }
+        ]
+       }
+      },
+      {
+       "from": 234,
+       "to": 253,
+       "name": "hist",
+       "value": {
+        "kind": "Binary",
+        "from": 240,
+        "to": 253,
+        "op": "-",
+        "lhs": {
+         "kind": "Ident",
+         "from": 240,
+         "to": 241,
+         "name": "l"
+        },
+        "rhs": {
+         "kind": "Call",
+         "from": 244,
+         "to": 253,
+         "callee": {
+          "kind": "Ident",
+          "from": 244,
+          "to": 248,
+          "name": "ema0"
+         },
+         "args": [
+          {
+           "from": 249,
+           "to": 250,
+           "label": null,
+           "value": {
+            "kind": "Ident",
+            "from": 249,
+            "to": 250,
+            "name": "l"
+           }
+          },
+          {
+           "from": 251,
+           "to": 252,
+           "label": null,
+           "value": {
+            "kind": "Number",
+            "from": 251,
+            "to": 252,
+            "value": 9,
+            "raw": "9"
+           }
+          }
+         ]
+        }
+       }
+      }
+     ]
+    }
+   }
+  },
+  {
+   "kind": "Plot",
+   "from": 256,
+   "to": 299,
+   "exprs": [
+    {
+     "kind": "Member",
+     "from": 261,
+     "to": 278,
+     "receiver": {
+      "kind": "Call",
+      "from": 261,
+      "to": 273,
+      "callee": {
+       "kind": "Ident",
+       "from": 261,
+       "to": 266,
+       "name": "macd0"
+      },
+      "args": [
+       {
+        "from": 267,
+        "to": 272,
+        "label": null,
+        "value": {
+         "kind": "Ident",
+         "from": 267,
+         "to": 272,
+         "name": "close"
+        }
+       }
+      ]
+     },
+     "field": "macd"
+    },
+    {
+     "kind": "Member",
+     "from": 280,
+     "to": 299,
+     "receiver": {
+      "kind": "Call",
+      "from": 280,
+      "to": 292,
+      "callee": {
+       "kind": "Ident",
+       "from": 280,
+       "to": 285,
+       "name": "macd0"
+      },
+      "args": [
+       {
+        "from": 286,
+        "to": 291,
+        "label": null,
+        "value": {
+         "kind": "Ident",
+         "from": 286,
+         "to": 291,
+         "name": "close"
+        }
+       }
+      ]
+     },
+     "field": "signal"
+    }
+   ],
+   "alias": null,
+   "style": null
+  }
+ ]
+}

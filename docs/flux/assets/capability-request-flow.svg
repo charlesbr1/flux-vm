@@ -1,0 +1,96 @@
+<svg viewBox="0 0 960 508" xmlns="http://www.w3.org/2000/svg" role="img">
+  <title>A capability request: an effect granted by a manifest line runs; one no line answers is refused at compile time</title>
+  <desc>The app body emits an effect as inert data — Persist("doc", body), a request, never a capability the script can hold. Each request is answerable to exactly one line of the capabilities manifest: Persist to storage:own, as OnFeed answers to net:fetch and Notify to notify:send. Because storage:own is granted, the host — the sole holder of the resource — runs the effect at run time. Remove that line and no line answers the request: the emit fails to compile as ErrCapDenied, a compile error caught before the app ever runs, not a runtime exception. A capability is never a value; a manifest aggregates every dependency's needs transitively, with zero escalation, still capped by the user's grant.</desc>
+  <defs>
+    <marker id="aw-capability-request-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7f8b96" fill-opacity=".7"/>
+    </marker>
+    <marker id="awa-capability-request-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#22d3a3" fill-opacity=".9"/>
+    </marker>
+    <marker id="aww-capability-request-flow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#d96b76" fill-opacity=".9"/>
+    </marker>
+  </defs>
+  <style>
+    .t   { fill:#7f8b96; font:600 13px ui-sans-serif,system-ui,sans-serif; }
+    .t2  { fill:#7f8b96; opacity:.82; font:400 11.5px ui-sans-serif,system-ui,sans-serif; }
+    .tc  { fill:#7f8b96; font:500 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .tt  { fill:#7f8b96; font:700 15px ui-sans-serif,system-ui,sans-serif; }
+    .ta  { fill:#17a583; font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .tw  { fill:#c25b66; font:700 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .box  { fill:rgba(127,139,150,.07); stroke:#7f8b96; stroke-opacity:.55; stroke-width:1.5; }
+    .boxa { fill:rgba(34,211,163,.08); stroke:#22d3a3; stroke-opacity:.8; stroke-width:1.5; }
+    .boxw { fill:rgba(217,107,118,.07); stroke:#d96b76; stroke-opacity:.7; stroke-width:1.5; }
+    .edge  { stroke:#7f8b96; stroke-opacity:.6; stroke-width:1.5; fill:none; }
+    .edgea { stroke:#22d3a3; stroke-opacity:.85; stroke-width:1.8; fill:none; }
+    .edgew { stroke:#d96b76; stroke-opacity:.8; stroke-width:1.6; fill:none; stroke-dasharray:6 4; }
+    /* The request travels the granted path: script -> the line that answers it -> host.
+       pathLength=100 normalises each connector so one bright bead sweeps them in step.
+       The denied branch carries no bead — an emit with no answering line never runs. */
+    .pulse { fill:none; stroke:#22d3a3; stroke-width:3.5; stroke-linecap:round;
+             stroke-dasharray:12 88; stroke-dashoffset:100;
+             animation:flow 3s linear infinite; }
+    @keyframes flow { to { stroke-dashoffset:0; } }
+    @media (prefers-reduced-motion: reduce) { .pulse { display:none; } }
+  </style>
+
+  <text class="tt" x="44" y="32">A capability request — granted by a manifest line, or refused at compile time</text>
+  <text class="t2" x="44" y="54">An effect leaves the script as inert data; the line that answers it decides whether the host ever runs it.</text>
+
+  <!-- the script: emits an effect value -->
+  <rect class="boxa" x="44" y="150" width="212" height="140" rx="10"/>
+  <text class="ta" x="150" y="182" text-anchor="middle">script — app body</text>
+  <text class="t2" x="150" y="202" text-anchor="middle">pure · emits a value</text>
+  <text class="ta" x="150" y="230" text-anchor="middle">Persist("doc", body)</text>
+  <text class="t2" x="150" y="254" text-anchor="middle">a request — inert data</text>
+  <text class="t2" x="150" y="272" text-anchor="middle">not a capability you hold</text>
+
+  <!-- the request travels to the line that answers it -->
+  <path class="edge" d="M256,224 C298,224 302,246 332,246" marker-end="url(#aw-capability-request-flow)"/>
+  <text class="t2" x="296" y="210" text-anchor="middle">the request</text>
+
+  <!-- the manifest: every effect answers to one line -->
+  <rect class="box" x="336" y="132" width="288" height="176" rx="10"/>
+  <text class="ta" x="356" y="162">capabilities:</text>
+  <text class="t2" x="356" y="182">each effect answers to one line</text>
+  <rect x="344" y="234" width="4" height="24" rx="2" fill="#22d3a3" fill-opacity=".55"/>
+  <text class="tc" x="356" y="216">net:fetch</text>
+  <text class="t2" x="520" y="216">← OnFeed</text>
+  <text class="ta" x="356" y="246">storage:own</text>
+  <text class="ta" x="520" y="246">← Persist</text>
+  <text class="tc" x="356" y="276">notify:send</text>
+  <text class="t2" x="520" y="276">← Notify</text>
+
+  <!-- granted: the line is present, so the host runs it -->
+  <path class="edgea" d="M624,242 C650,242 662,224 686,222" marker-end="url(#awa-capability-request-flow)"/>
+  <text class="ta" x="656" y="214" text-anchor="middle">granted</text>
+
+  <!-- the host runs the effect, only under the granted line -->
+  <rect class="boxa" x="688" y="160" width="232" height="124" rx="10"/>
+  <text class="t" x="708" y="194">HOST — runs the effect</text>
+  <text class="t2" x="708" y="216">sole holder of the resource</text>
+  <text class="t2" x="708" y="236">only because a line grants it</text>
+  <text class="ta" x="708" y="260">at run time</text>
+
+  <!-- ungranted: no line answers it -->
+  <path class="edgew" d="M480,309 V329" marker-end="url(#aww-capability-request-flow)"/>
+  <text class="tw" x="496" y="322">ungranted</text>
+
+  <!-- the denied branch: a compile error, before anything runs -->
+  <rect class="boxw" x="336" y="330" width="288" height="112" rx="10"/>
+  <text class="tw" x="356" y="362">[ErrCapDenied]</text>
+  <text class="t2" x="356" y="384">remove storage:own and no line</text>
+  <text class="t2" x="356" y="402">answers Persist — the emit fails</text>
+  <text class="t2" x="356" y="420">to compile. A compile error caught</text>
+  <text class="t2" x="356" y="438">before the app runs, never at runtime.</text>
+
+  <!-- the request, travelling the granted path (frozen under prefers-reduced-motion) -->
+  <g aria-hidden="true">
+    <path class="pulse" pathLength="100" d="M256,224 C298,224 302,246 332,246" style="animation-delay:0s"/>
+    <path class="pulse" pathLength="100" d="M624,242 C650,242 662,224 686,222" style="animation-delay:-1.5s"/>
+  </g>
+
+  <text class="t2" x="44" y="468">A capability is never a value — the script holds a request, not a token it can store, pass, or re-delegate.</text>
+  <text class="t2" x="44" y="490">A manifest aggregates every dependency's needs transitively, with zero escalation — still capped by what the user granted.</text>
+</svg>

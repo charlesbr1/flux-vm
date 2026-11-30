@@ -1,0 +1,73 @@
+<svg viewBox="0 0 960 488" xmlns="http://www.w3.org/2000/svg" role="img">
+  <title>Which algebraic rewrites the optimizer may and may not perform under IEEE-754</title>
+  <desc>Two columns judged by one law: byte-identity. A rewrite is legal only when its f64 output is bit-for-bit the old output on every input — NaN, signed zero and the infinities included. On the left, three tempting simplifications the optimizer must refuse, each with a witness input that breaks it: x + 0.0 → x fails at x = −0.0, where −0.0 + 0.0 rounds to +0.0 and loses the sign; x * 0.0 → 0.0 fails at x = NaN, which stays NaN, and at any negative x, which yields −0.0; and reassociating (a + b) + c to a + (b + c) fails because floating-point addition is not associative, so the two roundings land on different numbers. On the right, three rewrites that are genuinely sound, each with its side-condition: x + (−0.0) → x is the additive identity that actually holds, exact for every x including the zeros and NaN; double negation −(−x) → x is a sign-bit flip performed twice, so the 64 bits return unchanged even for NaN and the infinities; and common-subexpression elimination replaces a repeated pure computation with a saved value, identical bit-for-bit because the same operation on the same inputs is deterministic. Determinism here means the same numbers on every input, not merely a close answer.</desc>
+  <style>
+    .t2  { fill:#7f8b96; opacity:.82; font:400 11.5px ui-sans-serif,system-ui,sans-serif; }
+    .tt  { fill:#7f8b96; font:700 15px ui-sans-serif,system-ui,sans-serif; }
+    .hu  { fill:#c25b66; font:700 12.5px ui-sans-serif,system-ui,sans-serif; }
+    .hs  { fill:#22d3a3; font:700 12.5px ui-sans-serif,system-ui,sans-serif; }
+    .code{ fill:#7f8b96; font:700 14px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .cods{ fill:#17a583; font:700 14px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .wu  { fill:#c25b66; opacity:.92; font:500 11.5px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .ws  { fill:#17a583; font:500 11.5px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .box   { fill:rgba(127,139,150,.07); stroke:#7f8b96; stroke-opacity:.55; stroke-width:1.5; }
+    .boxu  { fill:rgba(217,107,118,.06); stroke:#d96b76; stroke-opacity:.55; stroke-width:1.5; }
+    .boxs  { fill:rgba(34,211,163,.08); stroke:#22d3a3; stroke-opacity:.7; stroke-width:1.5; }
+    .boxa  { fill:rgba(34,211,163,.06); stroke:#22d3a3; stroke-opacity:.5; stroke-width:1.5; }
+    .badu  { fill:#d96b76; font:700 15px ui-sans-serif,system-ui,sans-serif; }
+    .bads  { fill:#22d3a3; font:700 15px ui-sans-serif,system-ui,sans-serif; }
+  </style>
+
+  <text class="tt" x="44" y="30">Which rewrites the optimizer may — and may not — perform</text>
+  <text class="t2" x="44" y="52">The gate is byte-identity: a rewrite is legal only when its f64 output is bit-for-bit the old output on every input — NaN, ±0 and ±∞ included.</text>
+
+  <!-- column headers -->
+  <rect class="boxu" x="44" y="66" width="430" height="28" rx="8"/>
+  <text class="hu" x="60" y="85">TEMPTING — but the optimizer must NOT</text>
+
+  <rect class="boxs" x="490" y="66" width="426" height="28" rx="8"/>
+  <text class="hs" x="506" y="85">SOUND — the optimizer MAY, with a witness</text>
+
+  <!-- ===================== LEFT: unsound ===================== -->
+  <rect class="boxu" x="44" y="100" width="430" height="96" rx="10"/>
+  <text class="badu" x="452" y="126">✗</text>
+  <text class="code" x="60" y="128">x + 0.0  →  x</text>
+  <text class="wu"   x="60" y="156">x = −0.0  ⇒  −0.0 + 0.0 = +0.0  ≠  −0.0</text>
+  <text class="t2"   x="60" y="180">the sign of zero is observable — the identity is lost</text>
+
+  <rect class="boxu" x="44" y="204" width="430" height="96" rx="10"/>
+  <text class="badu" x="452" y="230">✗</text>
+  <text class="code" x="60" y="232">x * 0.0  →  0.0</text>
+  <text class="wu"   x="60" y="260">x = NaN ⇒ NaN ;   x = −3 ⇒ −0.0  (not +0.0)</text>
+  <text class="t2"   x="60" y="284">NaN and signed zero both survive a multiply by zero</text>
+
+  <rect class="boxu" x="44" y="308" width="430" height="96" rx="10"/>
+  <text class="badu" x="452" y="334">✗</text>
+  <text class="code" x="60" y="336">(a + b) + c  →  a + (b + c)</text>
+  <text class="wu"   x="60" y="364">float + is not associative — the two roundings differ</text>
+  <text class="t2"   x="60" y="388">reassociation is a different program, not the same one</text>
+
+  <!-- ===================== RIGHT: sound ===================== -->
+  <rect class="boxs" x="490" y="100" width="426" height="96" rx="10"/>
+  <text class="bads" x="896" y="126">✓</text>
+  <text class="cods" x="506" y="128">x + (−0.0)  →  x</text>
+  <text class="ws"   x="506" y="156">exact for every x — including ±0, ±∞ and NaN</text>
+  <text class="t2"   x="506" y="180">the additive identity that actually holds (unlike + 0.0)</text>
+
+  <rect class="boxs" x="490" y="204" width="426" height="96" rx="10"/>
+  <text class="bads" x="896" y="230">✓</text>
+  <text class="cods" x="506" y="232">−(−x)  →  x</text>
+  <text class="ws"   x="506" y="260">flip the sign bit, twice  ⇒  the same 64 bits return</text>
+  <text class="t2"   x="506" y="284">holds for NaN, ±0 and ±∞ — negation never rounds</text>
+
+  <rect class="boxs" x="490" y="308" width="426" height="96" rx="10"/>
+  <text class="bads" x="896" y="334">✓</text>
+  <text class="cods" x="506" y="336">a·b computed once  →  t   (CSE)</text>
+  <text class="ws"   x="506" y="364">same op, same inputs, pure  ⇒  identical bits</text>
+  <text class="t2"   x="506" y="388">determinism is the witness — reuse the saved value</text>
+
+  <!-- summary -->
+  <rect class="boxa" x="44" y="418" width="872" height="52" rx="10"/>
+  <text class="hs"  x="62" y="440">The witness discipline</text>
+  <text class="t2"  x="62" y="460">A tempting rewrite ships only with a proof it is bit-identical on every input. Determinism means the same f64 numbers — not merely a close answer.</text>
+</svg>

@@ -1,0 +1,69 @@
+<svg viewBox="0 0 960 400" xmlns="http://www.w3.org/2000/svg" role="img">
+  <title>A table is a record of columns</title>
+  <desc>A table is a record whose fields are bounded columns, plus a presence mask and a live count. Selecting rows writes a tombstone and clears the live bit rather than shrinking the table, so the length never changes and the memory plan stays flat. Iteration and aggregation skip the tombstones. This is the slotmap of the application plane, transposed from an array of structs to a struct of arrays.</desc>
+  <style>
+    .t  { fill:#7f8b96; font:600 13px ui-sans-serif,system-ui,sans-serif; }
+    .t2 { fill:#7f8b96; opacity:.8; font:400 11.5px ui-sans-serif,system-ui,sans-serif; }
+    .tc { fill:#7f8b96; font:500 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .tt { fill:#7f8b96; font:700 15px ui-sans-serif,system-ui,sans-serif; }
+    .ta { fill:#17a583; font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .tw { fill:#c25b66; font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .box  { fill:rgba(127,139,150,.07); stroke:#7f8b96; stroke-opacity:.55; stroke-width:1.5; }
+    .boxa { fill:rgba(34,211,163,.08); stroke:#22d3a3; stroke-opacity:.8; stroke-width:1.5; }
+    .boxw { fill:rgba(217,107,118,.07); stroke:#d96b76; stroke-opacity:.7; stroke-width:1.5; }
+  </style>
+
+  <text class="tt" x="40" y="30">Table = record of columns + a live mask + a count</text>
+  <text class="t2" x="40" y="52">a row is never removed — it is masked; the length is const, so the memory plan never moves</text>
+
+  <!-- columns -->
+  <rect class="boxa" x="40" y="80" width="150" height="200" rx="10"/>
+  <text class="ta" x="115" y="104" text-anchor="middle">time</text>
+  <text class="tc" x="115" y="134" text-anchor="middle">t₀</text>
+  <text class="tc" x="115" y="164" text-anchor="middle">t₁</text>
+  <text class="tc" x="115" y="194" text-anchor="middle">t₂</text>
+  <text class="tc" x="115" y="224" text-anchor="middle">t₃</text>
+  <text class="t2" x="115" y="258" text-anchor="middle">vec(time, N)</text>
+
+  <rect class="boxa" x="204" y="80" width="150" height="200" rx="10"/>
+  <text class="ta" x="279" y="104" text-anchor="middle">close</text>
+  <text class="tc" x="279" y="134" text-anchor="middle">101.5</text>
+  <text class="tw" x="279" y="164" text-anchor="middle">na</text>
+  <text class="tc" x="279" y="194" text-anchor="middle">103.2</text>
+  <text class="tc" x="279" y="224" text-anchor="middle">102.8</text>
+  <text class="t2" x="279" y="258" text-anchor="middle">vec(price[B,Q], N)</text>
+
+  <rect class="boxa" x="368" y="80" width="150" height="200" rx="10"/>
+  <text class="ta" x="443" y="104" text-anchor="middle">volume</text>
+  <text class="tc" x="443" y="134" text-anchor="middle">1 240</text>
+  <text class="tw" x="443" y="164" text-anchor="middle">na</text>
+  <text class="tc" x="443" y="194" text-anchor="middle">980</text>
+  <text class="tc" x="443" y="224" text-anchor="middle">1 510</text>
+  <text class="t2" x="443" y="258" text-anchor="middle">vec(volume[B], N)</text>
+
+  <!-- live + count -->
+  <rect class="box" x="532" y="80" width="120" height="200" rx="10"/>
+  <text class="tc" x="592" y="104" text-anchor="middle">live</text>
+  <text class="ta" x="592" y="134" text-anchor="middle">1</text>
+  <text class="tw" x="592" y="164" text-anchor="middle">0</text>
+  <text class="ta" x="592" y="194" text-anchor="middle">1</text>
+  <text class="ta" x="592" y="224" text-anchor="middle">1</text>
+  <text class="t2" x="592" y="258" text-anchor="middle">vec(signal, N)</text>
+
+  <rect class="box" x="666" y="80" width="120" height="72" rx="10"/>
+  <text class="tc" x="726" y="104" text-anchor="middle">count</text>
+  <text class="ta" x="726" y="134" text-anchor="middle">3</text>
+
+  <rect class="box" x="666" y="166" width="254" height="114" rx="10"/>
+  <text class="t" x="682" y="192">the masked row</text>
+  <text class="t2" x="682" y="216">`where` wrote `na` into every column</text>
+  <text class="t2" x="682" y="234">at that index and cleared the live bit</text>
+  <text class="t2" x="682" y="258">aggregation excludes it BEFORE reducing —</text>
+  <text class="t2" x="682" y="272">a tombstone is not a missing value</text>
+
+  <!-- consequences -->
+  <rect class="boxa" x="40" y="306" width="880" height="70" rx="10"/>
+  <text class="t" x="60" y="330">what falls out of this, for free</text>
+  <text class="t2" x="60" y="352">the lattice laws and deep equality (it IS a record) · projection `t.close` ([Proj]) · one columnar pass (it IS the engine's layout)</text>
+  <text class="t2" x="60" y="368">· the output cap of every verb is a static function of the input caps — so a query's memory is known before it runs</text>
+</svg>

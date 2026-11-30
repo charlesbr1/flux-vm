@@ -1,0 +1,57 @@
+<svg viewBox="0 0 960 520" xmlns="http://www.w3.org/2000/svg" role="img">
+  <title>Precedence ladder with a worked parse</title>
+  <desc>The precedence ladder runs from the loosest binding (the arrow, then if-let and the ternary) down to the tightest (postfix suffixes, then primary). On the right, one expression is parsed step by step: postfix suffixes bind first, then unary minus, then multiplication, then addition, then the comparison, then not, then and.</desc>
+  <style>
+    .t  { fill:#7f8b96; font:600 13px ui-sans-serif,system-ui,sans-serif; }
+    .t2 { fill:#7f8b96; opacity:.8; font:400 11.5px ui-sans-serif,system-ui,sans-serif; }
+    .tc { fill:#7f8b96; font:500 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .tt { fill:#7f8b96; font:700 15px ui-sans-serif,system-ui,sans-serif; }
+    .ta { fill:#17a583; font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .box  { fill:rgba(127,139,150,.07); stroke:#7f8b96; stroke-opacity:.55; stroke-width:1.5; }
+    .boxa { fill:rgba(34,211,163,.08); stroke:#22d3a3; stroke-opacity:.8; stroke-width:1.5; }
+  </style>
+
+  <text class="tt" x="40" y="30">Precedence — loosest at the top, tightest at the bottom</text>
+
+  <rect class="box" x="40" y="52" width="420" height="416" rx="10"/>
+  <text class="t2" x="56" y="74">#   stratum                     associativity</text>
+
+  <text class="tc" x="56" y="102">#0   -&gt;  (lambda · pair)         right</text>
+  <text class="tc" x="56" y="128">#1   if · let · ternary ? :      right</text>
+  <text class="tc" x="56" y="154">     ??  null-coalescing         right</text>
+  <text class="tc" x="56" y="180">#2   or                          left</text>
+  <text class="tc" x="56" y="206">#3   and                         left</text>
+  <text class="tc" x="56" y="232">#4   not                         prefix</text>
+  <text class="tc" x="56" y="258">#5   &lt; &gt; &lt;= &gt;= == != cross_*     NON-assoc</text>
+  <text class="tc" x="56" y="284">#6   +  −                        left</text>
+  <text class="tc" x="56" y="310">#7   *  /  %                     left</text>
+  <text class="tc" x="56" y="336">#8   −  unary                    prefix</text>
+  <text class="ta" x="56" y="362">#9   f() [n] @c .m ?.m with{…}   left, lexical</text>
+  <text class="tc" x="56" y="388">#10  primary                     —</text>
+
+  <text class="t2" x="56" y="420">Unary minus binds TIGHTER than `*`, so `-a * b` is `(-a) * b`.</text>
+  <text class="t2" x="56" y="440">The six postfix suffixes share one level and apply in lexical order:</text>
+  <text class="ta" x="56" y="458">f(x)[1]@"1d".m   ≡   (((f(x))[1])@"1d").m</text>
+
+  <!-- worked parse -->
+  <rect class="boxa" x="490" y="52" width="430" height="416" rx="10"/>
+  <text class="t" x="508" y="76">a worked parse</text>
+  <text class="ta" x="508" y="106">close + 2 * atr(14) &gt; ema(close,50) @ "1d"</text>
+
+  <text class="t2" x="508" y="148">① postfix binds first — calls, then `@`</text>
+  <text class="tc" x="508" y="170">close + 2 * ⟨atr(14)⟩ &gt; ⟨ema(close,50)@"1d"⟩</text>
+
+  <text class="t2" x="508" y="210">② multiplication</text>
+  <text class="tc" x="508" y="232">close + ⟨2 * atr(14)⟩ &gt; …</text>
+
+  <text class="t2" x="508" y="272">③ addition</text>
+  <text class="tc" x="508" y="294">⟨close + (2 * atr(14))⟩ &gt; …</text>
+
+  <text class="t2" x="508" y="334">④ the comparison, last — and non-associative</text>
+  <text class="tc" x="508" y="356">⟨(close + 2*atr(14)) &gt; (ema@"1d")⟩ : signal</text>
+
+  <text class="t2" x="508" y="398">The kinds follow the same shape:</text>
+  <text class="ta" x="508" y="420">level ×lit → level · price + level → price</text>
+  <text class="ta" x="508" y="440">price &gt; price → signal</text>
+  <text class="t2" x="508" y="458">— so the parse and the kind derivation agree by construction.</text>
+</svg>

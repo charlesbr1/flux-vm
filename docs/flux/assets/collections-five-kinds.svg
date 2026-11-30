@@ -1,0 +1,98 @@
+<svg viewBox="0 0 960 480" xmlns="http://www.w3.org/2000/svg" role="img">
+  <title>The five collection kinds and the one substrate they share</title>
+  <desc>Five container kinds — Vec, Deque, Map, Set and Tree — each with the access face it serves and its canonical order. All five rest on one substrate: a bounded arena whose capacity N is a compile-time constant, with a value-semantic API executed in place. Their orders are total orders on the key value — index, front-to-back, ascending key, or depth-first pre-order — never a hash order, because a hash order depends on a seed and an insertion history and is therefore not reproducible across engines.</desc>
+  <defs>
+    <marker id="awa-collections-five-kinds" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#22d3a3" fill-opacity=".9"/>
+    </marker>
+  </defs>
+  <style>
+    .t  { fill:#7f8b96; font:600 13px ui-sans-serif,system-ui,sans-serif; }
+    .t2 { fill:#7f8b96; opacity:.8; font:400 11.5px ui-sans-serif,system-ui,sans-serif; }
+    .tc { fill:#7f8b96; font:500 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .tt { fill:#7f8b96; font:700 15px ui-sans-serif,system-ui,sans-serif; }
+    .ta { fill:#17a583; font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .tw { fill:#c25b66; font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .box  { fill:rgba(127,139,150,.07); stroke:#7f8b96; stroke-opacity:.55; stroke-width:1.5; }
+    .boxa { fill:rgba(34,211,163,.08); stroke:#22d3a3; stroke-opacity:.8; stroke-width:1.5; }
+    .edge  { stroke:#7f8b96; stroke-opacity:.6; stroke-width:1.5; fill:none; }
+    .edgea { stroke:#22d3a3; stroke-opacity:.85; stroke-width:1.8; fill:none; }
+    .rule  { stroke:#7f8b96; stroke-opacity:.35; stroke-width:1; fill:none; }
+  </style>
+
+  <text class="tt" x="24" y="40">Five kinds, three faces, one substrate</text>
+
+  <!-- Vec -->
+  <rect class="box" x="24" y="80" width="168" height="168" rx="10"/>
+  <text class="ta" x="38" y="108">Vec(κ, N)</text>
+  <text class="t"  x="38" y="130">SEQUENCE</text>
+  <text class="t2" x="38" y="156">indexed access</text>
+  <text class="t2" x="38" y="174">push / pop at the tail</text>
+  <text class="t2" x="38" y="192">every kind lands here</text>
+  <line class="rule" x1="38" y1="208" x2="178" y2="208"/>
+  <text class="t2" x="38" y="228">order · index</text>
+
+  <!-- Deque -->
+  <rect class="box" x="210" y="80" width="168" height="168" rx="10"/>
+  <text class="ta" x="224" y="108">Deque(κ, N)</text>
+  <text class="t"  x="224" y="130">SEQUENCE</text>
+  <text class="t2" x="224" y="156">queue + stack +</text>
+  <text class="t2" x="224" y="174">ring buffer, all one</text>
+  <text class="t2" x="224" y="192">O(1) at BOTH ends</text>
+  <line class="rule" x1="224" y1="208" x2="364" y2="208"/>
+  <text class="t2" x="224" y="228">order · front → back</text>
+
+  <!-- Map -->
+  <rect class="box" x="396" y="80" width="168" height="168" rx="10"/>
+  <text class="ta" x="410" y="108">Map(K, V, N)</text>
+  <text class="t"  x="410" y="130">ASSOCIATIVE</text>
+  <text class="t2" x="410" y="156">state under a</text>
+  <text class="t2" x="410" y="174">DYNAMIC key</text>
+  <text class="t2" x="410" y="192">get O(log N)</text>
+  <line class="rule" x1="410" y1="208" x2="550" y2="208"/>
+  <text class="t2" x="410" y="228">order · key ascending</text>
+
+  <!-- Set -->
+  <rect class="box" x="582" y="80" width="168" height="168" rx="10"/>
+  <text class="ta" x="596" y="108">Set(K, N)</text>
+  <text class="t"  x="596" y="130">ASSOCIATIVE</text>
+  <text class="t2" x="596" y="156">membership, dedup</text>
+  <text class="t2" x="596" y="174">set algebra:</text>
+  <text class="t2" x="596" y="192">union/intersect/diff</text>
+  <line class="rule" x1="596" y1="208" x2="736" y2="208"/>
+  <text class="t2" x="596" y="228">order · key ascending</text>
+
+  <!-- Tree -->
+  <rect class="box" x="768" y="80" width="168" height="168" rx="10"/>
+  <text class="ta" x="782" y="108">Tree(κ, N)</text>
+  <text class="t"  x="782" y="130">HIERARCHY</text>
+  <text class="t2" x="782" y="156">node pool + handles</text>
+  <text class="t2" x="782" y="174">fold = catamorphism</text>
+  <text class="t2" x="782" y="192">never a recursive type</text>
+  <line class="rule" x1="782" y1="208" x2="922" y2="208"/>
+  <text class="t2" x="782" y="228">order · DFS pre-order</text>
+
+  <!-- edges down to the substrate -->
+  <path class="edgea" d="M108,248 L108,284" marker-end="url(#awa-collections-five-kinds)"/>
+  <path class="edgea" d="M294,248 L294,284" marker-end="url(#awa-collections-five-kinds)"/>
+  <path class="edgea" d="M480,248 L480,284" marker-end="url(#awa-collections-five-kinds)"/>
+  <path class="edgea" d="M666,248 L666,284" marker-end="url(#awa-collections-five-kinds)"/>
+  <path class="edgea" d="M852,248 L852,284" marker-end="url(#awa-collections-five-kinds)"/>
+
+  <!-- the substrate -->
+  <rect class="boxa" x="24" y="288" width="912" height="112" rx="10"/>
+  <line class="rule" x1="496" y1="304" x2="496" y2="384"/>
+
+  <text class="tt" x="48" y="320">One bounded arena</text>
+  <text class="tc" x="48" y="344">vec(Slot, N) — capacity N is a const</text>
+  <text class="t2" x="48" y="366">supplied by the CONTEXT — never a runtime value</text>
+  <text class="t2" x="48" y="386">value-semantic API, executed IN PLACE</text>
+
+  <text class="tt" x="520" y="320">One canonical order</text>
+  <text class="ta" x="520" y="344">a total order on the KEY VALUE</text>
+  <text class="tw" x="520" y="366">✗ never a hash order</text>
+  <text class="t2" x="520" y="386">absent ⇒ na · full ⇒ reject + diagnostic</text>
+
+  <text class="t2" x="24" y="432">Why no hash order — it depends on a seed and an insertion history, so two engines can iterate the same set in different orders.</text>
+  <text class="t2" x="24" y="452">A sorted order is deterministic by construction: nothing to seed, nothing to pin. Every operation is a pinned host routine (I7).</text>
+</svg>

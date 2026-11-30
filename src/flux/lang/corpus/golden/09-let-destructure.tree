@@ -1,0 +1,38 @@
+Program
+  DeclStmt
+    BindStmt
+      Ident "r"
+      LetExpr
+        let "let"
+        Ident "x"
+        AddExpr
+          Ident "close"
+          Ident "open"
+        in "in"
+        MulExpr
+          Ident "x"
+          Ident "x"
+  DeclStmt
+    BindStmt
+      RecordPat
+        Ident "upper"
+        Ident "lower"
+      CallExpr
+        Ident "bollinger"
+        Ident "close"
+        Number "20"
+  DeclStmt
+    BindStmt
+      Ident "d"
+      LetExpr
+        let "let"
+        RecordPat
+          Ident "a"
+          Ident "b"
+        CallExpr
+          Ident "pair"
+          Ident "x"
+        in "in"
+        AddExpr
+          Ident "a"
+          Ident "b"

@@ -1,0 +1,79 @@
+Program
+  DeclStmt
+    VariantDecl
+      variant "variant"
+      Ident "Phase"
+      VariantBody
+        CtorDecl
+          Ident "ask"
+        CtorDecl
+          Ident "suspense"
+        CtorDecl
+          Ident "revealed"
+  DeclStmt
+    VariantDecl
+      variant "variant"
+      Ident "Tool"
+      VariantBody
+        CtorDecl
+          Ident "Select"
+        CtorDecl
+          Ident "Event"
+          CtorField
+            Ident "kind"
+            KindExpr
+              Ident "num"
+        CtorDecl
+          Ident "At"
+          CtorField
+            KindExpr
+              Ident "price"
+  DeclStmt
+    BindStmt
+      Ident "next"
+      MatchExpr
+        match "match"
+        MemberExpr
+          Ident "m"
+          Ident "phase"
+        MatchArm
+          Ident "ask"
+          ARROW "->"
+          Ident "suspense"
+        MatchArm
+          Ident "suspense"
+          ARROW "->"
+          Ident "revealed"
+        MatchArm
+          Ident "_"
+          ARROW "->"
+          Ident "ask"
+  DeclStmt
+    BindStmt
+      Ident "which"
+      MatchExpr
+        match "match"
+        Ident "t"
+        MatchArm
+          CtorPat
+            Ident "Event"
+            Ident "k"
+          ARROW "->"
+          Ident "k"
+        MatchArm
+          CtorPat
+            Ident "At"
+            Ident "p"
+          ARROW "->"
+          Number "0"
+        MatchArm
+          Ident "_"
+          ARROW "->"
+          Na
+            na "na"
+  DeclStmt
+    BindStmt
+      Ident "q"
+      MemberExpr
+        Ident "SaveState"
+        Ident "Saved"

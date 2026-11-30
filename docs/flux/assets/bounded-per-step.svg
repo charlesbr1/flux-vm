@@ -1,0 +1,161 @@
+<svg viewBox="0 0 960 428" xmlns="http://www.w3.org/2000/svg" role="img">
+  <title>Not Turing-complete: unbounded over time, bounded per step</title>
+  <desc>Flux is total, not Turing-complete — the synchronous-dataflow model of Lustre, Esterel and SCADE. On the accepted side a stream runs forever along a time axis, tick after tick without end, yet the work inside each tick is a small finite dataflow DAG capped at MAX_NODES: a bounded burst per step. On the rejected side, a would-be unbounded inner loop or a bound that is not a compile-time constant, and any recursive def, are refused at compile as [ErrTotal] or [ErrTotalRec] — they never run. That is contrasted with what unbounded runtimes do: a garbage-collected heap with no cap that creeps past its limit at runtime and hangs the tab. Because Flux is total, the bound is proven at compile rather than hoped for at runtime, so there is no runtime out-of-memory and no frozen tab.</desc>
+  <defs>
+    <marker id="aw-bps" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7f8b96" fill-opacity=".7"/>
+    </marker>
+    <marker id="awa-bps" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#22d3a3" fill-opacity=".9"/>
+    </marker>
+  </defs>
+  <style>
+    .t   { fill:#7f8b96; font:600 13px ui-sans-serif,system-ui,sans-serif; }
+    .t2  { fill:#7f8b96; opacity:.82; font:400 11.5px ui-sans-serif,system-ui,sans-serif; }
+    .tc  { fill:#7f8b96; font:500 11px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .tt  { fill:#7f8b96; font:700 15px ui-sans-serif,system-ui,sans-serif; }
+    .ta  { fill:#17a583; font:600 12px ui-sans-serif,system-ui,sans-serif; }
+    .tam { fill:#17a583; font:600 10.5px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .th  { fill:#22d3a3; font:700 12px ui-sans-serif,system-ui,sans-serif; }
+    .tgo { fill:#c25b66; font:600 12px ui-sans-serif,system-ui,sans-serif; }
+    .tgm { fill:#c25b66; font:700 11.5px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .box  { fill:rgba(127,139,150,.07); stroke:#7f8b96; stroke-opacity:.55; stroke-width:1.5; }
+    .boxa { fill:rgba(34,211,163,.08); stroke:#22d3a3; stroke-opacity:.8; stroke-width:1.5; }
+    .boxg { fill:rgba(217,107,118,.07); stroke:#d96b76; stroke-opacity:.7; stroke-width:1.5; }
+    .edgea { stroke:#22d3a3; stroke-opacity:.7; stroke-width:1.5; fill:none; }
+    .axis  { stroke:#7f8b96; stroke-opacity:.6; stroke-width:1.5; fill:none; }
+    .tick  { stroke:#7f8b96; stroke-opacity:.5; stroke-width:1.2; }
+    .divide{ stroke:#7f8b96; stroke-opacity:.28; stroke-width:1.2; stroke-dasharray:3 4; }
+    .node  { fill:rgba(34,211,163,.14); stroke:#22d3a3; stroke-opacity:.85; stroke-width:1.4; }
+    .limit { stroke:#d96b76; stroke-opacity:.75; stroke-width:1.5; stroke-dasharray:4 4; }
+    .heap  { fill:rgba(127,139,150,.10); stroke:#7f8b96; stroke-opacity:.4; stroke-width:1; }
+    .heapf { fill:rgba(217,107,118,.30); stroke:#d96b76; stroke-opacity:.8; stroke-width:1.2; }
+    /* Meaningful motion: inside each tick a bead runs the finite DAG (the bounded burst),
+       and a bead sweeps the time axis (the stream that never ends). pathLength=100 normalises. */
+    .pulse { fill:none; stroke:#22d3a3; stroke-width:3; stroke-linecap:round;
+             stroke-dasharray:14 86; stroke-dashoffset:100;
+             animation:flow 2.8s linear infinite; }
+    .pulseT{ fill:none; stroke:#22d3a3; stroke-width:3.5; stroke-linecap:round;
+             stroke-dasharray:8 92; stroke-dashoffset:100;
+             animation:flow 3.4s linear infinite; }
+    @keyframes flow { to { stroke-dashoffset:0; } }
+    @media (prefers-reduced-motion: reduce) { .pulse, .pulseT { display:none; } }
+  </style>
+
+  <text class="tt" x="44" y="30">Not Turing-complete — unbounded over time, bounded per step</text>
+  <text class="t2" x="44" y="52">total, not universal: the synchronous-dataflow trade of Lustre / Esterel / SCADE — fit inside the cap, or don't compile</text>
+
+  <!-- section headers -->
+  <text class="th"  x="48"  y="84">ACCEPTED — total by construction</text>
+  <text class="tgo" x="636" y="84">REJECTED — caught at compile, never at runtime</text>
+
+  <line class="divide" x1="618" y1="74" x2="618" y2="332"/>
+
+  <!-- ================= LEFT: bounded burst per tick, unbounded stream ================= -->
+  <!-- four tick boxes; each holds a small finite dataflow DAG under the node cap -->
+  <!-- box0 x0=48 -->
+  <rect class="boxa" x="48" y="98" width="118" height="114" rx="10"/>
+  <text class="tam" x="107" y="120" text-anchor="middle">tick</text>
+  <circle class="node" cx="72"  cy="158" r="6.5"/>
+  <circle class="node" cx="108" cy="141" r="6.5"/>
+  <circle class="node" cx="108" cy="177" r="6.5"/>
+  <circle class="node" cx="143" cy="158" r="6.5"/>
+  <path class="edgea" d="M78,155 L102,144"  marker-end="url(#awa-bps)"/>
+  <path class="edgea" d="M78,161 L102,174"  marker-end="url(#awa-bps)"/>
+  <path class="edgea" d="M114,144 L137,155" marker-end="url(#awa-bps)"/>
+  <path class="edgea" d="M114,174 L137,161" marker-end="url(#awa-bps)"/>
+  <text class="tam" x="107" y="202" text-anchor="middle">&#8804; MAX_NODES</text>
+
+  <!-- box1 x0=178 -->
+  <rect class="boxa" x="178" y="98" width="118" height="114" rx="10"/>
+  <text class="tam" x="237" y="120" text-anchor="middle">tick</text>
+  <circle class="node" cx="202" cy="158" r="6.5"/>
+  <circle class="node" cx="238" cy="141" r="6.5"/>
+  <circle class="node" cx="238" cy="177" r="6.5"/>
+  <circle class="node" cx="273" cy="158" r="6.5"/>
+  <path class="edgea" d="M208,155 L232,144"  marker-end="url(#awa-bps)"/>
+  <path class="edgea" d="M208,161 L232,174"  marker-end="url(#awa-bps)"/>
+  <path class="edgea" d="M244,144 L267,155" marker-end="url(#awa-bps)"/>
+  <path class="edgea" d="M244,174 L267,161" marker-end="url(#awa-bps)"/>
+  <text class="tam" x="237" y="202" text-anchor="middle">&#8804; MAX_NODES</text>
+
+  <!-- box2 x0=308 -->
+  <rect class="boxa" x="308" y="98" width="118" height="114" rx="10"/>
+  <text class="tam" x="367" y="120" text-anchor="middle">tick</text>
+  <circle class="node" cx="332" cy="158" r="6.5"/>
+  <circle class="node" cx="368" cy="141" r="6.5"/>
+  <circle class="node" cx="368" cy="177" r="6.5"/>
+  <circle class="node" cx="403" cy="158" r="6.5"/>
+  <path class="edgea" d="M338,155 L362,144"  marker-end="url(#awa-bps)"/>
+  <path class="edgea" d="M338,161 L362,174"  marker-end="url(#awa-bps)"/>
+  <path class="edgea" d="M374,144 L397,155" marker-end="url(#awa-bps)"/>
+  <path class="edgea" d="M374,174 L397,161" marker-end="url(#awa-bps)"/>
+  <text class="tam" x="367" y="202" text-anchor="middle">&#8804; MAX_NODES</text>
+
+  <!-- box3 x0=438 -->
+  <rect class="boxa" x="438" y="98" width="118" height="114" rx="10"/>
+  <text class="tam" x="497" y="120" text-anchor="middle">tick</text>
+  <circle class="node" cx="462" cy="158" r="6.5"/>
+  <circle class="node" cx="498" cy="141" r="6.5"/>
+  <circle class="node" cx="498" cy="177" r="6.5"/>
+  <circle class="node" cx="533" cy="158" r="6.5"/>
+  <path class="edgea" d="M468,155 L492,144"  marker-end="url(#awa-bps)"/>
+  <path class="edgea" d="M468,161 L492,174"  marker-end="url(#awa-bps)"/>
+  <path class="edgea" d="M504,144 L527,155" marker-end="url(#awa-bps)"/>
+  <path class="edgea" d="M504,174 L527,161" marker-end="url(#awa-bps)"/>
+  <text class="tam" x="497" y="202" text-anchor="middle">&#8804; MAX_NODES</text>
+
+  <!-- more ticks, forever -->
+  <text class="t" x="572" y="163" fill="#7f8b96" opacity=".7">&#8943;</text>
+
+  <!-- time axis -->
+  <line class="axis" x1="44" y1="236" x2="600" y2="236" marker-end="url(#aw-bps)"/>
+  <line class="tick" x1="107" y1="230" x2="107" y2="242"/>
+  <line class="tick" x1="237" y1="230" x2="237" y2="242"/>
+  <line class="tick" x1="367" y1="230" x2="367" y2="242"/>
+  <line class="tick" x1="497" y1="230" x2="497" y2="242"/>
+  <text class="t2" x="107" y="256" text-anchor="middle">t&#8320;</text>
+  <text class="t2" x="237" y="256" text-anchor="middle">t&#8321;</text>
+  <text class="t2" x="367" y="256" text-anchor="middle">t&#8322;</text>
+  <text class="t2" x="497" y="256" text-anchor="middle">t&#8323;</text>
+  <text class="t2" x="526" y="256">&#8594; forever</text>
+
+  <!-- ================= RIGHT: what the compiler refuses, and the failure it designs out ============ -->
+  <!-- rejection 1: unbounded inner loop / non-const bound / recursion -->
+  <rect class="boxg" x="636" y="98" width="282" height="96" rx="10"/>
+  <text class="tgo" x="652" y="120">unbounded inner loop · non-const bound</text>
+  <text class="tc"  x="652" y="141">loop(k) { acc = grow(acc) }</text>
+  <text class="tc"  x="652" y="159">rec f(n) &#8594; f(n+1)</text>
+  <text class="tgm" x="652" y="182">[ErrTotal] · [ErrTotalRec]</text>
+
+  <!-- rejection 2: the GC-heap failure mode Flux designs out -->
+  <rect class="box" x="636" y="208" width="282" height="112" rx="10"/>
+  <text class="t"  x="652" y="230">elsewhere: a GC heap with no cap</text>
+  <rect class="heap"  x="652" y="244" width="250" height="18" rx="5"/>
+  <rect class="heapf" x="652" y="244" width="222" height="18" rx="5"/>
+  <line class="limit" x1="812" y1="238" x2="812" y2="268"/>
+  <text class="tgm" x="808" y="280" text-anchor="middle">limit</text>
+  <text class="t2"  x="652" y="298">past limit &#8594; OOM &#183; hung tab</text>
+  <text class="t2"  x="652" y="314" opacity=".72">a bug hoped-against, not a bound proven</text>
+
+  <!-- ================= travelling beads (frozen under prefers-reduced-motion) ================= -->
+  <g aria-hidden="true">
+    <!-- per-tick burst: bead runs both branches of each DAG, staggered left to right -->
+    <path class="pulse" pathLength="100" d="M72,158 L108,141 L143,158"  style="animation-delay:0s"/>
+    <path class="pulse" pathLength="100" d="M72,158 L108,177 L143,158"  style="animation-delay:0s"/>
+    <path class="pulse" pathLength="100" d="M202,158 L238,141 L273,158" style="animation-delay:-.35s"/>
+    <path class="pulse" pathLength="100" d="M202,158 L238,177 L273,158" style="animation-delay:-.35s"/>
+    <path class="pulse" pathLength="100" d="M332,158 L368,141 L403,158" style="animation-delay:-.7s"/>
+    <path class="pulse" pathLength="100" d="M332,158 L368,177 L403,158" style="animation-delay:-.7s"/>
+    <path class="pulse" pathLength="100" d="M462,158 L498,141 L533,158" style="animation-delay:-1.05s"/>
+    <path class="pulse" pathLength="100" d="M462,158 L498,177 L533,158" style="animation-delay:-1.05s"/>
+    <!-- the never-ending stream sweeps the time axis -->
+    <path class="pulseT" pathLength="100" d="M44,236 H594"/>
+  </g>
+
+  <!-- ================= takeaway band ================= -->
+  <rect class="boxa" x="44" y="344" width="874" height="66" rx="10"/>
+  <text class="ta" x="62" y="366">Total &#8658; the bound is proven at compile, not hoped for at runtime.</text>
+  <text class="t2" x="62" y="386">Unbounded over time, bounded per step: each tick is a finite DAG &#8804; MAX_NODES, user defs stay acyclic (no recursion).</text>
+  <text class="t2" x="62" y="404">Fit or don't compile — no runtime OOM, no hung tab. The Lustre / Esterel synchronous-dataflow trade.</text>
+</svg>

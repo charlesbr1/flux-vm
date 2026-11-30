@@ -1,0 +1,105 @@
+{
+ "kind": "Program",
+ "from": 0,
+ "to": 117,
+ "stmts": [
+  {
+   "kind": "Morph",
+   "from": 0,
+   "to": 22,
+   "target": "chart",
+   "over": {
+    "kind": "Dur",
+    "from": 17,
+    "to": 22,
+    "raw": "600ms"
+   },
+   "style": null
+  },
+  {
+   "kind": "Morph",
+   "from": 23,
+   "to": 50,
+   "target": "pnf",
+   "over": null,
+   "style": [
+    {
+     "tag": "prop",
+     "prop": {
+      "from": 35,
+      "to": 48,
+      "name": "keep",
+      "value": {
+       "tag": "expr",
+       "expr": {
+        "kind": "Ident",
+        "from": 41,
+        "to": 48,
+        "name": "anchors"
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "kind": "Focus",
+   "from": 51,
+   "to": 84,
+   "args": [
+    {
+     "from": 63,
+     "to": 74,
+     "label": "over",
+     "value": {
+      "kind": "Dur",
+      "from": 69,
+      "to": 74,
+      "raw": "600ms"
+     }
+    },
+    {
+     "from": 76,
+     "to": 83,
+     "label": "pad",
+     "value": {
+      "kind": "Pct",
+      "from": 81,
+      "to": 83,
+      "raw": "5%"
+     }
+    }
+   ]
+  },
+  {
+   "kind": "Replay",
+   "from": 85,
+   "to": 116,
+   "fromCond": {
+    "kind": "Binary",
+    "from": 97,
+    "to": 108,
+    "op": ">",
+    "lhs": {
+     "kind": "Ident",
+     "from": 97,
+     "to": 102,
+     "name": "close"
+    },
+    "rhs": {
+     "kind": "Number",
+     "from": 105,
+     "to": 108,
+     "value": 100,
+     "raw": "100"
+    }
+   },
+   "over": {
+    "kind": "Dur",
+    "from": 114,
+    "to": 116,
+    "raw": "2s"
+   }
+  }
+ ]
+}

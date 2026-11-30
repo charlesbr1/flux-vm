@@ -1,0 +1,841 @@
+[
+ {
+  "src": "dot { at: (bar.i, close), r: 4 }",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"events\":[],\"feeds\":1,\"nodes\":[{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{\"at\":{\"p\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"p\":\"bar\"},\"y\":{\"col\":0,\"p\":\"feed\"}},\"r\":{\"p\":\"const\",\"v\":4}},\"t\":\"dot\",\"when\":null}],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [],
+  "d": []
+ },
+ {
+  "src": "square { at: (screen.cx, screen.cy), size: 12, fill: neutral }",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"events\":[],\"feeds\":0,\"nodes\":[{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{\"at\":{\"p\":\"coord\",\"space\":\"screen\",\"x\":{\"f\":\"cx\",\"p\":\"screen\"},\"y\":{\"f\":\"cy\",\"p\":\"screen\"}},\"fill\":{\"p\":\"token\",\"t\":\"neutral\"},\"size\":{\"p\":\"const\",\"v\":12}},\"t\":\"square\",\"when\":null}],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [],
+  "d": []
+ },
+ {
+  "src": "dot { at: (bar.i, ema(close, 20) - ema(close, 50)), r: 4 }",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"events\":[],\"feeds\":1,\"nodes\":[{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{\"at\":{\"p\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"p\":\"bar\"},\"y\":{\"col\":0,\"p\":\"feed\"}},\"r\":{\"p\":\"const\",\"v\":4}},\"t\":\"dot\",\"when\":null}],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [],
+  "d": []
+ },
+ {
+  "src": "dot { at: (bar.i, rsi(close, 14)) }\ncircle { at: (bar.i, rsi(close, 14)), r: 2 }",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":2,\"ops\":2},\"events\":[],\"feeds\":1,\"nodes\":[{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{\"at\":{\"p\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"p\":\"bar\"},\"y\":{\"col\":0,\"p\":\"feed\"}}},\"t\":\"dot\",\"when\":null},{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{\"at\":{\"p\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"p\":\"bar\"},\"y\":{\"col\":0,\"p\":\"feed\"}},\"r\":{\"p\":\"const\",\"v\":2}},\"t\":\"circle\",\"when\":null}],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [],
+  "d": []
+ },
+ {
+  "src": "dot { at: (bar.i - 26, close) }",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"events\":[],\"feeds\":1,\"nodes\":[{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{\"at\":{\"p\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":-26,\"p\":\"bar\"},\"y\":{\"col\":0,\"p\":\"feed\"}}},\"t\":\"dot\",\"when\":null}],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [],
+  "d": []
+ },
+ {
+  "src": "backdrop { fill: mix(down, up, norm(ema(close, 50) - ema(close, 200))), opacity: 5% + 4% * noise() }",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"events\":[],\"feeds\":1,\"nodes\":[{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{\"fill\":{\"col\":0,\"p\":\"feed\"},\"opacity\":{\"a\":{\"p\":\"const\",\"v\":0.05},\"b\":{\"a\":{\"p\":\"const\",\"v\":0.04},\"b\":{\"args\":[],\"g\":\"noise\",\"p\":\"gen\"},\"op\":\"*\",\"p\":\"mod\"},\"op\":\"+\",\"p\":\"mod\"}},\"t\":\"backdrop\",\"when\":null}],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [],
+  "d": []
+ },
+ {
+  "src": "circle { at: (spring(close)), glow: 16, trail: 24 }",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"events\":[],\"feeds\":1,\"nodes\":[{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{\"at\":{\"p\":\"coord\",\"space\":\"data\",\"x\":null,\"y\":{\"args\":[{\"col\":0,\"p\":\"feed\"}],\"g\":\"spring\",\"p\":\"gen\"}},\"glow\":{\"p\":\"const\",\"v\":16},\"trail\":{\"p\":\"const\",\"v\":24}},\"t\":\"circle\",\"when\":null}],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [],
+  "d": []
+ },
+ {
+  "src": "dot { at: (bar.i, close), glow: norm(volume).lerp(2, 0.5) }",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"events\":[],\"feeds\":2,\"nodes\":[{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{\"at\":{\"p\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"p\":\"bar\"},\"y\":{\"col\":0,\"p\":\"feed\"}},\"glow\":{\"col\":1,\"p\":\"feed\"}},\"t\":\"dot\",\"when\":null}],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [],
+  "d": []
+ },
+ {
+  "src": "dot { at: (bar.i, close), opacity: since(close > open) }",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"events\":[],\"feeds\":2,\"nodes\":[{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{\"at\":{\"p\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"p\":\"bar\"},\"y\":{\"col\":0,\"p\":\"feed\"}},\"opacity\":{\"col\":1,\"p\":\"feed\"}},\"t\":\"dot\",\"when\":null}],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [],
+  "d": []
+ },
+ {
+  "src": "dot { at: (bar.i, close), glow: lerp(2, 24, throb(0.4)) }",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"events\":[],\"feeds\":1,\"nodes\":[{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{\"at\":{\"p\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"p\":\"bar\"},\"y\":{\"col\":0,\"p\":\"feed\"}},\"glow\":{\"args\":[{\"p\":\"const\",\"v\":2},{\"p\":\"const\",\"v\":24},{\"args\":[{\"p\":\"const\",\"v\":0.4}],\"g\":\"throb\",\"p\":\"gen\"}],\"g\":\"lerp\",\"p\":\"gen\"}},\"t\":\"dot\",\"when\":null}],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [],
+  "d": []
+ },
+ {
+  "src": "circle { at: (bar.i, close), fill: pick([up, down]), r: 5 }",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"events\":[],\"feeds\":1,\"nodes\":[{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{\"at\":{\"p\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"p\":\"bar\"},\"y\":{\"col\":0,\"p\":\"feed\"}},\"fill\":{\"p\":\"const\",\"v\":null},\"r\":{\"p\":\"const\",\"v\":5}},\"t\":\"circle\",\"when\":null}],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [
+   "pick(…) : argument « token » non scalaire — forme non évaluable au pack v1 (les args de gen sont scalaires : const/feed/screen/self/durée) ; réouverture = registre T6-runtime"
+  ],
+  "d": []
+ },
+ {
+  "src": "text { content: fmt.p2(close), at: (bar.i, high + 8px) }",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"events\":[],\"feeds\":1,\"nodes\":[{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{\"at\":{\"p\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"p\":\"bar\"},\"y\":{\"base\":{\"col\":0,\"p\":\"feed\"},\"dxPx\":8,\"p\":\"anchor\"}},\"content\":{\"p\":\"const\",\"v\":null}},\"t\":\"text\",\"when\":null}],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [],
+  "d": [
+   "ErrArg"
+  ]
+ },
+ {
+  "src": "text \"hi\" { at: (bar.i, high + 8px) }\ntext \"lo\" { at: (bar.i, low - 8px) }\ndot { at: (screen.cx + 10px, screen.cy - 10px) }",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":3,\"ops\":3},\"events\":[],\"feeds\":2,\"nodes\":[{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{\"at\":{\"p\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"p\":\"bar\"},\"y\":{\"base\":{\"col\":0,\"p\":\"feed\"},\"dxPx\":8,\"p\":\"anchor\"}},\"content\":{\"p\":\"str\",\"v\":\"hi\"}},\"t\":\"text\",\"when\":null},{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{\"at\":{\"p\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"p\":\"bar\"},\"y\":{\"base\":{\"col\":1,\"p\":\"feed\"},\"dxPx\":-8,\"p\":\"anchor\"}},\"content\":{\"p\":\"str\",\"v\":\"lo\"}},\"t\":\"text\",\"when\":null},{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{\"at\":{\"p\":\"coord\",\"space\":\"screen\",\"x\":{\"base\":{\"f\":\"cx\",\"p\":\"screen\"},\"dxPx\":10,\"p\":\"anchor\"},\"y\":{\"base\":{\"f\":\"cy\",\"p\":\"screen\"},\"dxPx\":-10,\"p\":\"anchor\"}}},\"t\":\"dot\",\"when\":null}],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [],
+  "d": []
+ },
+ {
+  "src": "group { s = screen\n dot { at: (s.w * 0.5, close) } }",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":2},\"events\":[],\"feeds\":1,\"nodes\":[{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{},\"t\":\"group\",\"when\":null},{\"count\":null,\"key\":null,\"parent\":0,\"props\":{\"at\":{\"p\":\"const\",\"v\":null}},\"t\":\"dot\",\"when\":null}],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [],
+  "d": [
+   "ErrDim"
+  ]
+ },
+ {
+  "src": "def sw() = screen.w\ndot { at: (sw() * 0.5, close) }",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"events\":[],\"feeds\":1,\"nodes\":[{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{\"at\":{\"p\":\"const\",\"v\":null}},\"t\":\"dot\",\"when\":null}],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [],
+  "d": [
+   "ErrDim"
+  ]
+ },
+ {
+  "src": "def sw() = screen.w\nline { at: (sw(), close) -> (bar.i, high) }",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"events\":[],\"feeds\":2,\"nodes\":[{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{\"at\":{\"a\":{\"p\":\"const\",\"v\":null},\"b\":{\"p\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"p\":\"bar\"},\"y\":{\"col\":1,\"p\":\"feed\"}},\"p\":\"pair\"}},\"t\":\"line\",\"when\":null}],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [],
+  "d": [
+   "ErrDim"
+  ]
+ },
+ {
+  "src": "group { s = screen\n t = s\n dot { at: (t.w, close) } }",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":2},\"events\":[],\"feeds\":1,\"nodes\":[{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{},\"t\":\"group\",\"when\":null},{\"count\":null,\"key\":null,\"parent\":0,\"props\":{\"at\":{\"p\":\"const\",\"v\":null}},\"t\":\"dot\",\"when\":null}],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [],
+  "d": [
+   "ErrDim"
+  ]
+ },
+ {
+  "src": "def f(v) = v * 2\ndot { at: (f(screen.w), close) }",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"events\":[],\"feeds\":1,\"nodes\":[{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{\"at\":{\"p\":\"const\",\"v\":null}},\"t\":\"dot\",\"when\":null}],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [],
+  "d": [
+   "ErrDim"
+  ]
+ },
+ {
+  "src": "dot { at: (close, screen.cy) }",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"events\":[],\"feeds\":1,\"nodes\":[{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{\"at\":{\"p\":\"const\",\"v\":null}},\"t\":\"dot\",\"when\":null}],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [],
+  "d": [
+   "ErrDim"
+  ]
+ },
+ {
+  "src": "def sw() = screen.w\ndot { at: (close, sw()) }",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"events\":[],\"feeds\":1,\"nodes\":[{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{\"at\":{\"p\":\"const\",\"v\":null}},\"t\":\"dot\",\"when\":null}],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [],
+  "d": [
+   "ErrDim"
+  ]
+ },
+ {
+  "src": "dot { at: (volume / volume * 100, screen.cy) }",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"events\":[],\"feeds\":1,\"nodes\":[{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{\"at\":{\"p\":\"const\",\"v\":null}},\"t\":\"dot\",\"when\":null}],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [],
+  "d": [
+   "ErrDim"
+  ]
+ },
+ {
+  "src": "def sw() = screen.w\ndot { at: (volume / volume * 100, sw()) }",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"events\":[],\"feeds\":1,\"nodes\":[{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{\"at\":{\"p\":\"const\",\"v\":null}},\"t\":\"dot\",\"when\":null}],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [],
+  "d": [
+   "ErrDim"
+  ]
+ },
+ {
+  "src": "def sw() = screen.w\ndot { at: (bar.i, sw()) }",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"events\":[],\"feeds\":0,\"nodes\":[{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{\"at\":{\"p\":\"coord\",\"space\":\"screen\",\"x\":{\"dx\":0,\"p\":\"bar\"},\"y\":{\"f\":\"w\",\"p\":\"screen\"}}},\"t\":\"dot\",\"when\":null}],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [],
+  "d": []
+ },
+ {
+  "src": "dot { at: (close, throb(0.4)) }",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"events\":[],\"feeds\":1,\"nodes\":[{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{\"at\":{\"p\":\"coord\",\"space\":\"data\",\"x\":{\"col\":0,\"p\":\"feed\"},\"y\":{\"args\":[{\"p\":\"const\",\"v\":0.4}],\"g\":\"throb\",\"p\":\"gen\"}}},\"t\":\"dot\",\"when\":null}],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [],
+  "d": []
+ },
+ {
+  "src": "group { s = screen\n dot { at: (s.w * 0.5, s.h * 0.5) } }",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":2},\"events\":[],\"feeds\":0,\"nodes\":[{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{},\"t\":\"group\",\"when\":null},{\"count\":null,\"key\":null,\"parent\":0,\"props\":{\"at\":{\"p\":\"coord\",\"space\":\"screen\",\"x\":{\"a\":{\"f\":\"w\",\"p\":\"screen\"},\"b\":{\"p\":\"const\",\"v\":0.5},\"op\":\"*\",\"p\":\"mod\"},\"y\":{\"a\":{\"f\":\"h\",\"p\":\"screen\"},\"b\":{\"p\":\"const\",\"v\":0.5},\"op\":\"*\",\"p\":\"mod\"}}},\"t\":\"dot\",\"when\":null}],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [],
+  "d": []
+ },
+ {
+  "src": "def sw() = screen.w\ndot { at: (sw() * 0.5, screen.h) }",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"events\":[],\"feeds\":0,\"nodes\":[{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{\"at\":{\"p\":\"coord\",\"space\":\"screen\",\"x\":{\"a\":{\"f\":\"w\",\"p\":\"screen\"},\"b\":{\"p\":\"const\",\"v\":0.5},\"op\":\"*\",\"p\":\"mod\"},\"y\":{\"f\":\"h\",\"p\":\"screen\"}}},\"t\":\"dot\",\"when\":null}],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [],
+  "d": []
+ },
+ {
+  "src": "group { m = ema(close, 5)\n dot { at: (bar.i, m) } }",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":2},\"events\":[],\"feeds\":1,\"nodes\":[{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{},\"t\":\"group\",\"when\":null},{\"count\":null,\"key\":null,\"parent\":0,\"props\":{\"at\":{\"p\":\"coord\",\"space\":\"neutral\",\"x\":{\"dx\":0,\"p\":\"bar\"},\"y\":{\"col\":0,\"p\":\"feed\"}}},\"t\":\"dot\",\"when\":null}],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [],
+  "d": []
+ },
+ {
+  "src": "group { k = 3\n dot { at: (bar.i, close + k) } }",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":2},\"events\":[],\"feeds\":1,\"nodes\":[{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{},\"t\":\"group\",\"when\":null},{\"count\":null,\"key\":null,\"parent\":0,\"props\":{\"at\":{\"p\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"p\":\"bar\"},\"y\":{\"col\":0,\"p\":\"feed\"}}},\"t\":\"dot\",\"when\":null}],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [],
+  "d": []
+ },
+ {
+  "src": "on click -> { g = ema(close, 9)\n set self.y = g }",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":0,\"ops\":0},\"events\":[{\"do\":[{\"a\":\"set\",\"path\":\"self.y\",\"v\":{\"col\":0,\"p\":\"feed\"}}],\"on\":{\"e\":\"host\",\"name\":\"click\"}}],\"feeds\":1,\"nodes\":[],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [],
+  "d": []
+ },
+ {
+  "src": "m = ema(close, 5)\ndot { at: (bar.i, m) }",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"events\":[],\"feeds\":1,\"nodes\":[{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{\"at\":{\"p\":\"coord\",\"space\":\"neutral\",\"x\":{\"dx\":0,\"p\":\"bar\"},\"y\":{\"col\":0,\"p\":\"feed\"}}},\"t\":\"dot\",\"when\":null}],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [],
+  "d": []
+ },
+ {
+  "src": "repeat 2 as i { group { m = ema(close, 5 * (i + 1))\n dot { at: (bar.i, m) } } }",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":2,\"ops\":3},\"events\":[],\"feeds\":2,\"nodes\":[{\"count\":2,\"key\":null,\"parent\":-1,\"props\":{},\"t\":\"repeat\",\"when\":null},{\"count\":null,\"key\":null,\"parent\":0,\"props\":{},\"t\":\"group\",\"when\":null},{\"count\":null,\"key\":null,\"parent\":1,\"props\":{\"at\":{\"p\":\"coord\",\"space\":\"neutral\",\"x\":{\"dx\":0,\"p\":\"bar\"},\"y\":{\"p\":\"per\",\"vals\":[{\"col\":0,\"p\":\"feed\"},{\"col\":1,\"p\":\"feed\"}]}}},\"t\":\"dot\",\"when\":null}],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [],
+  "d": []
+ },
+ {
+  "src": "group { n = 3\n repeat n as i { dot { at: (bar.i, close) } } }",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":3,\"ops\":3},\"events\":[],\"feeds\":1,\"nodes\":[{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{},\"t\":\"group\",\"when\":null},{\"count\":3,\"key\":null,\"parent\":0,\"props\":{},\"t\":\"repeat\",\"when\":null},{\"count\":null,\"key\":null,\"parent\":1,\"props\":{\"at\":{\"p\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"p\":\"bar\"},\"y\":{\"col\":0,\"p\":\"feed\"}}},\"t\":\"dot\",\"when\":null}],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [],
+  "d": []
+ },
+ {
+  "src": "group { m = ema(close, 5)\n dot { at: (bar.i, (let q = m in q)) } }",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":2},\"events\":[],\"feeds\":0,\"nodes\":[{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{},\"t\":\"group\",\"when\":null},{\"count\":null,\"key\":null,\"parent\":0,\"props\":{\"at\":{\"p\":\"coord\",\"space\":\"neutral\",\"x\":{\"dx\":0,\"p\":\"bar\"},\"y\":{\"p\":\"const\",\"v\":null}}},\"t\":\"dot\",\"when\":null}],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [
+   "liaison de bloc canvas lue sous une forme hors tranche v1 (let/match/…) — déplacer le bind au niveau du script"
+  ],
+  "d": []
+ },
+ {
+  "src": "def since(x) = x + 999\ndot { at: (bar.i, since(close)) }",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"events\":[],\"feeds\":1,\"nodes\":[{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{\"at\":{\"p\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"p\":\"bar\"},\"y\":{\"col\":0,\"p\":\"feed\"}}},\"t\":\"dot\",\"when\":null}],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [],
+  "d": []
+ },
+ {
+  "src": "def lerp(a, b, c) = a\ndot { at: (bar.i, lerp(close, open, high)) }",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"events\":[],\"feeds\":1,\"nodes\":[{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{\"at\":{\"p\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"p\":\"bar\"},\"y\":{\"col\":0,\"p\":\"feed\"}}},\"t\":\"dot\",\"when\":null}],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [],
+  "d": []
+ },
+ {
+  "src": "def barssince(x) = x\ndot { at: (bar.i, close), opacity: since(close > open) }",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"events\":[],\"feeds\":2,\"nodes\":[{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{\"at\":{\"p\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"p\":\"bar\"},\"y\":{\"col\":0,\"p\":\"feed\"}},\"opacity\":{\"col\":1,\"p\":\"feed\"}},\"t\":\"dot\",\"when\":null}],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [],
+  "d": []
+ },
+ {
+  "src": "repeat 3 as i { spawn dot { at: (bar.i, close), life: 2s } }",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":0,\"ops\":1},\"events\":[],\"feeds\":0,\"nodes\":[{\"count\":3,\"key\":null,\"parent\":-1,\"props\":{},\"t\":\"repeat\",\"when\":null}],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [
+   "émetteur imbriqué sous group/repeat — hors tranche scène v1 (T5) ; poser le spawn/burst/emit au niveau du script"
+  ],
+  "d": []
+ },
+ {
+  "src": "group { rotate: 45\n on click -> set self.glow = 4 }",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":0,\"ops\":1},\"events\":[],\"feeds\":0,\"nodes\":[{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{\"rotate\":{\"p\":\"const\",\"v\":45}},\"t\":\"group\",\"when\":null}],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [
+   "événement imbriqué sous group/repeat — hors tranche scène v1 (T5) ; poser le `on` au niveau du script"
+  ],
+  "d": []
+ },
+ {
+  "src": "repeat 2 as i { tween self.opacity 0 -> 1 over 200ms }",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":0,\"ops\":1},\"events\":[],\"feeds\":0,\"nodes\":[{\"count\":2,\"key\":null,\"parent\":-1,\"props\":{},\"t\":\"repeat\",\"when\":null}],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [
+   "tween imbriqué sous group/repeat — hors tranche scène v1 (T5) ; poser l'action au niveau du script ou sous un on"
+  ],
+  "d": []
+ },
+ {
+  "src": "spawn dot { at: (bar.i, close), life: 2s }\non click -> burst(3) ring { at: (bar.i, close) }",
+  "p": "{\"ambient\":[{\"a\":\"pool\",\"pool\":0}],\"budgets\":{\"instances\":512,\"ops\":4},\"events\":[{\"do\":[{\"a\":\"pool\",\"pool\":1}],\"on\":{\"e\":\"host\",\"name\":\"click\"}}],\"feeds\":1,\"nodes\":[{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{\"at\":{\"p\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"p\":\"bar\"},\"y\":{\"col\":0,\"p\":\"feed\"}},\"life\":{\"ms\":2000,\"p\":\"dur\"}},\"t\":\"dot\",\"when\":null},{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{\"at\":{\"p\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"p\":\"bar\"},\"y\":{\"col\":0,\"p\":\"feed\"}}},\"t\":\"ring\",\"when\":null}],\"pools\":[{\"cap\":256,\"mode\":{\"m\":\"spawn\"},\"prim\":0},{\"cap\":256,\"mode\":{\"m\":\"burst\",\"n\":3},\"prim\":1}],\"v\":\"scene-plan-v1\"}",
+  "u": [],
+  "d": []
+ },
+ {
+  "src": "group { st = superTrend(10, 3)\n dot { at: (bar.i, st.st) } }",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":2},\"events\":[],\"feeds\":1,\"nodes\":[{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{},\"t\":\"group\",\"when\":null},{\"count\":null,\"key\":null,\"parent\":0,\"props\":{\"at\":{\"p\":\"coord\",\"space\":\"neutral\",\"x\":{\"dx\":0,\"p\":\"bar\"},\"y\":{\"col\":0,\"p\":\"feed\"}}},\"t\":\"dot\",\"when\":null}],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [],
+  "d": []
+ },
+ {
+  "src": "group { m = ema(close, 5)\n dot { at: (bar.i, [m, close]) } }",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":2},\"events\":[],\"feeds\":0,\"nodes\":[{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{},\"t\":\"group\",\"when\":null},{\"count\":null,\"key\":null,\"parent\":0,\"props\":{\"at\":{\"p\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"p\":\"bar\"},\"y\":{\"p\":\"const\",\"v\":null}}},\"t\":\"dot\",\"when\":null}],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [
+   "liaison de bloc canvas lue sous une forme hors tranche v1 (let/match/…) — déplacer le bind au niveau du script"
+  ],
+  "d": []
+ },
+ {
+  "src": "def sw() = screen.w\ndef sh() = screen.h\nline { at: (sw(), sh()) -> (bar.i, close) }",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"events\":[],\"feeds\":1,\"nodes\":[{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{\"at\":{\"p\":\"const\",\"v\":null}},\"t\":\"line\",\"when\":null}],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [],
+  "d": [
+   "ErrDim"
+  ]
+ },
+ {
+  "src": "def sw() = screen.w\ndef sh() = screen.h\nline { at: (bar.i, close) -> (sw(), sh()) }",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"events\":[],\"feeds\":1,\"nodes\":[{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{\"at\":{\"p\":\"const\",\"v\":null}},\"t\":\"line\",\"when\":null}],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [],
+  "d": [
+   "ErrDim"
+  ]
+ },
+ {
+  "src": "dot { at: (sweep(0 -> 100, 2s), screen.cy) }",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"events\":[],\"feeds\":0,\"nodes\":[{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{\"at\":{\"p\":\"coord\",\"space\":\"screen\",\"x\":{\"args\":[{\"a\":{\"p\":\"const\",\"v\":0},\"b\":{\"p\":\"const\",\"v\":100},\"p\":\"pair\"},{\"ms\":2000,\"p\":\"dur\"}],\"g\":\"sweep\",\"p\":\"gen\"},\"y\":{\"f\":\"cy\",\"p\":\"screen\"}}},\"t\":\"dot\",\"when\":null}],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [],
+  "d": []
+ },
+ {
+  "src": "dot { at: ((let s = screen.w in s), close) }",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"events\":[],\"feeds\":1,\"nodes\":[{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{\"at\":{\"p\":\"const\",\"v\":null}},\"t\":\"dot\",\"when\":null}],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [
+   "forme de présentation hors tranche v1"
+  ],
+  "d": [
+   "ErrDim"
+  ]
+ },
+ {
+  "src": "dot { at: (if close > open then screen.w else 0, close) }",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"events\":[],\"feeds\":1,\"nodes\":[{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{\"at\":{\"p\":\"const\",\"v\":null}},\"t\":\"dot\",\"when\":null}],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [
+   "forme de présentation hors tranche v1"
+  ],
+  "d": [
+   "ErrDim"
+  ]
+ },
+ {
+  "src": "dot { at: (screen.w ?? 0, close) }",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"events\":[],\"feeds\":1,\"nodes\":[{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{\"at\":{\"p\":\"const\",\"v\":null}},\"t\":\"dot\",\"when\":null}],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [
+   "forme de présentation hors tranche v1"
+  ],
+  "d": [
+   "ErrDim"
+  ]
+ },
+ {
+  "src": "group { s = screen\n dot { at: ((let s = 0 in s + bar.i), close) } }",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":2},\"events\":[],\"feeds\":1,\"nodes\":[{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{},\"t\":\"group\",\"when\":null},{\"count\":null,\"key\":null,\"parent\":0,\"props\":{\"at\":{\"p\":\"const\",\"v\":null}},\"t\":\"dot\",\"when\":null}],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [
+   "forme de présentation hors tranche v1"
+  ],
+  "d": [
+   "ErrDim"
+  ]
+ },
+ {
+  "src": "repeat 3 as i { plot ema(close, 8 * (i + 1)) }",
+  "p": null,
+  "u": [],
+  "d": []
+ },
+ {
+  "src": "repeat 3 as i { dot { at: (bar.i, ema(close, 8 * (i + 1))), r: 2 } }",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":3,\"ops\":2},\"events\":[],\"feeds\":3,\"nodes\":[{\"count\":3,\"key\":null,\"parent\":-1,\"props\":{},\"t\":\"repeat\",\"when\":null},{\"count\":null,\"key\":null,\"parent\":0,\"props\":{\"at\":{\"p\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"p\":\"bar\"},\"y\":{\"p\":\"per\",\"vals\":[{\"col\":0,\"p\":\"feed\"},{\"col\":1,\"p\":\"feed\"},{\"col\":2,\"p\":\"feed\"}]}},\"r\":{\"p\":\"const\",\"v\":2}},\"t\":\"dot\",\"when\":null}],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [],
+  "d": []
+ },
+ {
+  "src": "repeat 4 as i { dot { at: (bar.i, close), r: 2 } }",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":4,\"ops\":2},\"events\":[],\"feeds\":1,\"nodes\":[{\"count\":4,\"key\":null,\"parent\":-1,\"props\":{},\"t\":\"repeat\",\"when\":null},{\"count\":null,\"key\":null,\"parent\":0,\"props\":{\"at\":{\"p\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"p\":\"bar\"},\"y\":{\"col\":0,\"p\":\"feed\"}},\"r\":{\"p\":\"const\",\"v\":2}},\"t\":\"dot\",\"when\":null}],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [],
+  "d": []
+ },
+ {
+  "src": "repeat 2 as i { repeat 2 as j { dot { at: (bar.i, ema(close, (i + 1) * (j + 1) * 5)), r: 1 } } }",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":4,\"ops\":3},\"events\":[],\"feeds\":3,\"nodes\":[{\"count\":2,\"key\":null,\"parent\":-1,\"props\":{},\"t\":\"repeat\",\"when\":null},{\"count\":2,\"key\":null,\"parent\":0,\"props\":{},\"t\":\"repeat\",\"when\":null},{\"count\":null,\"key\":null,\"parent\":1,\"props\":{\"at\":{\"p\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"p\":\"bar\"},\"y\":{\"p\":\"per\",\"vals\":[{\"col\":0,\"p\":\"feed\"},{\"col\":1,\"p\":\"feed\"},{\"col\":1,\"p\":\"feed\"},{\"col\":2,\"p\":\"feed\"}]}},\"r\":{\"p\":\"const\",\"v\":1}},\"t\":\"dot\",\"when\":null}],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [],
+  "d": []
+ },
+ {
+  "src": "repeat 2 as i { x = ema(close, 10 * (i + 1))\n plot x\n dot { at: (bar.i, x), r: 1 } }",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":2,\"ops\":2},\"events\":[],\"feeds\":2,\"nodes\":[{\"count\":2,\"key\":null,\"parent\":-1,\"props\":{},\"t\":\"repeat\",\"when\":null},{\"count\":null,\"key\":null,\"parent\":0,\"props\":{\"at\":{\"p\":\"coord\",\"space\":\"neutral\",\"x\":{\"dx\":0,\"p\":\"bar\"},\"y\":{\"p\":\"per\",\"vals\":[{\"col\":0,\"p\":\"feed\"},{\"col\":1,\"p\":\"feed\"}]}},\"r\":{\"p\":\"const\",\"v\":1}},\"t\":\"dot\",\"when\":null}],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [],
+  "d": []
+ },
+ {
+  "src": "repeat 0 as i { dot { at: (bar.i, close), r: 2 } }",
+  "p": null,
+  "u": [],
+  "d": []
+ },
+ {
+  "src": "dot { at: (bar.i, close), r: 1 }\nrepeat 0 as i { dot { at: (bar.i, close), r: 3 } }",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"events\":[],\"feeds\":1,\"nodes\":[{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{\"at\":{\"p\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"p\":\"bar\"},\"y\":{\"col\":0,\"p\":\"feed\"}},\"r\":{\"p\":\"const\",\"v\":1}},\"t\":\"dot\",\"when\":null}],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [],
+  "d": []
+ },
+ {
+  "src": "on close > highest(close, 250)[1] -> burst(40) dot { at: (bar.i, close), life: 2s }",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":256,\"ops\":2},\"events\":[{\"do\":[{\"a\":\"pool\",\"pool\":0}],\"on\":{\"e\":\"cond\",\"on\":{\"col\":0,\"p\":\"feed\"}}}],\"feeds\":2,\"nodes\":[{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{\"at\":{\"p\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"p\":\"bar\"},\"y\":{\"col\":1,\"p\":\"feed\"}},\"life\":{\"ms\":2000,\"p\":\"dur\"}},\"t\":\"dot\",\"when\":null}],\"pools\":[{\"cap\":256,\"mode\":{\"m\":\"burst\",\"n\":40},\"prim\":0}],\"v\":\"scene-plan-v1\"}",
+  "u": [],
+  "d": []
+ },
+ {
+  "src": "emit rate(norm(volume) * 40) dot { at: (bar.i, close), r: 2, life: 3s }",
+  "p": "{\"ambient\":[{\"a\":\"pool\",\"pool\":0}],\"budgets\":{\"instances\":256,\"ops\":2},\"events\":[],\"feeds\":2,\"nodes\":[{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{\"at\":{\"p\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"p\":\"bar\"},\"y\":{\"col\":0,\"p\":\"feed\"}},\"life\":{\"ms\":3000,\"p\":\"dur\"},\"r\":{\"p\":\"const\",\"v\":2}},\"t\":\"dot\",\"when\":null}],\"pools\":[{\"cap\":256,\"mode\":{\"m\":\"rate\",\"r\":{\"col\":1,\"p\":\"feed\"}},\"prim\":0}],\"v\":\"scene-plan-v1\"}",
+  "u": [],
+  "d": []
+ },
+ {
+  "src": "dot { at: (bar.i, close), key: 7 }",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"events\":[],\"feeds\":1,\"nodes\":[{\"count\":null,\"key\":{\"p\":\"const\",\"v\":7},\"parent\":-1,\"props\":{\"at\":{\"p\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"p\":\"bar\"},\"y\":{\"col\":0,\"p\":\"feed\"}}},\"t\":\"dot\",\"when\":null}],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [],
+  "d": []
+ },
+ {
+  "src": "group { rotate: 45, opacity: 0.8, stagger\n  dot { at: (bar.i, close), r: 3 }\n}",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":2},\"events\":[],\"feeds\":1,\"nodes\":[{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{\"opacity\":{\"p\":\"const\",\"v\":0.8},\"rotate\":{\"p\":\"const\",\"v\":45},\"stagger\":{\"p\":\"const\",\"v\":1}},\"t\":\"group\",\"when\":null},{\"count\":null,\"key\":null,\"parent\":0,\"props\":{\"at\":{\"p\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"p\":\"bar\"},\"y\":{\"col\":0,\"p\":\"feed\"}},\"r\":{\"p\":\"const\",\"v\":3}},\"t\":\"dot\",\"when\":null}],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [],
+  "d": []
+ },
+ {
+  "src": "on click -> shake self.glow",
+  "p": null,
+  "u": [],
+  "d": [
+   "ErrArg"
+  ]
+ },
+ {
+  "src": "backdrop { fill: up, blend: add }",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"events\":[],\"feeds\":0,\"nodes\":[{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{\"blend\":{\"p\":\"token\",\"t\":\"add\"},\"fill\":{\"p\":\"token\",\"t\":\"up\"}},\"t\":\"backdrop\",\"when\":null}],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [],
+  "d": []
+ },
+ {
+  "src": "on click -> dot { at: (bar.i, close), r: 3 }",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"events\":[{\"do\":[{\"a\":\"nodes\",\"nodes\":[0]}],\"on\":{\"e\":\"host\",\"name\":\"click\"}}],\"feeds\":1,\"nodes\":[{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{\"at\":{\"p\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"p\":\"bar\"},\"y\":{\"col\":0,\"p\":\"feed\"}},\"r\":{\"p\":\"const\",\"v\":3}},\"t\":\"dot\",\"when\":null}],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [],
+  "d": []
+ },
+ {
+  "src": "on click -> group { dot { at: (bar.i, close), r: 1 }\n triangle { at: (bar.i, close), r: 2 } }",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":2,\"ops\":3},\"events\":[{\"do\":[{\"a\":\"nodes\",\"nodes\":[0]}],\"on\":{\"e\":\"host\",\"name\":\"click\"}}],\"feeds\":1,\"nodes\":[{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{},\"t\":\"group\",\"when\":null},{\"count\":null,\"key\":null,\"parent\":0,\"props\":{\"at\":{\"p\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"p\":\"bar\"},\"y\":{\"col\":0,\"p\":\"feed\"}},\"r\":{\"p\":\"const\",\"v\":1}},\"t\":\"dot\",\"when\":null},{\"count\":null,\"key\":null,\"parent\":0,\"props\":{\"at\":{\"p\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"p\":\"bar\"},\"y\":{\"col\":0,\"p\":\"feed\"}},\"r\":{\"p\":\"const\",\"v\":2}},\"t\":\"triangle\",\"when\":null}],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [],
+  "d": []
+ },
+ {
+  "src": "def g(x = 3) = throb(x)\ndot { at: (bar.i, close), glow: g() }",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"events\":[],\"feeds\":1,\"nodes\":[{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{\"at\":{\"p\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"p\":\"bar\"},\"y\":{\"col\":0,\"p\":\"feed\"}},\"glow\":{\"args\":[{\"p\":\"const\",\"v\":3}],\"g\":\"throb\",\"p\":\"gen\"}},\"t\":\"dot\",\"when\":null}],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [],
+  "d": []
+ },
+ {
+  "src": "def bump(v, x) = throb(v)\ndot { at: (bar.i, close), glow: hover.bump(3) }",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"events\":[],\"feeds\":1,\"nodes\":[{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{\"at\":{\"p\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"p\":\"bar\"},\"y\":{\"col\":0,\"p\":\"feed\"}},\"glow\":{\"args\":[{\"args\":[],\"g\":\"hover\",\"p\":\"gen\"}],\"g\":\"throb\",\"p\":\"gen\"}},\"t\":\"dot\",\"when\":null}],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [],
+  "d": []
+ },
+ {
+  "src": "dot { at: close }",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"events\":[],\"feeds\":1,\"nodes\":[{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{\"at\":{\"p\":\"coord\",\"space\":\"data\",\"x\":null,\"y\":{\"col\":0,\"p\":\"feed\"}}},\"t\":\"dot\",\"when\":null}],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [],
+  "d": []
+ },
+ {
+  "src": "dot { at: (chart.lastBar, close) }",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"events\":[],\"feeds\":1,\"nodes\":[{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{\"at\":{\"p\":\"coord\",\"space\":\"data\",\"x\":{\"p\":\"lastBar\"},\"y\":{\"col\":0,\"p\":\"feed\"}}},\"t\":\"dot\",\"when\":null}],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [],
+  "d": []
+ },
+ {
+  "src": "dot { at: (bar.i, close) } when bar.isLast",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"events\":[],\"feeds\":1,\"nodes\":[{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{\"at\":{\"p\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"p\":\"bar\"},\"y\":{\"col\":0,\"p\":\"feed\"}}},\"t\":\"dot\",\"when\":{\"args\":[],\"g\":\"isLast\",\"p\":\"gen\"}}],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [],
+  "d": []
+ },
+ {
+  "src": "dot { at: (bar.i, close), opacity: -throb(0.4) }",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"events\":[],\"feeds\":1,\"nodes\":[{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{\"at\":{\"p\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"p\":\"bar\"},\"y\":{\"col\":0,\"p\":\"feed\"}},\"opacity\":{\"a\":{\"args\":[{\"p\":\"const\",\"v\":0.4}],\"g\":\"throb\",\"p\":\"gen\"},\"p\":\"neg\"}},\"t\":\"dot\",\"when\":null}],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [],
+  "d": []
+ },
+ {
+  "src": "on every(~ 500ms) -> pulse\ndot { at: (bar.i, close) }",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"events\":[{\"do\":[{\"a\":\"effect\",\"fx\":\"pulse\",\"props\":{},\"target\":null}],\"on\":{\"approx\":true,\"e\":\"every\",\"ms\":500}}],\"feeds\":1,\"nodes\":[{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{\"at\":{\"p\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"p\":\"bar\"},\"y\":{\"col\":0,\"p\":\"feed\"}}},\"t\":\"dot\",\"when\":null}],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [],
+  "d": []
+ },
+ {
+  "src": "dot { at: (bar.i, close), glow: throb(0.4) * (hover -> 1) }",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"events\":[],\"feeds\":1,\"nodes\":[{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{\"at\":{\"p\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"p\":\"bar\"},\"y\":{\"col\":0,\"p\":\"feed\"}},\"glow\":{\"a\":{\"args\":[{\"p\":\"const\",\"v\":0.4}],\"g\":\"throb\",\"p\":\"gen\"},\"b\":{\"a\":{\"args\":[],\"g\":\"hover\",\"p\":\"gen\"},\"b\":{\"p\":\"const\",\"v\":1},\"p\":\"pair\"},\"op\":\"*\",\"p\":\"mod\"}},\"t\":\"dot\",\"when\":null}],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [],
+  "d": []
+ },
+ {
+  "src": "dot { at: (bar.i, close), glow: wave(sin, 4, 2s) }",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"events\":[],\"feeds\":1,\"nodes\":[{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{\"at\":{\"p\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"p\":\"bar\"},\"y\":{\"col\":0,\"p\":\"feed\"}},\"glow\":{\"args\":[{\"args\":[],\"g\":\"sin\",\"p\":\"gen\"},{\"p\":\"const\",\"v\":4},{\"ms\":2000,\"p\":\"dur\"}],\"g\":\"wave\",\"p\":\"gen\"}},\"t\":\"dot\",\"when\":null}],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [],
+  "d": []
+ },
+ {
+  "src": "dot { at: (bar.i, close), fill: 2 + 3 }",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"events\":[],\"feeds\":1,\"nodes\":[{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{\"at\":{\"p\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"p\":\"bar\"},\"y\":{\"col\":0,\"p\":\"feed\"}},\"fill\":{\"p\":\"const\",\"v\":5}},\"t\":\"dot\",\"when\":null}],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [],
+  "d": []
+ },
+ {
+  "src": "on every(1e3ms) -> pulse\non every(.5s) -> pulse\ndot { at: (bar.i, close), life: 5e-1s }",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"events\":[{\"do\":[{\"a\":\"effect\",\"fx\":\"pulse\",\"props\":{},\"target\":null}],\"on\":{\"approx\":false,\"e\":\"every\",\"ms\":1000}},{\"do\":[{\"a\":\"effect\",\"fx\":\"pulse\",\"props\":{},\"target\":null}],\"on\":{\"approx\":false,\"e\":\"every\",\"ms\":500}}],\"feeds\":1,\"nodes\":[{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{\"at\":{\"p\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"p\":\"bar\"},\"y\":{\"col\":0,\"p\":\"feed\"}},\"life\":{\"ms\":500,\"p\":\"dur\"}},\"t\":\"dot\",\"when\":null}],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [],
+  "d": []
+ },
+ {
+  "src": "dot { at: (bar.i, close), life: 1E308s }",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"events\":[],\"feeds\":1,\"nodes\":[{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{\"at\":{\"p\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"p\":\"bar\"},\"y\":{\"col\":0,\"p\":\"feed\"}},\"life\":{\"p\":\"const\",\"v\":null}},\"t\":\"dot\",\"when\":null}],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [
+   "littéral de durée/span illisible — 1E308s"
+  ],
+  "d": []
+ },
+ {
+  "src": "dot { at: (bar.i, high + 1e3px) }\ndot { at: (bar.i, high + .5px) }\ndot { at: (bar.i, low - 2E-1px) }\ndot { at: (bar.i, close), r: 1e2px }\nsparkline close@\"1d\" { at: (screen.cx, screen.cy), w: 1e3px, h: 20 }",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":5,\"ops\":5},\"events\":[],\"feeds\":4,\"nodes\":[{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{\"at\":{\"p\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"p\":\"bar\"},\"y\":{\"base\":{\"col\":0,\"p\":\"feed\"},\"dxPx\":1000,\"p\":\"anchor\"}}},\"t\":\"dot\",\"when\":null},{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{\"at\":{\"p\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"p\":\"bar\"},\"y\":{\"base\":{\"col\":0,\"p\":\"feed\"},\"dxPx\":0.5,\"p\":\"anchor\"}}},\"t\":\"dot\",\"when\":null},{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{\"at\":{\"p\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"p\":\"bar\"},\"y\":{\"base\":{\"col\":1,\"p\":\"feed\"},\"dxPx\":-0.2,\"p\":\"anchor\"}}},\"t\":\"dot\",\"when\":null},{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{\"at\":{\"p\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"p\":\"bar\"},\"y\":{\"col\":2,\"p\":\"feed\"}},\"r\":{\"p\":\"const\",\"v\":100}},\"t\":\"dot\",\"when\":null},{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{\"at\":{\"p\":\"coord\",\"space\":\"screen\",\"x\":{\"f\":\"cx\",\"p\":\"screen\"},\"y\":{\"f\":\"cy\",\"p\":\"screen\"}},\"content\":{\"col\":3,\"p\":\"feed\"},\"h\":{\"p\":\"const\",\"v\":20},\"w\":{\"p\":\"const\",\"v\":1000}},\"t\":\"sparkline\",\"when\":null}],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [],
+  "d": []
+ },
+ {
+  "src": "dot { at: (bar.i, high + 1e309px) }\ndot { at: (bar.i, close), r: 1e400px }",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":2,\"ops\":2},\"events\":[],\"feeds\":1,\"nodes\":[{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{\"at\":{\"p\":\"coord\",\"space\":\"neutral\",\"x\":{\"dx\":0,\"p\":\"bar\"},\"y\":{\"p\":\"const\",\"v\":null}}},\"t\":\"dot\",\"when\":null},{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{\"at\":{\"p\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"p\":\"bar\"},\"y\":{\"col\":0,\"p\":\"feed\"}},\"r\":{\"p\":\"const\",\"v\":null}},\"t\":\"dot\",\"when\":null}],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [
+   "ancre : décalage ± Npx illisible — hors tranche",
+   "littéral px illisible — 1e400px"
+  ],
+  "d": []
+ },
+ {
+  "src": "on every(close) -> pulse",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":0,\"ops\":0},\"events\":[{\"do\":[{\"a\":\"effect\",\"fx\":\"pulse\",\"props\":{},\"target\":null}],\"on\":{\"approx\":false,\"bars\":1,\"e\":\"every\"}}],\"feeds\":1,\"nodes\":[],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [
+   "every : cadence non-const — hors tranche (l’inférence la rejette)"
+  ],
+  "d": []
+ },
+ {
+  "src": "dot { at: (bar.i, high), r: 4, fill: up, glow: throb(0.4) } when volume > sma(volume, 20) * 2",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"events\":[],\"feeds\":2,\"nodes\":[{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{\"at\":{\"p\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"p\":\"bar\"},\"y\":{\"col\":0,\"p\":\"feed\"}},\"fill\":{\"p\":\"token\",\"t\":\"up\"},\"glow\":{\"args\":[{\"p\":\"const\",\"v\":0.4}],\"g\":\"throb\",\"p\":\"gen\"},\"r\":{\"p\":\"const\",\"v\":4}},\"t\":\"dot\",\"when\":{\"col\":1,\"p\":\"feed\"}}],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [],
+  "d": []
+ },
+ {
+  "src": "emit rate(12) dot { at: (bar.i, close), r: 2, life: 3s }",
+  "p": "{\"ambient\":[{\"a\":\"pool\",\"pool\":0}],\"budgets\":{\"instances\":256,\"ops\":2},\"events\":[],\"feeds\":1,\"nodes\":[{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{\"at\":{\"p\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"p\":\"bar\"},\"y\":{\"col\":0,\"p\":\"feed\"}},\"life\":{\"ms\":3000,\"p\":\"dur\"},\"r\":{\"p\":\"const\",\"v\":2}},\"t\":\"dot\",\"when\":null}],\"pools\":[{\"cap\":256,\"mode\":{\"m\":\"rate\",\"r\":{\"p\":\"const\",\"v\":12}},\"prim\":0}],\"v\":\"scene-plan-v1\"}",
+  "u": [],
+  "d": []
+ },
+ {
+  "src": "dot { at: (bar.i, close), glow: tween(0 -> 100, 300ms, linear) }\ndot { at: (bar.i, close), opacity: tween(0 -> 1, 200ms, cubicBezier(.1, -.5, .3, 1)) }",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":2,\"ops\":2},\"events\":[],\"feeds\":1,\"nodes\":[{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{\"at\":{\"p\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"p\":\"bar\"},\"y\":{\"col\":0,\"p\":\"feed\"}},\"glow\":{\"args\":[{\"a\":{\"p\":\"const\",\"v\":0},\"b\":{\"p\":\"const\",\"v\":100},\"p\":\"pair\"},{\"ms\":300,\"p\":\"dur\"},{\"args\":[],\"g\":\"linear\",\"p\":\"gen\"}],\"g\":\"tween\",\"p\":\"gen\"}},\"t\":\"dot\",\"when\":null},{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{\"at\":{\"p\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"p\":\"bar\"},\"y\":{\"col\":0,\"p\":\"feed\"}},\"opacity\":{\"args\":[{\"a\":{\"p\":\"const\",\"v\":0},\"b\":{\"p\":\"const\",\"v\":1},\"p\":\"pair\"},{\"ms\":200,\"p\":\"dur\"},{\"args\":[{\"p\":\"const\",\"v\":0.1},{\"p\":\"const\",\"v\":-0.5},{\"p\":\"const\",\"v\":0.3},{\"p\":\"const\",\"v\":1}],\"g\":\"cubicBezier\",\"p\":\"gen\"}],\"g\":\"tween\",\"p\":\"gen\"}},\"t\":\"dot\",\"when\":null}],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [],
+  "d": []
+ },
+ {
+  "src": "dot { at: (bar.i, close), glow: tween(0 -> 1, 100ms, inOutCubic) }",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"events\":[],\"feeds\":1,\"nodes\":[{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{\"at\":{\"p\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"p\":\"bar\"},\"y\":{\"col\":0,\"p\":\"feed\"}},\"glow\":{\"args\":[{\"a\":{\"p\":\"const\",\"v\":0},\"b\":{\"p\":\"const\",\"v\":1},\"p\":\"pair\"},{\"ms\":100,\"p\":\"dur\"},{\"args\":[],\"g\":\"inOutCubic\",\"p\":\"gen\"}],\"g\":\"tween\",\"p\":\"gen\"}},\"t\":\"dot\",\"when\":null}],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [],
+  "d": []
+ },
+ {
+  "src": "on every(3) -> pulse\ndot { at: (bar.i, close) }",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"events\":[{\"do\":[{\"a\":\"effect\",\"fx\":\"pulse\",\"props\":{},\"target\":null}],\"on\":{\"approx\":false,\"bars\":3,\"e\":\"every\"}}],\"feeds\":1,\"nodes\":[{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{\"at\":{\"p\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"p\":\"bar\"},\"y\":{\"col\":0,\"p\":\"feed\"}}},\"t\":\"dot\",\"when\":null}],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [],
+  "d": []
+ },
+ {
+  "src": "spawn dot { at: (bar.i, close), life: 200 bars }",
+  "p": "{\"ambient\":[{\"a\":\"pool\",\"pool\":0}],\"budgets\":{\"instances\":256,\"ops\":2},\"events\":[],\"feeds\":1,\"nodes\":[{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{\"at\":{\"p\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"p\":\"bar\"},\"y\":{\"col\":0,\"p\":\"feed\"}},\"life\":{\"bars\":200,\"p\":\"span\"}},\"t\":\"dot\",\"when\":null}],\"pools\":[{\"cap\":256,\"mode\":{\"m\":\"spawn\"},\"prim\":0}],\"v\":\"scene-plan-v1\"}",
+  "u": [],
+  "d": []
+ },
+ {
+  "src": "on click -> tween self.opacity 0 -> 1 over 10 bars",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":0,\"ops\":0},\"events\":[{\"do\":[{\"a\":\"tween\",\"ease\":null,\"from\":{\"p\":\"const\",\"v\":0},\"over\":{\"bars\":10,\"p\":\"span\"},\"path\":\"self.opacity\",\"to\":{\"p\":\"const\",\"v\":1}}],\"on\":{\"e\":\"host\",\"name\":\"click\"}}],\"feeds\":0,\"nodes\":[],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [],
+  "d": []
+ },
+ {
+  "src": "tween self.opacity 0 -> 1 over 300ms\nset self.glow = 4\nflash { color: up, over: 100ms }",
+  "p": "{\"ambient\":[{\"a\":\"tween\",\"ease\":null,\"from\":{\"p\":\"const\",\"v\":0},\"over\":{\"ms\":300,\"p\":\"dur\"},\"path\":\"self.opacity\",\"to\":{\"p\":\"const\",\"v\":1}},{\"a\":\"set\",\"path\":\"self.glow\",\"v\":{\"p\":\"const\",\"v\":4}},{\"a\":\"effect\",\"fx\":\"flash\",\"props\":{\"color\":{\"p\":\"token\",\"t\":\"up\"},\"over\":{\"ms\":100,\"p\":\"dur\"}},\"target\":null}],\"budgets\":{\"instances\":0,\"ops\":0},\"events\":[],\"feeds\":0,\"nodes\":[],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [],
+  "d": []
+ },
+ {
+  "src": "line { at: (bar.i - 5, low) -> (bar.i, high), width: 1 }",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"events\":[],\"feeds\":2,\"nodes\":[{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{\"at\":{\"a\":{\"p\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":-5,\"p\":\"bar\"},\"y\":{\"col\":0,\"p\":\"feed\"}},\"b\":{\"p\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"p\":\"bar\"},\"y\":{\"col\":1,\"p\":\"feed\"}},\"p\":\"pair\"},\"width\":{\"p\":\"const\",\"v\":1}},\"t\":\"line\",\"when\":null}],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [],
+  "d": []
+ },
+ {
+  "src": "dot { at: (bar.i, close), glow: lerp(norm(close), norm(open), 0.5) }",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"events\":[],\"feeds\":2,\"nodes\":[{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{\"at\":{\"p\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"p\":\"bar\"},\"y\":{\"col\":0,\"p\":\"feed\"}},\"glow\":{\"col\":1,\"p\":\"feed\"}},\"t\":\"dot\",\"when\":null}],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [],
+  "d": []
+ },
+ {
+  "src": "sig = close > open\nspawn dot { at: (bar.i, close), life: sig.since() }",
+  "p": "{\"ambient\":[{\"a\":\"pool\",\"pool\":0}],\"budgets\":{\"instances\":256,\"ops\":2},\"events\":[],\"feeds\":2,\"nodes\":[{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{\"at\":{\"p\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"p\":\"bar\"},\"y\":{\"col\":0,\"p\":\"feed\"}},\"life\":{\"col\":1,\"p\":\"feed\"}},\"t\":\"dot\",\"when\":null}],\"pools\":[{\"cap\":256,\"mode\":{\"m\":\"spawn\"},\"prim\":0}],\"v\":\"scene-plan-v1\"}",
+  "u": [],
+  "d": []
+ },
+ {
+  "src": "group { lerp = 4\n dot { at: (bar.i, close), glow: lerp(norm(close), norm(open), 0.5) } }",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":2},\"events\":[],\"feeds\":2,\"nodes\":[{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{},\"t\":\"group\",\"when\":null},{\"count\":null,\"key\":null,\"parent\":0,\"props\":{\"at\":{\"p\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"p\":\"bar\"},\"y\":{\"col\":0,\"p\":\"feed\"}},\"glow\":{\"col\":1,\"p\":\"feed\"}},\"t\":\"dot\",\"when\":null}],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [],
+  "d": []
+ },
+ {
+  "src": "group { since = 4\n dot { at: (bar.i, close), life: since(close > open) } }",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":2},\"events\":[],\"feeds\":2,\"nodes\":[{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{},\"t\":\"group\",\"when\":null},{\"count\":null,\"key\":null,\"parent\":0,\"props\":{\"at\":{\"p\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"p\":\"bar\"},\"y\":{\"col\":0,\"p\":\"feed\"}},\"life\":{\"col\":1,\"p\":\"feed\"}},\"t\":\"dot\",\"when\":null}],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [],
+  "d": []
+ },
+ {
+  "src": "dot { at: (bar.i, close), opacity: 1 - throb(0.4) }",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"events\":[],\"feeds\":1,\"nodes\":[{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{\"at\":{\"p\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"p\":\"bar\"},\"y\":{\"col\":0,\"p\":\"feed\"}},\"opacity\":{\"a\":{\"p\":\"const\",\"v\":1},\"b\":{\"args\":[{\"p\":\"const\",\"v\":0.4}],\"g\":\"throb\",\"p\":\"gen\"},\"op\":\"-\",\"p\":\"mod\"}},\"t\":\"dot\",\"when\":null}],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [],
+  "d": []
+ },
+ {
+  "src": "dot { at: (bar.i, close), opacity: throb(0.4) / 2 }",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"events\":[],\"feeds\":1,\"nodes\":[{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{\"at\":{\"p\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"p\":\"bar\"},\"y\":{\"col\":0,\"p\":\"feed\"}},\"opacity\":{\"a\":{\"args\":[{\"p\":\"const\",\"v\":0.4}],\"g\":\"throb\",\"p\":\"gen\"},\"b\":{\"p\":\"const\",\"v\":2},\"op\":\"/\",\"p\":\"mod\"}},\"t\":\"dot\",\"when\":null}],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [],
+  "d": []
+ },
+ {
+  "src": "dot { at: (bar.i, close), opacity: throb(0.4) % 2 }",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"events\":[],\"feeds\":1,\"nodes\":[{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{\"at\":{\"p\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"p\":\"bar\"},\"y\":{\"col\":0,\"p\":\"feed\"}},\"opacity\":{\"a\":{\"args\":[{\"p\":\"const\",\"v\":0.4}],\"g\":\"throb\",\"p\":\"gen\"},\"b\":{\"p\":\"const\",\"v\":2},\"op\":\"%\",\"p\":\"mod\"}},\"t\":\"dot\",\"when\":null}],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [],
+  "d": []
+ },
+ {
+  "src": "dot { at: (bar.i + 3, close) }",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"events\":[],\"feeds\":1,\"nodes\":[{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{\"at\":{\"p\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":3,\"p\":\"bar\"},\"y\":{\"col\":0,\"p\":\"feed\"}}},\"t\":\"dot\",\"when\":null}],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [],
+  "d": []
+ },
+ {
+  "src": "dot { at: (chart.lastBar - 26, close) }",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"events\":[],\"feeds\":1,\"nodes\":[{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{\"at\":{\"p\":\"coord\",\"space\":\"data\",\"x\":{\"a\":{\"p\":\"lastBar\"},\"b\":{\"p\":\"const\",\"v\":26},\"op\":\"-\",\"p\":\"mod\"},\"y\":{\"col\":0,\"p\":\"feed\"}}},\"t\":\"dot\",\"when\":null}],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [],
+  "d": []
+ },
+ {
+  "src": "dot { at: (bar.i, close), glow: self }",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"events\":[],\"feeds\":1,\"nodes\":[{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{\"at\":{\"p\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"p\":\"bar\"},\"y\":{\"col\":0,\"p\":\"feed\"}},\"glow\":{\"p\":\"const\",\"v\":null}},\"t\":\"dot\",\"when\":null}],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [],
+  "d": []
+ },
+ {
+  "src": "for u in [1, 2, 3] { dot { at: (bar.i, close), r: u } }",
+  "p": null,
+  "u": [
+   "for-canvas (éléments de collection) hors tranche scène v1 — repeat n as i couvre l’instancing"
+  ],
+  "d": []
+ },
+ {
+  "src": "morph chart over 500ms",
+  "p": null,
+  "u": [
+   "morph : plan TRANSITION/vue (P4) — hors tranche scène v1"
+  ],
+  "d": []
+ },
+ {
+  "src": "x = ema(close, 5)\ngroup { x = 4\n dot { at: (bar.i, close), r: x } }",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":2},\"events\":[],\"feeds\":1,\"nodes\":[{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{},\"t\":\"group\",\"when\":null},{\"count\":null,\"key\":null,\"parent\":0,\"props\":{\"at\":{\"p\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"p\":\"bar\"},\"y\":{\"col\":0,\"p\":\"feed\"}},\"r\":{\"p\":\"const\",\"v\":4}},\"t\":\"dot\",\"when\":null}],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [
+   "bind local « x » masque un bind d'analyse dans un bloc canvas — hors tranche v1 (renommer)"
+  ],
+  "d": []
+ },
+ {
+  "src": "poly { at: (bar.i, close), n: 6, r: 8 }\npath { at: (screen.cx, screen.cy), d: \"M 0 0 L 10 5 Q 4 4 8 8 C 1 2 3 4 5 6 Z\" }",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":2,\"ops\":2},\"events\":[],\"feeds\":1,\"nodes\":[{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{\"at\":{\"p\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"p\":\"bar\"},\"y\":{\"col\":0,\"p\":\"feed\"}},\"n\":{\"p\":\"const\",\"v\":6},\"r\":{\"p\":\"const\",\"v\":8}},\"t\":\"poly\",\"when\":null},{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{\"at\":{\"p\":\"coord\",\"space\":\"screen\",\"x\":{\"f\":\"cx\",\"p\":\"screen\"},\"y\":{\"f\":\"cy\",\"p\":\"screen\"}},\"d\":{\"cmds\":[{\"c\":\"M\",\"xs\":[0,0]},{\"c\":\"L\",\"xs\":[10,5]},{\"c\":\"Q\",\"xs\":[4,4,8,8]},{\"c\":\"C\",\"xs\":[1,2,3,4,5,6]},{\"c\":\"Z\",\"xs\":[]}],\"p\":\"path\"}},\"t\":\"path\",\"when\":null}],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [],
+  "d": []
+ },
+ {
+  "src": "on close > open -> burst(3) dot { at: (bar.i, close), life: 2 bars }\ndot { at: (bar.i, close), key: 7 } when close > open",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":257,\"ops\":3},\"events\":[{\"do\":[{\"a\":\"pool\",\"pool\":0}],\"on\":{\"e\":\"cond\",\"on\":{\"col\":0,\"p\":\"feed\"}}}],\"feeds\":2,\"nodes\":[{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{\"at\":{\"p\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"p\":\"bar\"},\"y\":{\"col\":1,\"p\":\"feed\"}},\"life\":{\"bars\":2,\"p\":\"span\"}},\"t\":\"dot\",\"when\":null},{\"count\":null,\"key\":{\"p\":\"const\",\"v\":7},\"parent\":-1,\"props\":{\"at\":{\"p\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"p\":\"bar\"},\"y\":{\"col\":1,\"p\":\"feed\"}}},\"t\":\"dot\",\"when\":{\"col\":0,\"p\":\"feed\"}}],\"pools\":[{\"cap\":256,\"mode\":{\"m\":\"burst\",\"n\":3},\"prim\":0}],\"v\":\"scene-plan-v1\"}",
+  "u": [],
+  "d": []
+ },
+ {
+  "src": "text \"hi\" { at: (bar.i, high + 8px), size: 12 }",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"events\":[],\"feeds\":1,\"nodes\":[{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{\"at\":{\"p\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"p\":\"bar\"},\"y\":{\"base\":{\"col\":0,\"p\":\"feed\"},\"dxPx\":8,\"p\":\"anchor\"}},\"content\":{\"p\":\"str\",\"v\":\"hi\"},\"size\":{\"p\":\"const\",\"v\":12}},\"t\":\"text\",\"when\":null}],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [],
+  "d": []
+ },
+ {
+  "src": "group { b = 2\n dot { at: (bar.i, lerp(close, open, b / 4)), r: 1 } }",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":2},\"events\":[],\"feeds\":1,\"nodes\":[{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{},\"t\":\"group\",\"when\":null},{\"count\":null,\"key\":null,\"parent\":0,\"props\":{\"at\":{\"p\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"p\":\"bar\"},\"y\":{\"col\":0,\"p\":\"feed\"}},\"r\":{\"p\":\"const\",\"v\":1}},\"t\":\"dot\",\"when\":null}],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [],
+  "d": []
+ },
+ {
+  "src": "group { b = close > open\n dot { at: (bar.i, since(b)), r: 1 } }",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":2},\"events\":[],\"feeds\":1,\"nodes\":[{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{},\"t\":\"group\",\"when\":null},{\"count\":null,\"key\":null,\"parent\":0,\"props\":{\"at\":{\"p\":\"coord\",\"space\":\"neutral\",\"x\":{\"dx\":0,\"p\":\"bar\"},\"y\":{\"col\":0,\"p\":\"feed\"}},\"r\":{\"p\":\"const\",\"v\":1}},\"t\":\"dot\",\"when\":null}],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [],
+  "d": []
+ },
+ {
+  "src": "group { b = 3\n dot { at: (bar.i, close.lerp(open, b / 4)), r: 1 } }",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":2},\"events\":[],\"feeds\":1,\"nodes\":[{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{},\"t\":\"group\",\"when\":null},{\"count\":null,\"key\":null,\"parent\":0,\"props\":{\"at\":{\"p\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"p\":\"bar\"},\"y\":{\"col\":0,\"p\":\"feed\"}},\"r\":{\"p\":\"const\",\"v\":1}},\"t\":\"dot\",\"when\":null}],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [],
+  "d": []
+ },
+ {
+  "src": "group { b = close > open\n dot { at: (bar.i, b.since()), r: 1 } }",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":2},\"events\":[],\"feeds\":1,\"nodes\":[{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{},\"t\":\"group\",\"when\":null},{\"count\":null,\"key\":null,\"parent\":0,\"props\":{\"at\":{\"p\":\"coord\",\"space\":\"neutral\",\"x\":{\"dx\":0,\"p\":\"bar\"},\"y\":{\"col\":0,\"p\":\"feed\"}},\"r\":{\"p\":\"const\",\"v\":1}},\"t\":\"dot\",\"when\":null}],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [],
+  "d": []
+ },
+ {
+  "src": "group { b = 9\n dot { at: (bar.i, close.ema(b)), r: 1 } }",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":2},\"events\":[],\"feeds\":1,\"nodes\":[{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{},\"t\":\"group\",\"when\":null},{\"count\":null,\"key\":null,\"parent\":0,\"props\":{\"at\":{\"p\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"p\":\"bar\"},\"y\":{\"col\":0,\"p\":\"feed\"}},\"r\":{\"p\":\"const\",\"v\":1}},\"t\":\"dot\",\"when\":null}],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [],
+  "d": []
+ },
+ {
+  "src": "repeat 2 as i { b = i + 1\n dot { at: (bar.i, lerp(close, open, b / 4)), r: 1 } }",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":2,\"ops\":2},\"events\":[],\"feeds\":2,\"nodes\":[{\"count\":2,\"key\":null,\"parent\":-1,\"props\":{},\"t\":\"repeat\",\"when\":null},{\"count\":null,\"key\":null,\"parent\":0,\"props\":{\"at\":{\"p\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"p\":\"bar\"},\"y\":{\"p\":\"per\",\"vals\":[{\"col\":0,\"p\":\"feed\"},{\"col\":1,\"p\":\"feed\"}]}},\"r\":{\"p\":\"const\",\"v\":1}},\"t\":\"dot\",\"when\":null}],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [],
+  "d": []
+ },
+ {
+  "src": "repeat 2 as i { b = close > open + i\n dot { at: (bar.i, since(b)), r: 1 } }",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":2,\"ops\":2},\"events\":[],\"feeds\":2,\"nodes\":[{\"count\":2,\"key\":null,\"parent\":-1,\"props\":{},\"t\":\"repeat\",\"when\":null},{\"count\":null,\"key\":null,\"parent\":0,\"props\":{\"at\":{\"p\":\"coord\",\"space\":\"neutral\",\"x\":{\"dx\":0,\"p\":\"bar\"},\"y\":{\"p\":\"per\",\"vals\":[{\"col\":0,\"p\":\"feed\"},{\"col\":1,\"p\":\"feed\"}]}},\"r\":{\"p\":\"const\",\"v\":1}},\"t\":\"dot\",\"when\":null}],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [],
+  "d": []
+ },
+ {
+  "src": "group { b = 1\n dot { at: (bar.i, if b > 0 then close else open), r: 1 } }",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":2},\"events\":[],\"feeds\":1,\"nodes\":[{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{},\"t\":\"group\",\"when\":null},{\"count\":null,\"key\":null,\"parent\":0,\"props\":{\"at\":{\"p\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"p\":\"bar\"},\"y\":{\"col\":0,\"p\":\"feed\"}},\"r\":{\"p\":\"const\",\"v\":1}},\"t\":\"dot\",\"when\":null}],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [],
+  "d": []
+ },
+ {
+  "src": "group { b = 1\n dot { at: (bar.i, b ?? close), r: 1 } }",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":2},\"events\":[],\"feeds\":0,\"nodes\":[{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{},\"t\":\"group\",\"when\":null},{\"count\":null,\"key\":null,\"parent\":0,\"props\":{\"at\":{\"p\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"p\":\"bar\"},\"y\":{\"p\":\"const\",\"v\":null}},\"r\":{\"p\":\"const\",\"v\":1}},\"t\":\"dot\",\"when\":null}],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [
+   "expr Coalesce"
+  ],
+  "d": []
+ },
+ {
+  "src": "group { b = 1\n dot { at: (bar.i, close[b]), r: 1 } }",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":2},\"events\":[],\"feeds\":1,\"nodes\":[{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{},\"t\":\"group\",\"when\":null},{\"count\":null,\"key\":null,\"parent\":0,\"props\":{\"at\":{\"p\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"p\":\"bar\"},\"y\":{\"col\":0,\"p\":\"feed\"}},\"r\":{\"p\":\"const\",\"v\":1}},\"t\":\"dot\",\"when\":null}],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [],
+  "d": []
+ },
+ {
+  "src": "group { b = 1\n dot { at: (bar.i, -b + close), r: 1 } }",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":2},\"events\":[],\"feeds\":1,\"nodes\":[{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{},\"t\":\"group\",\"when\":null},{\"count\":null,\"key\":null,\"parent\":0,\"props\":{\"at\":{\"p\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"p\":\"bar\"},\"y\":{\"col\":0,\"p\":\"feed\"}},\"r\":{\"p\":\"const\",\"v\":1}},\"t\":\"dot\",\"when\":null}],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [],
+  "d": []
+ },
+ {
+  "src": "group { b = 1\n dot { at: (bar.i, (b + close) * 2), r: 1 } }",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":2},\"events\":[],\"feeds\":1,\"nodes\":[{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{},\"t\":\"group\",\"when\":null},{\"count\":null,\"key\":null,\"parent\":0,\"props\":{\"at\":{\"p\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"p\":\"bar\"},\"y\":{\"col\":0,\"p\":\"feed\"}},\"r\":{\"p\":\"const\",\"v\":1}},\"t\":\"dot\",\"when\":null}],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [],
+  "d": []
+ },
+ {
+  "src": "dot { at: (bar.i, foo.vwap), r: 1 }",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"events\":[],\"feeds\":1,\"nodes\":[{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{\"at\":{\"p\":\"coord\",\"space\":\"neutral\",\"x\":{\"dx\":0,\"p\":\"bar\"},\"y\":{\"col\":0,\"p\":\"feed\"}},\"r\":{\"p\":\"const\",\"v\":1}},\"t\":\"dot\",\"when\":null}],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [],
+  "d": []
+ },
+ {
+  "src": "group { b = 5\n dot { at: (bar.i, close), r: 2 } when close > b }",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":2},\"events\":[],\"feeds\":2,\"nodes\":[{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{},\"t\":\"group\",\"when\":null},{\"count\":null,\"key\":null,\"parent\":0,\"props\":{\"at\":{\"p\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"p\":\"bar\"},\"y\":{\"col\":0,\"p\":\"feed\"}},\"r\":{\"p\":\"const\",\"v\":2}},\"t\":\"dot\",\"when\":{\"col\":1,\"p\":\"feed\"}}],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [],
+  "d": []
+ },
+ {
+  "src": "group { b = 2\n dot { at: (bar.i, (b + close)@\"1d\"), r: 1 } }",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":2},\"events\":[],\"feeds\":1,\"nodes\":[{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{},\"t\":\"group\",\"when\":null},{\"count\":null,\"key\":null,\"parent\":0,\"props\":{\"at\":{\"p\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"p\":\"bar\"},\"y\":{\"col\":0,\"p\":\"feed\"}},\"r\":{\"p\":\"const\",\"v\":1}},\"t\":\"dot\",\"when\":null}],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [],
+  "d": []
+ },
+ {
+  "src": "group { b = 2\n dot { at: (bar.i, match b { _ -> 1 }), r: 1 } }",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":2},\"events\":[],\"feeds\":0,\"nodes\":[{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{},\"t\":\"group\",\"when\":null},{\"count\":null,\"key\":null,\"parent\":0,\"props\":{\"at\":{\"p\":\"coord\",\"space\":\"neutral\",\"x\":{\"dx\":0,\"p\":\"bar\"},\"y\":{\"p\":\"const\",\"v\":null}},\"r\":{\"p\":\"const\",\"v\":1}},\"t\":\"dot\",\"when\":null}],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [
+   "liaison de bloc canvas lue sous une forme hors tranche v1 (let/match/…) — déplacer le bind au niveau du script"
+  ],
+  "d": []
+ },
+ {
+  "src": "group { n = 2\n repeat n as i { dot { at: (bar.i, ema(close, 8 * (i + 1))), r: 1 } } }",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":2,\"ops\":3},\"events\":[],\"feeds\":2,\"nodes\":[{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{},\"t\":\"group\",\"when\":null},{\"count\":2,\"key\":null,\"parent\":0,\"props\":{},\"t\":\"repeat\",\"when\":null},{\"count\":null,\"key\":null,\"parent\":1,\"props\":{\"at\":{\"p\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"p\":\"bar\"},\"y\":{\"p\":\"per\",\"vals\":[{\"col\":0,\"p\":\"feed\"},{\"col\":1,\"p\":\"feed\"}]}},\"r\":{\"p\":\"const\",\"v\":1}},\"t\":\"dot\",\"when\":null}],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [],
+  "d": []
+ },
+ {
+  "src": "dot { at: (bar.i, na), r: 1 }",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"events\":[],\"feeds\":0,\"nodes\":[{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{\"at\":{\"p\":\"coord\",\"space\":\"neutral\",\"x\":{\"dx\":0,\"p\":\"bar\"},\"y\":{\"p\":\"const\",\"v\":null}},\"r\":{\"p\":\"const\",\"v\":1}},\"t\":\"dot\",\"when\":null}],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [],
+  "d": []
+ },
+ {
+  "src": "dot { at: (bar.i, close), r: na }",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"events\":[],\"feeds\":1,\"nodes\":[{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{\"at\":{\"p\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"p\":\"bar\"},\"y\":{\"col\":0,\"p\":\"feed\"}},\"r\":{\"p\":\"const\",\"v\":null}},\"t\":\"dot\",\"when\":null}],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [],
+  "d": []
+ },
+ {
+  "src": "dot { at: (bar.i, close), c: accent, r: 2 }",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"events\":[],\"feeds\":1,\"nodes\":[{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{\"at\":{\"p\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"p\":\"bar\"},\"y\":{\"col\":0,\"p\":\"feed\"}},\"r\":{\"p\":\"const\",\"v\":2}},\"t\":\"dot\",\"when\":null}],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [],
+  "d": []
+ },
+ {
+  "src": "text { at: (bar.i, close), content: \"hi\", size: 12 }",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"events\":[],\"feeds\":1,\"nodes\":[{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{\"at\":{\"p\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"p\":\"bar\"},\"y\":{\"col\":0,\"p\":\"feed\"}},\"content\":{\"p\":\"str\",\"v\":\"hi\"},\"size\":{\"p\":\"const\",\"v\":12}},\"t\":\"text\",\"when\":null}],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [],
+  "d": []
+ },
+ {
+  "src": "dot { at: (lastbar.i + 4, close), r: 2 }",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":1,\"ops\":1},\"events\":[],\"feeds\":2,\"nodes\":[{\"count\":null,\"key\":null,\"parent\":-1,\"props\":{\"at\":{\"p\":\"coord\",\"space\":\"data\",\"x\":{\"col\":0,\"p\":\"feed\"},\"y\":{\"col\":1,\"p\":\"feed\"}},\"r\":{\"p\":\"const\",\"v\":2}},\"t\":\"dot\",\"when\":null}],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [],
+  "d": []
+ },
+ {
+  "src": "repeat 4 as k {\n  opacity: 0.4\n  rotate: 10\n  scale: 1.5\n  dot { at: (bar.i, close), r: 3 + k }\n}",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":4,\"ops\":2},\"events\":[],\"feeds\":1,\"nodes\":[{\"count\":4,\"key\":null,\"parent\":-1,\"props\":{\"opacity\":{\"p\":\"const\",\"v\":0.4},\"rotate\":{\"p\":\"const\",\"v\":10},\"scale\":{\"p\":\"const\",\"v\":1.5}},\"t\":\"repeat\",\"when\":null},{\"count\":null,\"key\":null,\"parent\":0,\"props\":{\"at\":{\"p\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"p\":\"bar\"},\"y\":{\"col\":0,\"p\":\"feed\"}},\"r\":{\"p\":\"per\",\"vals\":[{\"p\":\"const\",\"v\":3},{\"p\":\"const\",\"v\":4},{\"p\":\"const\",\"v\":5},{\"p\":\"const\",\"v\":6}]}},\"t\":\"dot\",\"when\":null}],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [],
+  "d": []
+ },
+ {
+  "src": "repeat 3 as k {\n  stagger: 0.4\n  opacity: 0.6\n  dot { at: (bar.i, close), r: 3 + k }\n}",
+  "p": "{\"ambient\":[],\"budgets\":{\"instances\":3,\"ops\":2},\"events\":[],\"feeds\":1,\"nodes\":[{\"count\":3,\"key\":null,\"parent\":-1,\"props\":{\"opacity\":{\"p\":\"const\",\"v\":0.6},\"stagger\":{\"p\":\"const\",\"v\":0.4}},\"t\":\"repeat\",\"when\":null},{\"count\":null,\"key\":null,\"parent\":0,\"props\":{\"at\":{\"p\":\"coord\",\"space\":\"data\",\"x\":{\"dx\":0,\"p\":\"bar\"},\"y\":{\"col\":0,\"p\":\"feed\"}},\"r\":{\"p\":\"per\",\"vals\":[{\"p\":\"const\",\"v\":3},{\"p\":\"const\",\"v\":4},{\"p\":\"const\",\"v\":5}]}},\"t\":\"dot\",\"when\":null}],\"pools\":[],\"v\":\"scene-plan-v1\"}",
+  "u": [],
+  "d": []
+ }
+]

@@ -1,0 +1,91 @@
+<svg viewBox="0 0 960 672" xmlns="http://www.w3.org/2000/svg" role="img">
+  <title>Presentation inference — the kind decides the default presentation</title>
+  <desc>A mapping panel. On the left, representative inferred kinds: price, level, osc zero to one hundred, ratio, volume, signal, dir, and a record with macd, signal and hist fields. Arrows flow to the derived presentation on the right: price becomes an overlay on the shared price axis; level a pane centred on zero; osc a fixed-scale pane with a midline, refined by the operator to guides at thirty and seventy; ratio a pane around one; volume a signed-auto pane; signal becomes marks, fills or bar-colors, never a line; dir becomes bar-coloring or marks; a record is exploded per field. A footer notes that the registry merges the kind default with operator metadata, and that string, clock and color are consumed channels while top and bottom are not plottable.</desc>
+  <defs>
+    <marker id="aw-kind-to-registry" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7f8b96" fill-opacity=".7"/>
+    </marker>
+    <marker id="awa-kind-to-registry" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#22d3a3" fill-opacity=".9"/>
+    </marker>
+  </defs>
+  <style>
+    .t  { fill:#7f8b96; font:600 13px ui-sans-serif,system-ui,sans-serif; }
+    .t2 { fill:#7f8b96; opacity:.8; font:400 11.5px ui-sans-serif,system-ui,sans-serif; }
+    .tc { fill:#7f8b96; font:500 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .tt { fill:#7f8b96; font:700 15px ui-sans-serif,system-ui,sans-serif; }
+    .ta { fill:#17a583; font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .tw { fill:#c25b66; font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .box  { fill:rgba(127,139,150,.07); stroke:#7f8b96; stroke-opacity:.55; stroke-width:1.5; }
+    .boxa { fill:rgba(34,211,163,.08); stroke:#22d3a3; stroke-opacity:.8; stroke-width:1.5; }
+    .edge  { stroke:#7f8b96; stroke-opacity:.6; stroke-width:1.5; fill:none; }
+    .edgea { stroke:#22d3a3; stroke-opacity:.85; stroke-width:1.8; fill:none; }
+  </style>
+
+  <text class="tt" x="40" y="36">reg(κ) — the kind decides the presentation</text>
+  <text class="t" x="40" y="72">inferred kind</text>
+  <text class="t" x="560" y="72">derived presentation</text>
+
+  <!-- row 1: price -->
+  <rect class="boxa" x="40" y="88" width="280" height="48" rx="10"/>
+  <text class="ta" x="56" y="117">price</text>
+  <path class="edgea" d="M320,112 L554,112" marker-end="url(#awa-kind-to-registry)"/>
+  <rect class="boxa" x="560" y="88" width="360" height="48" rx="10"/>
+  <text class="t2" x="576" y="117">overlay on the chart — shared price axis</text>
+
+  <!-- row 2: level -->
+  <rect class="box" x="40" y="152" width="280" height="48" rx="10"/>
+  <text class="ta" x="56" y="181">level</text>
+  <path class="edge" d="M320,176 L554,176" marker-end="url(#aw-kind-to-registry)"/>
+  <rect class="box" x="560" y="152" width="360" height="48" rx="10"/>
+  <text class="t2" x="576" y="181">own pane, centred on 0 — reference line at 0</text>
+
+  <!-- row 3: osc -->
+  <rect class="box" x="40" y="216" width="280" height="48" rx="10"/>
+  <text class="ta" x="56" y="245">osc(0,100)</text>
+  <path class="edge" d="M320,240 L554,240" marker-end="url(#aw-kind-to-registry)"/>
+  <rect class="box" x="560" y="216" width="360" height="48" rx="10"/>
+  <text class="t2" x="576" y="238">own pane, fixed scale [0,100] — midline 50;</text>
+  <text class="t2" x="576" y="254">the operator refines: rsi adds guides 30/70</text>
+
+  <!-- row 4: ratio -->
+  <rect class="box" x="40" y="280" width="280" height="48" rx="10"/>
+  <text class="ta" x="56" y="309">ratio</text>
+  <path class="edge" d="M320,304 L554,304" marker-end="url(#aw-kind-to-registry)"/>
+  <rect class="box" x="560" y="280" width="360" height="48" rx="10"/>
+  <text class="t2" x="576" y="309">own pane, scaled around 1 — reference line at 1</text>
+
+  <!-- row 5: volume -->
+  <rect class="box" x="40" y="344" width="280" height="48" rx="10"/>
+  <text class="ta" x="56" y="373">volume</text>
+  <path class="edge" d="M320,368 L554,368" marker-end="url(#aw-kind-to-registry)"/>
+  <rect class="box" x="560" y="344" width="360" height="48" rx="10"/>
+  <text class="t2" x="576" y="373">own pane, signed-auto scale — reference line at 0</text>
+
+  <!-- row 6: signal -->
+  <rect class="box" x="40" y="408" width="280" height="48" rx="10"/>
+  <text class="ta" x="56" y="437">signal</text>
+  <path class="edge" d="M320,432 L554,432" marker-end="url(#aw-kind-to-registry)"/>
+  <rect class="box" x="560" y="408" width="360" height="48" rx="10"/>
+  <text class="t2" x="576" y="437">marks · fill · bar-colors — never a line</text>
+
+  <!-- row 7: dir -->
+  <rect class="box" x="40" y="472" width="280" height="48" rx="10"/>
+  <text class="ta" x="56" y="501">dir</text>
+  <path class="edge" d="M320,496 L554,496" marker-end="url(#aw-kind-to-registry)"/>
+  <rect class="box" x="560" y="472" width="360" height="48" rx="10"/>
+  <text class="t2" x="576" y="501">bar-coloring · marks — discrete −1 / 0 / +1</text>
+
+  <!-- row 8: record -->
+  <rect class="box" x="40" y="536" width="280" height="48" rx="10"/>
+  <text class="ta" x="56" y="565">record{macd,signal,hist}</text>
+  <path class="edge" d="M320,560 L554,560" marker-end="url(#aw-kind-to-registry)"/>
+  <rect class="box" x="560" y="536" width="360" height="48" rx="10"/>
+  <text class="t2" x="576" y="558">exploded per field — two level lines in one</text>
+  <text class="t2" x="576" y="574">pane + histogram; bands/fills for bb-like</text>
+
+  <!-- footer -->
+  <text class="t2" x="40" y="616">registry := merge(reg(kind), opMeta(op)) — the kind gives the default, the operator refines it,</text>
+  <text class="t2" x="40" y="634">and an explicit { … } block on plot overrides last. Co-plotted series join their pane scales.</text>
+  <text class="tw" x="40" y="658">✗ string · clock · color are consumed, never plotted as series ; ⊤ / ⊥ → [ErrPlot]</text>
+</svg>

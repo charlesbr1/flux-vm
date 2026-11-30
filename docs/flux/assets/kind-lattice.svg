@@ -1,0 +1,113 @@
+<svg viewBox="0 0 960 610" xmlns="http://www.w3.org/2000/svg" role="img">
+  <title>The Flux kind lattice (Hasse diagram)</title>
+  <desc>Top element any sits above quantity — the top of the scalar sort — and above the flat categorical and structural sorts (color, string, clock, ui, vec, record, variant). Inside the scalar sort, num sits under quantity and above the dimensionless spine (ratio, osc, signal, dir, depth); the dimensioned antichain (price, level, volume, pv, time, duration, barindex, barspan, slope, angle) sits under quantity by a lossy dimension-erasing edge and above lit. The literal kind lit coerces safely to every scalar. Bottom element never is the kind of na and sits below everything.</desc>
+  <defs>
+    <marker id="aw-kind-lattice" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7f8b96" fill-opacity=".7"/>
+    </marker>
+    <marker id="awa-kind-lattice" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#22d3a3" fill-opacity=".9"/>
+    </marker>
+  </defs>
+  <style>
+    .t  { fill:#7f8b96; font:600 13px ui-sans-serif,system-ui,sans-serif; }
+    .t2 { fill:#7f8b96; opacity:.8; font:400 11.5px ui-sans-serif,system-ui,sans-serif; }
+    .tc { fill:#7f8b96; font:500 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .tt { fill:#7f8b96; font:700 15px ui-sans-serif,system-ui,sans-serif; }
+    .ta { fill:#17a583; font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .box  { fill:rgba(127,139,150,.07); stroke:#7f8b96; stroke-opacity:.55; stroke-width:1.5; }
+    .boxa { fill:rgba(34,211,163,.08); stroke:#22d3a3; stroke-opacity:.8; stroke-width:1.5; }
+    .edge  { stroke:#7f8b96; stroke-opacity:.6; stroke-width:1.5; fill:none; }
+    .edgea { stroke:#22d3a3; stroke-opacity:.85; stroke-width:1.8; fill:none; }
+    .lossy { stroke:#7f8b96; stroke-opacity:.7; stroke-width:1.6; fill:none; stroke-dasharray:7 4; }
+    .fan   { stroke:#7f8b96; stroke-opacity:.45; stroke-width:1.2; fill:none; stroke-dasharray:2 4; }
+    .env   { fill:none; stroke:#7f8b96; stroke-opacity:.3; stroke-width:1.2; stroke-dasharray:4 5; }
+  </style>
+
+  <text class="tt" x="40" y="30">The kind lattice — descending gains information</text>
+
+  <!-- TOP -->
+  <rect class="box" x="424" y="54" width="112" height="34" rx="10"/>
+  <text class="tc" x="480" y="76" text-anchor="middle">⊤  any</text>
+
+  <!-- quantity : top of the scalar sort -->
+  <rect class="boxa" x="120" y="128" width="180" height="36" rx="10"/>
+  <text class="ta" x="210" y="151" text-anchor="middle">quantity</text>
+
+  <!-- categorical & structural group -->
+  <rect class="box" x="560" y="112" width="360" height="140" rx="10"/>
+  <text class="t2" x="576" y="132">categorical &amp; structural sorts — flat under ⊤</text>
+  <rect class="box" x="576" y="146" width="78" height="28" rx="8"/>
+  <text class="tc" x="615" y="165" text-anchor="middle">color</text>
+  <rect class="box" x="664" y="146" width="84" height="28" rx="8"/>
+  <text class="tc" x="706" y="165" text-anchor="middle">string</text>
+  <rect class="box" x="758" y="146" width="76" height="28" rx="8"/>
+  <text class="tc" x="796" y="165" text-anchor="middle">clock</text>
+  <rect class="box" x="844" y="146" width="60" height="28" rx="8"/>
+  <text class="tc" x="874" y="165" text-anchor="middle">ui</text>
+  <rect class="box" x="576" y="184" width="104" height="28" rx="8"/>
+  <text class="tc" x="628" y="203" text-anchor="middle">vec(κ, N)</text>
+  <rect class="box" x="690" y="184" width="100" height="28" rx="8"/>
+  <text class="tc" x="740" y="203" text-anchor="middle">record{…}</text>
+  <rect class="box" x="800" y="184" width="104" height="28" rx="8"/>
+  <text class="tc" x="852" y="203" text-anchor="middle">variant{…}</text>
+  <text class="t2" x="576" y="236">join across two sorts = ⊤   ·   meet across two sorts = ⊥</text>
+
+  <!-- edges from top -->
+  <path class="edgea" d="M246,126 L458,90" marker-end="url(#awa-kind-lattice)"/>
+  <path class="edge" d="M740,112 L516,88" marker-end="url(#aw-kind-lattice)"/>
+
+  <!-- SCALAR envelope -->
+  <rect class="env" x="40" y="180" width="514" height="340" rx="14"/>
+  <text class="t2" x="52" y="200">SCALAR sort</text>
+
+  <!-- num -->
+  <rect class="box" x="70" y="212" width="100" height="32" rx="9"/>
+  <text class="tc" x="120" y="234" text-anchor="middle">num</text>
+  <path class="edgea" d="M120,212 L186,166" marker-end="url(#awa-kind-lattice)"/>
+  <text class="t2" x="196" y="200">≤safe</text>
+
+  <!-- dimensionless spine -->
+  <rect class="box" x="56" y="280" width="70" height="30" rx="8"/>
+  <text class="tc" x="91" y="300" text-anchor="middle">ratio</text>
+  <rect class="box" x="136" y="280" width="106" height="30" rx="8"/>
+  <text class="tc" x="189" y="300" text-anchor="middle">osc(lo,hi)</text>
+  <rect class="box" x="252" y="280" width="78" height="30" rx="8"/>
+  <text class="tc" x="291" y="300" text-anchor="middle">signal</text>
+  <rect class="box" x="340" y="280" width="56" height="30" rx="8"/>
+  <text class="tc" x="368" y="300" text-anchor="middle">dir</text>
+  <rect class="box" x="406" y="280" width="80" height="30" rx="8"/>
+  <text class="tc" x="446" y="300" text-anchor="middle">depth</text>
+  <path class="edge" d="M91,280 L112,246"/>
+  <path class="edge" d="M189,280 L124,246"/>
+  <path class="edge" d="M291,280 L130,247"/>
+  <path class="edge" d="M368,280 L134,248"/>
+  <path class="edge" d="M446,280 L138,249"/>
+  <text class="t2" x="56" y="270">the dimensionless spine — every leaf ≤safe num</text>
+
+  <!-- dimensioned antichain -->
+  <rect class="box" x="56" y="348" width="488" height="80" rx="10"/>
+  <text class="t2" x="68" y="368">dimensioned antichain — pairwise incomparable, never ≤ num</text>
+  <text class="ta" x="68" y="391">price level volume pv time</text>
+  <text class="t2" x="68" y="409">pt(P) · vec(P) · V · P·V · pt(T)</text>
+  <text class="ta" x="270" y="391">duration barindex barspan slope angle</text>
+  <text class="t2" x="270" y="409">vec(T) · pt(I) · vec(I) · P·I⁻¹ · rad</text>
+
+  <!-- lossy edge, left margin -->
+  <path class="lossy" d="M56,388 H30 V146 H118" marker-end="url(#aw-kind-lattice)"/>
+  <text class="t2" transform="translate(22,280) rotate(-90)" text-anchor="middle">≤lossy — dimension erased (warns)</text>
+
+  <!-- lit -->
+  <rect class="box" x="176" y="466" width="120" height="32" rx="9"/>
+  <text class="tc" x="236" y="488" text-anchor="middle">lit</text>
+  <path class="fan" d="M236,466 L236,428"/>
+  <path class="fan" d="M296,482 H540 V296 H488"/>
+  <text class="t2" x="312" y="488">lit ≤safe any scalar, even dimensioned</text>
+
+  <!-- bottom -->
+  <rect class="box" x="424" y="556" width="112" height="34" rx="10"/>
+  <text class="tc" x="480" y="578" text-anchor="middle">⊥  never</text>
+  <path class="edge" d="M296,490 L420,566"/>
+  <text class="t2" x="560" y="570">⊥ ≤ every kind — it is the kind of `na`, which inhabits them all</text>
+  <text class="t2" x="560" y="590">osc bounds: their own interval sub-lattice</text>
+</svg>

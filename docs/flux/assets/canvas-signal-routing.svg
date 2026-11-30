@@ -1,0 +1,90 @@
+<svg viewBox="0 0 960 440" xmlns="http://www.w3.org/2000/svg" role="img">
+  <title>The compiler classifies every scene signal and routes it: static to the cache, per-bar to pre-allocated buffers, per-frame time-only to the host compositor</title>
+  <desc>A scene holds three property signals: a constant stroke, a data-driven position, and an animated glow. The scene compiles once, and the compiler classifies every signal. Static signals are cached and never recomputed, costing zero per frame. Per-bar signals go to pre-allocated, instanced buffers, costing work proportional to new bars. Per-frame time-only signals are handed to the host compositor and cost zero JavaScript per frame. Animated beads trace each signal's route from the scene through the compiler to its destination; the still image shows the same three routes.</desc>
+  <defs>
+    <marker id="aw-csr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7f8b96" fill-opacity=".7"/>
+    </marker>
+    <marker id="awa-csr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#22d3a3" fill-opacity=".9"/>
+    </marker>
+  </defs>
+  <style>
+    .t  { fill:#7f8b96; font:600 13px ui-sans-serif,system-ui,sans-serif; }
+    .t2 { fill:#7f8b96; opacity:.8; font:400 11.5px ui-sans-serif,system-ui,sans-serif; }
+    .tc { fill:#7f8b96; font:500 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .tt { fill:#7f8b96; font:700 15px ui-sans-serif,system-ui,sans-serif; }
+    .ta { fill:#17a583; font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .box  { fill:rgba(127,139,150,.07); stroke:#7f8b96; stroke-opacity:.55; stroke-width:1.5; }
+    .boxa { fill:rgba(34,211,163,.08); stroke:#22d3a3; stroke-opacity:.8; stroke-width:1.5; }
+    .edge  { stroke:#7f8b96; stroke-opacity:.6; stroke-width:1.5; fill:none; }
+    .edgea { stroke:#22d3a3; stroke-opacity:.85; stroke-width:1.8; fill:none; }
+    /* Each signal rides its own lane: scene → compiler → route. pathLength=100 normalises
+       every connector, so one bright bead sweeps each lane in step; the lanes are phase-offset
+       so the compiler is seen sorting one signal at a time. The routing is the lesson. */
+    .pulse { fill:none; stroke:#22d3a3; stroke-width:3.5; stroke-linecap:round;
+             stroke-dasharray:13 87; stroke-dashoffset:100;
+             animation:flow 2.6s linear infinite; }
+    @keyframes flow { to { stroke-dashoffset:0; } }
+    @media (prefers-reduced-motion: reduce) { .pulse { display:none; } }
+  </style>
+
+  <text class="tt" x="40" y="32">The scene compiles once — the compiler classifies every signal and routes it</text>
+  <text class="t2" x="40" y="56">You never write a render loop, and you never optimize one.</text>
+
+  <!-- the scene: three property signals, one property model -->
+  <rect class="box" x="40" y="144" width="304" height="176" rx="10"/>
+  <text class="t" x="56" y="170">the scene — every property is a signal</text>
+  <text class="tc" x="56" y="196">stroke: token.grid</text>
+  <text class="t2" x="56" y="214">a constant</text>
+  <text class="tc" x="56" y="240">at: (bar.i, ema(close, 20))</text>
+  <text class="t2" x="56" y="258">a data value</text>
+  <text class="tc" x="56" y="284">glow: throb(0.4)</text>
+  <text class="t2" x="56" y="302">an animation</text>
+
+  <!-- the compiler -->
+  <rect class="box" x="424" y="176" width="176" height="96" rx="10"/>
+  <text class="t" x="512" y="206" text-anchor="middle">the compiler</text>
+  <text class="t2" x="512" y="228" text-anchor="middle">classifies every signal</text>
+  <text class="t2" x="512" y="250" text-anchor="middle">and routes it — once</text>
+
+  <!-- route: static -->
+  <rect class="box" x="664" y="72" width="256" height="88" rx="10"/>
+  <text class="t" x="680" y="98">static</text>
+  <text class="tc" x="680" y="120">cached — never recomputed</text>
+  <text class="t2" x="680" y="142">cost per frame: 0</text>
+
+  <!-- route: per-bar -->
+  <rect class="box" x="664" y="184" width="256" height="88" rx="10"/>
+  <text class="t" x="680" y="210">per-bar</text>
+  <text class="tc" x="680" y="232">pre-allocated buffers, instanced</text>
+  <text class="t2" x="680" y="254">cost per frame: O(Δ bars)</text>
+
+  <!-- route: per-frame, time-only — the row that matters -->
+  <rect class="boxa" x="664" y="296" width="256" height="88" rx="10"/>
+  <text class="t" x="680" y="322">per-frame, time-only</text>
+  <text class="tc" x="680" y="344">the host compositor</text>
+  <text class="ta" x="680" y="366">0 JavaScript per frame</text>
+
+  <!-- lanes in: scene → compiler -->
+  <path class="edge"  d="M344,200 C384,200 388,204 420,204" marker-end="url(#aw-csr)"/>
+  <path class="edge"  d="M344,244 C384,244 388,224 420,224" marker-end="url(#aw-csr)"/>
+  <path class="edgea" d="M344,288 C384,288 388,244 420,244" marker-end="url(#awa-csr)"/>
+
+  <!-- lanes out: compiler → route -->
+  <path class="edge"  d="M600,204 C632,204 630,116 660,116" marker-end="url(#aw-csr)"/>
+  <path class="edge"  d="M600,224 C632,224 630,228 660,228" marker-end="url(#aw-csr)"/>
+  <path class="edgea" d="M600,244 C632,244 630,340 660,340" marker-end="url(#awa-csr)"/>
+
+  <!-- each signal travels its lane (hidden under prefers-reduced-motion; the still keeps the routes) -->
+  <g class="pulses" aria-hidden="true">
+    <path class="pulse" pathLength="100" d="M344,200 C384,200 388,204 420,204" style="animation-delay:0s"/>
+    <path class="pulse" pathLength="100" d="M600,204 C632,204 630,116 660,116" style="animation-delay:-.45s"/>
+    <path class="pulse" pathLength="100" d="M344,244 C384,244 388,224 420,224" style="animation-delay:-.85s"/>
+    <path class="pulse" pathLength="100" d="M600,224 C632,224 630,228 660,228" style="animation-delay:-1.3s"/>
+    <path class="pulse" pathLength="100" d="M344,288 C384,288 388,244 420,244" style="animation-delay:-1.7s"/>
+    <path class="pulse" pathLength="100" d="M600,244 C632,244 630,340 660,340" style="animation-delay:-2.15s"/>
+  </g>
+
+  <text class="t2" x="40" y="416">The signals that move the most — a glow, a pulse, a parallax — cost nothing per frame: they never touch the language's runtime.</text>
+</svg>

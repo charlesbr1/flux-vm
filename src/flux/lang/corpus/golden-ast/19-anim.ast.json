@@ -1,0 +1,147 @@
+{
+ "kind": "Program",
+ "from": 0,
+ "to": 107,
+ "stmts": [
+  {
+   "kind": "Tween",
+   "from": 0,
+   "to": 26,
+   "path": [
+    "p",
+    "r"
+   ],
+   "pair": {
+    "from": 10,
+    "to": 15,
+    "from_": {
+     "kind": "Number",
+     "from": 10,
+     "to": 11,
+     "value": 6,
+     "raw": "6"
+    },
+    "to_": {
+     "kind": "Number",
+     "from": 13,
+     "to": 15,
+     "value": 24,
+     "raw": "24"
+    }
+   },
+   "over": {
+    "kind": "Dur",
+    "from": 21,
+    "to": 26,
+    "raw": "300ms"
+   }
+  },
+  {
+   "kind": "Set",
+   "from": 27,
+   "to": 38,
+   "path": [
+    "p",
+    "x"
+   ],
+   "value": {
+    "kind": "Number",
+    "from": 37,
+    "to": 38,
+    "value": 5,
+    "raw": "5"
+   }
+  },
+  {
+   "kind": "Effect",
+   "from": 39,
+   "to": 70,
+   "effect": "flash",
+   "target": {
+    "kind": "Member",
+    "from": 45,
+    "to": 55,
+    "receiver": {
+     "kind": "Ident",
+     "from": 45,
+     "to": 50,
+     "name": "price"
+    },
+    "field": "line"
+   },
+   "style": [
+    {
+     "tag": "prop",
+     "prop": {
+      "from": 58,
+      "to": 68,
+      "name": "dur",
+      "value": {
+       "tag": "expr",
+       "expr": {
+        "kind": "Dur",
+        "from": 63,
+        "to": 68,
+        "raw": "200ms"
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "kind": "Effect",
+   "from": 71,
+   "to": 77,
+   "effect": "bounce",
+   "target": null,
+   "style": null
+  },
+  {
+   "kind": "Bind",
+   "from": 78,
+   "to": 106,
+   "vis": null,
+   "pat": {
+    "tag": "ident",
+    "name": "sig"
+   },
+   "value": {
+    "kind": "TweenSig",
+    "from": 84,
+    "to": 106,
+    "pair": {
+     "from": 90,
+     "to": 94,
+     "from_": {
+      "kind": "Number",
+      "from": 90,
+      "to": 91,
+      "value": 0,
+      "raw": "0"
+     },
+     "to_": {
+      "kind": "Number",
+      "from": 93,
+      "to": 94,
+      "value": 1,
+      "raw": "1"
+     }
+    },
+    "args": [
+     {
+      "from": 96,
+      "to": 105,
+      "label": "ease",
+      "value": {
+       "kind": "Ident",
+       "from": 102,
+       "to": 105,
+       "name": "out"
+      }
+     }
+    ]
+   }
+  }
+ ]
+}

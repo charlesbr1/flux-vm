@@ -1,0 +1,58 @@
+Program
+  PrimStmt
+    ShapePrim
+      dot "dot"
+    Block
+      PropEntry
+        Ident "at"
+        ParenForm
+          Ident "x"
+          Ident "y"
+      PropEntry
+        Ident "r"
+        ArrowPair
+          Number "6"
+          ARROW "->"
+          Number "24"
+      PropEntry
+        Ident "glow"
+        Number "16"
+      PropEntry
+        Ident "span"
+        PropRange
+          Number "2"
+          RANGE ".."
+          Number "8"
+      PropEntry
+        Ident "stagger"
+  PrimStmt
+    ShapePrim
+      circle "circle"
+    Block
+      PropEntry
+        Ident "at"
+        ParenForm
+          CallExpr
+            Ident "spring"
+            Ident "close"
+      PropEntry
+        Ident "trail"
+        Number "24"
+    when "when"
+    CmpExpr
+      Ident "close"
+      Ident "open"
+  PrimStmt
+    ContentPrim
+      text "text"
+    String "\"hello\""
+    Block
+      PropEntry
+        Ident "size"
+        Px "12px"
+  PrimStmt
+    ContentPrim
+      sparkline "sparkline"
+    ClockExpr
+      Ident "close"
+      String "\"1d\""

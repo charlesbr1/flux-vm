@@ -1,0 +1,241 @@
+{
+ "kind": "Program",
+ "from": 0,
+ "to": 201,
+ "stmts": [
+  {
+   "kind": "Repr",
+   "from": 0,
+   "to": 200,
+   "vis": null,
+   "name": "pnf",
+   "params": [
+    {
+     "from": 19,
+     "to": 22,
+     "name": "box",
+     "default_": null
+    },
+    {
+     "from": 24,
+     "to": 27,
+     "name": "rev",
+     "default_": null
+    }
+   ],
+   "hooks": [
+    {
+     "from": 33,
+     "to": 66,
+     "key": "transform",
+     "value": {
+      "tag": "expr",
+      "expr": {
+       "kind": "Call",
+       "from": 44,
+       "to": 66,
+       "callee": {
+        "kind": "Ident",
+        "from": 44,
+        "to": 49,
+        "name": "rebin"
+       },
+       "args": [
+        {
+         "from": 50,
+         "to": 55,
+         "label": null,
+         "value": {
+          "kind": "Ident",
+          "from": 50,
+          "to": 55,
+          "name": "close"
+         }
+        },
+        {
+         "from": 57,
+         "to": 60,
+         "label": null,
+         "value": {
+          "kind": "Ident",
+          "from": 57,
+          "to": 60,
+          "name": "box"
+         }
+        },
+        {
+         "from": 62,
+         "to": 65,
+         "label": null,
+         "value": {
+          "kind": "Ident",
+          "from": 62,
+          "to": 65,
+          "name": "rev"
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "from": 69,
+     "to": 92,
+     "key": "render",
+     "value": {
+      "tag": "prim",
+      "prim": {
+       "kind": "Prim",
+       "from": 77,
+       "to": 92,
+       "prim": "column",
+       "content": null,
+       "style": [
+        {
+         "tag": "prop",
+         "prop": {
+          "from": 86,
+          "to": 90,
+          "name": "w",
+          "value": {
+           "tag": "expr",
+           "expr": {
+            "kind": "Number",
+            "from": 89,
+            "to": 90,
+            "value": 1,
+            "raw": "1"
+           }
+          }
+         }
+        }
+       ],
+       "when": null
+      }
+     }
+    },
+    {
+     "from": 95,
+     "to": 120,
+     "key": "reduce",
+     "value": {
+      "tag": "expr",
+      "expr": {
+       "kind": "Call",
+       "from": 103,
+       "to": 120,
+       "callee": {
+        "kind": "Ident",
+        "from": 103,
+        "to": 107,
+        "name": "fold"
+       },
+       "args": [
+        {
+         "from": 108,
+         "to": 112,
+         "label": null,
+         "value": {
+          "kind": "Ident",
+          "from": 108,
+          "to": 112,
+          "name": "cols"
+         }
+        },
+        {
+         "from": 114,
+         "to": 119,
+         "label": null,
+         "value": {
+          "kind": "Ident",
+          "from": 114,
+          "to": 119,
+          "name": "merge"
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "from": 123,
+     "to": 145,
+     "key": "liveReduce",
+     "value": {
+      "tag": "expr",
+      "expr": {
+       "kind": "Call",
+       "from": 135,
+       "to": 145,
+       "callee": {
+        "kind": "Ident",
+        "from": 135,
+        "to": 139,
+        "name": "last"
+       },
+       "args": [
+        {
+         "from": 140,
+         "to": 144,
+         "label": null,
+         "value": {
+          "kind": "Ident",
+          "from": 140,
+          "to": 144,
+          "name": "cols"
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "from": 148,
+     "to": 175,
+     "key": "updateLastUnit",
+     "value": {
+      "tag": "expr",
+      "expr": {
+       "kind": "Call",
+       "from": 164,
+       "to": 175,
+       "callee": {
+        "kind": "Ident",
+        "from": 164,
+        "to": 169,
+        "name": "patch"
+       },
+       "args": [
+        {
+         "from": 170,
+         "to": 174,
+         "label": null,
+         "value": {
+          "kind": "Ident",
+          "from": 170,
+          "to": 174,
+          "name": "cols"
+         }
+        }
+       ]
+      }
+     }
+    },
+    {
+     "from": 178,
+     "to": 198,
+     "key": "persistKey",
+     "value": {
+      "tag": "expr",
+      "expr": {
+       "kind": "String",
+       "from": 190,
+       "to": 198,
+       "value": "pnf-v1"
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

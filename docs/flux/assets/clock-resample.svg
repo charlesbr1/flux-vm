@@ -1,0 +1,72 @@
+<svg viewBox="0 0 960 430" xmlns="http://www.w3.org/2000/svg" role="img">
+  <title>Causal resampling with the @ operator</title>
+  <desc>A five-minute chart reads an hourly value with the at-clock operator. Each five-minute bar is mapped to the most recent CLOSED hourly unit — a floor-containing lookup, never a round-to-nearest one. The hourly unit that is still forming is never readable from analysis: reading it would make a past value change later, which is exactly what the language forbids. The display-only live form is the single, firewalled exception.</desc>
+  <defs>
+    <marker id="aw-clock-resample" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7f8b96" fill-opacity=".7"/>
+    </marker>
+    <marker id="awa-clock-resample" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#22d3a3" fill-opacity=".9"/>
+    </marker>
+    <marker id="aww-clock-resample" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#d96b76" fill-opacity=".9"/>
+    </marker>
+  </defs>
+  <style>
+    .t  { fill:#7f8b96; font:600 13px ui-sans-serif,system-ui,sans-serif; }
+    .t2 { fill:#7f8b96; opacity:.8; font:400 11.5px ui-sans-serif,system-ui,sans-serif; }
+    .tc { fill:#7f8b96; font:500 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .tt { fill:#7f8b96; font:700 15px ui-sans-serif,system-ui,sans-serif; }
+    .ta { fill:#17a583; font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .tw { fill:#c25b66; font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .box  { fill:rgba(127,139,150,.07); stroke:#7f8b96; stroke-opacity:.55; stroke-width:1.5; }
+    .boxa { fill:rgba(34,211,163,.08); stroke:#22d3a3; stroke-opacity:.8; stroke-width:1.5; }
+    .boxw { fill:rgba(217,107,118,.07); stroke:#d96b76; stroke-opacity:.7; stroke-width:1.5; stroke-dasharray:5 4; }
+    .edgea { stroke:#22d3a3; stroke-opacity:.85; stroke-width:1.6; fill:none; }
+    .edgew { stroke:#d96b76; stroke-opacity:.8; stroke-width:1.6; fill:none; stroke-dasharray:6 4; }
+  </style>
+
+  <text class="tt" x="40" y="30">e @ tf("1h") — the resample reads only CLOSED units</text>
+  <text class="ta" x="40" y="56">plot close &gt; ema(close, 20) @ tf("1h")   // a confluence, evaluated on the 5-minute chart</text>
+
+  <!-- hourly units -->
+  <text class="t2" x="40" y="100">hourly clock</text>
+  <rect class="boxa" x="150" y="110" width="230" height="44" rx="8"/>
+  <text class="ta" x="265" y="138" text-anchor="middle">H₀ — closed</text>
+  <rect class="boxa" x="390" y="110" width="230" height="44" rx="8"/>
+  <text class="ta" x="505" y="138" text-anchor="middle">H₁ — closed</text>
+  <rect class="boxw" x="630" y="110" width="230" height="44" rx="8"/>
+  <text class="tw" x="745" y="138" text-anchor="middle">H₂ — still forming</text>
+
+  <!-- five-minute bars -->
+  <text class="t2" x="40" y="290">5-minute chart</text>
+  <rect class="box" x="410" y="250" width="46" height="40" rx="6"/>
+  <text class="tc" x="433" y="275" text-anchor="middle">b₀</text>
+  <rect class="box" x="470" y="250" width="46" height="40" rx="6"/>
+  <text class="tc" x="493" y="275" text-anchor="middle">b₁</text>
+  <rect class="box" x="530" y="250" width="46" height="40" rx="6"/>
+  <text class="tc" x="553" y="275" text-anchor="middle">b₂</text>
+  <rect class="box" x="650" y="250" width="46" height="40" rx="6"/>
+  <text class="tc" x="673" y="275" text-anchor="middle">b₃</text>
+  <rect class="box" x="710" y="250" width="46" height="40" rx="6"/>
+  <text class="tc" x="733" y="275" text-anchor="middle">b₄</text>
+  <rect class="box" x="770" y="250" width="46" height="40" rx="6"/>
+  <text class="tc" x="793" y="275" text-anchor="middle">b₅</text>
+
+  <!-- legal reads: bars inside H1 read H0 ; bars inside H2 read H1 -->
+  <path class="edgea" d="M433,250 C433,210 300,200 280,158" marker-end="url(#awa-clock-resample)"/>
+  <path class="edgea" d="M493,250 C493,214 320,204 290,158" marker-end="url(#awa-clock-resample)"/>
+  <path class="edgea" d="M553,250 C553,218 340,208 300,158" marker-end="url(#awa-clock-resample)"/>
+  <path class="edgea" d="M673,250 C673,212 540,202 520,158" marker-end="url(#awa-clock-resample)"/>
+  <path class="edgea" d="M733,250 C733,216 560,206 530,158" marker-end="url(#awa-clock-resample)"/>
+  <path class="edgea" d="M793,250 C793,220 580,210 540,158" marker-end="url(#awa-clock-resample)"/>
+
+  <!-- forbidden read -->
+  <path class="edgew" d="M793,250 C793,220 760,200 745,158" marker-end="url(#aww-clock-resample)"/>
+  <text class="tw" x="820" y="196">✗ never</text>
+
+  <text class="t2" x="40" y="336">Each bar takes the LAST CLOSED hourly unit — a floor-containing lookup, never a nearest-match,</text>
+  <text class="t2" x="40" y="356">which would reach into a unit that has not happened yet. The value a bar saw yesterday is the value it still sees today.</text>
+  <text class="t2" x="40" y="384">The forming unit is reachable for DISPLAY only, through `live(…)`, and the firewall stops it from entering any analysis.</text>
+  <text class="t2" x="40" y="406">One clock per series in v1: `renko(box) @ tf("1d")` — a clock of a clock — is not expressible.</text>
+</svg>

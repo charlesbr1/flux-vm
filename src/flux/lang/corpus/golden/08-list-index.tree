@@ -1,0 +1,22 @@
+Program
+  DeclStmt
+    BindStmt
+      Ident "xs"
+      ListLit
+        Number "1"
+        Number "2"
+        Number "3"
+  DeclStmt
+    BindStmt
+      Ident "empty"
+      ListLit "[]"
+  DeclStmt
+    BindStmt
+      Ident "s"
+      AddExpr
+        IndexExpr
+          Ident "xs"
+          Number "1"
+        IndexExpr
+          Ident "slots"
+          Ident "i"

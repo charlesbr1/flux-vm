@@ -1,0 +1,70 @@
+<svg viewBox="0 0 960 480" xmlns="http://www.w3.org/2000/svg" role="img">
+  <title>The orthogonal tag axes carried by a kind</title>
+  <desc>A kind carries its dimension plus up to three orthogonal tags: a numeric representation tag (f64 or decimal), a time representation tag (machine or calendar), and an asset identity tag of base, quote and optional venue. A fourth axis, the currency pair, rides on ratio alone and produces fx. Representation tags never coerce silently: joining two different ones raises ErrRepr. Asset tags widen component by component toward per-component tops, and safety comes instead from the tagged plus-minus algebra, which demands identical tags.</desc>
+  <defs>
+    <marker id="aw-kind-tags" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7f8b96" fill-opacity=".7"/>
+    </marker>
+  </defs>
+  <style>
+    .t  { fill:#7f8b96; font:600 13px ui-sans-serif,system-ui,sans-serif; }
+    .t2 { fill:#7f8b96; opacity:.8; font:400 11.5px ui-sans-serif,system-ui,sans-serif; }
+    .tc { fill:#7f8b96; font:500 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .tt { fill:#7f8b96; font:700 15px ui-sans-serif,system-ui,sans-serif; }
+    .ta { fill:#17a583; font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .tw { fill:#c25b66; font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .box  { fill:rgba(127,139,150,.07); stroke:#7f8b96; stroke-opacity:.55; stroke-width:1.5; }
+    .boxa { fill:rgba(34,211,163,.08); stroke:#22d3a3; stroke-opacity:.8; stroke-width:1.5; }
+    .boxw { fill:rgba(217,107,118,.07); stroke:#d96b76; stroke-opacity:.7; stroke-width:1.5; }
+    .edge  { stroke:#7f8b96; stroke-opacity:.6; stroke-width:1.5; fill:none; }
+  </style>
+
+  <text class="tt" x="40" y="32">One kind, three orthogonal tags — and two different regimes</text>
+
+  <!-- centre chip -->
+  <rect class="boxa" x="380" y="176" width="200" height="56" rx="12"/>
+  <text class="ta" x="480" y="200" text-anchor="middle">decimal price[BTC,USD]</text>
+  <text class="t2" x="480" y="221" text-anchor="middle">one kind — dimension P, two tags</text>
+
+  <!-- axis 1: numeric representation -->
+  <rect class="box" x="40" y="70" width="270" height="72" rx="10"/>
+  <text class="t" x="56" y="94">① numeric representation</text>
+  <text class="tc" x="56" y="118">f64 (default)  ·  decimal(scale)</text>
+  <text class="t2" x="56" y="136">exactness is a property of the KIND</text>
+  <path class="edge" d="M310,124 L376,182" marker-end="url(#aw-kind-tags)"/>
+
+  <!-- axis 2: time representation -->
+  <rect class="box" x="650" y="70" width="270" height="72" rx="10"/>
+  <text class="t" x="666" y="94">② time representation</text>
+  <text class="tc" x="666" y="118">machine → duration</text>
+  <text class="tc" x="666" y="134">calendar → period</text>
+  <text class="t2" x="666" y="152">“one day” ≠ “24 hours” across a DST edge</text>
+  <path class="edge" d="M650,124 L584,182" marker-end="url(#aw-kind-tags)"/>
+
+  <!-- axis 3: asset identity -->
+  <rect class="box" x="40" y="266" width="270" height="86" rx="10"/>
+  <text class="t" x="56" y="290">③ asset identity</text>
+  <text class="tc" x="56" y="314">(B, Q [, @v])  base · quote · venue</text>
+  <text class="t2" x="56" y="332">price[B,Q] · level[B,Q] · pv[Q]</text>
+  <text class="t2" x="56" y="348">tops per component: ⊤base ⊤quote ⊤venue</text>
+  <path class="edge" d="M310,290 L376,228" marker-end="url(#aw-kind-tags)"/>
+
+  <!-- axis 4: fx pair on ratio -->
+  <rect class="box" x="650" y="266" width="270" height="86" rx="10"/>
+  <text class="t" x="666" y="290">④ currency pair — on `ratio` only</text>
+  <text class="tc" x="666" y="314">fx[Q1/Q2] ≜ ratio + pair annotation</text>
+  <text class="t2" x="666" y="332">money[Q] ≜ decimal pv[Q]</text>
+  <text class="t2" x="666" y="348">zero new sorts — tags on existing kinds</text>
+  <path class="edge" d="M650,290 L584,228" marker-end="url(#aw-kind-tags)"/>
+
+  <!-- the two regimes -->
+  <rect class="boxw" x="40" y="386" width="430" height="70" rx="10"/>
+  <text class="t" x="56" y="410">REPRESENTATION tags never coerce silently</text>
+  <text class="tw" x="56" y="434">if c then f64Price else decPrice   ✗ [ErrRepr]</text>
+  <text class="t2" x="56" y="450">the only bridge is an explicit conversion</text>
+
+  <rect class="box" x="490" y="386" width="430" height="70" rx="10"/>
+  <text class="t" x="506" y="410">ASSET tags WIDEN, component by component</text>
+  <text class="tc" x="506" y="434">price[B1,Q] ⊔ price[B2,Q] = price[⊤base, Q]</text>
+  <text class="t2" x="506" y="450">safety comes from `±` demanding identical tags — not from the join</text>
+</svg>

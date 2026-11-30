@@ -1,0 +1,58 @@
+<svg viewBox="0 0 960 420" xmlns="http://www.w3.org/2000/svg" role="img">
+  <title>The two strata of a scene</title>
+  <desc>Every scene splits structurally into two layers. The retained geometry — position, shape, size, token colour and order as a function of the model — is pure, bounded and byte-identical, and it sits inside the replay oracle. The per-frame cosmetics — glow, pulse, parallax, shimmer — are driven by wall-clock time, screen space or unseeded randomness, are routed to the host compositor at zero JavaScript cost per frame, and are excluded from the oracle and firewalled from the model. The compiler decides which stratum a property belongs to from the kind of its signal.</desc>
+  <defs>
+    <marker id="awa-scene-two-strata" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#22d3a3" fill-opacity=".9"/>
+    </marker>
+    <marker id="aw-scene-two-strata" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7f8b96" fill-opacity=".7"/>
+    </marker>
+  </defs>
+  <style>
+    .t  { fill:#7f8b96; font:600 13px ui-sans-serif,system-ui,sans-serif; }
+    .t2 { fill:#7f8b96; opacity:.8; font:400 11.5px ui-sans-serif,system-ui,sans-serif; }
+    .tc { fill:#7f8b96; font:500 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .tt { fill:#7f8b96; font:700 15px ui-sans-serif,system-ui,sans-serif; }
+    .ta { fill:#17a583; font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .box  { fill:rgba(127,139,150,.07); stroke:#7f8b96; stroke-opacity:.55; stroke-width:1.5; }
+    .boxa { fill:rgba(34,211,163,.08); stroke:#22d3a3; stroke-opacity:.8; stroke-width:1.5; }
+    .edgea { stroke:#22d3a3; stroke-opacity:.85; stroke-width:1.8; fill:none; }
+    .edge  { stroke:#7f8b96; stroke-opacity:.6; stroke-width:1.5; fill:none; }
+    .split { stroke:#22d3a3; stroke-opacity:.5; stroke-width:2; stroke-dasharray:2 6; fill:none; }
+  </style>
+
+  <text class="tt" x="40" y="30">One primitive, two strata — the boundary runs THROUGH it</text>
+
+  <!-- the source -->
+  <rect class="box" x="40" y="60" width="330" height="120" rx="10"/>
+  <text class="tc" x="58" y="86">dot {</text>
+  <text class="ta" x="58" y="110">  at: (bar.i, close),</text>
+  <text class="t2" x="270" y="110">← stratum (a)</text>
+  <text class="tc" x="58" y="134">  glow: throb(0.4),</text>
+  <text class="t2" x="270" y="134">← stratum (b)</text>
+  <text class="tc" x="58" y="158">}</text>
+
+  <line class="split" x1="480" y1="60" x2="480" y2="340"/>
+
+  <!-- stratum a -->
+  <rect class="boxa" x="40" y="216" width="400" height="124" rx="10"/>
+  <text class="ta" x="60" y="242">(a) RETAINED GEOMETRY</text>
+  <text class="t2" x="60" y="266">a pure function of the Model</text>
+  <text class="t2" x="60" y="286">bounded · byte-identical · deterministic</text>
+  <text class="t2" x="60" y="306">INSIDE the replay oracle — a game in a pane</text>
+  <text class="t2" x="60" y="326">replays frame-exactly from this</text>
+  <path class="edgea" d="M200,182 C200,196 160,204 140,212" marker-end="url(#awa-scene-two-strata)"/>
+
+  <!-- stratum b -->
+  <rect class="box" x="520" y="216" width="400" height="124" rx="10"/>
+  <text class="tc" x="540" y="242">(b) PER-FRAME COSMETICS</text>
+  <text class="t2" x="540" y="266">wall-clock · screen space · unseeded randomness</text>
+  <text class="t2" x="540" y="286">routed to the host compositor</text>
+  <text class="t2" x="540" y="306">ZERO JavaScript per frame</text>
+  <text class="t2" x="540" y="326">OUTSIDE the oracle — and firewalled from the Model</text>
+  <path class="edge" d="M300,182 C420,196 640,200 700,212" marker-end="url(#aw-scene-two-strata)"/>
+
+  <text class="t2" x="40" y="378">The routing is decided by the KIND of the signal, which the compiler already knows — the author writes one property list.</text>
+  <text class="t2" x="40" y="400">Geometry is byte-identical; cosmetics are pretty. Neither contaminates the other, and no discipline is required to keep it that way.</text>
+</svg>

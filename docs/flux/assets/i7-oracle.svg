@@ -1,0 +1,86 @@
+<svg viewBox="0 0 960 400" xmlns="http://www.w3.org/2000/svg" role="img">
+  <title>The byte-identity gate</title>
+  <desc>At every compilation, the interpreter acts as the oracle and the WebAssembly instance as the candidate. Both are run over a hostile deterministic corpus containing holes, infinities, negative zero, raw non-canonical NaN patterns, exact half-integers, flat and monotone runs and extreme magnitudes, first in batch and then bar by bar in the live path, and finally on real data. Every sink column is compared byte for byte. Any divergence blocks the compilation and the interpreter keeps serving.</desc>
+  <defs>
+    <marker id="awa-i7-oracle" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#22d3a3" fill-opacity=".9"/>
+    </marker>
+    <marker id="aww-i7-oracle" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#d96b76" fill-opacity=".9"/>
+    </marker>
+  </defs>
+  <style>
+    .t  { fill:#7f8b96; font:600 13px ui-sans-serif,system-ui,sans-serif; }
+    .t2 { fill:#7f8b96; opacity:.8; font:400 11.5px ui-sans-serif,system-ui,sans-serif; }
+    .tc { fill:#7f8b96; font:500 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .tt { fill:#7f8b96; font:700 15px ui-sans-serif,system-ui,sans-serif; }
+    .ta { fill:#17a583; font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .tw { fill:#c25b66; font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .box  { fill:rgba(127,139,150,.07); stroke:#7f8b96; stroke-opacity:.55; stroke-width:1.5; }
+    .boxa { fill:rgba(34,211,163,.08); stroke:#22d3a3; stroke-opacity:.8; stroke-width:1.5; }
+    .boxw { fill:rgba(217,107,118,.07); stroke:#d96b76; stroke-opacity:.7; stroke-width:1.5; }
+    .edgea { stroke:#22d3a3; stroke-opacity:.85; stroke-width:1.8; fill:none; }
+    .edgew { stroke:#d96b76; stroke-opacity:.8; stroke-width:1.6; fill:none; stroke-dasharray:6 4; }
+    .pulse { fill:none; stroke:#22d3a3; stroke-width:3.5; stroke-linecap:round;
+             stroke-dasharray:13 87; stroke-dashoffset:100;
+             animation:flow 2.6s linear infinite; }
+    @keyframes flow { to { stroke-dashoffset:0; } }
+    @media (prefers-reduced-motion: reduce) { .pulse { display:none; } }
+  </style>
+
+  <text class="tt" x="40" y="30">The gate — hostile data, batch AND live, byte for byte</text>
+
+  <!-- corpus -->
+  <rect class="box" x="40" y="66" width="250" height="170" rx="10"/>
+  <text class="t" x="58" y="92">the hostile corpus</text>
+  <text class="t2" x="58" y="118">holes (`na`)</text>
+  <text class="t2" x="58" y="138">±infinity · negative zero</text>
+  <text class="t2" x="58" y="158">raw non-canonical NaN bits</text>
+  <text class="t2" x="58" y="178">exact half-integers</text>
+  <text class="t2" x="58" y="198">flat runs · monotone runs</text>
+  <text class="t2" x="58" y="218">magnitudes at 1e±9</text>
+
+  <!-- oracle -->
+  <rect class="boxa" x="350" y="66" width="250" height="70" rx="10"/>
+  <text class="ta" x="475" y="94" text-anchor="middle">interpreter — the ORACLE</text>
+  <text class="t2" x="475" y="116" text-anchor="middle">evaluates the graph directly</text>
+
+  <!-- candidate -->
+  <rect class="box" x="350" y="166" width="250" height="70" rx="10"/>
+  <text class="tc" x="475" y="194" text-anchor="middle">WASM instance — the CANDIDATE</text>
+  <text class="t2" x="475" y="216" text-anchor="middle">the very instance that will serve</text>
+
+  <path class="edgea" d="M290,120 C320,120 326,100 346,100" marker-end="url(#awa-i7-oracle)"/>
+  <path class="edgea" d="M290,160 C320,160 326,196 346,198" marker-end="url(#awa-i7-oracle)"/>
+
+  <!-- compare -->
+  <rect class="boxa" x="660" y="106" width="260" height="90" rx="10"/>
+  <text class="ta" x="790" y="134" text-anchor="middle">compare EVERY sink column</text>
+  <text class="t2" x="790" y="156" text-anchor="middle">batch  →  then live, bar by bar</text>
+  <text class="t2" x="790" y="176" text-anchor="middle">→ then on the real data</text>
+  <path class="edgea" d="M600,100 C630,100 636,130 656,134" marker-end="url(#awa-i7-oracle)"/>
+  <path class="edgea" d="M600,200 C630,200 636,170 656,166" marker-end="url(#awa-i7-oracle)"/>
+
+  <!-- verdicts -->
+  <rect class="boxa" x="350" y="270" width="250" height="56" rx="10"/>
+  <text class="ta" x="475" y="294" text-anchor="middle">identical → ship</text>
+  <text class="t2" x="475" y="314" text-anchor="middle">the swap is invisible: same bytes</text>
+
+  <rect class="boxw" x="660" y="270" width="260" height="56" rx="10"/>
+  <text class="tw" x="790" y="294" text-anchor="middle">divergent → BLOCKED</text>
+  <text class="t2" x="790" y="314" text-anchor="middle">the interpreter keeps serving</text>
+
+  <path class="edgea" d="M740,196 C700,230 620,250 560,266" marker-end="url(#awa-i7-oracle)"/>
+  <path class="edgew" d="M800,196 C800,230 800,250 800,266" marker-end="url(#aww-i7-oracle)"/>
+
+  <text class="t2" x="40" y="366">The optimizer is therefore aggressive WITHOUT being trusted: any value it changes is caught by the gate at the compile that produced it.</text>
+  <text class="t2" x="40" y="388">The three-way oracle calls the SAME pinned routine on all sides — so each pinned routine carries a second, independent reference implementation.</text>
+  <!-- corpus into BOTH engines in parallel → into compare → out to identical→ship; the red divergent→BLOCKED edge stays dead -->
+  <g class="pulses" aria-hidden="true">
+    <path class="pulse" pathLength="100" d="M290,120 C320,120 326,100 346,100" style="animation-delay:0s"/>
+    <path class="pulse" pathLength="100" d="M290,160 C320,160 326,196 346,198" style="animation-delay:0s"/>
+    <path class="pulse" pathLength="100" d="M600,100 C630,100 636,130 656,134" style="animation-delay:-.3s"/>
+    <path class="pulse" pathLength="100" d="M600,200 C630,200 636,170 656,166" style="animation-delay:-.3s"/>
+    <path class="pulse" pathLength="100" d="M740,196 C700,230 620,250 560,266" style="animation-delay:-.6s"/>
+  </g>
+</svg>

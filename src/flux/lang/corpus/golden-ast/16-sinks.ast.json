@@ -1,0 +1,331 @@
+{
+ "kind": "Program",
+ "from": 0,
+ "to": 252,
+ "stmts": [
+  {
+   "kind": "Fill",
+   "from": 0,
+   "to": 23,
+   "lo": {
+    "kind": "Member",
+    "from": 5,
+    "to": 13,
+    "receiver": {
+     "kind": "Ident",
+     "from": 5,
+     "to": 7,
+     "name": "bb"
+    },
+    "field": "upper"
+   },
+   "hi": {
+    "kind": "Member",
+    "from": 15,
+    "to": 23,
+    "receiver": {
+     "kind": "Ident",
+     "from": 15,
+     "to": 17,
+     "name": "bb"
+    },
+    "field": "lower"
+   },
+   "style": null
+  },
+  {
+   "kind": "ColorBars",
+   "from": 24,
+   "to": 85,
+   "cond": {
+    "kind": "If",
+    "from": 36,
+    "to": 85,
+    "cond": {
+     "kind": "Binary",
+     "from": 39,
+     "to": 67,
+     "op": ">",
+     "lhs": {
+      "kind": "Ident",
+      "from": 39,
+      "to": 44,
+      "name": "close"
+     },
+     "rhs": {
+      "kind": "Clock",
+      "from": 47,
+      "to": 67,
+      "receiver": {
+       "kind": "Call",
+       "from": 47,
+       "to": 62,
+       "callee": {
+        "kind": "Ident",
+        "from": 47,
+        "to": 50,
+        "name": "ema"
+       },
+       "args": [
+        {
+         "from": 51,
+         "to": 56,
+         "label": null,
+         "value": {
+          "kind": "Ident",
+          "from": 51,
+          "to": 56,
+          "name": "close"
+         }
+        },
+        {
+         "from": 58,
+         "to": 61,
+         "label": null,
+         "value": {
+          "kind": "Number",
+          "from": 58,
+          "to": 61,
+          "value": 200,
+          "raw": "200"
+         }
+        }
+       ]
+      },
+      "operand": {
+       "tag": "str",
+       "value": "1d"
+      }
+     }
+    },
+    "then": {
+     "kind": "Ident",
+     "from": 73,
+     "to": 75,
+     "name": "up"
+    },
+    "else": {
+     "kind": "Ident",
+     "from": 81,
+     "to": 85,
+     "name": "down"
+    }
+   }
+  },
+  {
+   "kind": "Alert",
+   "from": 86,
+   "to": 121,
+   "cond": {
+    "kind": "Binary",
+    "from": 92,
+    "to": 111,
+    "op": "cross_up",
+    "lhs": {
+     "kind": "Ident",
+     "from": 92,
+     "to": 97,
+     "name": "close"
+    },
+    "rhs": {
+     "kind": "Ident",
+     "from": 107,
+     "to": 111,
+     "name": "open"
+    }
+   },
+   "label": {
+    "kind": "String",
+    "from": 112,
+    "to": 121,
+    "value": "crossed"
+   }
+  },
+  {
+   "kind": "Assert",
+   "from": 122,
+   "to": 162,
+   "cond": {
+    "kind": "Binary",
+    "from": 129,
+    "to": 150,
+    "op": "<=",
+    "lhs": {
+     "kind": "Call",
+     "from": 129,
+     "to": 143,
+     "callee": {
+      "kind": "Ident",
+      "from": 129,
+      "to": 132,
+      "name": "rsi"
+     },
+     "args": [
+      {
+       "from": 133,
+       "to": 138,
+       "label": null,
+       "value": {
+        "kind": "Ident",
+        "from": 133,
+        "to": 138,
+        "name": "close"
+       }
+      },
+      {
+       "from": 140,
+       "to": 142,
+       "label": null,
+       "value": {
+        "kind": "Number",
+        "from": 140,
+        "to": 142,
+        "value": 14,
+        "raw": "14"
+       }
+      }
+     ]
+    },
+    "rhs": {
+     "kind": "Number",
+     "from": 147,
+     "to": 150,
+     "value": 100,
+     "raw": "100"
+    }
+   },
+   "label": {
+    "kind": "String",
+    "from": 151,
+    "to": 162,
+    "value": "rsi borné"
+   },
+   "at": null
+  },
+  {
+   "kind": "Assert",
+   "from": 163,
+   "to": 198,
+   "cond": {
+    "kind": "Binary",
+    "from": 170,
+    "to": 180,
+    "op": ">",
+    "lhs": {
+     "kind": "Ident",
+     "from": 170,
+     "to": 176,
+     "name": "equity"
+    },
+    "rhs": {
+     "kind": "Number",
+     "from": 179,
+     "to": 180,
+     "value": 0,
+     "raw": "0"
+    }
+   },
+   "label": {
+    "kind": "String",
+    "from": 181,
+    "to": 191,
+    "value": "positive"
+   },
+   "at": {
+    "kind": "Number",
+    "from": 195,
+    "to": 198,
+    "value": 500,
+    "raw": "500"
+   }
+  },
+  {
+   "kind": "Mark",
+   "from": 199,
+   "to": 251,
+   "cond": {
+    "kind": "Call",
+    "from": 204,
+    "to": 232,
+    "callee": {
+     "kind": "Ident",
+     "from": 204,
+     "to": 208,
+     "name": "doji"
+    },
+    "args": [
+     {
+      "from": 209,
+      "to": 213,
+      "label": null,
+      "value": {
+       "kind": "Ident",
+       "from": 209,
+       "to": 213,
+       "name": "open"
+      }
+     },
+     {
+      "from": 215,
+      "to": 219,
+      "label": null,
+      "value": {
+       "kind": "Ident",
+       "from": 215,
+       "to": 219,
+       "name": "high"
+      }
+     },
+     {
+      "from": 221,
+      "to": 224,
+      "label": null,
+      "value": {
+       "kind": "Ident",
+       "from": 221,
+       "to": 224,
+       "name": "low"
+      }
+     },
+     {
+      "from": 226,
+      "to": 231,
+      "label": null,
+      "value": {
+       "kind": "Ident",
+       "from": 226,
+       "to": 231,
+       "name": "close"
+      }
+     }
+    ]
+   },
+   "label": {
+    "kind": "String",
+    "from": 233,
+    "to": 239,
+    "value": "doji"
+   },
+   "style": [
+    {
+     "tag": "prop",
+     "prop": {
+      "from": 242,
+      "to": 249,
+      "name": "size",
+      "value": {
+       "tag": "expr",
+       "expr": {
+        "kind": "Number",
+        "from": 248,
+        "to": 249,
+        "value": 8,
+        "raw": "8"
+       }
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

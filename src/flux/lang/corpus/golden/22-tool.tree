@@ -1,0 +1,57 @@
+Program
+  DeclStmt
+    ToolStmt
+      tool "tool"
+      Ident "fib"
+      Param
+        Ident "a"
+      Param
+        Ident "b"
+      ToolBlock
+        ToolHook
+          ToolKey
+            barExtent "barExtent"
+          ParenForm
+            MemberExpr
+              Ident "a"
+              Ident "bar"
+            MemberExpr
+              Ident "b"
+              Ident "bar"
+        ToolHook
+          ToolKey
+            priceExtent "priceExtent"
+          ParenForm
+            MemberExpr
+              Ident "a"
+              Ident "price"
+            MemberExpr
+              Ident "b"
+              Ident "price"
+        ToolHook
+          ToolKey
+            render "render"
+          PrimStmt
+            ShapePrim
+              line "line"
+            Block
+              PropEntry
+                Ident "x1"
+                MemberExpr
+                  Ident "a"
+                  Ident "bar"
+              PropEntry
+                Ident "y1"
+                MemberExpr
+                  Ident "a"
+                  Ident "price"
+              PropEntry
+                Ident "x2"
+                MemberExpr
+                  Ident "b"
+                  Ident "bar"
+              PropEntry
+                Ident "y2"
+                MemberExpr
+                  Ident "b"
+                  Ident "price"

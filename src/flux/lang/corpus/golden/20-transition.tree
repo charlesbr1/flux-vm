@@ -1,0 +1,30 @@
+Program
+  MorphStmt
+    morph "morph"
+    Ident "chart"
+    OverClause
+      over "over"
+      Dur "600ms"
+  MorphStmt
+    morph "morph"
+    Ident "pnf"
+    Block
+      PropEntry
+        Ident "keep"
+        Ident "anchors"
+  FocusStmt
+    focus "focus"
+    view "view"
+    Ident "over"
+    Dur "600ms"
+    Ident "pad"
+    Pct "5%"
+  ReplayStmt
+    replay "replay"
+    from "from"
+    CmpExpr
+      Ident "close"
+      Number "100"
+    OverClause
+      over "over"
+      Dur "2s"

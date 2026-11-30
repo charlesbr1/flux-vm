@@ -1,0 +1,384 @@
+{
+ "kind": "Program",
+ "from": 0,
+ "to": 470,
+ "stmts": [
+  {
+   "kind": "Def",
+   "from": 210,
+   "to": 396,
+   "vis": null,
+   "doc": null,
+   "name": "overlayOf",
+   "params": [
+    {
+     "from": 224,
+     "to": 225,
+     "name": "d",
+     "default_": null
+    }
+   ],
+   "body": {
+    "kind": "Scene",
+    "from": 229,
+    "to": 396,
+    "children": [
+     {
+      "tag": "for",
+      "stmt": {
+       "kind": "For",
+       "from": 239,
+       "to": 336,
+       "binder": "it",
+       "coll": {
+        "kind": "Call",
+        "from": 249,
+        "to": 257,
+        "callee": {
+         "kind": "Ident",
+         "from": 249,
+         "to": 254,
+         "name": "items"
+        },
+        "args": [
+         {
+          "from": 255,
+          "to": 256,
+          "label": null,
+          "value": {
+           "kind": "Ident",
+           "from": 255,
+           "to": 256,
+           "name": "d"
+          }
+         }
+        ]
+       },
+       "children": [
+        {
+         "tag": "prim",
+         "prim": {
+          "kind": "Prim",
+          "from": 264,
+          "to": 293,
+          "prim": "dot",
+          "content": null,
+          "style": [
+           {
+            "tag": "prop",
+            "prop": {
+             "from": 270,
+             "to": 291,
+             "name": "at",
+             "value": {
+              "tag": "expr",
+              "expr": {
+               "kind": "Paren",
+               "from": 273,
+               "to": 291,
+               "items": [
+                {
+                 "from": 274,
+                 "to": 280,
+                 "value": {
+                  "kind": "Member",
+                  "from": 274,
+                  "to": 280,
+                  "receiver": {
+                   "kind": "Ident",
+                   "from": 274,
+                   "to": 276,
+                   "name": "it"
+                  },
+                  "field": "bar"
+                 },
+                 "rangeTo": null
+                },
+                {
+                 "from": 282,
+                 "to": 290,
+                 "value": {
+                  "kind": "Member",
+                  "from": 282,
+                  "to": 290,
+                  "receiver": {
+                   "kind": "Ident",
+                   "from": 282,
+                   "to": 284,
+                   "name": "it"
+                  },
+                  "field": "price"
+                 },
+                 "rangeTo": null
+                }
+               ]
+              }
+             }
+            }
+           }
+          ],
+          "when": null
+         }
+        },
+        {
+         "tag": "prim",
+         "prim": {
+          "kind": "Prim",
+          "from": 298,
+          "to": 332,
+          "prim": "text",
+          "content": {
+           "kind": "String",
+           "from": 303,
+           "to": 306,
+           "value": "x"
+          },
+          "style": [
+           {
+            "tag": "prop",
+            "prop": {
+             "from": 309,
+             "to": 330,
+             "name": "at",
+             "value": {
+              "tag": "expr",
+              "expr": {
+               "kind": "Paren",
+               "from": 312,
+               "to": 330,
+               "items": [
+                {
+                 "from": 313,
+                 "to": 319,
+                 "value": {
+                  "kind": "Member",
+                  "from": 313,
+                  "to": 319,
+                  "receiver": {
+                   "kind": "Ident",
+                   "from": 313,
+                   "to": 315,
+                   "name": "it"
+                  },
+                  "field": "bar"
+                 },
+                 "rangeTo": null
+                },
+                {
+                 "from": 321,
+                 "to": 329,
+                 "value": {
+                  "kind": "Member",
+                  "from": 321,
+                  "to": 329,
+                  "receiver": {
+                   "kind": "Ident",
+                   "from": 321,
+                   "to": 323,
+                   "name": "it"
+                  },
+                  "field": "price"
+                 },
+                 "rangeTo": null
+                }
+               ]
+              }
+             }
+            }
+           }
+          ],
+          "when": null
+         }
+        }
+       ]
+      }
+     },
+     {
+      "tag": "for",
+      "stmt": {
+       "kind": "For",
+       "from": 339,
+       "to": 394,
+       "binder": "it",
+       "coll": {
+        "kind": "Call",
+        "from": 349,
+        "to": 357,
+        "callee": {
+         "kind": "Ident",
+         "from": 349,
+         "to": 354,
+         "name": "items"
+        },
+        "args": [
+         {
+          "from": 355,
+          "to": 356,
+          "label": null,
+          "value": {
+           "kind": "Ident",
+           "from": 355,
+           "to": 356,
+           "name": "d"
+          }
+         }
+        ]
+       },
+       "children": [
+        {
+         "tag": "prim",
+         "prim": {
+          "kind": "Prim",
+          "from": 360,
+          "to": 392,
+          "prim": "circle",
+          "content": null,
+          "style": [
+           {
+            "tag": "prop",
+            "prop": {
+             "from": 369,
+             "to": 390,
+             "name": "at",
+             "value": {
+              "tag": "expr",
+              "expr": {
+               "kind": "Paren",
+               "from": 372,
+               "to": 390,
+               "items": [
+                {
+                 "from": 373,
+                 "to": 379,
+                 "value": {
+                  "kind": "Member",
+                  "from": 373,
+                  "to": 379,
+                  "receiver": {
+                   "kind": "Ident",
+                   "from": 373,
+                   "to": 375,
+                   "name": "it"
+                  },
+                  "field": "bar"
+                 },
+                 "rangeTo": null
+                },
+                {
+                 "from": 381,
+                 "to": 389,
+                 "value": {
+                  "kind": "Member",
+                  "from": 381,
+                  "to": 389,
+                  "receiver": {
+                   "kind": "Ident",
+                   "from": 381,
+                   "to": 383,
+                   "name": "it"
+                  },
+                  "field": "price"
+                 },
+                 "rangeTo": null
+                }
+               ]
+              }
+             }
+            }
+           }
+          ],
+          "when": null
+         }
+        }
+       ]
+      }
+     }
+    ]
+   }
+  },
+  {
+   "kind": "UiElement",
+   "from": 397,
+   "to": 469,
+   "head": {
+    "kind": "Ident",
+    "from": 397,
+    "to": 402,
+    "name": "panel"
+   },
+   "children": [
+    {
+     "tag": "for",
+     "stmt": {
+      "kind": "For",
+      "from": 419,
+      "to": 467,
+      "binder": "s",
+      "coll": {
+       "kind": "Ident",
+       "from": 428,
+       "to": 433,
+       "name": "slots"
+      },
+      "children": [
+       {
+        "tag": "expr",
+        "expr": {
+         "kind": "Call",
+         "from": 436,
+         "to": 449,
+         "callee": {
+          "kind": "Ident",
+          "from": 436,
+          "to": 446,
+          "name": "renderSlot"
+         },
+         "args": [
+          {
+           "from": 447,
+           "to": 448,
+           "label": null,
+           "value": {
+            "kind": "Ident",
+            "from": 447,
+            "to": 448,
+            "name": "s"
+           }
+          }
+         ]
+        }
+       },
+       {
+        "tag": "expr",
+        "expr": {
+         "kind": "Call",
+         "from": 451,
+         "to": 465,
+         "callee": {
+          "kind": "Ident",
+          "from": 451,
+          "to": 462,
+          "name": "renderBadge"
+         },
+         "args": [
+          {
+           "from": 463,
+           "to": 464,
+           "label": null,
+           "value": {
+            "kind": "Ident",
+            "from": 463,
+            "to": 464,
+            "name": "s"
+           }
+          }
+         ]
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

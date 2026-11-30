@@ -1,0 +1,119 @@
+<svg viewBox="0 0 960 440" xmlns="http://www.w3.org/2000/svg" role="img">
+  <title>One deterministic dataflow VM stands behind every kind of app</title>
+  <desc>Feeds, ticks, inputs and pointer events all travel as pulses along converging wires into a single glowing core, the FVM — one deterministic dataflow virtual machine that journals the stream and can replay it. From that core, vetted output fans out to four different kinds of application: a chart drawn with WebGPU graphics and DOM or SVG labels, an ordinary app UI built from vetted primitives, an animated scene that replays to the same scene rather than the same pixels, and a game whose result a server re-runs rather than trusts. The one machine behind all four is the thesis: the same numbers and the same scene every run. Determinism is same numbers and same scene, not same pixels; the capability sandbox is a designed guarantee, so the VM touches only what the host grants; and the machine is deliberately not Turing-complete — the synchronous-dataflow trade that makes replay and server-checking possible.</desc>
+  <defs>
+    <marker id="aw-fvm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7f8b96" fill-opacity=".75"/>
+    </marker>
+    <marker id="awa-fvm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#22d3a3" fill-opacity=".9"/>
+    </marker>
+    <radialGradient id="glow-fvm" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#22d3a3" stop-opacity=".22"/>
+      <stop offset="55%" stop-color="#22d3a3" stop-opacity=".07"/>
+      <stop offset="100%" stop-color="#22d3a3" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <style>
+    .t   { fill:#7f8b96; font:600 13px ui-sans-serif,system-ui,sans-serif; }
+    .t2  { fill:#7f8b96; opacity:.82; font:400 11.5px ui-sans-serif,system-ui,sans-serif; }
+    .tt  { fill:#7f8b96; font:700 15px ui-sans-serif,system-ui,sans-serif; }
+    .ta  { fill:#17a583; font:600 12px ui-sans-serif,system-ui,sans-serif; }
+    .tac { fill:#17a583; font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .core{ fill:#22d3a3; font:800 26px ui-sans-serif,system-ui,sans-serif; letter-spacing:1px; }
+    .gold{ fill:#7f8b96; opacity:.92; font:400 11.5px ui-sans-serif,system-ui,sans-serif; }
+    .goldt{ fill:#7f8b96; font:700 12px ui-sans-serif,system-ui,sans-serif; }
+    .box  { fill:rgba(127,139,150,.07); stroke:#7f8b96; stroke-opacity:.55; stroke-width:1.5; }
+    .boxa { fill:rgba(34,211,163,.08); stroke:#22d3a3; stroke-opacity:.8; stroke-width:1.5; }
+    .boxc { fill:rgba(34,211,163,.10); stroke:#22d3a3; stroke-opacity:.95; stroke-width:2; }
+    .boxg { fill:rgba(127,139,150,.06); stroke:#7f8b96; stroke-opacity:.55; stroke-width:1.5; }
+    .edge  { stroke:#7f8b96; stroke-opacity:.55; stroke-width:1.5; fill:none; }
+    .edgea { stroke:#22d3a3; stroke-opacity:.8; stroke-width:1.7; fill:none; }
+    /* A tick becomes a journaled value: one bright bead rides each wire in the flow
+       direction. pathLength=100 normalises every wire so beads sweep in step —
+       ambient inputs converge into the core, vetted output fans back out. */
+    .pulse { fill:none; stroke:#22d3a3; stroke-width:3.4; stroke-linecap:round;
+             stroke-dasharray:12 88; stroke-dashoffset:100;
+             animation:flow 3s linear infinite; }
+    @keyframes flow { to { stroke-dashoffset:0; } }
+    @media (prefers-reduced-motion: reduce) { .pulse { display:none; } }
+  </style>
+
+  <text class="tt" x="40" y="30">One VM behind every app</text>
+  <text class="t2" x="40" y="52">Feeds, ticks, inputs and pointer events become one journaled stream — a single deterministic dataflow VM stands behind chart, app, scene and game.</text>
+
+  <!-- ═══ inputs (ambient, grey) ═══ -->
+  <text class="t2" x="40" y="76">ambient in</text>
+  <rect class="box" x="40" y="81" width="150" height="54" rx="10"/>
+  <text class="t"  x="56" y="105">feeds</text>
+  <text class="t2" x="56" y="123">market data</text>
+
+  <rect class="box" x="40" y="153" width="150" height="54" rx="10"/>
+  <text class="t"  x="56" y="177">ticks</text>
+  <text class="t2" x="56" y="195">prices · quotes</text>
+
+  <rect class="box" x="40" y="225" width="150" height="54" rx="10"/>
+  <text class="t"  x="56" y="249">inputs</text>
+  <text class="t2" x="56" y="267">keys · time · rng</text>
+
+  <rect class="box" x="40" y="297" width="150" height="54" rx="10"/>
+  <text class="t"  x="56" y="321">pointer events</text>
+  <text class="t2" x="56" y="339">click · drag</text>
+
+  <!-- ═══ converging wires in ═══ -->
+  <path class="edge" d="M190,108 C300,108 330,150 402,156" marker-end="url(#aw-fvm)"/>
+  <path class="edge" d="M190,180 C310,180 350,192 402,196" marker-end="url(#aw-fvm)"/>
+  <path class="edge" d="M190,252 C310,252 350,242 402,238" marker-end="url(#aw-fvm)"/>
+  <path class="edge" d="M190,324 C300,324 330,286 402,280" marker-end="url(#aw-fvm)"/>
+
+  <!-- ═══ the FVM core ═══ -->
+  <circle cx="480" cy="216" r="104" fill="url(#glow-fvm)"/>
+  <rect class="boxc" x="402" y="120" width="156" height="192" rx="16"/>
+  <text class="core" x="480" y="182" text-anchor="middle">FVM</text>
+  <text class="ta"  x="480" y="210" text-anchor="middle">one deterministic</text>
+  <text class="ta"  x="480" y="228" text-anchor="middle">dataflow VM</text>
+  <text class="t2"  x="480" y="256" text-anchor="middle">journaled · replayable</text>
+  <text class="t2"  x="480" y="286" text-anchor="middle">same numbers,</text>
+  <text class="t2"  x="480" y="302" text-anchor="middle">same scene</text>
+
+  <!-- ═══ fanning wires out ═══ -->
+  <path class="edgea" d="M558,156 C640,150 660,108 770,108" marker-end="url(#awa-fvm)"/>
+  <path class="edgea" d="M558,196 C660,196 680,180 770,180" marker-end="url(#awa-fvm)"/>
+  <path class="edgea" d="M558,238 C660,238 680,252 770,252" marker-end="url(#awa-fvm)"/>
+  <path class="edgea" d="M558,280 C660,286 680,324 770,324" marker-end="url(#awa-fvm)"/>
+
+  <!-- ═══ sinks (vetted output, mint) ═══ -->
+  <text class="t2" x="770" y="76">vetted out</text>
+  <rect class="boxa" x="770" y="81" width="150" height="54" rx="10"/>
+  <text class="ta"  x="845" y="103" text-anchor="middle">chart</text>
+  <text class="t2"  x="845" y="123" text-anchor="middle">WebGPU · SDF text</text>
+
+  <rect class="boxa" x="770" y="153" width="150" height="54" rx="10"/>
+  <text class="ta"  x="845" y="175" text-anchor="middle">app UI</text>
+  <text class="t2"  x="845" y="195" text-anchor="middle">vetted primitives</text>
+
+  <rect class="boxa" x="770" y="225" width="150" height="54" rx="10"/>
+  <text class="ta"  x="845" y="247" text-anchor="middle">animated scene</text>
+  <text class="t2"  x="845" y="267" text-anchor="middle">same scene, replayed</text>
+
+  <rect class="boxa" x="770" y="297" width="150" height="54" rx="10"/>
+  <text class="ta"  x="845" y="319" text-anchor="middle">game</text>
+  <text class="t2"  x="845" y="339" text-anchor="middle">server re-runs it</text>
+
+  <!-- ═══ travelling pulses: ambient in, then vetted out ═══ -->
+  <g class="pulses" aria-hidden="true">
+    <path class="pulse" pathLength="100" d="M190,108 C300,108 330,150 402,156" style="animation-delay:0s"/>
+    <path class="pulse" pathLength="100" d="M190,180 C310,180 350,192 402,196" style="animation-delay:0s"/>
+    <path class="pulse" pathLength="100" d="M190,252 C310,252 350,242 402,238" style="animation-delay:0s"/>
+    <path class="pulse" pathLength="100" d="M190,324 C300,324 330,286 402,280" style="animation-delay:0s"/>
+    <path class="pulse" pathLength="100" d="M558,156 C640,150 660,108 770,108" style="animation-delay:-1.5s"/>
+    <path class="pulse" pathLength="100" d="M558,196 C660,196 680,180 770,180" style="animation-delay:-1.5s"/>
+    <path class="pulse" pathLength="100" d="M558,238 C660,238 680,252 770,252" style="animation-delay:-1.5s"/>
+    <path class="pulse" pathLength="100" d="M558,280 C660,286 680,324 770,324" style="animation-delay:-1.5s"/>
+  </g>
+
+  <!-- ═══ honest caveat band (gold) ═══ -->
+  <rect class="boxg" x="40" y="372" width="880" height="52" rx="10"/>
+  <text class="gold" x="58" y="393">Determinism = same numbers + same scene, not same pixels · the sandbox is a designed guarantee: the VM touches only what the host grants.</text>
+  <text class="gold" x="58" y="413">Not Turing-complete by design — the synchronous-dataflow trade that makes replay, and a server re-running the game, possible.</text>
+</svg>

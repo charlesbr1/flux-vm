@@ -1,0 +1,34 @@
+<svg viewBox="0 0 960 300" xmlns="http://www.w3.org/2000/svg" role="img">
+  <title>The as-of join — each chart step takes the last foreign value at or before its time</title>
+  <desc>A fine chart clock samples a coarser foreign series. At each chart step the value is the most recent foreign value at or before that step's time, and it is held flat across the foreign market's gap. It is never a look-ahead.</desc>
+  <style>
+    .t2{fill:#7f8b96;opacity:.85;font:400 12px ui-sans-serif,system-ui,sans-serif}
+    .tt{fill:#7f8b96;font:700 15px ui-sans-serif,system-ui,sans-serif}
+    .ta{fill:#17a583;font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace}
+    .axis{stroke:#7f8b96;stroke-opacity:.5;stroke-width:1}
+    .gridl{stroke:#7f8b96;stroke-opacity:.16;stroke-width:1;stroke-dasharray:3 4}
+    .step{fill:none;stroke:#22d3a3;stroke-width:2.6;stroke-linejoin:round}
+    .fdot{fill:#22d3a3}
+    .csamp{fill:#7f8b96}
+  </style>
+  <text class="tt" x="40" y="34">The as-of join — the last foreign value at or before each step</text>
+  <text class="ta" x="40" y="70">foreign series (coarse)</text>
+  <!-- foreign values as a step function held flat, with a gap between 470 and 690 -->
+  <path class="step" d="M120,150 H300 V120 H470 V120 M690,90 H860"/>
+  <path class="step" d="M300,150 V120" />
+  <circle class="fdot" cx="120" cy="150" r="5"/><circle class="fdot" cx="300" cy="120" r="5"/><circle class="fdot" cx="690" cy="90" r="5"/>
+  <text class="t2" x="500" y="140">held flat across the foreign gap →</text>
+  <line class="gridl" x1="470" y1="80" x2="470" y2="250"/>
+  <line class="gridl" x1="690" y1="80" x2="690" y2="250"/>
+  <text class="t2" x="482" y="180">no foreign print here</text>
+  <!-- chart steps sampling the step line -->
+  <text class="ta" x="40" y="232">chart steps (fine)</text>
+  <line class="axis" x1="120" y1="250" x2="880" y2="250"/>
+  <g class="csamp">
+    <rect x="157" y="244" width="6" height="12" rx="1"/><rect x="237" y="244" width="6" height="12" rx="1"/>
+    <rect x="317" y="244" width="6" height="12" rx="1"/><rect x="397" y="244" width="6" height="12" rx="1"/>
+    <rect x="517" y="244" width="6" height="12" rx="1"/><rect x="597" y="244" width="6" height="12" rx="1"/>
+    <rect x="717" y="244" width="6" height="12" rx="1"/><rect x="797" y="244" width="6" height="12" rx="1"/>
+  </g>
+  <text class="t2" x="40" y="286">Each step reads the value that existed at its time — a floor lookup, so history never repaints.</text>
+</svg>

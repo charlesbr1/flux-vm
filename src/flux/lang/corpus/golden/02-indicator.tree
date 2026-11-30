@@ -1,0 +1,9 @@
+Program
+  PlotStmt
+    plot "plot"
+    CallExpr
+      Ident "rsi"
+      Ident "close"
+      InputExpr
+        input "input"
+        Number "14"

@@ -1,0 +1,41 @@
+Program
+  TweenStmt
+    tween "tween"
+    PropPath
+      Ident "p"
+      Ident "r"
+    ArrowPair
+      Number "6"
+      ARROW "->"
+      Number "24"
+    OverClause
+      over "over"
+      Dur "300ms"
+  SetStmt
+    set "set"
+    PropPath
+      Ident "p"
+      Ident "x"
+    Number "5"
+  EffectStmt
+    flash "flash"
+    MemberExpr
+      Ident "price"
+      Ident "line"
+    Block
+      PropEntry
+        Ident "dur"
+        Dur "200ms"
+  EffectStmt
+    bounce "bounce"
+  DeclStmt
+    BindStmt
+      Ident "sig"
+      TweenSig
+        tween "tween"
+        ArrowPair
+          Number "0"
+          ARROW "->"
+          Number "1"
+        Ident "ease"
+        Ident "out"

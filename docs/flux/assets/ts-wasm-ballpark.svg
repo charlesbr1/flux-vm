@@ -1,0 +1,79 @@
+<svg viewBox="0 0 960 432" xmlns="http://www.w3.org/2000/svg" role="img">
+  <title>Faster than the same algorithm in TypeScript — measured on an Apple M4</title>
+  <desc>A horizontal bar chart of how much faster the compiled WebAssembly module runs than the very same algorithm hand-written in TypeScript on Float64Array (the interpreter's own kernels, called directly — byte-identical f64 output, n=100,000). In batch the module wins everywhere: heavy multi-output composites like stdErrorBands by 9 to 14 times, multi-stage composites by about 4 to 5, order-p scans and reductions by 2 to 3, realistic user charts by 1.6 to 2.5, weighted scans by 1.3 to 2, and trivial O(1) kernels at roughly parity. The reason is the datapath, not the execution engine: flux fuses every stage into one pass while hand-written TypeScript materialises a full array per stage; the engine gap alone is only 1.1 to 2 times. The one case TypeScript wins is streaming a native f32 O(1) stepper, by 5 to 8, but that trades f64 precision for f32 — a documented divergence, never a headline.</desc>
+  <style>
+    .t  { fill:#7f8b96; font:600 13px ui-sans-serif,system-ui,sans-serif; }
+    .t2 { fill:#7f8b96; opacity:.82; font:400 11.5px ui-sans-serif,system-ui,sans-serif; }
+    .tc { fill:#7f8b96; font:500 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .tt { fill:#7f8b96; font:700 15px ui-sans-serif,system-ui,sans-serif; }
+    .tg { fill:#17a583; font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .tgh{ fill:#22d3a3; font:700 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .ta { fill:#17a583; font:600 12px ui-sans-serif,system-ui,sans-serif; }
+    .box  { fill:rgba(127,139,150,.07); stroke:#7f8b96; stroke-opacity:.55; stroke-width:1.5; }
+    .boxa { fill:rgba(34,211,163,.06); stroke:#22d3a3; stroke-opacity:.5; stroke-width:1.5; }
+    .barf { fill:rgba(34,211,163,.09); }
+    .bars { fill:rgba(34,211,163,.24); stroke:#22d3a3; stroke-opacity:.5; stroke-width:1; }
+    .barhf{ fill:rgba(34,211,163,.16); }
+    .barhs{ fill:rgba(34,211,163,.42); stroke:#22d3a3; stroke-opacity:.95; stroke-width:1.4; }
+    .axis { stroke:#7f8b96; stroke-opacity:.5; stroke-width:1; }
+    .gridl { stroke:#7f8b96; stroke-opacity:.16; stroke-width:1; stroke-dasharray:3 4; }
+    .refl { stroke:#22d3a3; stroke-opacity:.6; stroke-width:1.5; stroke-dasharray:4 4; }
+  </style>
+
+  <text class="tt" x="44" y="32">Faster than the same algorithm in TypeScript — measured on an M4</text>
+  <text class="t2" x="44" y="54">byte-identical output, n=100k (law 6: the TS leg is the same kernels on Float64Array) · the win is the datapath, not the engine</text>
+
+  <!-- grid + parity -->
+  <line class="gridl" x1="439" y1="90" x2="439" y2="288"/>
+  <line class="gridl" x1="667" y1="90" x2="667" y2="288"/>
+  <line class="gridl" x1="850" y1="90" x2="850" y2="288"/>
+  <line class="refl" x1="256" y1="88" x2="256" y2="288"/>
+
+  <!-- bars: translucent = full measured range, solid = the 'at least' floor. Six bars, one per prose row. -->
+  <rect class="barf" x="210" y="100" width="640" height="24" rx="5"/>
+  <rect class="bars" x="210" y="100" width="411" height="24" rx="5"/>
+  <text class="tc" x="44" y="116">heavy composites</text>
+  <text class="tg" x="858" y="116">×9–14</text>
+
+  <rect class="barf" x="210" y="132" width="229" height="24" rx="5"/>
+  <rect class="bars" x="210" y="132" width="169" height="24" rx="5"/>
+  <text class="tc" x="44" y="148">multi-stage</text>
+  <text class="tg" x="447" y="148">×3.7–5</text>
+
+  <rect class="barf" x="210" y="164" width="137" height="24" rx="5"/>
+  <rect class="bars" x="210" y="164" width="91" height="24" rx="5"/>
+  <text class="tc" x="44" y="180">O(p) scans</text>
+  <text class="tg" x="355" y="180">×2–3</text>
+
+  <rect class="barhf" x="210" y="196" width="114" height="24" rx="5"/>
+  <rect class="barhs" x="210" y="196" width="73" height="24" rx="5"/>
+  <text class="ta" x="44" y="212">realistic charts</text>
+  <text class="tgh" x="332" y="212">×1.6–2.5</text>
+  <text class="t2" x="470" y="212">← what users actually write</text>
+
+  <rect class="barf" x="210" y="228" width="91" height="24" rx="5"/>
+  <rect class="bars" x="210" y="228" width="60" height="24" rx="5"/>
+  <text class="tc" x="44" y="244">weighted scans</text>
+  <text class="tg" x="309" y="244">×1.3–2</text>
+
+  <rect class="bars" x="210" y="260" width="46" height="24" rx="5"/>
+  <text class="tc" x="44" y="276">trivial O(1)</text>
+  <text class="t2" x="262" y="276">≈ parity</text>
+
+  <!-- axis -->
+  <line class="axis" x1="210" y1="288" x2="862" y2="288"/>
+  <text class="t2" x="256" y="304" text-anchor="middle">1× parity</text>
+  <text class="t2" x="439" y="304" text-anchor="middle">5×</text>
+  <text class="t2" x="667" y="304" text-anchor="middle">10×</text>
+  <text class="t2" x="850" y="304" text-anchor="middle">14×</text>
+
+  <!-- why -->
+  <rect class="boxa" x="44" y="326" width="872" height="46" rx="10"/>
+  <text class="ta" x="62" y="347">Why — the datapath, not the engine</text>
+  <text class="t2" x="62" y="365">flux fuses every stage into one pass; hand-written TS materialises a full array per stage. Engine alone (wasm vs JIT): ×1.1–2.</text>
+
+  <!-- the one exception -->
+  <rect class="box" x="44" y="384" width="872" height="46" rx="10"/>
+  <text class="t" x="62" y="405">The one case TypeScript wins</text>
+  <text class="t2" x="62" y="423">streaming a native f32 O(1) stepper (ema, rsi) → ×5–8 — but that trades f64 for f32, a documented divergence, never a headline.</text>
+</svg>

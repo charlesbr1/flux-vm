@@ -1,0 +1,86 @@
+<svg viewBox="0 0 960 470" xmlns="http://www.w3.org/2000/svg" role="img">
+  <title>The topological levels of the graph, and why the assignment cannot change a byte</title>
+  <desc>The scheduler runs one barrier per topological level of the dependency graph: level k plus one starts only after every node of level k has finished. The dependency edges are what define the levels, and within a level no node depends on any other, so every node of a level may run on any worker. Two different assignments of the same six nodes to two workers are shown; both respect the same levels and the same barriers, and both produce identical output bytes, because the assignment of nodes to workers is unobservable. Values are schedule-independent since the graph is pure, and memory slots are schedule-independent since the liveness plan is computed from the canonical order rather than from the runtime. The assignment policy is therefore a latency decision and never a semantic one.</desc>
+  <defs>
+    <marker id="aw-scheduler-levels" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7f8b96" fill-opacity=".75"/>
+    </marker>
+  </defs>
+  <style>
+    .t  { fill:#7f8b96; font:600 13px ui-sans-serif,system-ui,sans-serif; }
+    .t2 { fill:#7f8b96; opacity:.8; font:400 11.5px ui-sans-serif,system-ui,sans-serif; }
+    .tc { fill:#7f8b96; font:500 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .tt { fill:#7f8b96; font:700 15px ui-sans-serif,system-ui,sans-serif; }
+    .ta { fill:#17a583; font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .box  { fill:rgba(127,139,150,.07); stroke:#7f8b96; stroke-opacity:.55; stroke-width:1.5; }
+    .boxa { fill:rgba(34,211,163,.08); stroke:#22d3a3; stroke-opacity:.8; stroke-width:1.5; }
+    .bar  { stroke:#22d3a3; stroke-opacity:.55; stroke-width:2; stroke-dasharray:3 5; }
+    .edge { stroke:#7f8b96; stroke-opacity:.6; stroke-width:1.5; fill:none; }
+  </style>
+
+  <text class="tt" x="40" y="30">Levels — and why the assignment of nodes to workers cannot change a byte</text>
+
+  <!-- the graph, in levels -->
+  <text class="t" x="40" y="66">the dependency graph, in topological levels</text>
+  <rect class="box" x="40" y="80" width="430" height="200" rx="10"/>
+
+  <text class="t2" x="70" y="100">level 0</text>
+  <text class="t2" x="210" y="100">level 1</text>
+  <text class="t2" x="350" y="100">level 2</text>
+
+  <!-- edges first, so the node boxes paint over their endpoints -->
+  <path class="edge" d="M124,126 L204,126" marker-end="url(#aw-scheduler-levels)"/>
+  <path class="edge" d="M124,126 L204,178" marker-end="url(#aw-scheduler-levels)"/>
+  <path class="edge" d="M124,178 L204,178" marker-end="url(#aw-scheduler-levels)"/>
+  <path class="edge" d="M264,126 L344,126" marker-end="url(#aw-scheduler-levels)"/>
+  <path class="edge" d="M264,178 L344,126" marker-end="url(#aw-scheduler-levels)"/>
+  <path class="edge" d="M264,178 L344,178" marker-end="url(#aw-scheduler-levels)"/>
+
+  <line class="bar" x1="167" y1="104" x2="167" y2="200"/>
+  <line class="bar" x1="307" y1="104" x2="307" y2="200"/>
+
+  <rect class="boxa" x="70" y="112" width="54" height="28" rx="7"/>
+  <text class="tc" x="97" y="131" text-anchor="middle">a</text>
+  <rect class="boxa" x="70" y="164" width="54" height="28" rx="7"/>
+  <text class="tc" x="97" y="183" text-anchor="middle">b</text>
+
+  <rect class="boxa" x="210" y="112" width="54" height="28" rx="7"/>
+  <text class="tc" x="237" y="131" text-anchor="middle">c</text>
+  <rect class="boxa" x="210" y="164" width="54" height="28" rx="7"/>
+  <text class="tc" x="237" y="183" text-anchor="middle">d</text>
+
+  <rect class="boxa" x="350" y="112" width="54" height="28" rx="7"/>
+  <text class="tc" x="377" y="131" text-anchor="middle">e</text>
+  <rect class="boxa" x="350" y="164" width="54" height="28" rx="7"/>
+  <text class="tc" x="377" y="183" text-anchor="middle">f</text>
+
+  <text class="t2" x="60" y="226">the EDGES define the levels; the dashed lines are the barriers.</text>
+  <text class="t2" x="60" y="244">Within a level no node depends on another —</text>
+  <text class="t2" x="60" y="262">so ANY assignment of nodes to workers is correct.</text>
+
+  <!-- two assignments -->
+  <text class="t" x="490" y="66">two assignments of the same levels</text>
+  <rect class="box" x="490" y="80" width="430" height="200" rx="10"/>
+
+  <text class="ta" x="510" y="110">assignment A</text>
+  <text class="tc" x="510" y="132">worker 0 :  a → c → e</text>
+  <text class="tc" x="510" y="152">worker 1 :  b → d → f</text>
+
+  <text class="ta" x="510" y="182">assignment B</text>
+  <text class="tc" x="510" y="204">worker 0 :  b → d → f</text>
+  <text class="tc" x="510" y="224">worker 1 :  a → c → e</text>
+
+  <text class="t2" x="510" y="252">same levels · same barriers · SAME BYTES</text>
+
+  <!-- the verdict -->
+  <rect class="boxa" x="40" y="290" width="880" height="80" rx="10"/>
+  <text class="t" x="60" y="316">both produce THE SAME BYTES — and this is a theorem, not a test result</text>
+  <text class="t2" x="60" y="340">values are schedule-independent (the graph is pure) · memory slots are schedule-independent (the plan is computed from</text>
+  <text class="t2" x="60" y="358">the canonical order, never from the runtime) ⇒ an assignment policy is a LATENCY decision, never a semantic one</text>
+
+  <!-- the trap -->
+  <rect class="box" x="40" y="386" width="880" height="72" rx="10"/>
+  <text class="t" x="60" y="410">the trap this closes</text>
+  <text class="t2" x="60" y="432">Two buffers may share a slot because their lifetimes are disjoint in the SEQUENTIAL order — yet run at the same moment on two</text>
+  <text class="t2" x="60" y="448">workers. Hence: the scratch arena is PER WORKER, and every producer→consumer handoff carries a happens-before edge.</text>
+</svg>

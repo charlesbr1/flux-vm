@@ -1,0 +1,57 @@
+<svg viewBox="0 0 960 380" xmlns="http://www.w3.org/2000/svg" role="img">
+  <title>The linear memory map of a compiled module</title>
+  <desc>A compiled module owns one linear memory laid out as a header holding the bar count and a write index, then the state cells, then the six bar columns, then the six sink columns. Everything is sized at compile time from the declared bar capacity and the resolved parameters, and the memory is declared with a minimum equal to its maximum, so growth is impossible. The ceiling is not a runtime check; it is the allocation itself.</desc>
+  <style>
+    .t  { fill:#7f8b96; font:600 13px ui-sans-serif,system-ui,sans-serif; }
+    .t2 { fill:#7f8b96; opacity:.8; font:400 11.5px ui-sans-serif,system-ui,sans-serif; }
+    .tc { fill:#7f8b96; font:500 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .tt { fill:#7f8b96; font:700 15px ui-sans-serif,system-ui,sans-serif; }
+    .ta { fill:#17a583; font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .box  { fill:rgba(127,139,150,.07); stroke:#7f8b96; stroke-opacity:.55; stroke-width:1.5; }
+    .boxa { fill:rgba(34,211,163,.08); stroke:#22d3a3; stroke-opacity:.8; stroke-width:1.5; }
+    .tick { stroke:#7f8b96; stroke-opacity:.5; stroke-width:1; }
+  </style>
+
+  <text class="tt" x="40" y="30">One linear memory — laid out at compile time, min = max pages</text>
+
+  <!-- the strip -->
+  <rect class="boxa" x="40" y="80" width="74" height="60" rx="8"/>
+  <text class="ta" x="77" y="102" text-anchor="middle">header</text>
+  <text class="t2" x="77" y="119" text-anchor="middle">bar count</text>
+  <text class="t2" x="77" y="135" text-anchor="middle">write idx</text>
+
+  <rect class="boxa" x="120" y="80" width="284" height="60" rx="8"/>
+  <text class="ta" x="262" y="108" text-anchor="middle">state cells</text>
+  <text class="t2" x="262" y="126" text-anchor="middle">kernel rings · carried scalars · scan state</text>
+
+  <rect class="box" x="410" y="80" width="272" height="60" rx="8"/>
+  <text class="tc" x="546" y="108" text-anchor="middle">6 bar columns</text>
+  <text class="t2" x="546" y="126" text-anchor="middle">time · open · high · low · close · volume</text>
+
+  <rect class="box" x="686" y="80" width="272" height="60" rx="8"/>
+  <text class="tc" x="822" y="108" text-anchor="middle">6 sink columns</text>
+  <text class="t2" x="822" y="126" text-anchor="middle">plot·mark·fill·colorBars·alert·assert</text>
+
+  <!-- ruler -->
+  <line class="tick" x1="40" y1="156" x2="920" y2="156"/>
+  <text class="t2" x="40" y="176">0</text>
+  <text class="t2" x="920" y="176" text-anchor="end">ceil(layout / 64 KiB) pages — not one more</text>
+
+  <!-- facts -->
+  <rect class="box" x="40" y="200" width="430" height="120" rx="10"/>
+  <text class="t" x="58" y="226">sized from</text>
+  <text class="t2" x="58" y="250">· the declared bar capacity</text>
+  <text class="t2" x="58" y="270">· the RESOLVED parameters (a knob change recompiles)</text>
+  <text class="t2" x="58" y="290">· the liveness plan (peak, not sum)</text>
+  <text class="t2" x="58" y="310">⇒ a pane’s footprint is known before it opens</text>
+
+  <rect class="boxa" x="490" y="200" width="430" height="120" rx="10"/>
+  <text class="t" x="508" y="226">what this buys</text>
+  <text class="t2" x="508" y="250">· grow is IMPOSSIBLE — not merely unused</text>
+  <text class="t2" x="508" y="270">· the gate validates the very bytes that will serve</text>
+  <text class="t2" x="508" y="290">· a checkpoint is a memcpy of the state region</text>
+  <text class="t2" x="508" y="310">· over-budget = rejected at COMPILE, never killed at run</text>
+
+  <text class="t2" x="40" y="348">Per-bar values live in machine registers, where a NaN may carry any payload.</text>
+  <text class="t2" x="40" y="370">Every write to a column canonicalizes it — one absent value, one bit pattern.</text>
+</svg>

@@ -1,0 +1,275 @@
+Program
+  LineComment "// A14 `meas[u]` (units) — la SURFACE complète : constructeurs, verbe toUnit (cible ="
+  LineComment "// position SYMBOLE), sorties meas.*, meta-head unit:, constructeurs affines duaux, UFCS."
+  LineComment "// 0 grammaire : tout est Call/Member/Ident/metaArg existants."
+  DeclStmt
+    BindStmt
+      Ident "d"
+      CallExpr
+        MemberExpr
+          Ident "unit"
+          Ident "km"
+        Number "2"
+  DeclStmt
+    BindStmt
+      Ident "area"
+      MulExpr
+        CallExpr
+          MemberExpr
+            Ident "unit"
+            Ident "km"
+          Number "1"
+        CallExpr
+          MemberExpr
+            Ident "unit"
+            Ident "m"
+          Number "30"
+  DeclStmt
+    BindStmt
+      Ident "r"
+      MulExpr
+        CallExpr
+          MemberExpr
+            Ident "unit"
+            Ident "km"
+          Number "2"
+        CallExpr
+          MemberExpr
+            Ident "unit"
+            Ident "m"
+          Number "500"
+  DeclStmt
+    BindStmt
+      Ident "conv"
+      CallExpr
+        Ident "toUnit"
+        Ident "d"
+        Ident "m"
+  DeclStmt
+    BindStmt
+      Ident "chain"
+      CallExpr
+        MemberExpr
+          Ident "d"
+          Ident "toUnit"
+        Ident "m"
+  DeclStmt
+    BindStmt
+      Ident "v"
+      CallExpr
+        MemberExpr
+          Ident "meas"
+          Ident "value"
+        Ident "d"
+  DeclStmt
+    BindStmt
+      Ident "vin"
+      CallExpr
+        MemberExpr
+          Ident "meas"
+          Ident "valueIn"
+        Ident "d"
+        Ident "m"
+  DeclStmt
+    BindStmt
+      Ident "knob"
+      InputExpr
+        input "input"
+        Number "5"
+        InputExtra
+          Number "0"
+          RANGE ".."
+          Number "100"
+        MetaArg
+          Ident "unit"
+          String "\"km\""
+  DeclStmt
+    BindStmt
+      Ident "speed"
+      InputExpr
+        input "input"
+        Number "1"
+        MetaArg
+          Ident "unit"
+          String "\"km·h⁻¹\""
+  DeclStmt
+    BindStmt
+      Ident "inches"
+      CallExpr
+        MemberExpr
+          Ident "unit"
+          Ident "inch"
+        Number "12"
+  DeclStmt
+    BindStmt
+      Ident "warm"
+      CallExpr
+        MemberExpr
+          Ident "unit"
+          Ident "tempC"
+        Number "20"
+  DeclStmt
+    BindStmt
+      Ident "dw"
+      CallExpr
+        MemberExpr
+          Ident "unit"
+          Ident "tempCDelta"
+        Number "5"
+  DeclStmt
+    BindStmt
+      Ident "kelv"
+      CallExpr
+        MemberExpr
+          Ident "unit"
+          Ident "tempK"
+        Number "300"
+  DeclStmt
+    BindStmt
+      Ident "mid"
+      MulExpr
+        ParenForm
+          AddExpr
+            CallExpr
+              MemberExpr
+                Ident "unit"
+                Ident "tempC"
+              Number "20"
+            CallExpr
+              MemberExpr
+                Ident "unit"
+                Ident "tempC"
+              Number "30"
+        Number "2"
+  DeclStmt
+    BindStmt
+      Ident "anomaly"
+      AddExpr
+        Ident "warm"
+        Ident "mid"
+  DeclStmt
+    BindStmt
+      Ident "cooled"
+      CallExpr
+        Ident "toUnit"
+        Ident "dw"
+        Ident "F"
+  DeclStmt
+    BindStmt
+      Ident "exitc"
+      CallExpr
+        MemberExpr
+          Ident "meas"
+          Ident "valueIn"
+        Ident "warm"
+        Ident "F"
+  DeclStmt
+    BindStmt
+      Ident "sm"
+      CallExpr
+        Ident "sma"
+        AddExpr
+          Ident "warm"
+          Number "0"
+        Number "5"
+  DeclStmt
+    BindStmt
+      Ident "dist"
+      MulExpr
+        Ident "speed"
+        ParenForm
+          AddExpr
+            Ident "time"
+            IndexExpr
+              Ident "time"
+              Number "1"
+  DeclStmt
+    BindStmt
+      Ident "eta"
+      MulExpr
+        CallExpr
+          MemberExpr
+            Ident "unit"
+            Ident "m"
+          Number "600"
+        InputExpr
+          input "input"
+          Number "2"
+          MetaArg
+            Ident "unit"
+            String "\"m·s⁻¹\""
+  DeclStmt
+    BindStmt
+      Ident "lbl"
+      CallExpr
+        MemberExpr
+          Ident "fmt"
+          Ident "meas"
+        Ident "warm"
+  PlotStmt
+    plot "plot"
+    Ident "r"
+  PlotStmt
+    plot "plot"
+    CallExpr
+      MemberExpr
+        Ident "meas"
+        Ident "value"
+      Ident "conv"
+  PlotStmt
+    plot "plot"
+    CallExpr
+      MemberExpr
+        Ident "meas"
+        Ident "value"
+      Ident "chain"
+  PlotStmt
+    plot "plot"
+    Ident "v"
+  PlotStmt
+    plot "plot"
+    Ident "vin"
+  PlotStmt
+    plot "plot"
+    CallExpr
+      MemberExpr
+        Ident "meas"
+        Ident "value"
+      Ident "knob"
+  PlotStmt
+    plot "plot"
+    CallExpr
+      MemberExpr
+        Ident "meas"
+        Ident "value"
+      Ident "dist"
+  PlotStmt
+    plot "plot"
+    Ident "exitc"
+  PlotStmt
+    plot "plot"
+    CallExpr
+      MemberExpr
+        Ident "meas"
+        Ident "value"
+      Ident "anomaly"
+  PlotStmt
+    plot "plot"
+    CallExpr
+      MemberExpr
+        Ident "meas"
+        Ident "value"
+      Ident "cooled"
+  PlotStmt
+    plot "plot"
+    CallExpr
+      MemberExpr
+        Ident "meas"
+        Ident "valueIn"
+      Ident "sm"
+      Ident "C"
+  PlotStmt
+    plot "plot"
+    MulExpr
+      Ident "eta"
+      Ident "eta"

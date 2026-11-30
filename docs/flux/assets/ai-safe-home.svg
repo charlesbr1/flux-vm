@@ -1,0 +1,181 @@
+<svg viewBox="0 0 960 632" xmlns="http://www.w3.org/2000/svg" role="img">
+  <title>Where generated code goes to be safe — the pipeline for untrusted Flux source</title>
+  <desc>A left-to-right pipeline for accepting AI-generated or otherwise untrusted code. Stage 1: untrusted Flux source from any author — one well-formed program and one adversarial one carrying a recursion, a close+rsi dimension error, a raw fetch, and a presentation-writes-analysis line. Stage 2: a compile gate the code must pass; well-formed code passes through, and rejected paths peel off in red with their exact tags — [ErrTotal] / [ErrTotalRec] cannot hang, [ErrDim] dimensional nonsense, [ErrCapDenied] ungranted effect, [ErrFirewall] presentation writing analysis — every rejection decided by a counter as a pure function of the source, before a single bar runs, never a wall-clock timeout. Stage 3: an object-capability realm with no ambient authority, showing the sealed manifest (the union of capability needs intersected with the user grant) — granted caps like net:fetch to one host, storage:own, chart:read; and struck through as host-held and unreachable: raw sockets, cookies, tokens, DOM, eval. Stage 4: a cosmetic read-only presentation pane beside a locked analysis/verdict pane with a one-way firewall — analysis flows into presentation but presentation can never write back. Presentation is WebGPU graphics and SDF-glyph text, one GPU path, always downstream of every number. Stages 3 and 4 carry a dashed design-stage border: they are sealed spec, staged for implementation, not yet shipped. Footer: a byte-exact replay ribbon — one message journal replays to an identical run, meaning the same numbers and the same scene, not the same pixels. The code must be Flux, a total non-Turing-complete dataflow language, not general JS or Python.</desc>
+  <defs>
+    <marker id="aw-ash" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7f8b96" fill-opacity=".7"/>
+    </marker>
+    <marker id="awa-ash" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#22d3a3" fill-opacity=".9"/>
+    </marker>
+    <marker id="aww-ash" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#d96b76" fill-opacity=".95"/>
+    </marker>
+  </defs>
+  <style>
+    .t2 { fill:#7f8b96; opacity:.82; font:400 11.5px ui-sans-serif,system-ui,sans-serif; }
+    .th { fill:#7f8b96; font:700 13.5px ui-sans-serif,system-ui,sans-serif; }
+    .tt { fill:#7f8b96; font:700 16px ui-sans-serif,system-ui,sans-serif; letter-spacing:.02em; }
+    .tc { fill:#7f8b96; font:500 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .ta { fill:#17a583; font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .tam{ fill:#17a583; font:600 12px ui-sans-serif,system-ui,sans-serif; }
+    .tw { fill:#c25b66; font:500 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .twb{ fill:#c25b66; font:700 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .tcav { fill:#7f8b96; font:600 11.5px ui-sans-serif,system-ui,sans-serif; }
+    .tcavb{ fill:#7f8b96; font:700 12px ui-sans-serif,system-ui,sans-serif; letter-spacing:.03em; }
+    .tgate{ fill:#7f8b96; font:700 13px ui-sans-serif,system-ui,sans-serif; letter-spacing:.14em; }
+    .box  { fill:rgba(127,139,150,.07); stroke:#7f8b96; stroke-opacity:.55; stroke-width:1.5; }
+    .boxa { fill:rgba(34,211,163,.08); stroke:#22d3a3; stroke-opacity:.8; stroke-width:1.5; }
+    .boxw { fill:rgba(217,107,118,.07); stroke:#d96b76; stroke-opacity:.7; stroke-width:1.5; }
+    .gate { fill:rgba(127,139,150,.10); stroke:#7f8b96; stroke-opacity:.7; stroke-width:1.8; }
+    .badge{ fill:none; stroke:#22d3a3; stroke-opacity:.85; stroke-width:1.5; }
+    .tbg  { fill:#17a583; font:700 12px ui-sans-serif,system-ui,sans-serif; }
+    .dstage { fill:none; stroke:#7f8b96; stroke-opacity:.7; stroke-width:1.6; stroke-dasharray:7 5; }
+    .dtag { fill:rgba(127,139,150,.10); stroke:#7f8b96; stroke-opacity:.6; stroke-width:1.2; }
+    .edge  { stroke:#7f8b96; stroke-opacity:.6; stroke-width:1.6; fill:none; }
+    .edgea { stroke:#22d3a3; stroke-opacity:.85; stroke-width:1.8; fill:none; }
+    .edgew { stroke:#d96b76; stroke-opacity:.85; stroke-width:1.7; fill:none; stroke-dasharray:6 4; }
+    .strk { stroke:#c25b66; stroke-opacity:.85; stroke-width:1.4; }
+    /* The one accepted program travels the legal path: a bright bead sweeps source -> gate
+       -> capability realm -> presentation, and the analysis->presentation read. pathLength=100
+       normalises every leg so the beads run in step. Rejected paths carry NO bead — nothing
+       that fails the gate ever gets through. */
+    .pulse { fill:none; stroke:#22d3a3; stroke-width:3.5; stroke-linecap:round;
+             stroke-dasharray:12 88; stroke-dashoffset:100;
+             animation:flow 3.2s linear infinite; }
+    @keyframes flow { to { stroke-dashoffset:0; } }
+    @media (prefers-reduced-motion: reduce) { .pulse { display:none; } }
+  </style>
+
+  <text class="tt" x="36" y="34">Where generated code goes to be safe</text>
+  <text class="t2" x="36" y="56">accepting AI-generated or untrusted code is routine here, not a risk assessment — because a rejected program was never able to run</text>
+
+  <!-- ===================== STAGE 1 — untrusted source ===================== -->
+  <rect class="box" x="32" y="82" width="210" height="252" rx="10"/>
+  <circle class="badge" cx="50" cy="100" r="11"/>
+  <text class="tbg" x="50" y="104" text-anchor="middle">1</text>
+  <text class="th" x="70" y="105">untrusted Flux source</text>
+  <text class="t2" x="48" y="126">any author · LLM output</text>
+
+  <rect class="boxa" x="46" y="138" width="182" height="54" rx="8"/>
+  <text class="tam" x="56" y="156">well-formed</text>
+  <text class="ta" x="56" y="176">ema(close,20) → line</text>
+
+  <rect class="boxw" x="46" y="204" width="182" height="122" rx="8"/>
+  <text class="twb" x="56" y="222">adversarial</text>
+  <text class="tw" x="56" y="244">def f(x) = f(x)</text>
+  <text class="tw" x="56" y="266">close + rsi(close,14)</text>
+  <text class="tw" x="56" y="288">emit raw fetch(url)</text>
+  <text class="tw" x="56" y="310">on frame: ma := 0</text>
+
+  <!-- ===================== STAGE 2 — compile gate ===================== -->
+  <circle class="badge" cx="303" cy="100" r="11"/>
+  <text class="tbg" x="303" y="104" text-anchor="middle">2</text>
+  <rect class="gate" x="284" y="126" width="40" height="184" rx="8"/>
+  <text class="tgate" transform="translate(304,218) rotate(-90)" text-anchor="middle">COMPILE GATE</text>
+
+  <!-- inputs into the gate (neutral: candidates, not yet judged) -->
+  <path class="edge" d="M230,164 H280" marker-end="url(#aw-ash)"/>
+  <path class="edge" d="M230,266 H280" marker-end="url(#aw-ash)"/>
+
+  <!-- accepted output -->
+  <path class="edgea" d="M324,164 H370" marker-end="url(#awa-ash)"/>
+
+  <!-- rejects peel off downward in red -->
+  <path class="edgew" d="M304,312 C272,346 150,350 66,366" marker-end="url(#aww-ash)"/>
+
+  <text class="twb" x="36" y="362">rejected — peeled off, before it runs</text>
+  <rect class="boxw" x="36" y="372" width="306" height="30" rx="7"/>
+  <text class="twb" x="48" y="391">[ErrTotal]/[ErrTotalRec]<tspan class="tw" dx="8">cannot hang</tspan></text>
+  <rect class="boxw" x="36" y="408" width="306" height="30" rx="7"/>
+  <text class="twb" x="48" y="427">[ErrDim]<tspan class="tw" dx="8">close + rsi: float-only nonsense</tspan></text>
+  <rect class="boxw" x="36" y="444" width="306" height="30" rx="7"/>
+  <text class="twb" x="48" y="463">[ErrCapDenied]<tspan class="tw" dx="8">ungranted effect emitted</tspan></text>
+  <rect class="boxw" x="36" y="480" width="306" height="30" rx="7"/>
+  <text class="twb" x="48" y="499">[ErrFirewall]<tspan class="tw" dx="8">presentation writes analysis</tspan></text>
+
+  <!-- the honest 'counter, not a timeout' note -->
+  <rect class="box" x="360" y="430" width="552" height="80" rx="10"/>
+  <text class="tam" x="376" y="452">decided by a counter — never a timeout</text>
+  <text class="t2" x="376" y="472">the verdict is a pure function of the source — known at compile time,</text>
+  <text class="t2" x="376" y="490">before a single bar runs; whatever compiles has a bounded per-step cost.</text>
+
+  <!-- ===================== DESIGN-STAGE container (Stages 3–4) ===================== -->
+  <rect class="dstage" x="356" y="82" width="572" height="324" rx="14"/>
+  <rect class="dtag" x="672" y="71" width="248" height="22" rx="7"/>
+  <text class="tcavb" x="684" y="86">DESIGN-STAGE · sealed spec, staged</text>
+
+  <!-- STAGE 3 — capability sandbox -->
+  <rect class="box" x="372" y="112" width="272" height="278" rx="10"/>
+  <circle class="badge" cx="390" cy="132" r="11"/>
+  <text class="tbg" x="390" y="136" text-anchor="middle">3</text>
+  <text class="th" x="410" y="137">object-capability realm</text>
+  <text class="t2" x="388" y="158">no ambient authority · no global in scope</text>
+  <text class="tam" x="388" y="182">sealed manifest = needs ∩ grant</text>
+
+  <text class="tam" x="388" y="206">granted</text>
+  <text class="ta" x="396" y="226">✓ net:fetch → api.example.com</text>
+  <text class="ta" x="396" y="246">✓ storage:own</text>
+  <text class="ta" x="396" y="266">✓ chart:read · notify</text>
+
+  <text class="twb" x="388" y="294">host-held · unreachable by any grant</text>
+  <text class="tw" x="396" y="314">raw sockets · cookies · tokens</text>
+  <line class="strk" x1="396" y1="310" x2="602" y2="310"/>
+  <text class="tw" x="396" y="334">DOM · eval · file handles</text>
+  <line class="strk" x1="396" y1="330" x2="570" y2="330"/>
+  <text class="t2" x="388" y="362">emits inert Cap(args); the host — sole</text>
+  <text class="t2" x="388" y="378">holder — interprets it. never a resource.</text>
+
+  <!-- code passes from realm into presentation as an inert draw-list -->
+  <path class="edgea" d="M644,326 H662" marker-end="url(#awa-ash)"/>
+
+  <!-- STAGE 4 — bounded render + firewall -->
+  <rect class="boxa" x="662" y="112" width="252" height="116" rx="10"/>
+  <circle class="badge" cx="680" cy="132" r="11"/>
+  <text class="tbg" x="680" y="136" text-anchor="middle">4</text>
+  <text class="tam" x="700" y="137">ANALYSIS / VERDICT — locked</text>
+  <text class="t2" x="678" y="158">the number your decision rests on</text>
+  <text class="ta" x="678" y="182">ema(close,20) → 41.87</text>
+  <text class="ta" x="678" y="202">signal: long</text>
+  <text class="t2" x="678" y="221">total · causal · no-repaint</text>
+
+  <rect class="box" x="662" y="252" width="252" height="138" rx="10"/>
+  <text class="th" x="678" y="277">PRESENTATION — cosmetic</text>
+  <text class="t2" x="678" y="296">read-only · downstream of every number</text>
+  <text class="tc" x="678" y="318">dot { at:(bar.i, close) }</text>
+  <text class="t2" x="678" y="338">WebGPU graphics + SDF text</text>
+  <text class="t2" x="678" y="356">— one GPU path, downstream of numbers</text>
+  <text class="t2" x="678" y="376">cannot write back into analysis</text>
+
+  <!-- one-way firewall between the two panes -->
+  <path class="edgea" d="M760,228 V252" marker-end="url(#awa-ash)"/>
+  <text class="tam" x="676" y="245">read-only ↓</text>
+  <path class="edgew" d="M800,252 V232" marker-end="url(#aww-ash)"/>
+  <text class="tw" x="814" y="245">✗ ErrFirewall</text>
+
+  <!-- ===================== FOOTER — byte-exact replay ribbon ===================== -->
+  <rect class="boxa" x="32" y="524" width="896" height="56" rx="10"/>
+  <text class="tam" x="48" y="547">byte-exact replay</text>
+  <text class="t2" x="48" y="567">one message journal replays to an identical run — the same numbers and the same scene, not the same pixels</text>
+  <g opacity=".9">
+    <rect class="boxa" x="690" y="533" width="24" height="20" rx="4"/>
+    <rect class="boxa" x="720" y="533" width="24" height="20" rx="4"/>
+    <rect class="boxa" x="750" y="533" width="24" height="20" rx="4"/>
+    <rect class="boxa" x="780" y="533" width="24" height="20" rx="4"/>
+    <rect class="boxa" x="810" y="533" width="24" height="20" rx="4"/>
+  </g>
+  <text class="tam" x="842" y="548">≡ identical</text>
+
+  <!-- travelling bead: the accepted program along its legal path (frozen under prefers-reduced-motion) -->
+  <g aria-hidden="true">
+    <path class="pulse" pathLength="100" d="M230,164 H280"                       style="animation-delay:0s"/>
+    <path class="pulse" pathLength="100" d="M324,164 H370"                       style="animation-delay:-.5s"/>
+    <path class="pulse" pathLength="100" d="M372,164 H398 V326 H644"             style="animation-delay:-.95s"/>
+    <path class="pulse" pathLength="100" d="M644,326 H662"                       style="animation-delay:-1.9s"/>
+    <path class="pulse" pathLength="100" d="M760,228 V252"                       style="animation-delay:-2.3s"/>
+  </g>
+
+  <!-- honesty footer -->
+  <text class="t2" x="36" y="602">The code must be Flux — a total, non-Turing-complete dataflow language (the synchronous-dataflow trade), not general JS or Python.</text>
+  <text class="t2" x="36" y="620">Stages 3–4 are sealed design, staged for implementation — drawn dashed so the diagram never implies the app sandbox has shipped.</text>
+</svg>

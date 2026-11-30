@@ -1,0 +1,88 @@
+<svg viewBox="0 0 960 540" xmlns="http://www.w3.org/2000/svg" role="img">
+  <title>Determinism is a tripod: three independent evaluators must agree, byte for byte</title>
+  <desc>Byte-identity is drawn as a tripod. Three legs — the reference interpreter on f64, the compiled WebAssembly module (byte-identical f64), and server-side re-execution — are three independent computations of the same run. Where they agree you get byte-identity: the same numbers and the same scene, never a claim of the same pixels. That agreement is the platform that holds up three things a third party can check without trusting the client: a leaderboard (anti-cheat — identical replay yields an identical score), a receipt (a reproducible report — the same inputs redraw the same figure), and an audit log (every journaled message, in order). Two legs ship in v1: the interpreter and the WASM module are byte-identical today. The third leg, server re-verification of every submission, is drawn dashed in the warning tone because it lands post-v1 — in v1, replay proves a run is coherent with itself, not yet that a stranger's submission was honest.</desc>
+  <defs>
+    <marker id="awa-up-det3" viewBox="0 0 10 10" refX="5" refY="1" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,10 L5,0 L10,10 z" fill="#22d3a3" fill-opacity=".9"/>
+    </marker>
+  </defs>
+  <style>
+    .t   { fill:#7f8b96; font:600 13px ui-sans-serif,system-ui,sans-serif; }
+    .t2  { fill:#7f8b96; opacity:.82; font:400 11.5px ui-sans-serif,system-ui,sans-serif; }
+    .tc  { fill:#7f8b96; font:500 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .tt  { fill:#7f8b96; font:700 15px ui-sans-serif,system-ui,sans-serif; }
+    .ta  { fill:#17a583; font:600 13px ui-sans-serif,system-ui,sans-serif; }
+    .tac { fill:#17a583; font:700 13px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .tg  { fill:#c25b66; font:700 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .tg2 { fill:#c25b66; opacity:.92; font:400 11.5px ui-sans-serif,system-ui,sans-serif; }
+    .box   { fill:rgba(127,139,150,.07); stroke:#7f8b96; stroke-opacity:.55; stroke-width:1.5; }
+    .boxa  { fill:rgba(34,211,163,.08); stroke:#22d3a3; stroke-opacity:.8; stroke-width:1.5; }
+    .boxg  { fill:rgba(217,107,118,.08); stroke:#d96b76; stroke-opacity:.8; stroke-width:1.5; stroke-dasharray:5 4; }
+    .edgea { stroke:#22d3a3; stroke-opacity:.85; stroke-width:1.8; fill:none; }
+    .plat  { fill:rgba(34,211,163,.12); stroke:#22d3a3; stroke-opacity:.85; stroke-width:1.8; }
+    .leg   { stroke:#22d3a3; stroke-opacity:.85; stroke-width:6; stroke-linecap:round; fill:none; }
+    .legg  { stroke:#d96b76; stroke-opacity:.85; stroke-width:6; stroke-linecap:round; stroke-dasharray:9 7; fill:none; }
+    .ground{ stroke:#7f8b96; stroke-opacity:.4; stroke-width:1.5; }
+  </style>
+
+  <text class="tt" x="44" y="30">Determinism is a tripod — three independent evaluators must agree</text>
+  <text class="t2" x="44" y="52">interpreter ≡ WASM ≡ server: byte-identity is not trust, it is a fact anyone can recompute — same numbers + same scene, not same pixels</text>
+
+  <!-- what the platform holds up: three checkable deliverables -->
+  <rect class="boxa" x="64" y="76" width="264" height="102" rx="10"/>
+  <text class="ta"  x="196" y="104" text-anchor="middle">leaderboard</text>
+  <text class="t2"  x="196" y="128" text-anchor="middle">anti-cheat: identical replay</text>
+  <text class="t2"  x="196" y="146" text-anchor="middle">yields an identical score —</text>
+  <text class="t2"  x="196" y="164" text-anchor="middle">the client cannot forge rank</text>
+
+  <rect class="boxa" x="348" y="76" width="264" height="102" rx="10"/>
+  <text class="ta"  x="480" y="104" text-anchor="middle">receipt</text>
+  <text class="t2"  x="480" y="128" text-anchor="middle">reproducible report: the same</text>
+  <text class="t2"  x="480" y="146" text-anchor="middle">inputs redraw the same figure,</text>
+  <text class="t2"  x="480" y="164" text-anchor="middle">on any machine, any month</text>
+
+  <rect class="boxa" x="632" y="76" width="264" height="102" rx="10"/>
+  <text class="ta"  x="764" y="104" text-anchor="middle">audit log</text>
+  <text class="t2"  x="764" y="128" text-anchor="middle">audit: every journaled</text>
+  <text class="t2"  x="764" y="146" text-anchor="middle">message, in order — the run</text>
+  <text class="t2"  x="764" y="164" text-anchor="middle">re-folds to the same state</text>
+
+  <!-- the platform is held up by determinism (arrows point up into each item) -->
+  <path class="edgea" d="M196,218 V184" marker-end="url(#awa-up-det3)"/>
+  <path class="edgea" d="M480,218 V184" marker-end="url(#awa-up-det3)"/>
+  <path class="edgea" d="M764,218 V184" marker-end="url(#awa-up-det3)"/>
+
+  <!-- the platform: where the three legs agree -->
+  <rect class="plat" x="64" y="220" width="832" height="34" rx="8"/>
+  <text class="tac" x="480" y="242" text-anchor="middle">byte-identity — one run, one output, checkable by a third party</text>
+
+  <!-- the three legs: two shipped (mint), one post-v1 (gold, dashed) -->
+  <path class="leg"  d="M240,254 L176,372"/>
+  <path class="leg"  d="M480,254 L480,372"/>
+  <path class="legg" d="M720,254 L784,372"/>
+
+  <!-- ground -->
+  <line class="ground" x1="64" y1="372" x2="896" y2="372"/>
+
+  <!-- feet: what each leg actually is -->
+  <rect class="box" x="64" y="372" width="224" height="86" rx="10"/>
+  <text class="t"   x="176" y="398" text-anchor="middle">interpreter</text>
+  <text class="tc"  x="176" y="420" text-anchor="middle">reference f64 kernel</text>
+  <text class="t2"  x="176" y="440" text-anchor="middle">ships in v1 · the canon</text>
+
+  <rect class="box" x="368" y="372" width="224" height="86" rx="10"/>
+  <text class="t"   x="480" y="398" text-anchor="middle">WASM module</text>
+  <text class="tc"  x="480" y="420" text-anchor="middle">byte-identical f64</text>
+  <text class="t2"  x="480" y="440" text-anchor="middle">ships in v1 · verified</text>
+
+  <rect class="boxg" x="672" y="372" width="224" height="86" rx="10"/>
+  <text class="t"   x="784" y="398" text-anchor="middle" fill="#c25b66">server re-check</text>
+  <text class="tg"  x="784" y="420" text-anchor="middle">re-runs each submission</text>
+  <text class="tg2" x="784" y="440" text-anchor="middle">post-v1 · third leg</text>
+
+  <!-- the honest caveat -->
+  <rect class="boxg" x="64" y="474" width="832" height="56" rx="10"/>
+  <text class="tg"  x="82" y="498">The honest caveat</text>
+  <text class="tg2" x="222" y="492">v1 replay proves a run is coherent with itself. Proving a stranger's</text>
+  <text class="tg2" x="222" y="512">submission was honest needs the server leg — it lands post-v1.</text>
+</svg>

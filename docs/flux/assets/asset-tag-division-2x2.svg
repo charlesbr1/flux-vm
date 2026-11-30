@@ -1,0 +1,68 @@
+<svg viewBox="0 0 960 480" xmlns="http://www.w3.org/2000/svg" role="img">
+  <title>The division 2×2 on the asset tag</title>
+  <desc>Dividing two asset-tagged prices lands in one of four cells depending on which tag components match. Same base and same quote: both axes cancel and the result is a plain ratio. Base differs but the quote is shared: the result is a relative strength, a ratio whose tag is dropped. Same base but the quote differs: the instrument cancels and the result is an exchange rate, fx of USD over EUR. Both differ: no shared axis to cancel, so the division is refused with ErrDim rather than producing a silent number.</desc>
+  <defs>
+    <marker id="aw-asset-tag-division-2x2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7f8b96" fill-opacity=".7"/>
+    </marker>
+  </defs>
+  <style>
+    .t  { fill:#7f8b96; font:600 13px ui-sans-serif,system-ui,sans-serif; }
+    .t2 { fill:#7f8b96; opacity:.8; font:400 11.5px ui-sans-serif,system-ui,sans-serif; }
+    .tc { fill:#7f8b96; font:500 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .tt { fill:#7f8b96; font:700 15px ui-sans-serif,system-ui,sans-serif; }
+    .ta { fill:#17a583; font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .tw { fill:#c25b66; font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .tr  { fill:#17a583; font:700 14px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .trw { fill:#c25b66; font:700 14px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .box  { fill:rgba(127,139,150,.07); stroke:#7f8b96; stroke-opacity:.55; stroke-width:1.5; }
+    .boxa { fill:rgba(34,211,163,.08); stroke:#22d3a3; stroke-opacity:.8; stroke-width:1.5; }
+    .boxw { fill:rgba(217,107,118,.07); stroke:#d96b76; stroke-opacity:.7; stroke-width:1.5; }
+  </style>
+
+  <text class="tt" x="40" y="32">Division — a 2×2, and one of its cells is an exchange rate</text>
+  <text class="tc" x="40" y="62">btcUsd = series("BTC-USD").close   // price[BTC,USD] — the fixed dividend; each cell divides it</text>
+
+  <!-- column headers: the divisor's quote -->
+  <text class="t"  x="360" y="98"  text-anchor="middle">quote shared</text>
+  <text class="t2" x="360" y="116" text-anchor="middle">divisor quote: USD</text>
+  <text class="t"  x="740" y="98"  text-anchor="middle">quote differs</text>
+  <text class="t2" x="740" y="116" text-anchor="middle">divisor quote: EUR</text>
+
+  <!-- row headers: the divisor's base -->
+  <text class="t"  x="40" y="184">same base</text>
+  <text class="t2" x="40" y="202">divisor base: BTC</text>
+  <text class="t"  x="40" y="336">base differs</text>
+  <text class="t2" x="40" y="354">divisor base: ETH</text>
+
+  <!-- cell: same base, same quote -->
+  <rect class="box" x="180" y="128" width="360" height="124" rx="10"/>
+  <text class="tc" x="200" y="158">btcUsd / btcUsd</text>
+  <text class="tr" x="200" y="186">ratio</text>
+  <text class="t2" x="200" y="212">same base, same quote — both axes cancel</text>
+
+  <!-- cell: same base, quote differs — THE exchange rate -->
+  <rect class="boxa" x="560" y="128" width="360" height="124" rx="10"/>
+  <text class="tc" x="580" y="158">btcUsd / btcEur</text>
+  <text class="tr" x="580" y="186">fx[USD/EUR]</text>
+  <text class="t2" x="580" y="212">same base, quote differs — the instrument</text>
+  <text class="t2" x="580" y="230">cancels: this IS an exchange rate</text>
+
+  <!-- cell: base differs, quote shared -->
+  <rect class="box" x="180" y="280" width="360" height="124" rx="10"/>
+  <text class="tc" x="200" y="310">btcUsd / ethUsd</text>
+  <text class="tr" x="200" y="338">ratio</text>
+  <text class="t2" x="200" y="364">base differs, quote shared — relative</text>
+  <text class="t2" x="200" y="382">strength; the tag is dropped</text>
+
+  <!-- cell: both differ — nothing cancels -->
+  <rect class="boxw" x="560" y="280" width="360" height="124" rx="10"/>
+  <text class="tc" x="580" y="310">btcUsd / ethEur</text>
+  <text class="trw" x="580" y="338">✗ [ErrDim]</text>
+  <text class="t2" x="580" y="364">both differ — no shared axis to cancel,</text>
+  <text class="t2" x="580" y="382">so the ratio is undefined</text>
+
+  <!-- takeaway -->
+  <text class="t2" x="40" y="436">A ratio needs a common denominator — a shared quote for a cross-base strength, a shared base for a cross-quote rate;</text>
+  <text class="t2" x="40" y="454">when neither is present there is no defensible value to return — the fourth cell is [ErrDim], not a silent number.</text>
+</svg>

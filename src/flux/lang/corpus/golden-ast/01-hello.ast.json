@@ -1,0 +1,22 @@
+{
+ "kind": "Program",
+ "from": 0,
+ "to": 11,
+ "stmts": [
+  {
+   "kind": "Plot",
+   "from": 0,
+   "to": 10,
+   "exprs": [
+    {
+     "kind": "Ident",
+     "from": 5,
+     "to": 10,
+     "name": "close"
+    }
+   ],
+   "alias": null,
+   "style": null
+  }
+ ]
+}

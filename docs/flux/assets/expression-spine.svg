@@ -1,0 +1,87 @@
+<svg viewBox="0 0 960 360" xmlns="http://www.w3.org/2000/svg" role="img">
+  <title>The stratified expression spine</title>
+  <desc>The expression grammar is a chain of strata from loosest to tightest: expr, arrowExpr, condExpr, ternExpr, coalExpr, orExpr, andExpr, notExpr, cmpExpr, addExpr, mulExpr, unary, postfix, primary. Each stratum only calls the next tighter one, so there is no cross-recursion and precedence needs no separate declaration: the grammar is LR(1) by stratification alone.</desc>
+  <defs>
+    <marker id="aw-expression-spine" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7f8b96" fill-opacity=".7"/>
+    </marker>
+  </defs>
+  <style>
+    .t  { fill:#7f8b96; font:600 13px ui-sans-serif,system-ui,sans-serif; }
+    .t2 { fill:#7f8b96; opacity:.8; font:400 11.5px ui-sans-serif,system-ui,sans-serif; }
+    .tc { fill:#7f8b96; font:500 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .tt { fill:#7f8b96; font:700 15px ui-sans-serif,system-ui,sans-serif; }
+    .ta { fill:#17a583; font:600 11px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .box  { fill:rgba(127,139,150,.07); stroke:#7f8b96; stroke-opacity:.55; stroke-width:1.5; }
+    .boxa { fill:rgba(34,211,163,.08); stroke:#22d3a3; stroke-opacity:.8; stroke-width:1.5; }
+    .edge  { stroke:#7f8b96; stroke-opacity:.6; stroke-width:1.5; fill:none; }
+  </style>
+
+  <text class="tt" x="40" y="30">The expression spine — loosest to tightest, one call per stratum</text>
+
+  <!-- row 1 -->
+  <rect class="box" x="40" y="60" width="112" height="34" rx="9"/>
+  <text class="tc" x="96" y="82" text-anchor="middle">expr</text>
+  <rect class="box" x="168" y="60" width="112" height="34" rx="9"/>
+  <text class="tc" x="224" y="82" text-anchor="middle">arrowExpr</text>
+  <text class="ta" x="224" y="112" text-anchor="middle">-&gt;</text>
+  <rect class="box" x="296" y="60" width="112" height="34" rx="9"/>
+  <text class="tc" x="352" y="82" text-anchor="middle">condExpr</text>
+  <text class="ta" x="352" y="112" text-anchor="middle">if · let</text>
+  <rect class="box" x="424" y="60" width="112" height="34" rx="9"/>
+  <text class="tc" x="480" y="82" text-anchor="middle">ternExpr</text>
+  <text class="ta" x="480" y="112" text-anchor="middle">? :</text>
+  <rect class="box" x="552" y="60" width="112" height="34" rx="9"/>
+  <text class="tc" x="608" y="82" text-anchor="middle">coalExpr</text>
+  <text class="ta" x="608" y="112" text-anchor="middle">??</text>
+  <rect class="box" x="680" y="60" width="112" height="34" rx="9"/>
+  <text class="tc" x="736" y="82" text-anchor="middle">orExpr</text>
+  <text class="ta" x="736" y="112" text-anchor="middle">or</text>
+  <rect class="box" x="808" y="60" width="112" height="34" rx="9"/>
+  <text class="tc" x="864" y="82" text-anchor="middle">andExpr</text>
+  <text class="ta" x="864" y="112" text-anchor="middle">and</text>
+
+  <path class="edge" d="M152,77 H164" marker-end="url(#aw-expression-spine)"/>
+  <path class="edge" d="M280,77 H292" marker-end="url(#aw-expression-spine)"/>
+  <path class="edge" d="M408,77 H420" marker-end="url(#aw-expression-spine)"/>
+  <path class="edge" d="M536,77 H548" marker-end="url(#aw-expression-spine)"/>
+  <path class="edge" d="M664,77 H676" marker-end="url(#aw-expression-spine)"/>
+  <path class="edge" d="M792,77 H804" marker-end="url(#aw-expression-spine)"/>
+
+  <!-- wrap -->
+  <path class="edge" d="M920,77 H940 V160 H20 V190" marker-end="url(#aw-expression-spine)"/>
+
+  <!-- row 2 -->
+  <rect class="box" x="40" y="190" width="112" height="34" rx="9"/>
+  <text class="tc" x="96" y="212" text-anchor="middle">notExpr</text>
+  <text class="ta" x="96" y="242" text-anchor="middle">not</text>
+  <rect class="box" x="168" y="190" width="112" height="34" rx="9"/>
+  <text class="tc" x="224" y="212" text-anchor="middle">cmpExpr</text>
+  <text class="ta" x="224" y="242" text-anchor="middle">&lt; &gt; == cross_up</text>
+  <rect class="box" x="296" y="190" width="112" height="34" rx="9"/>
+  <text class="tc" x="352" y="212" text-anchor="middle">addExpr</text>
+  <text class="ta" x="352" y="242" text-anchor="middle">+ −</text>
+  <rect class="box" x="424" y="190" width="112" height="34" rx="9"/>
+  <text class="tc" x="480" y="212" text-anchor="middle">mulExpr</text>
+  <text class="ta" x="480" y="242" text-anchor="middle">* / %</text>
+  <rect class="box" x="552" y="190" width="112" height="34" rx="9"/>
+  <text class="tc" x="608" y="212" text-anchor="middle">unary</text>
+  <text class="ta" x="608" y="242" text-anchor="middle">− (prefix)</text>
+  <rect class="boxa" x="680" y="190" width="112" height="34" rx="9"/>
+  <text class="tc" x="736" y="212" text-anchor="middle">postfix</text>
+  <text class="ta" x="736" y="242" text-anchor="middle">f() [n] @c .m ?.m with</text>
+  <rect class="box" x="808" y="190" width="112" height="34" rx="9"/>
+  <text class="tc" x="864" y="212" text-anchor="middle">primary</text>
+  <text class="ta" x="864" y="242" text-anchor="middle">literals · idents</text>
+
+  <path class="edge" d="M152,207 H164" marker-end="url(#aw-expression-spine)"/>
+  <path class="edge" d="M280,207 H292" marker-end="url(#aw-expression-spine)"/>
+  <path class="edge" d="M408,207 H420" marker-end="url(#aw-expression-spine)"/>
+  <path class="edge" d="M536,207 H548" marker-end="url(#aw-expression-spine)"/>
+  <path class="edge" d="M664,207 H676" marker-end="url(#aw-expression-spine)"/>
+  <path class="edge" d="M792,207 H804" marker-end="url(#aw-expression-spine)"/>
+
+  <text class="t2" x="40" y="290">Each stratum calls ONLY the next tighter one. There is no cross-recursion, so precedence needs no separate declaration —</text>
+  <text class="t2" x="40" y="310">the shape of the grammar IS the precedence, and the parser stays LR(1) by stratification alone.</text>
+  <text class="t2" x="40" y="336">Comparisons are non-associative on purpose: `a &lt; b &lt; c` is rejected rather than silently re-read as `(a &lt; b) &lt; c`.</text>
+</svg>

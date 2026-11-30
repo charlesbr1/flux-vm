@@ -1,0 +1,85 @@
+<svg viewBox="0 0 960 400" xmlns="http://www.w3.org/2000/svg" role="img">
+  <title>The liveness plan: peak, not sum</title>
+  <desc>Each buffer has a statically exact interval from its first use to its last use, read on the canonical topological order. Buffers whose intervals do not overlap are assigned the same slot by greedy interval colouring, so the reported footprint is the peak of what is simultaneously live rather than the sum of every buffer that ever existed. Buffers that feed an output or survive the tick are live-out and are never recycled.</desc>
+  <style>
+    .t  { fill:#7f8b96; font:600 13px ui-sans-serif,system-ui,sans-serif; }
+    .t2 { fill:#7f8b96; opacity:.8; font:400 11.5px ui-sans-serif,system-ui,sans-serif; }
+    .tc { fill:#7f8b96; font:500 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .tt { fill:#7f8b96; font:700 15px ui-sans-serif,system-ui,sans-serif; }
+    .ta { fill:#17a583; font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .box  { fill:rgba(127,139,150,.07); stroke:#7f8b96; stroke-opacity:.55; stroke-width:1.5; }
+    .boxa { fill:rgba(34,211,163,.08); stroke:#22d3a3; stroke-opacity:.8; stroke-width:1.5; }
+    .axis { stroke:#7f8b96; stroke-opacity:.5; stroke-width:1; }
+    .gridl { stroke:#7f8b96; stroke-opacity:.18; stroke-width:1; stroke-dasharray:3 4; }
+    /* A time-cursor sweeps the interval chart. Each transient bar is bright only while the
+       cursor sits inside its interval — so the reader sees A hand its slot to B at the same
+       column (x=480), and never more than two transients (A+C) lit at once: PEAK, not SUM.
+       The live-out bar S never dims. Only opacity and translateX animate; nothing resizes,
+       and the cursor's extreme (x=880) stays on the 730-wide chart and the 960 canvas.
+       Base styles below ARE the reduced-motion frozen frame: cursor parked at the peak
+       column x=360, A and C bright, B dim. */
+    .tcur { stroke:#22d3a3; stroke-opacity:.9; stroke-width:2; opacity:1;
+            transform:translateX(210px); animation:lp-sweep 3.2s linear infinite; }
+    .barA { opacity:1;   animation:lp-A 3.2s ease-in-out infinite; }
+    .barB { opacity:.28; animation:lp-B 3.2s ease-in-out infinite; }
+    .barC { opacity:1;   animation:lp-C 3.2s ease-in-out infinite; }
+    @keyframes lp-sweep {
+      0%   { transform:translateX(0);     opacity:0; }
+      3%   { transform:translateX(25px);  opacity:1; }
+      83%  { transform:translateX(697px); opacity:1; }
+      86%  { transform:translateX(730px); opacity:0; }
+      100% { transform:translateX(730px); opacity:0; }
+    }
+    @keyframes lp-A { 0%{opacity:1;} 36%{opacity:1;} 40%{opacity:.28;} 90%{opacity:.28;} 100%{opacity:1;} }
+    @keyframes lp-B { 0%{opacity:.28;} 36%{opacity:.28;} 40%{opacity:1;} 76%{opacity:1;} 80%{opacity:.28;} 100%{opacity:.28;} }
+    @keyframes lp-C { 0%{opacity:.28;} 8%{opacity:.28;} 12%{opacity:1;} 36%{opacity:1;} 40%{opacity:.28;} 100%{opacity:.28;} }
+    @media (prefers-reduced-motion: reduce) {
+      .tcur, .barA, .barB, .barC { animation:none !important; }
+    }
+  </style>
+
+  <text class="tt" x="40" y="30">Liveness — two disjoint intervals share one slot</text>
+  <text class="t2" x="40" y="52">the canonical topological order (ties broken by the pinned node identity) →</text>
+
+  <!-- axis -->
+  <line class="axis" x1="150" y1="286" x2="880" y2="286"/>
+  <line class="gridl" x1="240" y1="70" x2="240" y2="286"/>
+  <line class="gridl" x1="360" y1="70" x2="360" y2="286"/>
+  <line class="gridl" x1="480" y1="70" x2="480" y2="286"/>
+  <line class="gridl" x1="600" y1="70" x2="600" y2="286"/>
+  <line class="gridl" x1="720" y1="70" x2="720" y2="286"/>
+  <text class="t2" x="236" y="306">n₁</text>
+  <text class="t2" x="356" y="306">n₂</text>
+  <text class="t2" x="476" y="306">n₃</text>
+  <text class="t2" x="596" y="306">n₄</text>
+  <text class="t2" x="716" y="306">n₅</text>
+
+  <!-- intervals -->
+  <text class="tc" x="40" y="96">A  (transient)</text>
+  <rect class="boxa barA" x="150" y="78" width="330" height="26" rx="6"/>
+  <text class="t2" x="490" y="96">last use at n₃ → its slot is free</text>
+
+  <text class="tc" x="40" y="140">B  (transient)</text>
+  <rect class="boxa barB" x="480" y="122" width="330" height="26" rx="6"/>
+  <text class="t2" x="820" y="140">reuses A’s slot</text>
+
+  <text class="tc" x="40" y="184">C  (transient)</text>
+  <rect class="box barC" x="240" y="166" width="240" height="26" rx="6"/>
+  <text class="t2" x="490" y="184">overlaps A → needs a slot of its own</text>
+
+  <text class="tc" x="40" y="228">S  (live-out)</text>
+  <rect class="box" x="150" y="210" width="730" height="26" rx="6"/>
+  <text class="t2" x="150" y="256">feeds a sink, or survives the tick (a scan capture, a Model field, a checkpoint) — never recycled</text>
+
+  <!-- the time-cursor: sweeps x=150→880, parked at the peak column x=360 under reduced motion -->
+  <line class="tcur" x1="150" y1="70" x2="150" y2="286" aria-hidden="true"/>
+
+  <!-- verdict -->
+  <rect class="boxa" x="150" y="330" width="340" height="46" rx="10"/>
+  <text class="ta" x="170" y="352">footprint = PEAK</text>
+  <text class="t2" x="170" y="370">max over time of what is simultaneously live</text>
+
+  <rect class="box" x="520" y="330" width="360" height="46" rx="10"/>
+  <text class="tc" x="540" y="352">not the SUM</text>
+  <text class="t2" x="540" y="370">a dead buffer does not count — the plan proves it dead</text>
+</svg>

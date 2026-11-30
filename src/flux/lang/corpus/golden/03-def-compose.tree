@@ -1,0 +1,31 @@
+Program
+  DocComment "/// z-score of a series over n bars"
+  DeclStmt
+    DefStmt
+      def "def"
+      Ident "zscore"
+      Param
+        Ident "x"
+      Param
+        Ident "n"
+        Number "20"
+      MulExpr
+        ParenForm
+          AddExpr
+            Ident "x"
+            CallExpr
+              Ident "sma"
+              Ident "x"
+              Ident "n"
+        CallExpr
+          Ident "stdev"
+          Ident "x"
+          Ident "n"
+  PlotStmt
+    plot "plot"
+    CallExpr
+      Ident "zscore"
+      Ident "close"
+      Number "20"
+    as "as"
+    Ident "z"

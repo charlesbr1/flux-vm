@@ -1,0 +1,238 @@
+{
+ "kind": "Program",
+ "from": 0,
+ "to": 147,
+ "stmts": [
+  {
+   "kind": "Tool",
+   "from": 0,
+   "to": 146,
+   "vis": null,
+   "name": "fib",
+   "params": [
+    {
+     "from": 9,
+     "to": 10,
+     "name": "a",
+     "default_": null
+    },
+    {
+     "from": 12,
+     "to": 13,
+     "name": "b",
+     "default_": null
+    }
+   ],
+   "hooks": [
+    {
+     "from": 19,
+     "to": 44,
+     "key": "barExtent",
+     "value": {
+      "tag": "expr",
+      "expr": {
+       "kind": "Paren",
+       "from": 30,
+       "to": 44,
+       "items": [
+        {
+         "from": 31,
+         "to": 36,
+         "value": {
+          "kind": "Member",
+          "from": 31,
+          "to": 36,
+          "receiver": {
+           "kind": "Ident",
+           "from": 31,
+           "to": 32,
+           "name": "a"
+          },
+          "field": "bar"
+         },
+         "rangeTo": null
+        },
+        {
+         "from": 38,
+         "to": 43,
+         "value": {
+          "kind": "Member",
+          "from": 38,
+          "to": 43,
+          "receiver": {
+           "kind": "Ident",
+           "from": 38,
+           "to": 39,
+           "name": "b"
+          },
+          "field": "bar"
+         },
+         "rangeTo": null
+        }
+       ]
+      }
+     }
+    },
+    {
+     "from": 47,
+     "to": 78,
+     "key": "priceExtent",
+     "value": {
+      "tag": "expr",
+      "expr": {
+       "kind": "Paren",
+       "from": 60,
+       "to": 78,
+       "items": [
+        {
+         "from": 61,
+         "to": 68,
+         "value": {
+          "kind": "Member",
+          "from": 61,
+          "to": 68,
+          "receiver": {
+           "kind": "Ident",
+           "from": 61,
+           "to": 62,
+           "name": "a"
+          },
+          "field": "price"
+         },
+         "rangeTo": null
+        },
+        {
+         "from": 70,
+         "to": 77,
+         "value": {
+          "kind": "Member",
+          "from": 70,
+          "to": 77,
+          "receiver": {
+           "kind": "Ident",
+           "from": 70,
+           "to": 71,
+           "name": "b"
+          },
+          "field": "price"
+         },
+         "rangeTo": null
+        }
+       ]
+      }
+     }
+    },
+    {
+     "from": 81,
+     "to": 144,
+     "key": "render",
+     "value": {
+      "tag": "prim",
+      "prim": {
+       "kind": "Prim",
+       "from": 89,
+       "to": 144,
+       "prim": "line",
+       "content": null,
+       "style": [
+        {
+         "tag": "prop",
+         "prop": {
+          "from": 96,
+          "to": 105,
+          "name": "x1",
+          "value": {
+           "tag": "expr",
+           "expr": {
+            "kind": "Member",
+            "from": 100,
+            "to": 105,
+            "receiver": {
+             "kind": "Ident",
+             "from": 100,
+             "to": 101,
+             "name": "a"
+            },
+            "field": "bar"
+           }
+          }
+         }
+        },
+        {
+         "tag": "prop",
+         "prop": {
+          "from": 107,
+          "to": 118,
+          "name": "y1",
+          "value": {
+           "tag": "expr",
+           "expr": {
+            "kind": "Member",
+            "from": 111,
+            "to": 118,
+            "receiver": {
+             "kind": "Ident",
+             "from": 111,
+             "to": 112,
+             "name": "a"
+            },
+            "field": "price"
+           }
+          }
+         }
+        },
+        {
+         "tag": "prop",
+         "prop": {
+          "from": 120,
+          "to": 129,
+          "name": "x2",
+          "value": {
+           "tag": "expr",
+           "expr": {
+            "kind": "Member",
+            "from": 124,
+            "to": 129,
+            "receiver": {
+             "kind": "Ident",
+             "from": 124,
+             "to": 125,
+             "name": "b"
+            },
+            "field": "bar"
+           }
+          }
+         }
+        },
+        {
+         "tag": "prop",
+         "prop": {
+          "from": 131,
+          "to": 142,
+          "name": "y2",
+          "value": {
+           "tag": "expr",
+           "expr": {
+            "kind": "Member",
+            "from": 135,
+            "to": 142,
+            "receiver": {
+             "kind": "Ident",
+             "from": 135,
+             "to": 136,
+             "name": "b"
+            },
+            "field": "price"
+           }
+          }
+         }
+        }
+       ],
+       "when": null
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

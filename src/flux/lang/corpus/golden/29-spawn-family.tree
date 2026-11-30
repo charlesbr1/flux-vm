@@ -1,0 +1,65 @@
+Program
+  SpawnStmt
+    spawn "spawn"
+    ShapePrim
+      dot "dot"
+    Block
+      PropEntry
+        Ident "at"
+        ParenForm
+          MemberExpr
+            Ident "bar"
+            Ident "i"
+          Ident "close"
+  SpawnStmt
+    burst "burst"
+    Number "40"
+    ShapePrim
+      ring "ring"
+    Block
+      PropEntry
+        Ident "r"
+        Number "3"
+  SpawnStmt
+    emit "emit"
+    rate "rate"
+    Number "12"
+    ShapePrim
+      triangle "triangle"
+    Block
+      PropEntry
+        Ident "rot"
+        Number "45"
+  RepeatStmt
+    repeat "repeat"
+    Number "8"
+    as "as"
+    Ident "i"
+    Block
+      PlotStmt
+        plot "plot"
+        CallExpr
+          Ident "ema"
+          Ident "close"
+          MulExpr
+            Number "8"
+            ParenForm
+              AddExpr
+                Ident "i"
+                Number "1"
+  GroupStmt
+    group "group"
+    Block
+      PrimStmt
+        ShapePrim
+          backdrop "backdrop"
+        Block
+          PropEntry
+            Ident "fill"
+            CallExpr
+              Ident "mix"
+              Ident "down"
+              Ident "up"
+              CallExpr
+                Ident "norm"
+                Ident "x"

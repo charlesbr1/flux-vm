@@ -1,0 +1,134 @@
+<svg viewBox="0 0 960 500" xmlns="http://www.w3.org/2000/svg" role="img">
+  <title>Autocomplete after `close.` — the kind is the filter that keeps a flat namespace navigable</title>
+  <desc>An editor autocomplete popup, opened after typing `close.` where close is inferred as the kind Price. Because the receiver is Price, the popup offers only members that accept Price — sma, ema, rsi, bbands and change, each shown bright with its return kind. The functions that take another dimension — vwap and obv (which want Volume) and rank (which wants Ratio) — stay visible but dimmed, never removed. A single bead travels from the inferred Price kind down the left spine of the popup, matching each Price-accepting row in turn and halting at the divider above the dimmed ones. The point: the dimensional type system is the discovery mechanism. One flat namespace stays browsable because the receiver's kind decides what can even be offered, and dimmed is not hidden — the rejects stay legible so the shape of the namespace is readable. Kinds are checked at compile time, not runtime.</desc>
+  <defs>
+    <marker id="awa-kg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#22d3a3" fill-opacity=".9"/>
+    </marker>
+  </defs>
+  <style>
+    .t2 { fill:#7f8b96; opacity:.82; font:400 11.5px ui-sans-serif,system-ui,sans-serif; }
+    .tt { fill:#7f8b96; font:700 15px ui-sans-serif,system-ui,sans-serif; }
+    .ta { fill:#17a583; font:600 12px ui-sans-serif,system-ui,sans-serif; }
+    .code{ fill:#7f8b96; font:500 15px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .codh{ fill:#22d3a3; font:700 15px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .mem { fill:#22d3a3; font:700 13px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .sig { fill:#7f8b96; opacity:.75; font:400 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .ret { fill:#17a583; font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .dimm{ fill:#7f8b96; opacity:.42; font:600 13px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .dimr{ fill:#7f8b96; opacity:.42; font:400 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .gold{ fill:#7f8b96; font:600 12px ui-sans-serif,system-ui,sans-serif; }
+    .box  { fill:rgba(127,139,150,.07); stroke:#7f8b96; stroke-opacity:.55; stroke-width:1.5; }
+    .boxa { fill:rgba(34,211,163,.08); stroke:#22d3a3; stroke-opacity:.8; stroke-width:1.5; }
+    .pop  { fill:rgba(127,139,150,.10); stroke:#22d3a3; stroke-opacity:.7; stroke-width:1.5; }
+    .rowon{ fill:rgba(34,211,163,.07); }
+    .edge { stroke:#7f8b96; stroke-opacity:.45; stroke-width:1.5; fill:none; }
+    .edgea{ stroke:#22d3a3; stroke-opacity:.85; stroke-width:1.8; fill:none; }
+    .tick { fill:#22d3a3; fill-opacity:.85; }
+    .tickd{ fill:none; stroke:#7f8b96; stroke-opacity:.4; stroke-width:1.4; }
+    .div  { stroke:#7f8b96; stroke-opacity:.3; stroke-width:1; stroke-dasharray:3 4; }
+    /* The kind travels the filter: one bright bead rides from the inferred Price kind
+       down the popup spine, matching each Price-accepting member in flow order. */
+    .pulse { fill:none; stroke:#22d3a3; stroke-width:3.5; stroke-linecap:round;
+             stroke-dasharray:12 88; stroke-dashoffset:100;
+             animation:flow 3s linear infinite; }
+    @keyframes flow { to { stroke-dashoffset:0; } }
+    @media (prefers-reduced-motion: reduce) { .pulse { display:none; } }
+  </style>
+
+  <text class="tt" x="44" y="30">Autocomplete after `close.` — the kind is the filter</text>
+  <text class="t2" x="44" y="52">a flat namespace stays navigable because the receiver's dimension decides what can even be offered</text>
+
+  <!-- editor line -->
+  <rect class="box" x="44" y="70" width="536" height="46" rx="10"/>
+  <text class="code" x="62" y="100">plot(<tspan class="codh">close</tspan>.</text>
+  <rect x="150" y="86" width="8" height="20" rx="1.5" fill="#22d3a3" fill-opacity=".85"/>
+  <text class="code" x="166" y="100">)</text>
+
+  <!-- inferred-kind chip -->
+  <rect class="boxa" x="326" y="80" width="176" height="26" rx="8"/>
+  <text class="ta" x="414" y="98" text-anchor="middle">close  inferred  Price</text>
+
+  <!-- popup -->
+  <rect class="pop" x="60" y="130" width="510" height="288" rx="10"/>
+  <text class="mem" x="80" y="152">close .</text>
+  <text class="t2" x="146" y="152">— members that accept <tspan fill="#17a583" font-weight="700">Price</tspan></text>
+  <line class="div" x1="72" y1="162" x2="558" y2="162"/>
+
+  <!-- accepted rows (bright) -->
+  <rect class="rowon" x="66" y="167" width="498" height="29" rx="5"/>
+  <text class="mem" x="100" y="187">sma</text>
+  <text class="sig" x="205" y="187">(len:int)</text>
+  <text class="ret" x="418" y="187">→ Price</text>
+
+  <rect class="rowon" x="66" y="198" width="498" height="29" rx="5"/>
+  <text class="mem" x="100" y="218">ema</text>
+  <text class="sig" x="205" y="218">(len:int)</text>
+  <text class="ret" x="418" y="218">→ Price</text>
+
+  <rect class="rowon" x="66" y="229" width="498" height="29" rx="5"/>
+  <text class="mem" x="100" y="249">rsi</text>
+  <text class="sig" x="205" y="249">(len:int)</text>
+  <text class="ret" x="418" y="249">→ Ratio</text>
+
+  <rect class="rowon" x="66" y="260" width="498" height="29" rx="5"/>
+  <text class="mem" x="100" y="280">bbands</text>
+  <text class="sig" x="205" y="280">(len:int)</text>
+  <text class="ret" x="410" y="280">→ Price·3</text>
+
+  <rect class="rowon" x="66" y="291" width="498" height="29" rx="5"/>
+  <text class="mem" x="100" y="311">change</text>
+  <text class="sig" x="205" y="311">()</text>
+  <text class="ret" x="418" y="311">→ Price</text>
+
+  <!-- divider before the dimmed set -->
+  <line class="div" x1="72" y1="326" x2="558" y2="326"/>
+
+  <!-- rejected rows (dimmed, still visible) -->
+  <text class="dimm" x="100" y="349">vwap</text>
+  <text class="dimr" x="205" y="349">(v:Volume, …)</text>
+  <text class="dimr" x="410" y="349">wants Volume</text>
+
+  <text class="dimm" x="100" y="376">obv</text>
+  <text class="dimr" x="205" y="376">(v:Volume, …)</text>
+  <text class="dimr" x="410" y="376">wants Volume</text>
+
+  <text class="dimm" x="100" y="403">rank</text>
+  <text class="dimr" x="205" y="403">(r:Ratio)</text>
+  <text class="dimr" x="410" y="403">wants Ratio</text>
+
+  <!-- row match markers on the spine -->
+  <circle class="tick" cx="82" cy="182" r="4"/>
+  <circle class="tick" cx="82" cy="213" r="4"/>
+  <circle class="tick" cx="82" cy="244" r="4"/>
+  <circle class="tick" cx="82" cy="275" r="4"/>
+  <circle class="tick" cx="82" cy="306" r="4"/>
+  <circle class="tickd" cx="82" cy="343" r="4"/>
+  <circle class="tickd" cx="82" cy="370" r="4"/>
+  <circle class="tickd" cx="82" cy="397" r="4"/>
+
+  <!-- kind → filter connector, then the spine it scans -->
+  <path class="edgea" d="M414,106 C414,132 82,128 82,162 V318" marker-end="url(#awa-kg)"/>
+  <path class="pulse" pathLength="100" d="M414,106 C414,132 82,128 82,162 V318"/>
+
+  <!-- side panel: the mechanism -->
+  <rect class="boxa" x="596" y="130" width="324" height="150" rx="10"/>
+  <text class="ta" x="616" y="154">One flat namespace, still navigable</text>
+  <text class="t2" x="616" y="178">Every function lives in one namespace —</text>
+  <text class="t2" x="616" y="196">no folders, no imports to remember.</text>
+  <text class="t2" x="616" y="220">The receiver's kind — here <tspan fill="#17a583" font-weight="700">Price</tspan> — is</text>
+  <text class="t2" x="616" y="238">what narrows the list. You browse by</text>
+  <text class="t2" x="616" y="256">what a value <tspan font-style="italic">is</tspan>, not by recalling names.</text>
+
+  <rect class="box" x="596" y="292" width="324" height="126" rx="10"/>
+  <text class="gold" x="616" y="316">Dimmed is not hidden</text>
+  <text class="t2" x="616" y="340">The Volume- and Ratio-takers stay on</text>
+  <text class="t2" x="616" y="358">screen, greyed — so the shape of the</text>
+  <text class="t2" x="616" y="376">namespace stays legible while wrong-</text>
+  <text class="t2" x="616" y="394">kind calls can't be picked. Kinds are</text>
+  <text class="t2" x="616" y="412">checked at compile time, not runtime.</text>
+
+  <!-- footer -->
+  <text class="t2" x="44" y="446">The dimensional type system is the discovery mechanism: the kind a value carries is the same thing that filters what you can do to it.</text>
+  <text class="t2" x="44" y="468">Pick a dimmed member and the compiler rejects it before the program runs — the filter and the type check are one rule, applied twice.</text>
+</svg>

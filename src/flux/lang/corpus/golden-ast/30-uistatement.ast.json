@@ -1,0 +1,104 @@
+{
+ "kind": "Program",
+ "from": 0,
+ "to": 76,
+ "stmts": [
+  {
+   "kind": "UiElement",
+   "from": 0,
+   "to": 33,
+   "head": {
+    "kind": "Ident",
+    "from": 0,
+    "to": 8,
+    "name": "leftRail"
+   },
+   "children": [
+    {
+     "tag": "expr",
+     "expr": {
+      "kind": "Call",
+      "from": 11,
+      "to": 20,
+      "callee": {
+       "kind": "Ident",
+       "from": 11,
+       "to": 17,
+       "name": "button"
+      },
+      "args": [
+       {
+        "from": 18,
+        "to": 19,
+        "label": null,
+        "value": {
+         "kind": "Ident",
+         "from": 18,
+         "to": 19,
+         "name": "a"
+        }
+       }
+      ]
+     }
+    },
+    {
+     "tag": "expr",
+     "expr": {
+      "kind": "Call",
+      "from": 22,
+      "to": 31,
+      "callee": {
+       "kind": "Ident",
+       "from": 22,
+       "to": 28,
+       "name": "button"
+      },
+      "args": [
+       {
+        "from": 29,
+        "to": 30,
+        "label": null,
+        "value": {
+         "kind": "Ident",
+         "from": 29,
+         "to": 30,
+         "name": "b"
+        }
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "kind": "UiElement",
+   "from": 34,
+   "to": 75,
+   "head": {
+    "kind": "Ident",
+    "from": 34,
+    "to": 43,
+    "name": "statusBar"
+   },
+   "children": [
+    {
+     "tag": "prim",
+     "prim": {
+      "kind": "Prim",
+      "from": 61,
+      "to": 73,
+      "prim": "text",
+      "content": {
+       "kind": "String",
+       "from": 66,
+       "to": 73,
+       "value": "ready"
+      },
+      "style": null,
+      "when": null
+     }
+    }
+   ]
+  }
+ ]
+}

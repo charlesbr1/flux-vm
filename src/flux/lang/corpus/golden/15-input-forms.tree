@@ -1,0 +1,53 @@
+Program
+  DeclStmt
+    BindStmt
+      Ident "len"
+      InputExpr
+        input "input"
+        Number "14"
+        InputExtra
+          Number "2"
+          RANGE ".."
+          Number "200"
+  DeclStmt
+    BindStmt
+      Ident "on2"
+      InputExpr
+        input "input"
+        Bool
+          true "true"
+  DeclStmt
+    BindStmt
+      Ident "src"
+      InputExpr
+        input "input"
+        Ident "close"
+  DeclStmt
+    BindStmt
+      Ident "name"
+      InputExpr
+        input "input"
+        String "\"fast\""
+        MetaArg
+          Ident "title"
+          String "\"Label\""
+        MetaArg
+          Ident "group"
+          String "\"Style\""
+  DeclStmt
+    BindStmt
+      Ident "mode"
+      InputExpr
+        input "input"
+        ListLit
+          String "\"ema\""
+          String "\"sma\""
+        MetaArg
+          Ident "tooltip"
+          String "\"kind\""
+  DeclStmt
+    BindStmt
+      Ident "dec"
+      InputExpr
+        input "input"
+        Dec "1.50d"

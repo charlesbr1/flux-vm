@@ -1,0 +1,58 @@
+<svg viewBox="0 0 960 470" xmlns="http://www.w3.org/2000/svg" role="img">
+  <title>The four contextual readings of the single arrow token</title>
+  <desc>Flux has exactly one arrow token. It reads as a lambda when its position expects a function, as an event action after the head on, as a tween pair when no function is expected, and as a match arm under the head match. Each reading is selected by its context: a keyword head, or the kind the position demands. The parser never forks.</desc>
+  <style>
+    .t  { fill:#7f8b96; font:600 13px ui-sans-serif,system-ui,sans-serif; }
+    .t2 { fill:#7f8b96; opacity:.8; font:400 11.5px ui-sans-serif,system-ui,sans-serif; }
+    .tc { fill:#7f8b96; font:500 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .tt { fill:#7f8b96; font:700 15px ui-sans-serif,system-ui,sans-serif; }
+    .ta { fill:#17a583; font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
+    .box  { fill:rgba(127,139,150,.07); stroke:#7f8b96; stroke-opacity:.55; stroke-width:1.5; }
+    .boxa { fill:rgba(34,211,163,.08); stroke:#22d3a3; stroke-opacity:.8; stroke-width:1.5; }
+  </style>
+
+  <text class="tt" x="40" y="32">One arrow token, four readings — each selected by its context</text>
+
+  <rect class="boxa" x="40" y="54" width="880" height="34" rx="10"/>
+  <text class="ta" x="480" y="76" text-anchor="middle">-&gt;</text>
+
+  <!-- 1 lambda -->
+  <rect class="box" x="40" y="110" width="285" height="104" rx="10"/>
+  <text class="t" x="58" y="134">① lambda</text>
+  <text class="ta" x="58" y="160">vec.map(v, (x) -&gt; x * 1.1)</text>
+  <text class="t2" x="58" y="184">selected by: the position EXPECTS a function</text>
+  <text class="t2" x="58" y="202">(an argument of map / fold / scan / loop)</text>
+
+  <!-- 2 event -->
+  <rect class="box" x="337" y="110" width="285" height="104" rx="10"/>
+  <text class="t" x="355" y="134">② event → action</text>
+  <text class="ta" x="355" y="160">on click -&gt; pulse</text>
+  <text class="t2" x="355" y="184">selected by: the head keyword `on`</text>
+  <text class="t2" x="355" y="202">the event operand cannot contain an arrow</text>
+
+  <!-- 3 tween pair -->
+  <rect class="box" x="634" y="110" width="286" height="104" rx="10"/>
+  <text class="t" x="652" y="134">③ tween pair</text>
+  <text class="ta" x="652" y="160">tween r 6-&gt;24 over 300ms</text>
+  <text class="t2" x="652" y="184">selected by: no function is expected here —</text>
+  <text class="t2" x="652" y="202">the arrow pairs a start and an end value</text>
+
+  <!-- 4 match arm -->
+  <rect class="box" x="40" y="234" width="285" height="104" rx="10"/>
+  <text class="t" x="58" y="258">④ match arm</text>
+  <text class="ta" x="58" y="284">match m.phase { ask -&gt; … }</text>
+  <text class="t2" x="58" y="308">selected by: the head keyword `match`</text>
+  <text class="t2" x="58" y="326">arms are exhaustive — totality is checked</text>
+
+  <!-- how (la compréhension a QUITTÉ le tableau : ruling Q1 2026-07-25, `for … in coll { … }`) -->
+  <rect class="box" x="337" y="234" width="285" height="104" rx="10"/>
+  <text class="t" x="355" y="258">how the choice is made</text>
+  <text class="t2" x="355" y="282">A keyword head (`on`, `match`) claims the</text>
+  <text class="t2" x="355" y="300">arrow in its own parser state. Otherwise</text>
+  <text class="t2" x="355" y="318">the arrow is ONE production, and the kind</text>
+  <text class="t2" x="355" y="336">of the position decides its meaning.</text>
+
+  <text class="t2" x="40" y="378">The tree is identical in every case: the parser never forks, and the language never grows a second arrow symbol.</text>
+  <text class="t2" x="40" y="400">Reading an unfamiliar arrow is therefore a local question — “what is the head, or what does this position expect?”</text>
+  <text class="t2" x="40" y="434">A one-symbol design is only tenable because each of the five contexts is decidable with a single token of lookahead.</text>
+</svg>

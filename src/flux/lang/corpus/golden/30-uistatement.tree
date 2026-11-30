@@ -1,0 +1,20 @@
+Program
+  UiElement
+    Ident "leftRail"
+    UiBlock
+      CallExpr
+        Ident "button"
+        Ident "a"
+      CallExpr
+        Ident "button"
+        Ident "b"
+  UiElement
+    Ident "statusBar"
+    Ident "compact"
+    Bool
+      true "true"
+    UiBlock
+      PrimStmt
+        ContentPrim
+          text "text"
+        String "\"ready\""

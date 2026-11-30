@@ -1,0 +1,234 @@
+Program
+  LineComment "// P1-a — fonctions PREMIÈRE CLASSE à l'étage statique, verrouillées en forme d'arbre et de"
+  LineComment "// valeurs. Une valeur-fonction est une donnée de COMPILATION : liable (bind/let/block),"
+  LineComment "// passable (position HO, param-HOF de def, étiquettes D14), retournable (combinateur),"
+  LineComment "// sélectionnable (if-fonction — la SÉLECTION est runtime, les fonctions jamais), curryable"
+  LineComment "// (CallT postfix : `mk(5)(close)` et `((a) -> (b) -> a*b)(3)(v)` parsent déjà — zéro"
+  LineComment "// grammaire neuve). L'effacement par instanciation précède le DAG (0 closure, I7 intact)."
+  DeclStmt
+    DefStmt
+      def "def"
+      Ident "tenX"
+      Param
+        Ident "x"
+      MulExpr
+        Ident "x"
+        Number "10"
+  DeclStmt
+    DefStmt
+      def "def"
+      Ident "mk"
+      Param
+        Ident "k"
+      Arrow
+        ParenForm
+          Ident "x"
+        ARROW "->"
+        AddExpr
+          Ident "x"
+          Ident "k"
+  DeclStmt
+    DefStmt
+      def "def"
+      Ident "compose"
+      Param
+        Ident "f"
+      Param
+        Ident "g"
+      Arrow
+        ParenForm
+          Ident "x"
+        ARROW "->"
+        CallExpr
+          Ident "f"
+          CallExpr
+            Ident "g"
+            Ident "x"
+  DeclStmt
+    BindStmt
+      Ident "double"
+      Arrow
+        ParenForm
+          Ident "x"
+        ARROW "->"
+        MulExpr
+          Ident "x"
+          Number "2"
+  DeclStmt
+    BindStmt
+      Ident "inc"
+      Arrow
+        ParenForm
+          Ident "a"
+        ARROW "->"
+        AddExpr
+          Ident "a"
+          Number "1"
+  DeclStmt
+    BindStmt
+      Ident "sel"
+      IfExpr
+        if "if"
+        CmpExpr
+          Ident "close"
+          Number "5"
+        then "then"
+        Ident "double"
+        else "else"
+        Ident "inc"
+  DeclStmt
+    BindStmt
+      Ident "w"
+      CallExpr
+        Ident "window"
+        Ident "volume"
+        Number "4"
+  DeclStmt
+    BindStmt
+      Ident "byRef"
+      CallExpr
+        MemberExpr
+          Ident "vec"
+          Ident "map"
+        Ident "w"
+        Ident "tenX"
+  DeclStmt
+    BindStmt
+      Ident "byLam"
+      CallExpr
+        MemberExpr
+          Ident "vec"
+          Ident "map"
+        Ident "w"
+        Arrow
+          ParenForm
+            Ident "x"
+          ARROW "->"
+          MulExpr
+            Ident "x"
+            Number "10"
+  DeclStmt
+    BindStmt
+      Ident "byPh"
+      CallExpr
+        MemberExpr
+          Ident "vec"
+          Ident "map"
+        Ident "w"
+        MulExpr
+          Ident "_"
+          Number "10"
+  DeclStmt
+    BindStmt
+      Ident "curried"
+      CallExpr
+        CallExpr
+          Ident "mk"
+          Number "5"
+        Ident "close"
+  DeclStmt
+    BindStmt
+      Ident "inline1"
+      CallExpr
+        CallExpr
+          ParenForm
+            Arrow
+              ParenForm
+                Ident "a"
+              ARROW "->"
+              Arrow
+                ParenForm
+                  Ident "b"
+                ARROW "->"
+                MulExpr
+                  Ident "a"
+                  Ident "b"
+          Number "3"
+        Ident "volume"
+  DeclStmt
+    BindStmt
+      Ident "composed"
+      CallExpr
+        CallExpr
+          Ident "compose"
+          Ident "inc"
+          Ident "double"
+        Ident "volume"
+  DeclStmt
+    BindStmt
+      Ident "scoped"
+      LetExpr
+        let "let"
+        Ident "f"
+        Arrow
+          ParenForm
+            Ident "x"
+          ARROW "->"
+          AddExpr
+            Ident "x"
+            Number "1"
+        in "in"
+        CallExpr
+          Ident "f"
+          Ident "close"
+  DeclStmt
+    BindStmt
+      Ident "blocky"
+      BlockExpr
+        BlockBind
+          Ident "g"
+          Arrow
+            ParenForm
+              Ident "x"
+            ARROW "->"
+            AddExpr
+              Ident "x"
+              Number "2"
+        CallExpr
+          Ident "g"
+          Ident "close"
+  DeclStmt
+    BindStmt
+      Ident "labeled"
+      CallExpr
+        Ident "double"
+        Ident "x"
+        Ident "volume"
+  DeclStmt
+    BindStmt
+      Ident "folded"
+      CallExpr
+        Ident "fold"
+        Ident "w"
+        Number "0"
+        Arrow
+          ParenForm
+            Ident "acc"
+            Ident "el"
+          ARROW "->"
+          AddExpr
+            Ident "acc"
+            Ident "el"
+  PlotStmt
+    plot "plot"
+    IndexExpr
+      Ident "byRef"
+      Number "3"
+    IndexExpr
+      Ident "byLam"
+      Number "3"
+    IndexExpr
+      Ident "byPh"
+      Number "3"
+  PlotStmt
+    plot "plot"
+    CallExpr
+      Ident "sel"
+      Ident "volume"
+    Ident "curried"
+    Ident "inline1"
+    Ident "composed"
+    Ident "scoped"
+    Ident "blocky"
+    Ident "labeled"
+    Ident "folded"

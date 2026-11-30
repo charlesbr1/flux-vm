@@ -1,0 +1,162 @@
+{
+ "kind": "Program",
+ "from": 0,
+ "to": 150,
+ "stmts": [
+  {
+   "kind": "Mark",
+   "from": 0,
+   "to": 56,
+   "cond": {
+    "kind": "Binary",
+    "from": 5,
+    "to": 17,
+    "op": ">",
+    "lhs": {
+     "kind": "Ident",
+     "from": 5,
+     "to": 10,
+     "name": "close"
+    },
+    "rhs": {
+     "kind": "Ident",
+     "from": 13,
+     "to": 17,
+     "name": "open"
+    }
+   },
+   "label": {
+    "kind": "Interp",
+    "from": 18,
+    "to": 56,
+    "frags": [
+     "close ",
+     " above ",
+     " done"
+    ],
+    "exprs": [
+     {
+      "kind": "Ident",
+      "from": 26,
+      "to": 31,
+      "name": "close"
+     },
+     {
+      "kind": "Call",
+      "from": 40,
+      "to": 49,
+      "callee": {
+       "kind": "Ident",
+       "from": 40,
+       "to": 43,
+       "name": "str"
+      },
+      "args": [
+       {
+        "from": 44,
+        "to": 48,
+        "label": null,
+        "value": {
+         "kind": "Ident",
+         "from": 44,
+         "to": 48,
+         "name": "open"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "style": null
+  },
+  {
+   "kind": "Bind",
+   "from": 57,
+   "to": 95,
+   "vis": null,
+   "pat": {
+    "tag": "ident",
+    "name": "label"
+   },
+   "value": {
+    "kind": "Interp",
+    "from": 65,
+    "to": 95,
+    "frags": [
+     "nested ",
+     " brace"
+    ],
+    "exprs": [
+     {
+      "kind": "With",
+      "from": 74,
+      "to": 87,
+      "receiver": {
+       "kind": "Ident",
+       "from": 74,
+       "to": 75,
+       "name": "m"
+      },
+      "fields": [
+       {
+        "from": 82,
+        "to": 86,
+        "name": "a",
+        "value": {
+         "kind": "Number",
+         "from": 85,
+         "to": 86,
+         "value": 1,
+         "raw": "1"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "kind": "Bind",
+   "from": 96,
+   "to": 122,
+   "vis": null,
+   "pat": {
+    "tag": "ident",
+    "name": "single"
+   },
+   "value": {
+    "kind": "Interp",
+    "from": 105,
+    "to": 122,
+    "frags": [
+     "quote ",
+     " style"
+    ],
+    "exprs": [
+     {
+      "kind": "Ident",
+      "from": 113,
+      "to": 114,
+      "name": "x"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "Bind",
+   "from": 123,
+   "to": 149,
+   "vis": null,
+   "pat": {
+    "tag": "ident",
+    "name": "plain"
+   },
+   "value": {
+    "kind": "String",
+    "from": 131,
+    "to": 149,
+    "value": "no interpolation"
+   }
+  }
+ ]
+}

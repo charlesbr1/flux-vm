@@ -1,0 +1,62 @@
+[
+ {
+  "code": "ErrTotal",
+  "from": 288
+ },
+ {
+  "code": "ErrUnbound",
+  "from": 6
+ },
+ {
+  "code": "ErrArg",
+  "from": 15
+ },
+ {
+  "code": "ErrArg",
+  "from": 39
+ },
+ {
+  "code": "ErrArg",
+  "from": 116
+ },
+ {
+  "code": "ErrArg",
+  "from": 128
+ },
+ {
+  "code": "ErrArg",
+  "from": 153
+ },
+ {
+  "code": "ErrArg",
+  "from": 144
+ },
+ {
+  "code": "ErrArg",
+  "from": 160
+ },
+ {
+  "code": "ErrArg",
+  "from": 184
+ },
+ {
+  "code": "ErrArg",
+  "from": 174
+ },
+ {
+  "code": "ErrUnbound",
+  "from": 196
+ },
+ {
+  "code": "ErrArg",
+  "from": 192
+ },
+ {
+  "code": "ErrUnbound",
+  "from": 226
+ },
+ {
+  "code": "ErrArg",
+  "from": 220
+ }
+]
