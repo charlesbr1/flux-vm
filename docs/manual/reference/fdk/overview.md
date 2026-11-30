@@ -141,11 +141,11 @@ stops working turns a test red.
 
 ## Implementation status
 
-The language core and its analysis-plane surface are implemented; the pillars are sealed designs
-being built in a frozen order, collections first. Each pillar page describes its surface in the
-present tense and explains, in prose, anything the design holds back — a rollout that follows v1, a
-seam kept open and inert, an alternative weighed and set aside. The consolidated matrix of what is
-built versus specified is in [Implementation status](../language/implementation-status.md).
+The [implementation map](../../../IMPLEMENTATION.md) covers Flux-authored definitions, callable
+compiler operations, host-side networking and the remaining FDK work. The current standard
+library contains 24 Flux definitions under `order`, `pred`, `fn` and `agg`.
+The compute, collections, units, color and supported asset paths have executable tests.
+The [French FDK guide](../../../fr/fdk.md) lists the individual standard-library functions.
 
 ## See also
 

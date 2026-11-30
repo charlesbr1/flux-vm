@@ -1,5 +1,11 @@
 # Building an application
 
+The examples in this chapter describe the APP design. The current host has a native TypeScript
+descriptor and deterministic message replay. The bridge from a compiled Flux `app` to the host
+is still in development. [Layout Engine API](../../../src/layout/README.md) ·
+[Implementation map](../../IMPLEMENTATION.md)
+
+
 A click can flash a ring and a tween can slide the chart, but neither can *remember*. The moment
 you need something that survives the click and decides what is shown next — a score that climbs, a
 document you can undo, a blotter of open positions — you have run out of canvas. That persistent,
