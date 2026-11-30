@@ -119,20 +119,10 @@ plot rsi(close, input(14))   // osc(0,100) → its own pane, 0–100 scale, 30/7
 
 ## Implementation status
 
-The documentation describes **Flux v1 as specified** by the sealed design plans
-(`docs/DESIGN-flux-*.md`). Status at a glance:
-
-| Area | Status |
-|---|---|
-| ANALYSIS-plane core — grammar (Lezer), kinds & inference, DAG interpreter, optimizer with translation validation, golden corpus & differential tests | **Implemented** (`src/flux/lang`) |
-| WASM backend (Binaryen), multi-worker execution (shared memory, atomic ready-counters), chart wiring | **Implemented** (`src/flux/lang`, `src/flux/display`) |
-| fluxpack distribution format — writer, loader, manifest, verification, rebuild gate | **Implemented** (`src/flux/pack`) |
-| CANVAS / TRANSITION planes | Sealed design; implementation staged |
-| APP plane (TEA harness, capabilities, slots) | Sealed design; implementation staged |
-| FDK pillars (collections first, then per the frozen order) | Sealed designs; implementation staged |
-
-Individual pages do not repeat this table; features the design itself defers are labelled
-**Post-v1**, **Reserved**, or **Open decision** inline (see the conventions below).
+The [implementation map](../IMPLEMENTATION.md) covers the recovered VM, canvas and editor, the
+Flux Development Kit, the Liquid Layout Engine, and the remaining application and network wiring.
+The [GitHub manual](../manual/README.md) provides the guide and references. Design-deferred
+features are marked **Post-v1**, **Reserved**, or **Open decision** in individual pages.
 
 ## Conventions used throughout
 

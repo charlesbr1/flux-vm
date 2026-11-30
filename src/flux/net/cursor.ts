@@ -121,7 +121,9 @@ export function readF16be(c: Cursor): number | null {
   const sign = h & 0x8000 ? -1 : 1;
   const exp = (h >> 10) & 0x1f;
   const frac = h & 0x3ff;
-  if (exp === 0) return sign * frac * 2 ** -24; // subnormal (et ±0)
+  if (exp === 0) return sign * frac / 0x1000000; // subnormal (et ±0)
   if (exp === 31) return frac !== 0 ? NaN : sign * Infinity;
-  return sign * (1024 + frac) * 2 ** (exp - 25);
+  // Scaling by these powers of two is exact in binary64. The shifts are in [0, 24].
+  const mantissa = sign * (1024 + frac);
+  return exp <= 25 ? mantissa / (1 << (25 - exp)) : mantissa * (1 << (exp - 25));
 }

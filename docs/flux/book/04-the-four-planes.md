@@ -35,7 +35,7 @@ once produced for a step, can never change**.
 
 ```flux
 plot rsi(close, 14)
-plot ema(close, 20) @ tf("1h")            // a coarser clock — still causal
+plot ema(close, 20) @ "1h"            // a coarser clock — still causal
 mark close cross_up ema(close, 50)
 ```
 

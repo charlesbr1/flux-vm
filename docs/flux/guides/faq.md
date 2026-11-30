@@ -23,7 +23,7 @@ typed style props, not a CSS string, so there is no markup to sanitize.
 
 ### Multiple timeframes
 
-`@` is a causal resample: `ema(close, 20) @ tf("1h")` reads the **last closed** hourly unit.
+`@` is a causal resample: `ema(close, 20) @ "1h"` reads the **last closed** hourly unit.
 `clock` is a first-class kind — composable, storable, passable through an `input` — and `@` is its
 eliminator. One clock per series in v1, which is what keeps the dangerous mixtures out; and the
 *confluence* idiom (`close > ema(close, 50) @ "1d"`) is the goal, not an error to forbid.

@@ -109,7 +109,7 @@ carries the whole algebra: `map` / `fold` / `scan` / `zip` / `where` / `mask` / 
 ```flux
 avgVol = sma(volume, 20)
 hot    = vec.where(window(volume, 64), (v) -> v > avgVol)   // vec(volume, 64) — na in the holes
-top3   = vec.topK(window(high, 64), (h) -> h, 3)            // vec(price, 3)
+top3   = vec.topK(window(high, 32), (h) -> h, 3)            // vec(price, 3)
 ```
 
 The lambda comes **before** the count in `topK`: the key function is what the operation is *about*,

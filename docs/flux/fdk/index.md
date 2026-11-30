@@ -127,11 +127,9 @@ stops working turns a test red.
 
 ## Implementation status
 
-The language core and its analysis-plane surface are implemented; the pillars are sealed designs
-being built in a frozen order, collections first. Individual pages carry **Post-v1.** where a
-feature's rollout follows v1, **Reserved.** where a seam is deliberately held open and inert, and
-**Open decision.** where the design itself leaves a choice open. The overview table is in the
-[README](../README.md#implementation-status).
+See the [implementation map](../../IMPLEMENTATION.md) for Flux-authored standard-library
+definitions, implemented compiler functions, host-side networking, and remaining FDK work.
+Individual pages mark deferred features as **Post-v1**, **Reserved**, or **Open decision**.
 
 ## See also
 

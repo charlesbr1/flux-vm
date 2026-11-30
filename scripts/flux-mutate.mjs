@@ -52,7 +52,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { tmpdir } from 'node:os';
 import process from 'node:process';
-import { MUTANTS } from './flux-mutants.mjs';
+import { STANDALONE_MUTANTS as MUTANTS } from './flux-mutants.mjs';
 
 const ROOT = dirname(dirname(fileURLToPath(import.meta.url)));
 const argv = process.argv.slice(2);
@@ -119,7 +119,7 @@ function fullSuiteFiles() {
   // une suite plus étroite que le catalogue lui-même rend cette question sans objet, en silence.
   // On prend donc l'union des répertoires flux ET de TOUT répertoire qu'un mutant cite dans ses
   // `tests` — la liste ne peut plus être en retard sur le catalogue.
-  const dirs = new Set(['src/flux/lang', 'src/flux/display', 'src/flux/pack', 'src/flux/editor']);
+  const dirs = new Set(['src/flux/lang', 'src/flux/display', 'src/flux/pack', 'src/flux/editor', 'src/flux/net']);
   // ⚠ `lastIndexOf('/')` rend −1 sur un chemin SANS `/`, et `slice(0, -1)` ampute alors le chemin
   // de son dernier caractère : `readdirSync` lève, le harnais meurt en `FATAL`. Aucun mutant n'est
   // dans ce cas aujourd'hui (mesuré : 0 test sans `/`, 0 hors `src/`, 0 répertoire inexistant) —

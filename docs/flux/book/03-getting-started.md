@@ -185,7 +185,7 @@ The step axis of a series is itself a value, of kind `clock`. `@` reads an expre
 clock, and it reads only **closed** units of it:
 
 ```flux
-plot ema(close, 20) @ tf("1h")                 // hourly EMA, shown on whatever chart you are on
+plot ema(close, 20) @ "1h"                 // hourly EMA, shown on whatever chart you are on
 color bars: if close > ema(close, 50) @ tf("1d") then up else down
 ```
 

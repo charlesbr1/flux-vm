@@ -70,7 +70,7 @@ Three kinds of help sit behind that:
 
 ```
 h = macd(close).hist                ⟦level · −12.3⟧
-m = ema(close, 20) @ tf("1h")       ⟦price · @1h⟧
+m = ema(close, 20) @ "1h"       ⟦price · @1h⟧
 ```
 
 The `⟦…⟧` is not text in your file — it is rendered beside it.

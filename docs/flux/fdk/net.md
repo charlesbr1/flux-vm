@@ -244,7 +244,7 @@ feed = connect(ws("exchange.ws") with { codec: Cbor, schema: Trade, back: Block 
 src  = feed.bars(tf("1m")).toSource("BTC-ext")   // the stream is the receiver — UFCS, no pipe operator
 
 // ANALYSIS plane: it is now an ordinary, causal series
-plot ema(series("BTC-ext").close, 20) @ tf("1h")
+plot ema(series("BTC-ext").close, 20) @ "1h"
 ```
 
 The host ingests **append-only**: a closed bar is never revised. So a series fed by an exchange

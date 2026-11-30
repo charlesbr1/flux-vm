@@ -4,3 +4,5 @@ coverage/
 dist/
 *.fluxpack
 .flux-mutate/
+
+test-results/

@@ -3,19 +3,26 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "description": "Development snapshot of the Flux language, compiler and VM",
+  "description": "Development snapshot of the Flux Virtual Machine, FDK and Liquid Layout Engine",
   "engines": {
     "node": ">=24"
   },
   "scripts": {
     "build:flux-parser": "node scripts/build-flux-parser.mjs",
-    "test": "node --test --test-concurrency=1 --experimental-strip-types src/flux/lang/*.test.mjs src/flux/display/*.test.mjs src/flux/pack/*.test.mjs src/flux/editor/*.test.mjs src/flux/net/*.test.mjs",
-    "test:flux": "node --test --test-concurrency=1 --experimental-strip-types src/flux/lang/*.test.mjs src/flux/display/*.test.mjs src/flux/pack/*.test.mjs src/flux/editor/*.test.mjs src/flux/net/*.test.mjs",
+    "test": "npm run test:flux && npm run test:layout",
+    "test:flux": "node --test --test-concurrency=1 --experimental-strip-types src/flux/lang/*.test.mjs src/flux/display/*.test.mjs src/flux/pack/*.test.mjs src/flux/editor/*.test.mjs src/flux/net/*.test.mjs src/core/chart-doors.test.mjs src/chart-3d/webgpu/renderer.test.mjs src/chart-3d/webgpu/shaders.test.mjs src/chart-3d/webgpu/pipeline-descriptors.test.mjs src/indicators/color-split.test.mjs",
     "typecheck": "tsc --noEmit",
     "flux:pack": "node scripts/flux-pack.mjs",
     "mutate": "node scripts/flux-mutate.mjs",
     "build:det-math": "node scripts/build-det-math.mjs",
-    "test:layout": "node --test --test-concurrency=1 src/layout/*.test.mjs src/chart-3d/spatial-pose.test.mjs"
+    "test:layout": "node --test --test-concurrency=1 src/layout/*.test.mjs src/chart-3d/spatial-pose.test.mjs",
+    "build:chart-doors": "node scripts/gen-chart-doors.mjs",
+    "check:docs": "node scripts/check-flux-docs.mjs && node scripts/check-flux-svg.mjs",
+    "check:mutant-anchors": "node scripts/check-mutant-anchors.mjs",
+    "check:fns": "node tests/fns-nonreg/harnais.mjs diff",
+    "build:browser-workers": "node scripts/build-flux-browser-workers.mjs",
+    "test:browser": "npm run build:browser-workers && playwright test --config playwright.browser.config.mjs",
+    "check:det-math": "node scripts/check-det-math.mjs && node --test scripts/lib/det-math-linter.test.mjs"
   },
   "dependencies": {
     "@codemirror/autocomplete": "^6.20.3",
@@ -37,8 +44,10 @@
     "@webgpu/types": "^0.1.70",
     "acorn": "8.17.0",
     "assemblyscript": "0.27.37",
+    "esbuild": "0.25.12",
     "fake-indexeddb": "^6.2.5",
     "jsdom": "^29.1.1",
+    "playwright": "1.62.0",
     "typescript": "^5.9.3"
   }
 }

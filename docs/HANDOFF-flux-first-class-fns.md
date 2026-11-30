@@ -26,8 +26,8 @@ poussé depuis la reprise post-v25 (push protocolaire = GO owner, §0.3).**
 
 ### 0.1 Gates finales (arbre de clôture)
 tsc 0 · fns.test 221/0 · test:flux 3402/3396/0 (6 skips) · harnais non-régression
-292/0 déterministe (`scratchpad/fns-nonreg/`, baseline committée) · ancres mutants
-1070/47 · balayage de classe = `scratchpad/fns-nonreg/balayage-classe.mjs` (extraction
+292/0 déterministe (`tests/fns-nonreg/`, baseline committée) · ancres mutants
+1070/47 · balayage de classe = `tests/fns-nonreg/balayage-classe.mjs` (extraction
 97,9 %) + `confrontation-classe.mjs` (registre : 16 lignes lâches, flip 4, Post-d.12).
 
 ### 0.2 Owner-gated (consignés datés, TOUS dans les NOTES — rien d'autre en vol)

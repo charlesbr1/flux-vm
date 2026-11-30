@@ -1,5 +1,7 @@
 # Time and state
 
+The current runtime compiles literal duration selectors such as `expr @ "1h"`. General first-class clock selectors such as `expr @ tf("1h")` describe the target interface.
+
 This page specifies the temporal model of the ANALYSIS plane: what a stream is, how the past
 is accessed, why the future cannot be, how bounded state and iteration are written, and how
 the step axis of a series — its **clock** — is itself a first-class value. Everything else in
@@ -468,7 +470,7 @@ the **last closed unit** of `c` — never the forming one.
 ```flux
 c   = tf("4h")                                // clock — a first-class value
 d   = ema(close, 20) @ "1d"                   // price — the daily EMA, on the chart's steps
-r   = rsi(close, 14) @ tf("1h")               // osc(0,100) — kind-preserving
+r   = rsi(close, 14) @ "1h"               // osc(0,100) — kind-preserving
 x   = close @ c                               // any clock value works as the operand
 ```
 
@@ -484,7 +486,7 @@ parses as `close > (ema(close, 20) @ "1d")`: the current step's close against th
 average as of the most recent completed day.
 
 ![Two timelines: 5-minute bars read the last closed 1-hour unit; the forming hour is greyed and never read](../assets/clock-resample.svg)
-*Figure — `e @ tf("1h")`: every fine step reads the last closed coarser unit; the forming unit is invisible to analysis, and steps before the first closed unit read `na`.*
+*Figure — `e @ "1h"`: every fine step reads the last closed coarser unit; the forming unit is invisible to analysis, and steps before the first closed unit read `na`.*
 
 ### The locator is floor-containing
 

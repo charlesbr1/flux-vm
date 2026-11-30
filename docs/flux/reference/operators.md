@@ -438,7 +438,7 @@ grammar form, and it is what makes left-to-right pipelines read the way the data
 
 ```flux
 smooth = close.ema(20).rsi(14)                      // ≡ rsi(ema(close, 20), 14)
-top5   = vec.topK(window(close, 100), (x) -> x, 5)  // a namespace call — the dot means something else here
+top5   = vec.topK(window(close, 32), (x) -> x, 5)  // a namespace call — the dot means something else here
 ```
 
 The dot has **three meanings**, decided at compilation with one token of lookahead:

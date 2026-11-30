@@ -4690,3 +4690,14 @@ export const MUTANTS = [
     replace: `      /* FN-underscore-lift-off */`,
     tests: T_FN, expect: 'killed', tag: null, note: "P1-b (desugar-\\u005F.champ) : le LIFT de l'expression à \\u005F libre tombe entièrement — plus aucune forme implicite ne devient lambda ; le désucrage meurt à toutes les positions d'argument." },
 ];
+
+// Keep the historical catalog intact. The standalone runner exercises the mutations
+// whose targets live in this repository. These three shared chart-host targets
+// require the previous site's chart integration and fence-test harness.
+const SITE_TARGETS = new Set([
+  'src/chart/indicators-host.ts',
+  'scripts/check-markup-escape-fence.mjs',
+  'scripts/check-invisible-source.mjs',
+]);
+
+export const STANDALONE_MUTANTS = MUTANTS.filter(({ target }) => !SITE_TARGETS.has(target));
