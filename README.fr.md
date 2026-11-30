@@ -1,6 +1,6 @@
 # Flux VM
 
-Flux est une **machine virtuelle pour le calcul déterministe par flux de données et les applications interactives**. Le projet réunit le langage Flux, son compilateur, un interpréteur TypeScript, un runtime WebAssembly, le kit de développement FDK, un moteur de scène et le moteur d’interface Liquid Layout Engine.
+**Flux est un langage de programmation créé pour ce projet et conçu pour la machine virtuelle Flux (FVM).** Le compilateur, l’interpréteur et les composants hôtes sont écrits en TypeScript. La FVM exécute des programmes Flux pour le calcul déterministe par flux de données et les applications interactives. Elle dispose d’un backend WebAssembly. Le projet comprend aussi le kit de développement FDK, un moteur de scène et le moteur d’interface Liquid Layout Engine. Une partie de la bibliothèque standard est écrite en Flux.
 
 Cette version est en cours de développement. Le runtime d’analyse, les bibliothèques principales et le moteur de layout hôte sont utilisables. Le raccordement d’un bloc Flux `app { ... }` au moteur de layout reste à réaliser.
 

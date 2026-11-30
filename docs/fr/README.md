@@ -7,7 +7,7 @@ Flux est un langage de calcul sur des flux de données, associé à une machine 
 | Sujet | Par où commencer |
 | --- | --- |
 | **Langage Flux** | Écrire un indicateur, comprendre les types dimensionnels et les horloges. [Guide du langage](langage.md) |
-| **Flux VM** | Suivre la compilation, exécuter un programme en TypeScript ou WebAssembly, intégrer un hôte. [Guide du runtime](fvm.md) |
+| **Flux VM** | Suivre la compilation, exécuter le même programme Flux dans l’interpréteur TypeScript ou le backend WebAssembly, intégrer un hôte. [Guide du runtime](fvm.md) |
 | **FDK et bibliothèques** | Trouver les fonctions écrites en Flux, les opérations intégrées et les API disponibles côté hôte. [Guide des API et bibliothèques](fdk.md) |
 | **Liquid Layout Engine** | Monter une interface côté hôte, gérer les emplacements et comprendre le raccordement au plan APP. [Guide du moteur de disposition](layout.md) |
 

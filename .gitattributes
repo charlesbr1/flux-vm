@@ -1,0 +1,6 @@
+# The .mjs files are test and development tooling.
+*.mjs -linguist-detectable
+
+# The Lezer grammar is the source of these generated parser modules.
+src/flux/lang/grammar/flux-parser.js linguist-generated
+src/flux/lang/grammar/flux-parser.terms.js linguist-generated

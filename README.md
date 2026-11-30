@@ -1,6 +1,6 @@
 # Flux VM
 
-Flux is a **virtual machine for deterministic dataflow and interactive applications**. The project brings together the Flux language, its compiler, a TypeScript interpreter and WebAssembly runtime, a development kit (FDK), a canvas and scene runtime, and the Liquid Layout Engine for host interfaces.
+**Flux is a programming language created for this project and designed for the Flux Virtual Machine (FVM).** The compiler, interpreter and host components are written in TypeScript. The FVM runs Flux programs for deterministic dataflow and interactive applications, with WebAssembly as a compiled backend. The project also includes the Flux Development Kit (FDK), a canvas and scene runtime, and Liquid Layout Engine. Part of the standard library is written in Flux itself.
 
 This is a development snapshot. The analysis runtime, core FDK functions and layout host are usable now. The bridge that runs a Flux `app { ... }` on the layout host is still in development.
 
