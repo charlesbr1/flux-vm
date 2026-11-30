@@ -2,9 +2,7 @@
 
 **Flux is a programming language created for this project and designed for the Flux Virtual Machine (FVM).** The compiler, interpreter and host components are written in TypeScript. The FVM runs Flux programs for deterministic dataflow and interactive applications, with WebAssembly as a compiled backend. The project also includes the Flux Development Kit (FDK), a canvas and scene runtime, and Liquid Layout Engine. Part of the standard library is written in Flux itself.
 
-This is a development snapshot. The analysis runtime, core FDK functions and layout host are usable now. The bridge that runs a Flux `app { ... }` on the layout host is still in development.
-
-[Présentation en français](README.fr.md) · [Project site](https://flux.xmit.dev/) · [Read the manual on GitHub](docs/manual/README.md) · [Architecture diagrams](docs/DIAGRAMS.md) · [Implementation status](docs/IMPLEMENTATION.md)
+[Présentation en français](README.fr.md) · [Project site](https://flux.xmit.dev/) · [Manual](docs/manual/README.md) · [Architecture diagrams](docs/DIAGRAMS.md) · [Implementation status](docs/IMPLEMENTATION.md)
 
 [![One typed graph feeds the interpreter and WebAssembly, and a verification gate compares their bytes](docs/flux/assets/one-graph-two-engines-one-gate.svg)](docs/DIAGRAMS.md)
 
@@ -61,7 +59,3 @@ npm run check:docs
 To exercise the real browser workers, run `npx playwright install chromium` once and then `npm run test:browser`.
 
 If you change the grammar, regenerate the parser with `npm run build:flux-parser`. The chart vocabulary generator reads the pinned [chart capability declaration](src/chart/chart-api.d.ts). Run `npm run build:chart-doors` to regenerate it. Set `CHART_API_SOURCE` to a local [Chart API](https://github.com/charlesbr1/chart-api) checkout to enable the emitter cross-check. The bundled deterministic math carries [upstream notices](third-party/).
-
-## Source provenance
-
-The Flux snapshot comes from `wyckoff-game-draft` at `9bae4f4b2`, the first-class-functions branch `syntax-lane` at `0207ba3c2` and the host network branch `flux-net-impl` at `89a92b4cf`. These merges are recorded locally at `cf910e808`. The public `main` carries the standalone source and development documentation.

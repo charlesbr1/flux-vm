@@ -1,7 +1,7 @@
 # Flux development documentation
 
 - [Documentation en français](fr/README.md) — FVM, bibliothèques FDK et API du moteur de layout.
-- [Manual](manual/README.md) — read the project's guide, language specification, FVM reference and FDK reference directly on GitHub.
+- [Manual](manual/README.md) — guide, language specification, FVM reference and FDK reference.
 - [Implementation status](IMPLEMENTATION.md) — source and API status, with entry points for resuming work.
 - [Architecture diagrams](DIAGRAMS.md) — illustrated reading paths through the FVM, FDK and layout host.
 - [Handbook sources](flux/README.md) — the original technical handbook and figures.

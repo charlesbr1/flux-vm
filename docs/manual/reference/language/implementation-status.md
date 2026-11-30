@@ -1,7 +1,7 @@
 # Implementation status
 
-The manual describes the intended Flux v1 design. See the [implementation map](../../../IMPLEMENTATION.md)
-for the source and tests available on GitHub today.
+The manual describes the intended Flux v1 design. The [implementation map](../../../IMPLEMENTATION.md)
+links current features to their source and tests.
 
 **New here? Start with [What is Flux?](../../guide/01-what-is-flux.md).**
 

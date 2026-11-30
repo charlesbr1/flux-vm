@@ -2,8 +2,6 @@
 
 **Flux est un langage de programmation créé pour ce projet et conçu pour la machine virtuelle Flux (FVM).** Le compilateur, l’interpréteur et les composants hôtes sont écrits en TypeScript. La FVM exécute des programmes Flux pour le calcul déterministe par flux de données et les applications interactives. Elle dispose d’un backend WebAssembly. Le projet comprend aussi le kit de développement FDK, un moteur de scène et le moteur d’interface Liquid Layout Engine. Une partie de la bibliothèque standard est écrite en Flux.
 
-Cette version est en cours de développement. Le runtime d’analyse, les bibliothèques principales et le moteur de layout hôte sont utilisables. Le raccordement d’un bloc Flux `app { ... }` au moteur de layout reste à réaliser.
-
 [English README](README.md) · [Documentation en français](docs/fr/README.md) · [Manuel de référence en anglais](docs/manual/README.md) · [Schémas d’architecture](docs/fr/schemas.md) · [Site du projet](https://flux.xmit.dev/)
 
 [![Un graphe typé alimente l’interpréteur et WebAssembly. Leurs sorties passent la même vérification](docs/flux/assets/one-graph-two-engines-one-gate.svg)](docs/fr/schemas.md)
@@ -60,7 +58,3 @@ npm run check:docs
 Pour vérifier les workers dans Chromium, lance `npx playwright install chromium` une première fois, puis `npm run test:browser`.
 
 La [documentation de développement](docs/README.md) réunit les plans de conception, les rapports de reprise et les liens vers les spécifications. La [bibliothèque graphique JavaScript Chart API](https://github.com/charlesbr1/chart-api) possède son propre dépôt.
-
-## Provenance
-
-Le code Flux vient de `wyckoff-game-draft` (`9bae4f4b2`), de `syntax-lane` (`0207ba3c2`) et de `flux-net-impl` (`89a92b4cf`). Les fusions Flux sont enregistrées dans la branche locale au commit `cf910e808`. Les compléments génériques de layout et leurs provenances sont indiqués dans le [plan du moteur](docs/DESIGN-liquid-layout-engine.md).

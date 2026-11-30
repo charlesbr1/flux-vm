@@ -8,16 +8,11 @@
 
 ---
 
-## Implémentation récupérée
+## Implémentation du moteur hôte
 
 Le moteur hôte TypeScript se trouve dans [`src/layout/`](../src/layout/). Ses modules exposent les descripteurs applicatifs, les slots et les ports, le modèle et le solveur de placement, le montage DOM, le hub multi-fenêtre et le rendu des interactions. Les composants DOM utilisent [`chrome.css`](../src/layout/chrome.css). L’hôte fournit le contenu des panneaux et les surfaces de rendu. Le pont entre les programmes Flux du plan APP et ces interfaces reste à réaliser.
 
-La base récupérée est le tronc intégré `cf910e808`. Elle inclut les derniers changements du moteur générique retrouvés sur les branches suivantes.
-
-- `p7-xwindow` (`09695576e`) apporte le redimensionnement local à la fenêtre et l’annulation par commandes inverses ciblées.
-- `liquid-analysis` (`e1f8c3814`) apporte le placement spatial, le premier plan et le maintien des flottants dans la zone accessible, le retour visuel des refus et la politique de verre pilotée par le gouverneur.
-
-Le code de montage de la page d’origine reste dans le dépôt source. Les tests du moteur et de la géométrie spatiale se lancent avec `npm run test:layout`.
+Le moteur gère le redimensionnement par fenêtre et l’annulation par commandes inverses ciblées. Il prend en charge le placement spatial, le maintien des panneaux flottants dans la zone accessible et le retour visuel des refus. Les tests du moteur et de la géométrie spatiale se lancent avec `npm run test:layout`.
 
 ---
 

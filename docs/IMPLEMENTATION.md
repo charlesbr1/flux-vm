@@ -1,6 +1,6 @@
 # Implementation status
 
-This page describes the recovered source on `main`. The [manual](manual/README.md) also documents the intended Flux v1 surface.
+The table lists the current features of the language, virtual machine, FDK and layout host. The [manual](manual/README.md) also documents the intended Flux v1 surface.
 
 | Area | Available in the source | Remaining work |
 | --- | --- | --- |
