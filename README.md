@@ -4,7 +4,9 @@
 
 [Présentation en français](README.fr.md) · [Project site](https://flux.xmit.dev/) · [Manual](docs/manual/README.md) · [Architecture diagrams](docs/DIAGRAMS.md) · [Implementation status](docs/IMPLEMENTATION.md)
 
-[![One typed graph feeds the interpreter and WebAssembly, and a verification gate compares their bytes](docs/flux/assets/one-graph-two-engines-one-gate.svg)](docs/DIAGRAMS.md)
+[![Flux editor, toolbar and depth controls in the 3D candlestick workspace](docs/images/flux-chart-workspace.webp)](docs/manual/guide/12-working-in-the-editor.md)
+
+*The Flux editor with 3D candlesticks and chart controls, using synthetic market data.*
 
 ## Run Flux
 
@@ -24,6 +26,8 @@ plot vec.fold(window(close, 2), 0, agg.sum)
 With closing values `2, 8`, the result is `2, 10`. The [interpreter and WebAssembly test](src/flux/lang/fns.test.mjs) checks both engines on this example.
 
 ## Components
+
+[![One typed graph feeds the interpreter and WebAssembly, and a verification gate compares their bytes](docs/flux/assets/one-graph-two-engines-one-gate.svg)](docs/DIAGRAMS.md)
 
 | Component | What it does | Where to start |
 | --- | --- | --- |

@@ -4,7 +4,9 @@
 
 [English README](README.md) · [Documentation en français](docs/fr/README.md) · [Manuel de référence en anglais](docs/manual/README.md) · [Schémas d’architecture](docs/fr/schemas.md) · [Site du projet](https://flux.xmit.dev/)
 
-[![Un graphe typé alimente l’interpréteur et WebAssembly. Leurs sorties passent la même vérification](docs/flux/assets/one-graph-two-engines-one-gate.svg)](docs/fr/schemas.md)
+[![Éditeur Flux, barre d’outils et réglages de profondeur du graphique en chandeliers 3D](docs/images/flux-chart-workspace.webp)](docs/manual/guide/12-working-in-the-editor.md)
+
+*L’éditeur Flux, les chandeliers en 3D et les commandes du graphique, avec des données synthétiques.*
 
 ## Exécuter Flux
 
@@ -24,6 +26,8 @@ plot vec.fold(window(close, 2), 0, agg.sum)
 Pour les deux valeurs de clôture `2, 8`, le résultat est `2, 10` dans l’interpréteur et en WebAssembly. D’autres programmes figurent dans le [corpus](src/flux/lang/corpus/).
 
 ## Ce que contient le projet
+
+[![Un graphe typé alimente l’interpréteur et WebAssembly. Leurs sorties passent la même vérification](docs/flux/assets/one-graph-two-engines-one-gate.svg)](docs/fr/schemas.md)
 
 | Composant | Rôle |
 | --- | --- |
