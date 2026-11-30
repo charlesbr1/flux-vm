@@ -1,0 +1,215 @@
+/* Layout Engine component styles. The pane host supplies content and its own application styles. */
+
+/* ── workspace-scoped custom props (§5.5 frost SSOT — seal I1 p1) ──────────────────────────── */
+/* FROST_CSS (frost-policy.ts) samples these via var(); declaring them HERE makes the page the
+   single source of the values — the TS fallbacks and the composed inset leg below all resolve
+   to THESE declarations, so a tune never diverges floats from gutters. Keep --lm-panel-bg in
+   step with the .lm-cell/.lm-float opaque background. */
+.lm-root { --lm-panel-bg: #0b0f14; --lm-frost-line: rgba(237, 237, 242, 0.07); }
+
+/* ── cells ─────────────────────────────────────────────────────────────────────────────────── */
+/* The composer's inline style owns position/left/top/width/height; the FLEX COLUMN below is
+   what hands the island « the rest under the 24px chrome band » — without it the island
+   computes 0px tall and the chart engine never renders (found at B2c pose, headed). */
+.lm-cell { background: #0b0f14; display: flex; flex-direction: column; }
+/* P6 S5 C6 (§3.2): a chartView cell renders through the GPU scene canvas BELOW the pane DOM —
+   the cell goes transparent (the island already is; the header band above keeps its own
+   opaque background). Non-chart cells keep the opaque panel background above. */
+.lm-cell--chart { background: transparent; }
+.lm-cell-header {
+  height: 24px; box-sizing: border-box;
+  display: flex; align-items: center; gap: 6px; padding: 0 8px;
+  background: #10161d; color: #9db3c0;
+  font: 11px/1 'Inter', system-ui, sans-serif;
+  border-bottom: 1px solid #1b2733;
+  cursor: grab; user-select: none; -webkit-user-select: none; touch-action: none;
+}
+.lm-cell-header.focused { color: #d7e6ee; background: #131c25; }
+.lm-header-title { flex: 1 1 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* P6 S7 U1 — the link-group chip (chart-pane headers; the closeHit-precedent tap anchor).
+   4 canonical hues + legacy (asset-string groups pre-migration) + none (hollow). */
+/* P6 S7 U4 — the VEINS (conduit liquide): tinted seams between same-group chart cells;
+   a FLOWING gradient while group traffic lives (armed per coalesced batch, decays 250 ms
+   after the last), a steady glow at saturation; « Calme »/hidden/governor ⇒ tint only. */
+.lm-gutter.lm-vein { background: color-mix(in srgb, var(--lm-vein-hue, #22d3a3) 26%, transparent); }
+.lm-vein--g1 { --lm-vein-hue: #22d3a3; }
+.lm-vein--g2 { --lm-vein-hue: #d4a94a; }
+.lm-vein--g3 { --lm-vein-hue: #4aa8d4; }
+.lm-vein--g4 { --lm-vein-hue: #c86bd4; }
+.lm-gutter.lm-vein-pulse {
+  background-image: linear-gradient(180deg, transparent 0%, color-mix(in srgb, var(--lm-vein-hue) 70%, transparent) 50%, transparent 100%);
+  background-size: 100% 220%;
+  animation: lm-vein-flow 0.9s linear infinite;
+}
+.lm-gutter.lm-vein-steady { box-shadow: 0 0 8px 2px color-mix(in srgb, var(--lm-vein-hue) 45%, transparent); }
+@keyframes lm-vein-flow { from { background-position: 0 220%; } to { background-position: 0 -220%; } }
+@media (prefers-reduced-motion: reduce) { .lm-gutter.lm-vein-pulse { animation: none; background-image: none; } }
+
+.lm-link-chip {
+  width: 12px; height: 12px; padding: 0; margin-right: 6px;
+  border-radius: 50%; border: 1.5px solid var(--lm-link-hue, rgba(214, 228, 240, 0.55));
+  background: transparent; cursor: pointer; flex: 0 0 auto;
+  transition: background 120ms ease, border-color 120ms ease, transform 120ms ease;
+}
+.lm-link-chip:hover { transform: scale(1.15); }
+.lm-link-chip:focus-visible { outline: 2px solid var(--mint, #22d3a3); outline-offset: 1px; }
+.lm-link-chip--g1 { --lm-link-hue: #22d3a3; background: var(--lm-link-hue); }
+.lm-link-chip--g2 { --lm-link-hue: #d4a94a; background: var(--lm-link-hue); }
+.lm-link-chip--g3 { --lm-link-hue: #4aa8d4; background: var(--lm-link-hue); }
+.lm-link-chip--g4 { --lm-link-hue: #c86bd4; background: var(--lm-link-hue); }
+.lm-link-chip--legacy { --lm-link-hue: rgba(214, 228, 240, 0.8); background: var(--lm-link-hue); }
+.lm-link-chip--none { background: transparent; }
+
+.lm-header-close {
+  flex: 0 0 auto; width: 16px; height: 16px; border: 0; border-radius: 3px;
+  background: transparent; color: #6f8494; font: 12px/1 sans-serif; cursor: pointer;
+}
+.lm-header-close:hover { background: #223140; color: #d7e6ee; }
+/* ★ sceau S4-4b p3 — LE ⋯ EST LE MIROIR DU ×. Il était la SEULE affordance de chrome sans skin :
+   sans règle, le bouton retombe sur le style UA (fond gris, bordure outset 2px, Arial 13,3px) et
+   MESURAIT 29,6×25 px dans une bande de 24 — il débordait la bande qu'il habite, et n'avait même
+   pas le curseur du pointeur. La loi est celle de la symétrie des jumeaux : une affordance neuve
+   porte ce que porte sa VOISINE, sur CHAQUE couche — ici la couche SKIN, qui ne vit pas dans le
+   même fichier que le rendu. Valeurs reprises à l'identique de `-close`, à dessein : deux boutons
+   de la même bande qui divergeraient d'un pixel seraient le prochain finding. */
+.lm-header-menu {
+  flex: 0 0 auto; width: 16px; height: 16px; border: 0; border-radius: 3px;
+  background: transparent; color: #6f8494; font: 12px/1 sans-serif; cursor: pointer;
+}
+.lm-header-menu:hover { background: #223140; color: #d7e6ee; }
+
+/* ── tab bar (multi-pane cells) ───────────────────────────────────────────────────────────── */
+.lm-tabbar {
+  height: 24px; box-sizing: border-box; display: flex; align-items: stretch;
+  background: #0d1319; border-bottom: 1px solid #1b2733;
+  touch-action: none;
+}
+.lm-tab {
+  display: flex; align-items: center; gap: 4px; padding: 0 8px;
+  color: #7f95a5; font: 11px/1 'Inter', system-ui, sans-serif;
+  border-right: 1px solid #151f29; cursor: grab; user-select: none;
+}
+.lm-tab.active { color: #d7e6ee; background: #131c25; }
+.lm-tab-title { max-width: 140px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lm-tab-close { width: 14px; height: 14px; border: 0; border-radius: 3px; background: transparent; color: #6f8494; font: 11px/1 sans-serif; cursor: pointer; }
+.lm-tab-close:hover { background: #223140; color: #d7e6ee; }
+/* le même miroir, sur le porteur ONGLET (voir le commentaire de .lm-header-menu). */
+.lm-tab-menu { width: 14px; height: 14px; border: 0; border-radius: 3px; background: transparent; color: #6f8494; font: 11px/1 sans-serif; cursor: pointer; }
+.lm-tab-menu:hover { background: #223140; color: #d7e6ee; }
+
+/* ── content island (the pane app mounts here; the chart owns its own chrome inside) ──────── */
+.lm-island {
+  background: transparent;
+  flex: 1 1 auto; min-height: 0;   /* fill under the chrome band; never balloon on overflow */
+  position: relative;               /* the pane app's absolute overlays anchor here */
+}
+
+/* ── gutters (sash grab bands; col/row cursors are inline from the solver axis) ───────────── */
+.lm-gutters { pointer-events: none; }
+.lm-gutter { pointer-events: auto; background: #0d1319; touch-action: none; }
+.lm-gutter:hover { background: #1b2733; }
+
+/* ── floats ────────────────────────────────────────────────────────────────────────────────── */
+.lm-float {
+  background: #0b0f14; border: 1px solid #1b2733; border-radius: 6px; overflow: hidden;
+  box-shadow: 0 6px 28px rgba(0, 0, 0, 0.55);
+  display: flex; flex-direction: column;   /* same island-fills-rest contract as .lm-cell */
+}
+.lm-float.focused { border-color: #2a3d4f; box-shadow: 0 8px 34px rgba(0, 0, 0, 0.7); }
+.lm-handle { background: transparent; touch-action: none; }
+
+/* ── §5.5 frost composition (P4-integration I1) ────────────────────────────────────────────
+   FROST_CSS (frost-policy.ts, injected once at chart-boot) owns the glass background + the
+   1px inner hairline. Its box-shadow would REPLACE the float elevation at equal specificity
+   (and .lm-float.focused would in turn beat the hairline) — these rules compose
+   hairline + elevation explicitly, deterministic at any stylesheet order. The hairline VALUE
+   resolves through --lm-frost-line declared on .lm-root above (one source, seal I1 p1);
+   only the 1px-inset shape is restated here. Gutters need no composition (no base shadow). */
+.lm-float.lm-frost-backdrop, .lm-float.lm-frost-baked {
+  box-shadow: inset 0 0 0 1px var(--lm-frost-line, rgba(237, 237, 242, 0.07)), 0 6px 28px rgba(0, 0, 0, 0.55);
+}
+.lm-float.focused.lm-frost-backdrop, .lm-float.focused.lm-frost-baked {
+  box-shadow: inset 0 0 0 1px var(--lm-frost-line, rgba(237, 237, 242, 0.07)), 0 8px 34px rgba(0, 0, 0, 0.7);
+}
+
+/* ── §5.6 Z BANDS (one stacking context, bounded by construction) ──────────────────────────────
+      cells/gutters: no z (DOM order) · floats: inline 30+rank ≤ 39 (the composer encodes SORT
+      RANK, never the raw store z — which climbs topZ+1 forever) · skin canvas: 42 (the L4
+      chrome compositor — display-only, above every float, below the previews) · compass/drag
+      previews: 50. A new layer picks its band HERE, never an ad-hoc number. ─────────────────── */
+
+/* ── L4 chrome-compositor canvas (armed at gesture, transparent at rest; §5.6 rule 3:
+      pointer-events none UNCONDITIONAL — attachCompositor re-asserts it inline) ─────────────── */
+.lm-skin-canvas {
+  position: absolute; inset: 0;
+  z-index: 42;
+  pointer-events: none;
+}
+
+/* ── drop compass (zones + ghost gate; the PARENT rect is inline; the tab/split SECTORS below
+      carry NO inline geometry — this diamond layout (§12: 25% outer bands, center = tab) is
+      what makes the hot sector visible at all) ─────────────────────────────────────────────── */
+.lm-compass { pointer-events: none; z-index: 50; }
+.lm-compass-n { left: 0; right: 0; top: 0; height: 25%; }
+.lm-compass-s { left: 0; right: 0; bottom: 0; height: 25%; }
+.lm-compass-w { left: 0; top: 25%; bottom: 25%; width: 25%; }
+.lm-compass-e { right: 0; top: 25%; bottom: 25%; width: 25%; }
+.lm-compass-tab { left: 25%; right: 25%; top: 25%; bottom: 25%; }
+.lm-compass-n, .lm-compass-s, .lm-compass-e, .lm-compass-w, .lm-compass-tab {
+  position: absolute;
+}
+.lm-compass-seam, .lm-compass-edge,
+.lm-compass-n, .lm-compass-s, .lm-compass-e, .lm-compass-w, .lm-compass-tab {
+  pointer-events: none; box-sizing: border-box;
+  border: 1px solid rgba(34, 211, 163, 0.0);
+  background: rgba(34, 211, 163, 0.10);
+  opacity: 0; transition: opacity 80ms linear;
+}
+.lm-compass-seam.active, .lm-compass-edge.active,
+.lm-compass-n.active, .lm-compass-s.active, .lm-compass-e.active, .lm-compass-w.active, .lm-compass-tab.active {
+  opacity: 1; border-color: rgba(34, 211, 163, 0.55);
+  background: rgba(34, 211, 163, 0.16);
+}
+.lm-compass-seam.active.rejected, .lm-compass-edge.active.rejected,
+.lm-compass-n.active.rejected, .lm-compass-s.active.rejected, .lm-compass-e.active.rejected,
+.lm-compass-w.active.rejected, .lm-compass-tab.active.rejected {
+  border-color: rgba(160, 80, 80, 0.55);
+  background: rgba(160, 80, 80, 0.14);
+}
+
+/* ── P5 S7 — spatial chrome entries (§9: one element = badge AND a11y) ─────────────────── */
+.lm-spatial-entry {
+  position: absolute;
+  z-index: 30;
+  padding: 2px 8px;
+  border: 1px solid rgba(85, 112, 127, 0.5);
+  border-radius: 4px;
+  background: rgba(16, 21, 26, 0.85);
+  color: #d6e4f0;
+  font: 11px 'Inter', system-ui, sans-serif;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.lm-spatial-entry:focus-visible {
+  outline: 2px solid #22d3a3;
+  outline-offset: 1px;
+}
+/* §16.1 saturation: « live » struck AMBER — visible, never silent */
+.lm-spatial-entry[data-live="badge"] {
+  border-color: rgba(255, 176, 32, 0.75);
+  color: #ffb020;
+  text-decoration: line-through;
+}
+.lm-spatial-dom {
+  width: 0;
+  height: 0;
+  overflow: visible;
+}
+
+/* ★S8 seal p3 (MED, design P5 §22): the lift-PREVIEW veil — « the pane leaves its cell »
+   while the residence stays untouched (the commit-gated swap). The veil covers the SCENE
+   candles showing through the transparent chart cell (an island-only hide would leave the
+   GPU candles visible); the island hides with it — capture reads layout, not paint (§22
+   capture-survives-hidden). Cancel lifts the veil; the commit move lifts it in dom.mount. */
+.lm-lifting .lm-island { visibility: hidden; }
+.lm-lifting::after { content: ''; position: absolute; inset: 0; background: #0b0f14; pointer-events: none; }

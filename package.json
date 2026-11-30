@@ -14,7 +14,8 @@
     "typecheck": "tsc --noEmit",
     "flux:pack": "node scripts/flux-pack.mjs",
     "mutate": "node scripts/flux-mutate.mjs",
-    "build:det-math": "node scripts/build-det-math.mjs"
+    "build:det-math": "node scripts/build-det-math.mjs",
+    "test:layout": "node --test --test-concurrency=1 src/layout/*.test.mjs src/chart-3d/spatial-pose.test.mjs"
   },
   "dependencies": {
     "@codemirror/autocomplete": "^6.20.3",
@@ -34,9 +35,10 @@
     "@types/jsdom": "^28.0.3",
     "@types/node": "^24.13.0",
     "@webgpu/types": "^0.1.70",
+    "acorn": "8.17.0",
+    "assemblyscript": "0.27.37",
     "fake-indexeddb": "^6.2.5",
     "jsdom": "^29.1.1",
-    "typescript": "^5.9.3",
-    "assemblyscript": "0.27.37"
+    "typescript": "^5.9.3"
   }
 }
